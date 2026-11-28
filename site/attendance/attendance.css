@@ -346,3 +346,16 @@ body.explorer{background:#ECE9E1}
 .ax-switch a{color:#F5F1E8}
 .ax-switch a:hover{background:#1B2C45}
 .ax-switch a::after{content:"\2192";margin-left:8px;color:#C9A24B}
+
+/* Header alignment, 28 November 2026. On wide screens the search and the kinds of area sit in a right-hand column,
+   level with the foot of the title and introduction, so the band is shorter and its right half is used; phones and
+   tablets keep the single column. An empty "Save" slot no longer indents the buttons beside it. */
+#ax-pin:empty{display:none}
+@media screen and (min-width:1024px){
+  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search){display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);
+    grid-template-areas:"nav nav" "top ." "top kinds" "top search";grid-template-rows:auto 1fr auto auto;column-gap:56px}
+  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-nav{grid-area:nav}
+  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-top{grid-area:top}
+  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-kinds{grid-area:kinds;margin:0 0 14px}
+  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-hero-search{grid-area:search;margin:0;max-width:none}
+}
