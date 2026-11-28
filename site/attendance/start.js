@@ -26,7 +26,7 @@
   const MAP = {
     school: {   // /attendance/school/?urn=
       all: ['Summary', 'Three ways', 'Position', 'Year by year', 'Since 2018/19'],
-      compare: {show: ['Three ways', 'Position'], says: 'Beside England, its local authority and the 20 schools most like it.'},
+      compare: {show: ['Three ways', 'Position'], says: 'Beside England, its local authority and its similar schools.'},
       improving: {show: ['Year by year', 'Since 2018/19'], says: 'Year by year, and against 2018/19.'},
       groups: {own: 'la', show: ['Summary', 'Pupil groups'], says: 'The DfE publishes this for local authorities, not for schools, so it opens a second briefing for the school’s local authority.'},
       severe: null,   // never for a single school

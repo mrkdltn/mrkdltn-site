@@ -325,6 +325,11 @@ def schools():
         model['release'] = json.load(open(os.path.join(RAW, 'context_release.json')))
         if model['period'] != latest:
             print(f"attendance: similar schools were matched on {model['period']} but the newest period is {latest}; re-run scripts/model_attendance.py")
+    # Secondary schools take the Ofsted Explorer's 50 similar schools where it has them, so the two tools compare a
+    # school with the same schools (Mark, 28 November 2026). Other schools keep the attendance match of 20.
+    ofs = {}
+    if mod and os.path.exists(os.path.join(RAW, '..', 'ks4_model_v3.csv')):
+        ofs = {r['urn']: r['nn'].split() for r in csv.DictReader(open(os.path.join(RAW, '..', 'ks4_model_v3.csv'), encoding='utf-8')) if r.get('nn')}
 
     current = sorted((u for u in rows if latest in rows[u] or fy_last in rows[u]), key=int)
     current = [u for u in current if latest in rows[u]]            # the newest release defines who is listed
@@ -356,8 +361,10 @@ def schools():
         if u in ctx:
             rec['ctx'] = ctx[u]
         if u in mod and h.get(latest):
-            k = mod[u]
-            nn = [x for x in k['nn'].split() if latest in rows.get(x, {})]
+            linked = m['phase'] == 'S' and u in ofs
+            nn = [x for x in (ofs[u] if linked else mod[u]['nn'].split()) if latest in rows.get(x, {})]
+            if linked:
+                rec['ofs'] = 1
             rec['nn'] = [int(x) for x in nn]
             rec['sim'] = pool([rows[x][latest] for x in nn])
         shards[int(u) % SHARDS][u] = rec
