@@ -26,6 +26,7 @@ on:
         default: incremental
   schedule:
     - cron: '41 7 * * *'   # after the daily report-card read; active only once merged to main
+    - cron: '23 2 3 * *'   # monthly full rebuild, so older reports are re-parsed with the corpus-wide context
 
 permissions:
   contents: read
@@ -42,8 +43,8 @@ jobs:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      # push: full refresh; schedule: incremental; by hand: as chosen
-      MODE: ${{ github.event_name == 'push' && 'full' || inputs.mode || 'incremental' }}
+      # push or the monthly schedule: full refresh; daily schedule: incremental; by hand: as chosen
+      MODE: ${{ (github.event_name == 'push' || github.event.schedule == '23 2 3 * *') && 'full' || inputs.mode || 'incremental' }}
     steps:
       - uses: actions/checkout@v4
 
