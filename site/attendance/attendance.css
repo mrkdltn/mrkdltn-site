@@ -347,15 +347,20 @@ body.explorer{background:#ECE9E1}
 .ax-switch a:hover{background:#1B2C45}
 .ax-switch a::after{content:"\2192";margin-left:8px;color:#C9A24B}
 
-/* Header alignment, 28 November 2026. On wide screens the search and the kinds of area sit in a right-hand column,
-   level with the foot of the title and introduction, so the band is shorter and its right half is used; phones and
-   tablets keep the single column. An empty "Save" slot no longer indents the buttons beside it. */
+/* Header, 28 November 2026: the same header as the Ofsted Explorer's (scripts in site/explorer/explorer.css, .oe-hero),
+   so the two tools read as one family. Kicker in plain grey, title up to 64px, introduction in the interface face,
+   white buttons and the same space above and below; the search label stays for screen readers only. An empty
+   "Save" slot no longer indents the buttons beside it. */
 #ax-pin:empty{display:none}
-@media screen and (min-width:1024px){
-  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search){display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);
-    grid-template-areas:"nav nav" "top ." "top kinds" "top search";grid-template-rows:auto 1fr auto auto;column-gap:56px}
-  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-nav{grid-area:nav}
-  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-top{grid-area:top}
-  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-kinds{grid-area:kinds;margin:0 0 14px}
-  html:not(.ax-brief) .ax-hero-in:has(.ax-hero-search)>.ax-hero-search{grid-area:search;margin:0;max-width:none}
-}
+.ax-hero-in{padding-bottom:40px}
+.ax-hero .ax-top{margin-top:38px}
+.ax-hero .ax-top .ax-label{font:400 15px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:#A8B5C8}
+.ax-hero .ax-top .ax-label a{color:inherit;text-decoration:underline;text-decoration-color:#55627A;text-underline-offset:3px}
+.ax-hero .ax-top h1{font-size:clamp(40px,5.2vw,64px);margin:12px 0 10px}
+.ax-hero .ax-lede{font-family:var(--sans);font-size:19px;line-height:1.5;color:#DCE2EB;max-width:56ch}
+.ax-hero .ax-date{font-size:13px}
+.ax-hero .ax-btn,.ax-hero .ax-pinbtn{background:#fff;color:#0B1A2E;border:1px solid #fff;border-radius:2px;min-height:48px;padding:0 16px;font-size:15px}
+.ax-hero .ax-btn:hover,.ax-hero .ax-pinbtn:hover{background:#F5F1E8;border-color:#F5F1E8}
+.ax-hero-search .ax-field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ax-hero-search .ax-select{border-radius:2px;border-color:#55627A}
+@media (max-width:480px){.ax-hero .ax-top{margin-top:18px}.ax-hero-in{padding-bottom:22px}.ax-hero .ax-top h1{font-size:30px}.ax-hero .ax-btn,.ax-hero .ax-pinbtn{min-height:44px;font-size:14px;padding:0 10px}}
