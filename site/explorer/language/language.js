@@ -196,8 +196,8 @@
     res.append(head);
     if (sc !== 0 && rec[0]['0'] && rec[0]['0'][0] > 0) { const a0 = rec[0]['0'][0]; res.append(el('p', 'rl-msg', `In any graded area: ${cnt(a0)} of ${cnt(M.den.all.n)} reports (${pc(a0 / M.den.all.n, 1)}).`)); }
     const fig = el('div', 'rl-fig'); fig.id = 'rl-s-fig'; res.append(fig);
-    searchHost = fig; attachSearchExhibit(fig);
-    drawSearch(fig);
+    OE.xd.search = null; searchHost = fig; attachSearchExhibit(fig);
+    drawSearch(fig); focusTables();
     window.__rl.tCounts = performance.now();
     res.dataset.state = 'counts';
     const h3 = el('h3', '', 'Example sentences'); const sbox = el('div');
@@ -209,6 +209,7 @@
   }
 
   let searchHost = null, searchExhibit = false;
+  const focusTables = () => document.querySelectorAll('.rl .oe-tw').forEach((t) => { if (!t.hasAttribute('tabindex')) { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Table, scrolls sideways on narrow screens'); } });
   function attachSearchExhibit(host) {
     // the result is rebuilt on each search; a fresh host gets its own toolbar
     OE.exhibit && OE.exhibit({name: 'phrase-search', noSchool: true, host, title: () => `Reports using “${S.key}”, ${lc(SCOPES[S.scope])}`, source: () => SRC + ' Figures for fewer than 10 reports are not shown.',
@@ -228,6 +229,7 @@
     if (!p.segs.length) return say(p.grade ? 'The grade words themselves were removed from every report before counting, so they cannot be searched. Try the words around them.' : 'Type a word or a phrase to search.');
     if (p.segs.length > 1) return say(p.grade ? 'The grade words themselves were removed before counting, and phrases do not run across them. Try the words on one side.' : 'Phrases are counted within one sentence, and names and grade words break them. Try a shorter phrase.');
     const toks = p.segs[0];
+    if (toks.every((t) => t === '#')) return say('Numbers are counted together as one token, so a number on its own cannot be searched. Add the words around it.');
     if (toks.length > 3) return say('Phrases of up to three words are counted. Try the most telling three.');
     if (toks.every((t) => M.stop.includes(t))) return say('Phrases made only of common words such as “the” or “of” are not counted. Add a word that carries meaning.');
     const key = toks.join(' ');
@@ -329,7 +331,7 @@
       const pw = W - lw - vw, xmax = 10, X = (v) => lw + pw * v / xmax;
       const H = top + rows.length * rh + 30;
       const svg = svgRoot(W, H, 'Toolkit echo by evaluation area');
-      [0, 2, 4, 6, 8, 10].forEach((t) => { sv('line', {x1: X(t), x2: X(t), y1: top, y2: top + rows.length * rh, stroke: GRID}, svg); tx(svg, X(t), top + rows.length * rh + 18, t + '%', 'ax', 'middle'); });
+      [0, 2, 4, 6, 8, 10].forEach((t) => { sv('line', {x1: X(t), x2: X(t), y1: top, y2: top + rows.length * rh, stroke: GRID}, svg); tx(svg, X(t), top + rows.length * rh + 18, t + '%', 'ax', t === 0 ? 'start' : 'middle'); });
       rows.forEach((r, i) => {
         const y = top + i * rh, cy = narrow ? y + 30 : y + rh / 2;
         const hit = sv('g', {}, svg); tip(hit, `${r.area}: ${r.like_for_like.toFixed(1)}% like for like (95% interval ${r.like_for_like_lo.toFixed(1)}% to ${r.like_for_like_hi.toFixed(1)}%), ${r.in_force.toFixed(1)}% against the version in force; ${cnt(r.sections)} sections.`);
@@ -407,8 +409,7 @@
       lines.slice(0, 2).forEach((l, j) => { const ts = sv('tspan', {x: 0, dy: j ? 16 : 0}, tl); ts.textContent = l; });
       const pts = NSG.map((G) => ({G, r: r.g[G]})).filter((d) => d.r && d.r[6] !== null && d.r[4] >= 10 && d.r[5] !== '<10');
       if (pts.length > 1) { const xs = pts.map((d) => X(d.r[6])); sv('line', {x1: Math.min(...xs), x2: Math.max(...xs), y1: cy, y2: cy, stroke: AXIS, 'stroke-width': 2}, svg); }
-      NSG.forEach((G) => { const d = r.g[G]; if (!d) return; const hit = sv('g', {}, svg);
-        if (d[6] === null || d[5] === '<10') { tip(hit, `${r.label}, lowest area grade ${G}: fewer than 10 reports.`); return; }
+      NSG.forEach((G) => { const d = r.g[G]; if (!d || d[6] === null || d[5] === '<10') return; const hit = sv('g', {}, svg);
         tip(hit, `${r.label}${r.warn ? ' (precision below 0.8)' : ''}: ${pc(d[6])} of reports whose lowest area grade is ${G} (95% interval ${pc(d[7])} to ${pc(d[8])}; ${cnt(d[5])} of ${cnt(d[4])}).`);
         sv('circle', {cx: X(d[6]), cy, r: 6.5, fill: GC[G], stroke: OUTLINE, 'stroke-width': 1}, hit); });
     });
@@ -490,7 +491,7 @@
       });
     });
     sv('line', {x1: mid, x2: mid, y1: top - 4, y2: top + rows.length * rh, stroke: AXIS}, svg);
-    [0.4, 0.8].forEach((t) => { tx(svg, mid + half * t / xmax, top + rows.length * rh + 18, pc(t), 'ax', 'middle'); tx(svg, mid - half * t / xmax, top + rows.length * rh + 18, pc(t), 'ax', 'middle'); });
+    [0.4, 0.8].forEach((t) => { tx(svg, mid + half * t / xmax, top + rows.length * rh + 18, pc(t), 'ax', t === 0.8 ? 'end' : 'middle'); tx(svg, mid - half * t / xmax, top + rows.length * rh + 18, pc(t), 'ax', t === 0.8 ? 'start' : 'middle'); });
     host.append(svg); OE.xd.words = {svg, W, H};
   }
   function wordsTable() {
@@ -528,6 +529,7 @@
       OE.exhibit({name: 'deprivation', noSchool: true, host: hosts.dep, title: () => 'Most against least deprived fifth, grade held constant', source: () => SRC + ' Ofsted management information (IDACI quintile), as at 31 October 2026. OLS, standard errors clustered by report, Holm correction.', table: depTable, svg: live('dep')});
       OE.exhibit({name: 'words-against-data', noSchool: true, host: hosts.words, title: () => 'Secondary achievement text about results, by 2024/25 gap to similar schools', source: () => SRC + ' DfE key stage 4 performance 2024/25 and the Explorer’s open replica of the similar-schools model. National aggregates only.', table: wordsTable, svg: live('words')});
     }
+    focusTables();
     document.querySelectorAll('#rl-e-mode button').forEach((b) => b.addEventListener('click', () => { echoMode = b.dataset.mode; press(document.getElementById('rl-e-mode'), 'mode', echoMode); drawEcho(hosts.echo); }));
     document.querySelectorAll('#rl-n-phase button').forEach((b) => b.addEventListener('click', () => { nsPhase = b.dataset.p; press(document.getElementById('rl-n-phase'), 'p', nsPhase); drawNS(hosts.ns); }));
     let lastW = innerWidth, t = null;
