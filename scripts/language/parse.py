@@ -27,11 +27,15 @@ are dropped. Then by pattern on the joined text: the school's own name and its d
 [the school], the school's trust or federation becomes [the trust], and personal names become [name] when they follow
 a title (Mr, Mrs, Ms, Miss, Dr ...), a role ("the executive headteacher, ...", "chaired by ...", "the chair ... is ..."),
 precede an inspector designation, or are a known given name followed by a capitalised surname. The given names come
-from a built-in list plus the names found in the structural lines of the corpus itself (held in memory only). A
+from a built-in list plus the names found in the structural lines of the corpus itself (held in memory only; the
+corpus job's context keeps them only as keyed hashes, see below). A
 separate, deliberately broader detector (capitalised bigrams against a stop-list of school, place and curriculum
 terms) counts what is left so that residual hits can be read by eye.
 
   python3 scripts/language/parse.py [--data DIR] [--limit N] [--urn URN ...]
+
+For the corpus job (docs/report-language/corpus-job.md): a full run saves the corpus context (--save-context); a daily
+run parses only new reports (--urn-file) against it (--context) and keeps the other rows of index.csv (--merge-index).
 """
 import argparse, collections, csv, datetime as dt, gzip, json, os, re, sys
 
@@ -763,8 +767,9 @@ def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_na
             return m.group(0)
         counts['given'] += 1
         return '[name]'
-    if given:
-        t = re.sub(r"\b(" + '|'.join(sorted(map(re.escape, given), key=len, reverse=True)) + r")\s+(" + NAME_TOK_ANY + r"(?:\s+" + NAME_TOK_ANY + r")?)\b", given_sub, t)
+    names = given.present_in(t) if hasattr(given, 'present_in') else given
+    if names:
+        t = re.sub(r"\b(" + '|'.join(sorted(map(re.escape, names), key=len, reverse=True)) + r")\s+(" + NAME_TOK_ANY + r"(?:\s+" + NAME_TOK_ANY + r")?)\b", given_sub, t)
     # full dates (the inspection's own dates are kept only as keys in the index); month and year alone are kept
     mon = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
     day = r"(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+)?\d{1,2}(?:st|nd|rd|th)?"
@@ -1077,6 +1082,101 @@ def corpus_common_words(texts, min_reports=20):
     return frozenset(w for w, n in c.items() if n >= min_reports)
 
 
+# ---------------------------------------------------------------- the corpus context (for incremental runs)
+#
+# Three things above come from the whole corpus, not from one report: the given names in its structural lines, the
+# lines that recur across reports (boilerplate) and the ordinary lower-case words. A daily run reads only the new
+# reports, so a full run saves these as a context file, and a daily run adds the new reports' counts to it. With the
+# context, a report parsed alone gives the same output as in a full run over the old reports and the new together.
+# The context holds no text: every line and word is a short keyed hash (BLAKE2b, 48 bits) with its count, and the
+# given names are hashes too. The key is fixed and public; it obscures, it does not encrypt. Given names are matched
+# by hashing the words of the text being scrubbed (GivenSet.present_in), so the regex sees only names in that text.
+
+CONTEXT_FORMAT = 1
+_CTX_KEY = b'report-language-context-v1'
+
+
+def parser_version():
+    """A version for the parser's output: the first 16 hex characters of SHA-256 over parse.py itself. Any change to
+    this file, even to a comment, asks for a full run."""
+    import hashlib
+    return hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()).hexdigest()[:16]
+
+
+def ctx_hash(s):
+    import hashlib
+    return hashlib.blake2b(s.encode('utf-8'), key=_CTX_KEY, digest_size=6).hexdigest()
+
+
+class HashedThreshold:
+    """Membership for 'occurs in at least `threshold` reports', from hashed counts, plus plain extra members."""
+
+    def __init__(self, counts, threshold, extra=frozenset()):
+        self.counts, self.threshold, self.extra = counts, threshold, frozenset(extra)
+
+    def __contains__(self, s):
+        return s in self.extra or self.counts.get(ctx_hash(s), 0) >= self.threshold
+
+    def __or__(self, other):
+        return HashedThreshold(self.counts, self.threshold, self.extra | frozenset(other))
+
+    def __bool__(self):
+        return True
+
+
+_CAND_SPLIT = re.compile(r'\s+')
+_CAND_START = re.compile(r'(?<!\w)\w')
+
+
+class GivenSet:
+    """Given names: a plain set plus hashed names from the context, less the ambiguous ones."""
+
+    def __init__(self, plain, hashed=frozenset(), minus=frozenset()):
+        self.plain, self.hashed, self.minus = frozenset(plain), frozenset(hashed), frozenset(minus)
+
+    def __contains__(self, w):
+        return w not in self.minus and (w in self.plain or ctx_hash(w) in self.hashed)
+
+    def __bool__(self):
+        return True
+
+    def present_in(self, t):
+        """Every member that can start a match in t: a run of non-space characters from a word boundary. A name
+        in the regex can match only where the text holds exactly that run, so the result matches as the full set."""
+        out = set()
+        for chunk in _CAND_SPLIT.split(t):
+            for m in _CAND_START.finditer(chunk):
+                w = chunk[m.start():]
+                if w in self:
+                    out.add(w)
+        return out
+
+
+def corpus_counts(texts):
+    """Hashed counts of the per-report line and lower-case word sets, and the hashed corpus given names."""
+    lines, words = collections.Counter(), collections.Counter()
+    for t in texts:
+        lines.update(ctx_hash(l) for l in {norm_line(l) for l in t.split('\n')} if l)
+        words.update(ctx_hash(w) for w in set(re.findall(r"(?<![\w'’-])[a-z][a-z'’-]+", t)))
+    return lines, words, {ctx_hash(n) for n in corpus_given_names(texts)}
+
+
+def load_context(path):
+    with gzip.open(path, 'rt', encoding='utf-8') as f:
+        d = json.load(f)
+    if d.get('format') != CONTEXT_FORMAT:
+        raise SystemExit(f'context {path}: format {d.get("format")}, expected {CONTEXT_FORMAT}: run a full refresh')
+    return d
+
+
+def save_context(path, lines, words, given_hashes, reports, version):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    d = {'format': CONTEXT_FORMAT, 'parser_version': version, 'reports': reports,
+         'lines': dict(sorted(lines.items())), 'words': dict(sorted(words.items())), 'given': sorted(given_hashes)}
+    with gzip.GzipFile(path, 'wb', mtime=0) as f:
+        f.write(json.dumps(d, separators=(',', ':')).encode('utf-8'))
+
+
 def suppress(n):
     return '<10' if 0 < n < 10 else str(n)
 
@@ -1136,19 +1236,48 @@ def main():
     ap.add_argument('--counts', default=os.path.join(REPO, 'docs', 'report-language', 'corpus-counts.md'))
     ap.add_argument('--no-codes', action='store_true',
                     help='never create lead-inspector codes (no key, no restricted/ file): for runs away from this machine')
+    ap.add_argument('--urn-file', help='parse only the URNs listed in this file, one per line')
+    ap.add_argument('--gias-dir', default=GIAS_DIR, help='folder holding the full GIAS extract (edubase_*.csv)')
+    ap.add_argument('--context', help='corpus context from an earlier run (gzip JSON); the reports parsed now are '
+                                      'added to it, so a few reports parse as they would in a full run')
+    ap.add_argument('--save-context', help='write the corpus context (the loaded one plus the reports read now) here')
+    ap.add_argument('--merge-index', action='store_true',
+                    help='keep the other rows of an existing parsed/index.csv and replace or add only the URNs parsed now')
+    ap.add_argument('--version', action='store_true', help='print the parser version and stop')
     a = ap.parse_args()
+    if a.version:
+        print(parser_version())
+        return
     man = [json.loads(l) for l in open(os.path.join(a.data, 'manifest.jsonl')) if l.strip()]
-    if a.urn:
-        man = [m for m in man if m['urn'] in set(a.urn)]
+    want = set(a.urn or [])
+    if a.urn_file:
+        want |= {l.strip() for l in open(a.urn_file) if l.strip()}
+    if a.urn or a.urn_file:
+        man = [m for m in man if m['urn'] in want]
     if a.limit:
         man = man[:a.limit]
     os.makedirs(os.path.join(a.data, 'parsed'), exist_ok=True)
     mi, daily, names, trust, places = load_reference()
-    groups = load_groups()
+    groups = load_groups(a.gias_dir)
     raws = {m['urn']: gzip.open(os.path.join(a.data, 'text', m['urn'] + '.txt.gz'), 'rt', encoding='utf-8').read() for m in man}
-    given = (GIVEN | corpus_given_names(raws.values())) - GIVEN_AMBIGUOUS
-    boiler = corpus_boilerplate(raws.values())
-    name_common = corpus_common_words(raws.values())
+    if a.context or a.save_context:
+        lines_c, words_c, given_h = corpus_counts(raws.values())
+        n_reports = len(raws)
+    if a.context:
+        ctx = load_context(a.context)
+        lines_c.update(ctx['lines'])
+        words_c.update(ctx['words'])
+        given_h |= set(ctx['given'])
+        n_reports += ctx['reports']
+        given = GivenSet(GIVEN | corpus_given_names(raws.values()), given_h, GIVEN_AMBIGUOUS)
+        boiler = HashedThreshold(lines_c, 3)
+        name_common = HashedThreshold(words_c, 20)
+    else:
+        given = (GIVEN | corpus_given_names(raws.values())) - GIVEN_AMBIGUOUS
+        boiler = corpus_boilerplate(raws.values())
+        name_common = corpus_common_words(raws.values())
+    if a.save_context:
+        save_context(a.save_context, lines_c, words_c, given_h, n_reports, parser_version())
     common = name_common | {p.lower() for p in places}
     recs, index = [], []
     agree = collections.Counter()
@@ -1208,10 +1337,17 @@ def main():
                       'sha256': m['sha256'], 'status': 'parsed', 'ref': src,
                       'warnings': '; '.join(diag['warnings']), 'dropped': json.dumps(diag['dropped']),
                       'name_rules': json.dumps(diag['name_rules']), 'residual_hits': len(hits)})
-    with open(os.path.join(a.data, 'parsed', 'index.csv'), 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(index[0]))
-        w.writeheader()
-        w.writerows(index)
+    ipath = os.path.join(a.data, 'parsed', 'index.csv')
+    if a.merge_index and os.path.exists(ipath):
+        # the other reports' rows exactly as they were, in their order; a re-parsed report keeps its place
+        new_rows = {r['urn']: r for r in index}
+        old_rows = list(csv.DictReader(open(ipath, newline='')))
+        index = [new_rows.pop(r['urn'], r) for r in old_rows] + list(new_rows.values())
+    if index:
+        with open(ipath, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(index[0]))
+            w.writeheader()
+            w.writerows(index)
     if key is not None:
         os.makedirs(os.path.join(a.data, 'restricted'), mode=0o700, exist_ok=True)
         lpath = os.path.join(a.data, 'restricted', 'lead_inspector.csv')
@@ -1232,7 +1368,7 @@ def main():
              'residual_examples': {k: v[:400] for k, v in resid_ex.items()},
              'warnings': collections.Counter(w.split(':')[0] for r in index for w in r['warnings'].split('; ') if w)}
     json.dump(check, open(os.path.join(a.data, 'parsed', 'check.json'), 'w'), indent=1, ensure_ascii=False)
-    if not a.urn and not a.limit:
+    if not a.urn and not a.urn_file and not a.limit:
         write_counts(recs, a.counts, dt.date.today().isoformat())
     tot = {s: sum(v for (src, ok), v in agree.items() if src == s) for s in ('MI', 'daily', 'MI-coc')}
     for s in tot:
