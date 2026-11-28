@@ -35,6 +35,7 @@
     <p class="ax-label"><a href="/attendance/">Attendance Explorer</a> · Schools</p>
     <h1 id="sx-name">Find a school</h1>
     <p class="ax-date" id="sx-meta">Absence at every state-funded primary, secondary and special school in England, from the DfE’s termly statistics.</p>
+    <nav class="ax-switch" id="sx-switch" aria-label="This school in" hidden><span aria-current="page">Attendance</span><a id="sx-switch-a" href="/explorer/">Report card and results</a></nav>
     <p class="ax-date" id="sx-hint" hidden>This school was chosen at random to start you off. Search below for any school.</p>
     <div class="ax-head-row"><div id="ax-pin"></div><button type="button" class="ax-btn" id="sx-another">Show me another school</button></div>
   </header>
@@ -62,6 +63,7 @@
     <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
     <div id="sx-read" class="ax-chart"></div>
     <p class="ax-reading" id="sx-read-r"></p>
+    <p class="ax-sub" id="sx-sev" hidden></p>
     <p class="ax-sub" id="sx-ctx"></p>
     <details class="ax-details" id="sx-sim-d"><summary id="sx-sim-s">The similar schools, in alphabetical order</summary><p class="ax-sub" id="sx-sim-o"></p><ul id="sx-sim"></ul></details>
   </section>
@@ -113,6 +115,7 @@
     <p><b>Source.</b> Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/pupil-absence-in-schools-in-england">Pupil absence in schools in England</a>: <span id="sx-src"></span>. These are accredited official statistics from the school census. School details are from Get Information about Schools. Open Government Licence v3.0.</p>
     <p><b>Ofsted.</b> The attendance and behaviour grade is from the school’s most recent report card. It is shown as published, in Ofsted’s own colour, with the date of the inspection.</p>
     <p><b>What is not shown.</b> Rates only, never counts of pupils. No figures for a school with fewer than 10 pupils on roll. Severe absence, which is missing half or more of sessions, is never shown for a single school, where it usually describes a handful of children. The DfE publishes no absence figures by pupil group for individual schools, so none appears here.</p>
+    <p><b>Severe absence.</b> The share of pupils who missed half or more of their sessions. It is never shown for a single school, where it usually describes a handful of children. The page gives it for England, the local authority and the similar schools, each taken together, and leaves it out where fewer than 10 pupils are severely absent.</p>
     <p><b>Small schools.</b> In a school of 100 pupils, one child is a full percentage point of persistent absence. Read small differences with that in mind.</p>
     <p><b>No expected rate.</b> No expected rate is calculated for any school. The page sets each school beside real schools in similar circumstances and leaves the reading to you.</p>
     <p><b>Special schools.</b> No similar schools are given for a special school. What a special school provides for shapes its attendance far more than the factors measured here.</p>

@@ -73,6 +73,7 @@
         ['Unauthorised absence', pc(now[2]), e ? 'England ' + pc(e[1]) : ''], [la + ' ' + PH[S.ph], l ? pc(l[0]) : '–', l ? 'persistent ' + pc(l[2]) : ''], ['England ' + PH[S.ph], e ? pc(e[0]) : '–', e ? 'persistent ' + pc(e[2]) : '']];
       K.innerHTML = k.map((x) => `<div class="ax-kpi"><div class="k">${esc(x[0])}</div><div class="v">${x[1]}</div><div class="d">${x[2] || '&nbsp;'}</div></div>`).join('');
     }
+    $('sx-switch').hidden = !S.oe; $('sx-switch-a').href = `/explorer/school/${urn}/`;
     const O = $('sx-ofsted');
     if (S.g) { const g = GRADES[S.g[0]]; O.innerHTML = `Ofsted graded attendance and behaviour <span class="ax-grade"><i style="background:${g[1]}"></i>${g[0]}</span>` + (S.g[1] ? ` at the inspection of ${date(S.g[1])}.` : '.') + ` <a href="/explorer/school/${urn}/">See the full report card in the Ofsted Explorer</a>.`; O.hidden = false; }
     else { O.hidden = true; O.innerHTML = ''; }
@@ -98,6 +99,8 @@
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(S.n)}, ${pc(mine)}`, `<i style="background:${MUTED};width:3px;height:14px"></i>The comparison`, `<i style="background:${AXc.VERD}"></i>Lower absence here`, `<i style="background:${AXc.RUST}"></i>Higher absence here`]);
     const gs = gap(mine, S.sim[M.b]);
     $('sx-read-r').innerHTML = `Across the ${S.nn.length} schools most like it, ${M.n} was <b>${pc(S.sim[M.b])}</b>. The school’s ${pc(mine)} was ` + (gs === 0 ? 'the same.' : `<b>${pts(gs)}</b> points ${gs < 0 ? 'lower' : 'higher'}.`) + (now[0] < 200 ? ` In a school this small, one pupil is about ${(100 / now[0]).toFixed(1)} points of persistent absence, so a small gap means little.` : '');
+    { const sv = [[`England’s ${PH[S.ph]}`, e && e[4]], [`${B.la_names[S.la] || 'its local authority'}’s`, l && l[4]], [`its ${S.nn.length} similar schools`, S.simsev]].filter((r) => r[1] != null), el2 = $('sx-sev'); el2.hidden = !sv.length;
+      el2.innerHTML = sv.length ? `<b>Severe absence</b>, the share of pupils who missed half or more of their sessions, is never shown for a single school. Across ${joinAnd(sv.map((r, k) => (k ? 'across ' : '') + `${r[0]}${k ? '' : ' it was'} <b>${pc(r[1])}</b>`))}.` : ''; }
     const c = S.ctx; $('sx-ctx').textContent = c ? `Its circumstances in the January 2026 census: ${c[4].toLocaleString('en-GB')} pupils; ${c[0].toFixed(1)}% eligible for free school meals; ${c[2].toFixed(1)}% with SEN support; ${c[3].toFixed(1)}% with an education, health and care plan; ${c[1].toFixed(1)}% with a first language other than English; ${c[5] ? 'rural' : 'urban'}.` : '';
     $('sx-sim-s').textContent = `The ${S.nn.length} similar schools, in alphabetical order`;
     $('sx-sim-o').innerHTML = S.ofs ? `These are the school’s similar schools on the <a href="/explorer/school/${urn}/">Ofsted Explorer</a>, where the same schools are the comparison for its results.` : S.ph === 'S' ? 'The Ofsted Explorer has no similar schools for this school, so these are matched here on its circumstances.' : 'Matched here on the school’s circumstances. The Ofsted Explorer does not yet cover primary schools.';

@@ -21,4 +21,16 @@ const { chromium } = require('playwright');
     await p.close(); }
   await b.close(); console.log(bad ? bad + ' page loads failed' : 'pages load cleanly at 375 and 1300'); process.exit(bad ? 1 : 0); })();
 JS
+# similar schools: nearly every primary and secondary school must have a group (a build slip on 28 Nov dropped all but the linked secondaries, and the pages still loaded)
+python3 - <<'PY' || { echo "SIMILAR SCHOOLS ARE MISSING"; exit 1; }
+import glob, json, sys
+n = {'P': [0, 0], 'S': [0, 0]}
+for f in glob.glob('site/attendance/data/sch/*.json'):
+    for r in json.load(open(f)).values():
+        if r['ph'] in n:
+            n[r['ph']][0] += 1; n[r['ph']][1] += bool(r.get('sim') and r.get('nn'))
+bad = [ph for ph, (a, b) in n.items() if b < 0.95 * a]
+print('similar schools:', {ph: f'{b} of {a}' for ph, (a, b) in n.items()})
+sys.exit(1 if bad else 0)
+PY
 echo "ALL CHECKS PASSED"

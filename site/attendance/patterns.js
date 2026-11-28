@@ -5,7 +5,7 @@
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB';
   // five groups in order, one navy ramp: these are categories, not readings, so they take no green or rust
   const SHADES = ['#B4BDCB', '#8C99AE', '#62728C', '#3D4C68', '#0B1A2E'];
-  const PH = {P: 'primary schools', S: 'secondary schools', X: 'special schools'}, MI = {abs: 0, pa: 2}, MN = {abs: 'overall absence', pa: 'persistent absence'};
+  const PH = {P: 'primary schools', S: 'secondary schools', X: 'special schools'}, MI = {abs: 0, pa: 2, sev: 4}, MN = {abs: 'overall absence', pa: 'persistent absence', sev: 'severe absence'};
   const XN = {fsm: 'eligible for free school meals', sen: 'with SEN support', ehcp: 'with an education, health and care plan', eal: 'with a first language other than English'};
   const XF = {fsm: 'fsm_pct', sen: 'sen_pct', ehcp: 'ehcp_pct', eal: 'eal_pct'};
   const $ = (id) => document.getElementById(id);
@@ -50,6 +50,7 @@
 
   function scatter(D) {
     const card = $('px-scat-c'), el = $('px-scat'); card.hidden = phase === 'X' && xf !== 'fsm' && xf !== 'eal' ? false : false; el.innerHTML = '';
+    $('px-scat-r').hidden = false; if (meas === 'sev') { el.innerHTML = ''; $('px-scat-r').innerHTML = 'Severe absence is never shown for a single school, where it usually describes a handful of children, so there is no school-by-school chart for it. Choose overall or persistent absence to see one.'; return; }
     const ys = D[meas], xs = D[xf], idx = d3.range(ys.length).filter((i) => ys[i] != null && xs[i] != null);
     const W = width(el), H = Math.round(Math.min(460, Math.max(280, W * 0.56))), m = {t: 12, r: 14, b: 40, l: 44};
     const xd = [0, d3.quantile(idx.map((i) => xs[i]).sort(d3.ascending), 0.995)], yd = [0, d3.quantile(idx.map((i) => ys[i]).sort(d3.ascending), 0.995)];
@@ -226,7 +227,7 @@
   }
 
   Promise.all([d3.json('/attendance/data/bench.json'), d3.json('/attendance/data/patterns.json')]).then(([b, p]) => {
-    B = b; P = p; const q = new URLSearchParams(location.hash.slice(1)); if (PH[q.get('phase')]) phase = q.get('phase'); if (q.get('m') === 'pa') meas = 'pa'; if (XN[q.get('x')]) xf = q.get('x'); if (q.get('rv') === 'chg') rview = 'chg';
+    B = b; P = p; const q = new URLSearchParams(location.hash.slice(1)); if (PH[q.get('phase')]) phase = q.get('phase'); if (MI[q.get('m')] != null) meas = q.get('m'); if (XN[q.get('x')]) xf = q.get('x'); if (q.get('rv') === 'chg') rview = 'chg';
     $('px-x').value = xf; $('px-x').addEventListener('change', () => { xf = $('px-x').value; draw(); });
     $('px-phase').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) { phase = k.dataset.p; draw(); } });
     $('px-rview').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) { rview = k.dataset.v; draw(); } });

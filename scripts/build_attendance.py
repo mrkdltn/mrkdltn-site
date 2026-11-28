@@ -367,6 +367,11 @@ def schools():
                 rec['ofs'] = 1
             rec['nn'] = [int(x) for x in nn]
             rec['sim'] = pool([rows[x][latest] for x in nn])
+            ss = pool.sev([rows[x][latest] for x in nn])      # the group's severe absence, never the school's own
+            if ss is not None:
+                rec['simsev'] = ss
+        if u in ofs:
+            rec['oe'] = 1                                      # the school has a page on the Ofsted Explorer
         shards[int(u) % SHARDS][u] = rec
         for k, v in (('urn', int(u)), ('name', m['name']), ('town', m['town']), ('pc', m['postcode']), ('la', las.index(m['la'])), ('ph', m['phase'])):
             index[k].append(v)
@@ -655,6 +660,11 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
 def patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names):
     hist = {u: raw_history(u)[0] for u in current}
     out = {'fy': fy, 'model': model, 'gradient': {}, 'ridges': {}, 'regions': {}}
+    _pool = pool
+
+    def pool(vs):                 # as the area figures are: overall, unauthorised, persistent, schools, severe
+        r = _pool(vs)
+        return r and r + [len(vs), _pool.sev(vs)]
     # by eligibility for free school meals: schools in five equal groups by their newest census figure
     for ph in 'PS':
         us = sorted((u for u in current if meta[u]['phase'] == ph and ctx.get(u) and ctx[u][0] is not None), key=lambda u: ctx[u][0])
