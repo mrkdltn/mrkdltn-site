@@ -347,7 +347,7 @@ body.explorer{background:#ECE9E1}
 .ax-switch a:hover{background:#1B2C45}
 .ax-switch a::after{content:"\2192";margin-left:8px;color:#C9A24B}
 
-/* Header, 28 November 2026: the same header as the Ofsted Explorer's (scripts in site/explorer/explorer.css, .oe-hero),
+/* Header, 28 November 2026: the same header as the Ofsted Explorer's (.oe-hero in site/explorer/explorer.css),
    so the two tools read as one family. Kicker in plain grey, title up to 64px, introduction in the interface face,
    white buttons and the same space above and below; the search label stays for screen readers only. An empty
    "Save" slot no longer indents the buttons beside it. */
