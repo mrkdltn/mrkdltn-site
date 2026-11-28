@@ -338,3 +338,11 @@ body.explorer{background:#ECE9E1}
 /* Start here is a form, not sheets of figures: it keeps its own side margins on phones */
 @media (max-width:480px){main.ax.ax-form{padding:10px 16px 64px}main.ax.ax-form > *{margin-left:0!important;margin-right:0!important}}
 .ax .ax-ofsted{margin:14px 0 0}
+
+/* The switch between a school's two pages: attendance here, report card and results on the Ofsted Explorer */
+.ax-switch{display:inline-flex;margin:14px 0 0;border:1px solid #5A6B85;border-radius:3px;overflow:hidden;font:600 14px/1 "Hanken Grotesk",system-ui,sans-serif}
+.ax-switch span,.ax-switch a{display:flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none}
+.ax-switch span{background:#F5F1E8;color:#0B1A2E}
+.ax-switch a{color:#F5F1E8}
+.ax-switch a:hover{background:#1B2C45}
+.ax-switch a::after{content:"\2192";margin-left:8px;color:#C9A24B}

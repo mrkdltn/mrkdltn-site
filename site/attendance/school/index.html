@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Schools · Attendance Explorer · Mark Dalton</title>
-<meta name="description" content="Absence at any state-funded primary, secondary or special school in England, set beside England, its local authority and the 20 schools most like it, and year by year from 2013/14. From the DfE's termly absence statistics.">
+<meta name="description" content="Absence at any state-funded primary, secondary or special school in England, set beside England, its local authority and the schools most like it, and year by year from 2013/14. From the DfE's termly absence statistics.">
 <link rel="canonical" href="https://mrkdltn.com/attendance/school/">
 <meta property="og:title" content="Schools · Attendance Explorer">
-<meta property="og:description" content="Absence at any state-funded school in England, beside England, its local authority and the 20 schools most like it. Free, and built from public data.">
+<meta property="og:description" content="Absence at any state-funded school in England, beside England, its local authority and the schools most like it. Free, and built from public data.">
 <meta property="og:url" content="https://mrkdltn.com/attendance/school/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mrkdltn.com/attendance/data/card.png">
@@ -30,11 +30,12 @@
 </div></header>
 
 <div class="ax-hero"><div class="ax-hero-in">
-  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/start/" data-v="start">Start here</a><a href="/attendance/" data-v="areas">Areas</a><a href="/attendance/school/" data-v="schools" aria-current="page">Schools</a><a href="/attendance/patterns/" data-v="patterns">Patterns</a></nav>
+  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/" data-v="areas">Areas</a><a href="/attendance/school/" data-v="schools" aria-current="page">Schools</a><a href="/attendance/patterns/" data-v="patterns">Patterns</a></nav>
   <header class="ax-top">
     <p class="ax-label"><a href="/attendance/">Attendance Explorer</a> · Schools</p>
     <h1 id="sx-name">Find a school</h1>
     <p class="ax-date" id="sx-meta">Absence at every state-funded primary, secondary and special school in England, from the DfE’s termly statistics.</p>
+    <nav class="ax-switch" id="sx-switch" aria-label="This school in" hidden><span aria-current="page">Attendance</span><a id="sx-switch-a" href="/explorer/">Report card and results</a></nav>
     <p class="ax-date" id="sx-hint" hidden>This school was chosen at random to start you off. Search below for any school.</p>
     <div class="ax-head-row"><div id="ax-pin"></div><button type="button" class="ax-btn" id="sx-another">Show me another school</button></div>
   </header>
@@ -58,12 +59,13 @@
 
   <section data-nav="Three ways" class="ax-card" id="sx-read-c">
     <h2>Read three ways</h2>
-    <p class="ax-sub">The school’s <span class="sx-meas-n"></span> beside England, its local authority and the 20 schools most like it in their circumstances. A green bar means lower absence at this school than the comparison, a rust bar higher.</p>
+    <p class="ax-sub">The school’s <span class="sx-meas-n"></span> beside England, its local authority and its similar schools. A green bar means lower absence at this school than the comparison, a rust bar higher.</p>
     <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
     <div id="sx-read" class="ax-chart"></div>
     <p class="ax-reading" id="sx-read-r"></p>
+    <p class="ax-sub" id="sx-sev" hidden></p>
     <p class="ax-sub" id="sx-ctx"></p>
-    <details class="ax-details" id="sx-sim-d"><summary>The 20 similar schools, in alphabetical order</summary><ul id="sx-sim"></ul></details>
+    <details class="ax-details" id="sx-sim-d"><summary id="sx-sim-s">The similar schools, in alphabetical order</summary><p class="ax-sub" id="sx-sim-o"></p><ul id="sx-sim"></ul></details>
   </section>
 
   <section data-nav="Side by side" class="ax-card" id="sx-cmp-c">
@@ -105,7 +107,7 @@
     <p><b>Points.</b> A difference between two rates is given in percentage points, shortened to “points”. A rate of 7.0% against 6.5% is 0.5 points higher. Each difference is worked out from the rates before they are rounded and then rounded once, so it can be 0.1 away from what subtracting the two rates on screen would give.</p>
     <p><b>Two kinds of period.</b> The newest figures cover the autumn and spring terms only and are compared with the same two terms a year earlier. The long run uses full school years. The two are never mixed on one chart.</p>
     <p><b>England and the local authority.</b> Each is one rate for all its schools of the same phase taken together, from the DfE’s school-level file: sessions missed over sessions possible, and persistently absent pupils over pupils on roll. Larger schools count for more.</p>
-    <p><b>Similar schools.</b> For a primary or secondary school, the 20 schools of the same phase nearest to it on these factors: pupils eligible for free school meals, first language other than English, SEN support, education, health and care plans, size, rural setting and, for secondary schools, selective admissions. Each factor is weighted by how strongly it goes with overall absence across schools. The match is made here from published data and is not the DfE’s. The factors are from the January 2026 school census. The <a href="/attendance/patterns/">Patterns</a> page sets out the weights.</p>
+    <p><b>Similar schools.</b> A secondary school is set beside the 50 similar schools it has on the <a href="/explorer/">Ofsted Explorer</a>, so both tools compare it with the same schools. Those 50 come from an open replica of the DfE and Ofsted similar-schools model, which matches schools on their pupils’ prior attainment and circumstances; the Ofsted Explorer’s method section sets it out. Where one of the 50 has no absence figures for the period, it is left out and the count on the page is lower. The comparison is one rate for the similar schools taken together, so larger schools count for more. A primary school, and a secondary school the Ofsted Explorer has no list for, is set beside the 20 schools of the same phase nearest to it on these factors: pupils eligible for free school meals, first language other than English, SEN support, education, health and care plans, size, rural setting and, for secondary schools, selective admissions. Each factor is weighted by how strongly it goes with overall absence across schools. The match is made here from published data and is not the DfE’s. The factors are from the January 2026 school census. The <a href="/attendance/patterns/">Patterns</a> page sets out the weights.</p>
     <p><b>Since 2018/19.</b> 2018/19 is the last full school year before the pandemic. The change since then is the difference between that year and the newest full school year.</p>
     <p><b>Colours.</b> On “Read three ways” a green bar means lower absence at this school than the comparison and a rust bar higher. Colour shows direction only. Everywhere else on the page a school’s figures are in ink.</p>
     <p><b>Trusts.</b> The date a school joined its present trust is from Get Information about Schools and is marked on the year-by-year chart. Where the DfE recorded a different trust for the school before that date, that trust is named. Those records begin in 2020/21.</p>
@@ -113,6 +115,7 @@
     <p><b>Source.</b> Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/pupil-absence-in-schools-in-england">Pupil absence in schools in England</a>: <span id="sx-src"></span>. These are accredited official statistics from the school census. School details are from Get Information about Schools. Open Government Licence v3.0.</p>
     <p><b>Ofsted.</b> The attendance and behaviour grade is from the school’s most recent report card. It is shown as published, in Ofsted’s own colour, with the date of the inspection.</p>
     <p><b>What is not shown.</b> Rates only, never counts of pupils. No figures for a school with fewer than 10 pupils on roll. Severe absence, which is missing half or more of sessions, is never shown for a single school, where it usually describes a handful of children. The DfE publishes no absence figures by pupil group for individual schools, so none appears here.</p>
+    <p><b>Severe absence.</b> The share of pupils who missed half or more of their sessions. It is never shown for a single school, where it usually describes a handful of children. The page gives it for England, the local authority and the similar schools, each taken together, and leaves it out where fewer than 10 pupils are severely absent.</p>
     <p><b>Small schools.</b> In a school of 100 pupils, one child is a full percentage point of persistent absence. Read small differences with that in mind.</p>
     <p><b>No expected rate.</b> No expected rate is calculated for any school. The page sets each school beside real schools in similar circumstances and leaves the reading to you.</p>
     <p><b>Special schools.</b> No similar schools are given for a special school. What a special school provides for shapes its attendance far more than the factors measured here.</p>

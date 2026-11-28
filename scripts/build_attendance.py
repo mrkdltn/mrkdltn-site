@@ -325,6 +325,11 @@ def schools():
         model['release'] = json.load(open(os.path.join(RAW, 'context_release.json')))
         if model['period'] != latest:
             print(f"attendance: similar schools were matched on {model['period']} but the newest period is {latest}; re-run scripts/model_attendance.py")
+    # Secondary schools take the Ofsted Explorer's 50 similar schools where it has them, so the two tools compare a
+    # school with the same schools (Mark, 28 November 2026). Other schools keep the attendance match of 20.
+    ofs = {}
+    if mod and os.path.exists(os.path.join(RAW, '..', 'ks4_model_v3.csv')):
+        ofs = {r['urn']: r['nn'].split() for r in csv.DictReader(open(os.path.join(RAW, '..', 'ks4_model_v3.csv'), encoding='utf-8')) if r.get('nn')}
 
     current = sorted((u for u in rows if latest in rows[u] or fy_last in rows[u]), key=int)
     current = [u for u in current if latest in rows[u]]            # the newest release defines who is listed
@@ -356,10 +361,17 @@ def schools():
         if u in ctx:
             rec['ctx'] = ctx[u]
         if u in mod and h.get(latest):
-            k = mod[u]
-            nn = [x for x in k['nn'].split() if latest in rows.get(x, {})]
+            linked = m['phase'] == 'S' and u in ofs
+            nn = [x for x in (ofs[u] if linked else mod[u]['nn'].split()) if latest in rows.get(x, {})]
+            if linked:
+                rec['ofs'] = 1
             rec['nn'] = [int(x) for x in nn]
             rec['sim'] = pool([rows[x][latest] for x in nn])
+            ss = pool.sev([rows[x][latest] for x in nn])      # the group's severe absence, never the school's own
+            if ss is not None:
+                rec['simsev'] = ss
+        if u in ofs:
+            rec['oe'] = 1                                      # the school has a page on the Ofsted Explorer
         shards[int(u) % SHARDS][u] = rec
         for k, v in (('urn', int(u)), ('name', m['name']), ('town', m['town']), ('pc', m['postcode']), ('la', las.index(m['la'])), ('ph', m['phase'])):
             index[k].append(v)
@@ -648,6 +660,11 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
 def patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names):
     hist = {u: raw_history(u)[0] for u in current}
     out = {'fy': fy, 'model': model, 'gradient': {}, 'ridges': {}, 'regions': {}}
+    _pool = pool
+
+    def pool(vs):                 # as the area figures are: overall, unauthorised, persistent, schools, severe
+        r = _pool(vs)
+        return r and r + [len(vs), _pool.sev(vs)]
     # by eligibility for free school meals: schools in five equal groups by their newest census figure
     for ph in 'PS':
         us = sorted((u for u in current if meta[u]['phase'] == ph and ctx.get(u) and ctx[u][0] is not None), key=lambda u: ctx[u][0])

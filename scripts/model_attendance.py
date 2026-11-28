@@ -15,6 +15,9 @@ deviation and weighted by how strongly it goes with overall absence across schoo
 coefficient in a fractional logit of the newest autumn-and-spring rates). Region and ethnicity are never used.
 This is our own match, not the DfE's.
 
+Since 28 November 2026 the build uses this match only for primary schools and for secondary schools the Ofsted
+Explorer has no list for; other secondary schools take the Ofsted Explorer's 50 (see build_attendance.py).
+
 No expected rate is published (Mark, 23 November 2026): the regression is used only to set the weights, and its
 predictions are not written out.
 """
