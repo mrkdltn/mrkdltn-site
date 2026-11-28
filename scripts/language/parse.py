@@ -39,6 +39,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 RAW = os.path.join(REPO, 'data', 'raw')
 DATA = os.path.normpath(os.path.join(REPO, '..', 'mrkdltn-data', 'report-language'))
+# the full GIAS extract (outside the repository), for each school's federation and its trust as GIAS names it
+GIAS_DIR = os.path.normpath(os.path.join(REPO, '..', 'mrkdltn-data', 'grades-context', 'gias'))
 
 GRADES = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement']
 G_RE = '(' + '|'.join(GRADES) + ')'
@@ -554,17 +556,45 @@ TRUST_GENERIC = (r"(?i:\b(?:the|multi[- ]?academy|academy|academies|trust|ltd|li
                  r"schools?|partnership|federation|catholic|diocesan|church of england|c of e|foundation|community|of|and|"
                  r"mat|cmat|mac|group|alliance|family|collaborative|st|saint)\b\.?)")
 TRUST_SUFFIX = (r"(?i:(?:\s+(?:catholic|church of england|c of e|cofe|diocesan|christian|multi[- ]?academy|academy|academies|"
-                r"learning|education(?:al)?|schools?|partnership|group|federation))*"
-                r"\s+(?:trust|company|partnership|federation|mat|cmat|mac|academies|schools)\b)")
+                r"learning|education(?:al)?|schools?|partnership|group|federation|alliance|collaborative|collaboration))*"
+                r"\s+(?:trust|company|partnership|federation|alliance|collaborative|collaboration|mat|cmat|mac|academies|schools)\b)")
+# words that, alone before a group or school word, make it ordinary prose ("this federation", "a local partnership",
+# "the School Sports Partnership", "the Catholic Primary School"), not a name
+GENERIC_LEAD = set("""The This That These Those Its Our Their A An Each Every Both Another Other Any Same New Local
+National Regional Strategic Partner Sister Hard Soft Formal Informal School Schools Sports Sport Nearby Neighbouring
+Feeder Mainstream Previous Former Current Two Three Four Five Several Many Some All Most Other Wider Roman Anglican
+Christian Voluntary Aided Controlled""".split())
+# a group of schools named in the text: a federation, partnership, alliance or collaboration ("the Larkspur Vale
+# Partnership", "the Fenwick federation of schools", "Innovate 2 Educate Partnership")
+GROUP_NAME = re.compile(
+    r"(?<![\w\[-])((?i:the)\s+)?((?:[A-Z][\w'&-]*(?:\.[A-Z][\w'&-]*)*\.?(?<!\w\w\.)|St\.?)"
+    r"(?:\s+(?:(?:of|and|&)\s+)?(?:[A-Z][\w'&-]*(?:\.[A-Z][\w'&-]*)*\.?(?<!\w\w\.)|\d+))*)\s+"
+    r"((?:Partnership|Alliance|Collaborative|Collaboration|Learning Community|(?:Education|Learning|Schools) Group)\b"
+    r"|federation\b)(?:\s+(?:of schools|Trust|Limited|Ltd)\b)?(?:\s*\((?:[A-Z]{2,8})\))?")
+# another school, with the level or denomination words that only a school's name carries before "School"
+OTHER_SCHOOL = re.compile(
+    r"\b((?:(?:St|Saint)\.?\s+)?(?:Christ the King\s+|Our Lady (?:of|and) (?:[A-Z][\w'-]+\s+){1,2})?(?:[A-Z][\w'-]+\s+){0,5})"
+    r"((?:(?:C of E|CofE|C\.\s?E\.|CE|RC|Catholic|Church of England|Methodist)\s+)?"
+    r"(?:(?:Primary|Infant|Infants|Junior|Nursery|High|Secondary|Community|Grammar|Special|Free|Middle|First)\s+)?)"
+    r"(School|Academy|College|Campus)\b")
+LEVEL_WORDS = set("Primary Infant Infants Junior Nursery High Secondary Grammar Middle First Catholic Methodist CofE CE RC".split())
+# a list of schools sharing one type ("Larkspur and Fenwick Primary Schools")
+OTHER_SCHOOLS = re.compile(
+    r"\b((?:[A-Z][\w'-]+\s+){0,3}[A-Z][\w'-]+(?:\s*(?:,|and|&)\s*(?:[A-Z][\w'-]+\s+){0,3}[A-Z][\w'-]+)+)\s+"
+    r"((?:(?:C of E|CofE|CE|RC|Catholic|Church of England|Methodist)\s+)?(?:Primary|Infant|Junior|Nursery|High|Secondary|First|Middle)\s+)"
+    r"(?:Schools|Academies)\b")
 
 
-def trust_patterns(trust_names, common=frozenset()):
+def trust_patterns(trust_names, common=frozenset(), group_names=()):
     """Regexes for the school's trust as reports write it: the full name, and the distinctive core of the name with or
     without a trust word after it ("Q-ZAT", "the Vellacombe multi-academy trust", "the 'Vellacombe Games'"). A core
     made only of ordinary words or places ("Bloom", "Learn", "Imaginaryton") is removed only with a trust word after it.
-    common: lower-case words that are ordinary in reports (from the corpus), and place words."""
+    common: lower-case words that are ordinary in reports (from the corpus), and place words.
+    group_names: the school's federation and its trust as the full GIAS extract names them, treated the same way (a
+    federation's core can be a partner school's name, which then becomes [the trust]: a less exact label, never a
+    name left)."""
     out = []
-    for f in trust_names:
+    for f in [*trust_names, *group_names]:
         f = re.sub(r"\s+", " ", (f or '').replace('’', "'")).strip()
         full = re.sub(r"(?i)\s+(?:ltd|limited)\.?$", "", f)
         if len(full) >= 4:
@@ -585,7 +615,7 @@ def trust_patterns(trust_names, common=frozenset()):
     return sorted(out, key=lambda x: (0 if x[0].endswith(TRUST_SUFFIX + r")(?![\w-])") else 1 if not x[2] else 2))
 
 
-def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_names=(), common=frozenset()):
+def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_names=(), common=frozenset(), group_names=()):
     """Replace the school's name, its trust's name and personal names. Returns the new text.
     own_names: surnames named in this report's structural lines, removed wherever they recur.
     common: ordinary lower-case words and places, so that a trust named with one is removed only as a trust."""
@@ -598,7 +628,7 @@ def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_na
         return new
 
     t = text.replace('’', "'")
-    tpats = trust_patterns(trust_names, common)
+    tpats = trust_patterns(trust_names, common, group_names)
     for rx, fl, cap in tpats:
         if rx.endswith(TRUST_SUFFIX + r")(?![\w-])"):
             t = sub(rx, lambda m: '[the trust]' if re.sub(r"(?i)^(?:the|st\.?|saint)\s+", "", m.group(0))[:1].isupper()
@@ -638,13 +668,30 @@ def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_na
     # another school named in the text (a federation partner, a shared sixth form)
     def other_school(m):
         lead = re.findall(r"[A-Z][\w'-]*", m.group(1))
-        if not lead or all(w in STOP_TOKENS or w in NOT_NAME_START or w in COMMON_WORDS for w in lead):
+        if not lead:
             return m.group(0)
+        if all(w in STOP_TOKENS or w in NOT_NAME_START or w in COMMON_WORDS for w in lead):
+            # a name made only of ordinary words ("Holy Trinity", "Wood Farm") is still a school's name when the
+            # school's level or denomination comes before "School"; one ordinary word before "School" alone ("Forest
+            # School", "Village School") is ordinary prose
+            core = lead[:]
+            level = m.group(2).split()
+            while core and core[-1] in LEVEL_WORDS:      # "Heron Meadow Primary" taken as the lead
+                level.insert(0, core.pop())
+            while core and core[0] in GENERIC_LEAD:
+                core.pop(0)
+            if not core or all(w in NOT_NAME_START or w in GENERIC_LEAD for w in core):
+                return m.group(0)
+            if not [w for w in level if w not in ('Community', 'Free', 'Special')]:
+                return m.group(0)
         counts['other_school'] += 1
         return '[another school]'
-    t = re.sub(r"\b((?:(?:St|Saint)\.?\s+)?(?:[A-Z][\w'-]+\s+){1,5})(?:(?:C of E|CofE|C\.\s?E\.|CE|RC|Catholic|Church of England|"
-               r"Methodist)\s+)?(?:(?:Primary|Infant|Infants|Junior|Nursery|High|Secondary|Community|Grammar|Special|Free|"
-               r"Middle|First)\s+)?(?:School|Academy|College|Campus)\b", other_school, t)
+    t = OTHER_SCHOOLS.sub(other_school, t)
+    t = OTHER_SCHOOL.sub(other_school, t)
+    # the first part of a name joined by "on the" or "upon" ("Fenwick on the [another school]")
+    t = re.sub(r"\b([A-Z][\w'-]+)(?:\s+|-)(?:on|upon)(?:\s+the)?(?:\s+|-)\[another school\]",
+               lambda m: m.group(0) if (m.group(1) in NOT_NAME_START or m.group(1) in STOP_TOKENS or m.group(1) in GENERIC_LEAD)
+               else '[another school]', t)
     # a named unit of the school ("Brightwater Boys and Brightwater Girls")
     t = re.sub(r"\b([A-Z][\w'-]+) (?:Boys|Girls)\b(?!['’])", lambda m: m.group(0) if (m.group(1).lower() in common or m.group(1) in STOP_TOKENS
                or m.group(1) in NOT_NAME_START or m.group(1) in COMMON_WORDS) else (counts.update(['other_school']), '[another school]')[1], t)
@@ -654,6 +701,10 @@ def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_na
             r"(?=(?:,?\s+(?:\[the school\]|[A-Z][\w'-]+(?:\s+(?:and\s+|on\s+|upon\s+)?[A-Z][\w'-]+){0,3})){0,4},?\s+[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b)",
             '[address]', t, 'address')
     t = sub(r"\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b", '[postcode]', t, 'address')
+    # "the Federation of Larkspur and [the school]", "The Partnership of Fenwick & Larkspur"
+    t = sub(r"\b(?i:the) (?:Federation|Partnership|Alliance|Collaboration) of (?:(?:[A-Z][\w'.-]*|\[the school\]|\[another school\])"
+            r"(?:\s*(?:,|and|&)\s*|\s+|(?=[.,;:)]|$)))+", '[the trust] ', t, 'trust')
+    t = re.sub(r"\[the trust\] (?=[.,;:)]|$)", '[the trust]', t)
     # a trust or federation named in the text
     t = sub(r"\b(?:the\s+)?(?:[A-Z][\w'&.-]*\s+(?:(?:of|and|&)\s+)?){1,7}(?:Multi[- ]Academy Trust|Academy Trust|Learning Trust|"
             r"Educational Trust|Education Trust|Schools Trust|Catholic Trust|Federation|Learning Partnership|"
@@ -662,6 +713,35 @@ def scrub(text, school_forms=(), trust_names=(), given=None, counts=None, own_na
             r"\1[the trust]", t, 'trust')
     t = sub(r"\b((?:changed|change) (?:its|their) names? from )[A-Z][^.]*?( to )", r"\1[the school]\2", t, 'school')
     t = sub(r"\bthe Federation of (?:[A-Z][\w'&.-]*\s*(?:and\s+)?){1,8}", '[the trust] ', t, 'trust')
+
+    def group(m):
+        lead = [w for w in re.findall(r"[A-Z][\w'&.-]*|\d+", m.group(2))]
+        if not lead or all(w in GENERIC_LEAD or w in ('St', 'St.') for w in lead):
+            return m.group(0)
+        # "federation" in lower case is a name only after "the" ("the Fenwick federation"), not "Cross federation work"
+        if m.group(3)[:1].islower() and (not m.group(1) or all(w in GENERIC_LEAD or w in NOT_NAME_START for w in lead)):
+            return m.group(0)
+        counts['group'] += 1
+        return '[the trust]'
+    t = GROUP_NAME.sub(group, t)
+    # a federation named as a list ("called [the trust], Larkspur, Fenwick Vale Partnership"): the list is the name
+    t = sub(r"\[the trust\](?:,\s*(?:and\s+)?[A-Z][\w'-]*(?:\s+[A-Z][\w'-]*){0,2})+,?\s*(?:and\s+)?\[the trust\]", '[the trust]',
+            t, 'group')
+    # Ofsted's fixed sentence names the trust: "This school is part of <the trust>, which means other people in the
+    # trust also have responsibility ..." (and "This school is a single academy, <the trust>, which means ...")
+    t = sub(r"\b(part of |a single academy, )(?:(?i:the) )?(?!an? )([^.,]{2,120}?)(,? (?:which|this) means (?:that )?other people in the trust)",
+            lambda m: m.group(0) if m.group(2) == '[the trust]' else m.group(1) + '[the trust]' + m.group(3), t, 'trust')
+    # a named site of the school or of another, given with its address ("Fenwick Post-16 Hub, [address]")
+    t = re.sub(r"(?<![\w\]-])((?:[A-Z][\w'&-]*(?:\s+|-)){0,5}[A-Z][\w'&-]*),?\s+\[address\]",
+               lambda m: m.group(0) if all(w in GENERIC_LEAD or w in NOT_NAME_START for w in m.group(1).split()) else '[address]', t)
+    # "The Heron Academy" in mid-sentence: a capital "The" marks a name
+    t = re.sub(r"(?<=[a-z,] )The\s+([A-Z][\w'-]+)\s+(Academy|School|College)\b",
+               lambda m: m.group(0) if m.group(1) in GENERIC_LEAD or m.group(1) in NOT_NAME_START or m.group(1) in SCHOOL_TYPE_WORDS
+               or (m.group(2) == 'School' and m.group(1) in STOP_TOKENS) or m.group(1) == 'Virtual'
+               else (counts.update(['other_school']), '[another school]')[1], t)
+    # a group word left after the placeholder ("[the trust] Trust", "[the trust] [another school] Trust")
+    t = re.sub(r"\[the trust\](?:\s+\[another school\])?(?:\s+(?:Trust|Limited|Ltd|Collaborative|Alliance|Partnership|Federation)\b)+"
+               r"|\[the trust\](?:\s+\[the trust\])+", '[the trust]', t)
 
     def keep_if_not_name(m, name_group, build):
         cand = m.group(name_group)
@@ -805,7 +885,7 @@ def is_report_card(raw):
 
 
 def parse_report(raw, meta=None, school_extra=(), trust_names=(), given=None, boiler=frozenset(), common=frozenset(),
-                 name_common=None):
+                 name_common=None, group_names=()):
     """name_common: ordinary lower-case words, not places (a school named after its town is still the school); by
     default the same as common."""
     """Raw text -> parsed record with names removed. meta: manifest row (phase, insp_date)."""
@@ -817,10 +897,14 @@ def parse_report(raw, meta=None, school_extra=(), trust_names=(), given=None, bo
     trust_words = {w for f in trust_names for w in re.findall(r"[^\W_][\w'-]*", re.sub(TRUST_GENERIC, " ", f or ''))
                    if len(w) >= 2}
     forms = school_name_forms(name, school_extra, common if name_common is None else name_common, trust_words)
+    # a group named inside the school's own name ("The Quillbrook Trust" for "Quillbrook Trust School") is the school
+    own_names = [n.lower() for n in [name, *school_extra] if n]
+    group_names = [g for g in group_names
+                   if not any(re.sub(r"(?i)^the\s+", "", g).lower() in n for n in own_names)]
     counts = collections.Counter()
     sections = collections.OrderedDict()
     for key, lines in s['sections'].items():
-        paras = [scrub(p, forms, trust_names, given, counts, own, common) for p in join_lines(lines)]
+        paras = [scrub(p, forms, trust_names, given, counts, own, common, group_names) for p in join_lines(lines)]
         rec = {'grade': s['grades'].get(key), 'paragraphs': paras, 'words': sum(len(p.split()) for p in paras)}
         if key == 'next_steps':
             rec['items'] = paras
@@ -929,6 +1013,22 @@ def section_text(rec):
 
 
 # ---------------------------------------------------------------- corpus
+
+def load_groups(gias_dir=GIAS_DIR):
+    """URN -> the school's federation and trust names from the newest full GIAS extract, if there is one."""
+    import glob
+    files = sorted(glob.glob(os.path.join(gias_dir, 'edubase_*.csv')))
+    groups = {}
+    if not files:
+        print('no full GIAS extract: federations come only from the report text', file=sys.stderr)
+        return groups
+    for r in csv.DictReader(open(files[-1], encoding='cp1252', errors='replace')):
+        g = [r.get(c, '').strip() for c in ('Federations (name)', 'Trusts (name)')]
+        g = [x for x in g if x and x.lower() not in ('not applicable', 'not in a federation')]
+        if g:
+            groups[r['URN']] = g
+    return groups
+
 
 def load_reference():
     """MI and daily grades by URN and inspection date, school names, trusts, and place tokens."""
@@ -1044,6 +1144,7 @@ def main():
         man = man[:a.limit]
     os.makedirs(os.path.join(a.data, 'parsed'), exist_ok=True)
     mi, daily, names, trust, places = load_reference()
+    groups = load_groups()
     raws = {m['urn']: gzip.open(os.path.join(a.data, 'text', m['urn'] + '.txt.gz'), 'rt', encoding='utf-8').read() for m in man}
     given = (GIVEN | corpus_given_names(raws.values())) - GIVEN_AMBIGUOUS
     boiler = corpus_boilerplate(raws.values())
@@ -1071,7 +1172,8 @@ def main():
         if key is not None:
             code, role = lead_inspector_code(raws[u], key)
             lead_rows.append({'urn': u, 'code': code, 'role_detected': role})
-        rec, diag = parse_report(raws[u], m, names.get(u, ()), [trust[u]] if u in trust else [], given, boiler, common, name_common)
+        rec, diag = parse_report(raws[u], m, names.get(u, ()), [trust[u]] if u in trust else [], given, boiler, common, name_common,
+                                 [g for g in groups.get(u, ()) if g != trust.get(u)])
         json.dump(rec, open(os.path.join(a.data, 'parsed', u + '.json'), 'w'), ensure_ascii=False, indent=1)
         recs.append(rec)
         # cross-check grades: MI when its inspection date matches, else the daily reader

@@ -205,6 +205,78 @@ class Names(unittest.TestCase):
         for src, trust, want in cases:
             self.assertEqual(P.scrub(src, trust_names=trust, common=common), want, src)
 
+    def test_federations_partnerships_and_groups(self):
+        """Groups of schools as reports name them (28 November 2026). Invented names, none in GIAS."""
+        cases = {
+            'Leaders have focused on other priorities across the Quarnby federation.':
+                'Leaders have focused on other priorities across [the trust].',
+            'This school is part of the Quarnby Fold federation of schools. The school uses':
+                'This school is part of [the trust]. The school uses',
+            'This school is part of the Vellmoor Dales Partnership.': 'This school is part of [the trust].',
+            'It is part of a small cooperative of schools called Quilldon Learning Alliance.':
+                'It is part of a small cooperative of schools called [the trust].',
+            'This school is part of the Brackwen 2 Educate Partnership, a multi-academy trust, which means':
+                'This school is part of [the trust], a multi-academy trust, which means',
+            'This school is part of Ferncastle Education Group Limited, which means':
+                'This school is part of [the trust], which means',
+            'The school is part of The Partnership of Thrimbleby & [the school]. The chair is [name].':
+                'The school is part of [the trust]. The chair is [name].',
+            'The school is part of the Federation of [the school] Infant and [the school]. Inspectors met.':
+                'The school is part of [the trust]. Inspectors met.',
+            'The school is part of a federation called Quarnby Vale, Lessing, Flourish Ottershire Partnership. Inspectors met.':
+                'The school is part of a federation called [the trust]. Inspectors met.',
+            'The school is part of a federation called Wrenmere and Calloway Fen Primary Schools. Inspectors met.':
+                'The school is part of a federation called [the trust]. Inspectors met.',
+            # another school named only with ordinary words, with its level or denomination
+            'The school is part of a hard federation with Heron Meadow Primary School and a nursery.':
+                'The school is part of a hard federation with [another school] and a nursery.',
+            'This school is part of a federation with Our Lady of Quarnby Catholic Primary School.':
+                'This school is part of a federation with [another school].',
+            # ordinary prose, programmes and internal units are kept
+            'Cross federation work supports staff. Effective partnership work with parents helps.':
+                'Cross federation work supports staff. Effective partnership work with parents helps.',
+            'Close partnership working with families helps. This partnership brings expertise.':
+                'Close partnership working with families helps. This partnership brings expertise.',
+            "Pupils join the government's School Sports Partnership programme.":
+                "Pupils join the government's School Sports Partnership programme.",
+            'Staff work with the Maths Hub. The Wellbeing Hub is calm.': 'Staff work with the Maths Hub. The Wellbeing Hub is calm.',
+            'Pupils attend the Catholic Primary School nearby. The Primary School is large.':
+                'Pupils attend the Catholic Primary School nearby. The Primary School is large.',
+            'Children enjoy Forest School sessions.': 'Children enjoy Forest School sessions.',
+            'It is registered as having a religious character as a Roman Catholic School.':
+                'It is registered as having a religious character as a Roman Catholic School.',
+            'Pupils who attend Quarnby on the Heron Junior School are proud.': 'Pupils who attend [another school] are proud.',
+            'Some students are taught at The Teasel Academy site. Children visit The Forest School. They work with The Virtual School.':
+                'Some students are taught at [another school] site. Children visit The Forest School. They work with The Virtual School.',
+            'Sites: [the school] & Quarnby Post-16 Specialist Hub, [address], Ottershire [postcode].':
+                'Sites: [the school] & [address], Ottershire [postcode].',
+            # Ofsted's fixed trust sentence: whatever it names is the trust
+            'This school is part of Quarnby and [another school] Trust, which means other people in the trust also have':
+                'This school is part of [the trust], which means other people in the trust also have',
+            'This school is part of Trust in Quarnby (Academies), which means other people in the trust also have':
+                'This school is part of [the trust], which means other people in the trust also have',
+            'This school is part of a multi-academy trust, which means other people in the trust also have':
+                'This school is part of a multi-academy trust, which means other people in the trust also have',
+        }
+        for src, want in cases.items():
+            self.assertEqual(P.scrub(src), want, src)
+        # the school's federation from GIAS, by its core alone too, and a trust word left after the placeholder
+        self.assertEqual(P.scrub('Leaders across Quarnby Moor share staff. The Quarnby Moor Federation board met.',
+                                 group_names=['The Quarnby Moor Federation']),
+                         'Leaders across [the trust] share staff. [the trust] board met.')
+        self.assertEqual(P.scrub('It is part of Brackwen Alliance multi-academy trust.',
+                                 trust_names=['BRACKWEN ALLIANCE MULTI ACADEMY TRUST']), 'It is part of [the trust].')
+
+    def test_group_inside_the_school_name_is_the_school(self):
+        """A GIAS group whose name is inside the school's own name ("The X Trust" for "X Trust School") is the school."""
+        report = REPORT.replace('Quillbrook Meadow Primary School', 'Quillbrook Meadow Trust School').replace(
+            'Pupils are happy here.', 'Pupils enjoy attending Quillbrook Meadow Trust School.')
+        rec, _ = P.parse_report(report, {'phase': 'Primary', 'insp_date': '2026-10-14'},
+                                group_names=['The Quillbrook Meadow Trust'])
+        text = P.section_text(rec)
+        self.assertNotIn('Quillbrook', text)
+        self.assertIn('Pupils enjoy attending [the school].', text)
+
     def test_name_tails_go_with_the_name(self):
         """A shorter use of the name takes the school's own type and denomination words with it (28 November 2026)."""
         cases = [
