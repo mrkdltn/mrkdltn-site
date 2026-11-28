@@ -33,7 +33,7 @@ Tables: `a1_summary.csv` (every comparison, run or not, with counts), `a1_phrase
 
 **Pooled run.** 63,057 phrase-comparison pairs were eligible. 7,278 have |z| ≥ 3.29 and are read as "leans towards" a grade: 3,316 towards the higher grade, 3,962 towards the lower. A further band of phrases between 1.96 and 3.29 is shown in the table but not described as distinctive. Primaries alone: 5,417 phrases lean; secondaries alone: 648 (fewer sections, so fewer reach the threshold).
 
-**Sensitivity to the prior.** Of the 7,278 phrases with |z| ≥ 3.29 under a prior of 1,000 pseudo-counts, all 7,278 keep that status (same sign) with a prior of 250, and 7,169 (98.5%) with 4,000. With section counts in the hundreds and thousands, the prior barely moves the estimates.
+**Sensitivity to the prior.** Of the 7,278 phrases with |z| ≥ 3.29 under a prior of 1,000 pseudo-counts, all 7,278 keep that status (same sign) with a prior of 250, and 7,170 (98.5%) with 4,000. With section counts in the hundreds and thousands, the prior barely moves the estimates.
 
 **What leans where (pooled; |z| shown).** The strongest phrases in each direction, for each comparison run, are in `a1_phrases.csv.gz`. A few, to show the pattern:
 
@@ -285,6 +285,7 @@ Each point below is a place where the plan was impossible to follow to the lette
 24. **Upper bounds for small counts (analysis 7).** Where a count is 1 to 9, the tables give "<10" and, for the discordance shares, "under x%" (10 divided by the band's size), so the figure stays useful without revealing the count. In analysis 3, as before, the share is left blank.
 25. **Bootstrap for Spearman.** Schools resampled with replacement, Spearman recomputed on ranks of each resample, 2.5th and 97.5th percentiles. Within each grade, the same seed.
 26. **"Mixed" and "none" in validation.** The plan's merge rule covers positive, negative and level. "Mixed" (precision 0.20 on 5 sentences) and "none" (0.46) are reported but no rule is applied to them.
+27. **Second re-parse (28 November 2026).** The corpus was re-parsed after a second fix to name removal (`parse-audit.md`, "Federations, partnerships and other groups of schools"): the names of federations, partnerships, alliances and some trusts, other schools named only with ordinary words, and named sites before an address had been left in 127 reports. The text changed in 309 sections of 304 reports (665 words fewer); no grade, phase or month changed, and the 4,281 reports and 29,216 sections are the same. Analyses 1 to 7 were run again (3 and 7 on the frozen v1 lexicons, as approved). One figure above moved: phrases keeping their status under a prior of 4,000, 7,169 to 7,170 (still 98.5%). No phrase changed its reading in analysis 1, and every other figure and every reading in this file is unchanged at the precision shown; analyses 3 and 7 are unchanged in full. The phrase-search tables were rebuilt from the new corpus (27,235 example sentences, 2 more).
 
 ## Reproducing
 
@@ -310,3 +311,8 @@ Mark agreed these results on 28 November 2026, in the live conversation. He also
 - the four themes below 0.8 precision are shown with the plan's warning, unchanged.
 
 The results label checks for Mark are optional, and are reported on the method tab if he completes them.
+
+**The phrase search page.** Mark approved the preview of `/explorer/language/` on 28 November 2026, in the live conversation, with three decisions:
+- example sentences come from a snippet pool of 2,000 sections (seed 20261128);
+- a sentence is shown only if its group (phase × area × grade × month) holds at least 10 reports;
+- load times of about 1.1 seconds for example sentences, in the slowest cases, are accepted.

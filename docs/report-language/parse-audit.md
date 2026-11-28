@@ -222,3 +222,36 @@ The achievement section was affected in 12 reports. Three related faults were fo
 **Re-check** (whole corpus, `parse.py --no-codes`, same data directory). 4,281 report cards, as before. Grades unchanged: 32,466 of 32,472 agree with the management information (the same 6 source discrepancies), categories of concern 3,608 of 3,608, and no report's grades, phase or month changed. The text changed in 362 sections of 312 reports, 706 words fewer in all. The adjacency check now finds no school-name tail: the only remaining hits are 2 where the word is ordinary prose that is also in the name ("Children at [the school]" for a nursery whose name includes "Children's Centre"), and 1 where another provision is listed beside the school with "&". The residual-name detector is unchanged (609 mid-sentence and 718 sentence-start capitalised pairs, as before). "[the school] [another school]" now occurs in 5 reports (25 before) and "[the school] Trust" or "Federation" in none (20 before). `corpus-counts.md` was regenerated and is unchanged. The analyses were re-run on the new corpus; the changes are recorded in `results.md` (deviation 16).
 
 The private bucket holds the earlier parse and needs refreshing from the new one.
+
+## Federations, partnerships and other groups of schools (28 November 2026)
+
+**The fault.** The final names scan for the phrase-search page (every committed file and every example sentence checked against the school, trust, federation and head-teacher names in GIAS) found a federation's name left in the name-stripped corpus. Two other hits, a cathedral and named internal units, are kept by the rules above and are already kept out of the example sentences by the page's rare-name filter.
+
+**How it escaped.** The parser knew each school's trust only from the trust column of the slim GIAS file, which holds no federations, and its rule for groups named in the text needed a capitalised "Federation", "Trust" or "Learning Partnership" at the end of the name. A federation written "the [Name] federation", or a partnership or alliance, passed both.
+
+**The sweep.** The whole corpus (4,281 reports, every section) was searched for the same class of miss: every federation, trust and sponsor name in the full GIAS extract (25 November 2026), in full and by its distinctive words; every capitalised run ending in Federation, Partnership, Alliance, Collaborative, Collaboration, Learning Community, Group, Consortium, Network or Hub; every other school's GIAS name; and Ofsted's fixed sentence that names the trust ("This school is part of ..., which means other people in the trust ..."). Every hit was read. Names were left in 127 reports (some in more than one class):
+
+| Cause | Reports |
+| --- | --: |
+| The trust named in Ofsted's fixed trust sentence under a name the rules did not match: a former name, a diocesan or university trust with a place and "and", an acronym, or a name with no trust word | 76 |
+| Another school named only with ordinary words ("Holy", "Trinity", "Wood", "Farm", "Grange"), or as a plural list ("... and ... Primary Schools"), or joined by "on the" | 15 |
+| A group word the rules did not know: Partnership, Alliance, Collaboration, Education Group, "Limited", or a digit inside the name | 10 |
+| A federation given as a list: cut at a comma after "called", or "the Federation of" or "The Partnership of" followed by "&" and the placeholders | 10 |
+| "federation" in lower case after the federation's name | 8 |
+| A named site of the school or of another given before its address | 6 |
+| The school's own federation, named by its distinctive word alone (known only from the full GIAS extract) | 3 |
+
+**Kept by design, as before.** Named internal units and provisions ("the Wellbeing Hub", "the Harmony Hub"), national programmes ("Maths Hub", "English Hub", the School Sports Partnership), dioceses and cathedrals, nicknames in lower case, and ordinary prose ("close partnership working", "cross-federation work").
+
+**The fix** (`parse.py`, with synthetic tests in `test_parse.py`, invented names only, each checked against the GIAS extract):
+
+- Each school's federation and trust are also read from the full GIAS extract outside the repository, and removed like the trust (full name, distinctive core with or without a group word). A group whose name is inside the school's own name is left to the school's name.
+- Ofsted's fixed trust sentence: whatever it names is the trust (unless it is "a multi-academy trust" or similar).
+- Groups named in the text: Partnership, Alliance, Collaboration, Collaborative, Learning Community and Education, Learning or Schools Group, digits inside the name, "of schools", "Limited" and "Ltd" after it; "federation" in lower case after "the" and a name. A name made only of words such as "this", "local" or "School Sports" is kept.
+- "the Federation of", "The Partnership of" and their alliance and collaboration forms take "&" and the placeholders; a federation given as a list after "called" is taken whole.
+- Another school is recognised when its name is made of ordinary words but carries a level or denomination before "School" ("Primary", "Catholic"), in a plural list, after "Christ the King" or "Our Lady of", joined by "on the", or as "The [word] Academy" in mid-sentence. One ordinary word before "School" alone ("Forest School") is kept.
+- A capitalised name directly before "[address]" is taken into the address. A group word left after a placeholder ("[the trust] Trust") is tidied.
+
+**Re-check** (whole corpus, `parse.py --no-codes`). 4,281 report cards, as before. Grades unchanged: 32,466 of 32,472 agree with the management information (the same 6 source discrepancies), categories of concern 3,608 of 3,608, and no report's grades, phase or month changed. The text changed in 309 sections of 304 reports, 665 words fewer in all; every change was read (in 127 reports a name was removed; in the rest a placeholder was tidied). The residual-name detector is lower: 600 mid-sentence and 715 sentence-start capitalised pairs (609 and 718 before). The sweep now finds no federation, partnership, alliance or trust name, and no other school's name with a level or denomination word; what remains is the kept-by-design list above. Two whole-corpus runs with different hash seeds give identical output. `corpus-counts.md` is unchanged. The analyses were re-run (`results.md`, deviation 27) and the phrase-search tables rebuilt; the names scan of every committed file and every example sentence finds no URN (its one numeric hit is the count of phrases in `meta.json`, which happens to equal a URN in GIAS) and no school, trust, federation or person name: the remaining hits are ordinary phrases that are also school names ("forest school", "starting point") and the site owner's byline.
+
+The private bucket holds the earlier parse and needs refreshing from the new one.

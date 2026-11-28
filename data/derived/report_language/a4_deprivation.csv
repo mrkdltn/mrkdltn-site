@@ -1,7 +1,7 @@
 analysis,outcome,area,group,estimate,se,lo,hi,p,p_holm,reading,sections,reports,reports_dep,reports_ref
-headline,log_words,All areas,,0.9567,0.0025,0.4731,1.4427,0.0001,0.0002,no meaningful difference,11304,1651,908,743
+headline,log_words,All areas,,0.9570,0.0025,0.4734,1.4430,0.0001,0.0002,no meaningful difference,11304,1651,908,743
 headline,hedges_per_100,All areas,,-0.0886,0.0191,-0.1261,-0.0511,0.0000,0.0000,no meaningful difference,11304,1651,908,743
-headline,echo_like_for_like,All areas,,-0.0838,0.0911,-0.2623,0.0948,0.3577,0.3577,no meaningful difference,11304,1651,908,743
+headline,echo_like_for_like,All areas,,-0.0838,0.0911,-0.2623,0.0947,0.3576,0.3576,no meaningful difference,11304,1651,908,743
 by area,log_words,Inclusion,,1.6633,0.0044,0.7896,2.5445,0.0002,,,1651,1651,908,743
 by area,hedges_per_100,Inclusion,,-0.0323,0.0329,-0.0967,0.0322,0.3267,,,1651,1651,908,743
 by area,echo_like_for_like,Inclusion,,-0.2462,0.1455,-0.5313,0.0389,0.0905,,,1651,1651,908,743
@@ -23,16 +23,16 @@ by area,echo_like_for_like,Early years,,-0.3336,0.2127,-0.7505,0.0832,0.1167,,,1
 by area,log_words,Post-16 provision,,0.7594,0.0152,-2.1988,3.8070,0.6188,,,163,163,80,83
 by area,hedges_per_100,Post-16 provision,,-0.0153,0.1030,-0.2172,0.1866,0.8822,,,163,163,80,83
 by area,echo_like_for_like,Post-16 provision,,-0.4995,0.6459,-1.7654,0.7663,0.4392,,,163,163,80,83
-by area,log_words,Leadership and governance,,-0.2578,0.0051,-1.2473,0.7416,0.6118,,,1651,1651,908,743
-by area,hedges_per_100,Leadership and governance,,-0.0165,0.0258,-0.0670,0.0340,0.5215,,,1651,1651,908,743
-by area,echo_like_for_like,Leadership and governance,,-0.2162,0.1846,-0.5780,0.1455,0.2414,,,1651,1651,908,743
-"adding size, SEN support, EHC plans, urban/rural",log_words,All areas,,0.8871,0.0032,0.2535,1.5247,0.0060,,,11304,1651,908,743
+by area,log_words,Leadership and governance,,-0.2556,0.0051,-1.2451,0.7438,0.6149,,,1651,1651,908,743
+by area,hedges_per_100,Leadership and governance,,-0.0165,0.0258,-0.0670,0.0340,0.5213,,,1651,1651,908,743
+by area,echo_like_for_like,Leadership and governance,,-0.2163,0.1846,-0.5781,0.1454,0.2412,,,1651,1651,908,743
+"adding size, SEN support, EHC plans, urban/rural",log_words,All areas,,0.8869,0.0032,0.2533,1.5245,0.0060,,,11304,1651,908,743
 "adding size, SEN support, EHC plans, urban/rural",hedges_per_100,All areas,,-0.0862,0.0250,-0.1351,-0.0372,0.0006,,,11304,1651,908,743
-"adding size, SEN support, EHC plans, urban/rural",echo_like_for_like,All areas,,-0.0986,0.1174,-0.3287,0.1314,0.4007,,,11304,1651,908,743
-fifths 1-2 v 4-5,log_words,All areas,,0.7730,0.0018,0.4240,1.1233,0.0000,,,21938,3203,1711,1492
+"adding size, SEN support, EHC plans, urban/rural",echo_like_for_like,All areas,,-0.0986,0.1174,-0.3287,0.1314,0.4008,,,11304,1651,908,743
+fifths 1-2 v 4-5,log_words,All areas,,0.7733,0.0018,0.4242,1.1235,0.0000,,,21938,3203,1711,1492
 fifths 1-2 v 4-5,hedges_per_100,All areas,,-0.0690,0.0137,-0.0959,-0.0422,0.0000,,,21938,3203,1711,1492
-fifths 1-2 v 4-5,echo_like_for_like,All areas,,-0.0817,0.0638,-0.2067,0.0433,0.1999,,,21938,3203,1711,1492
-raw mean,log_words,All areas,IDACI 1,214.9943,,,,,,,5090,743,,
+fifths 1-2 v 4-5,echo_like_for_like,All areas,,-0.0818,0.0638,-0.2067,0.0432,0.1998,,,21938,3203,1711,1492
+raw mean,log_words,All areas,IDACI 1,214.9935,,,,,,,5090,743,,
 raw mean,log_words,All areas,IDACI 5,216.9668,,,,,,,6214,908,,
 raw mean,hedges_per_100,All areas,IDACI 1,0.9349,,,,,,,5090,743,,
 raw mean,hedges_per_100,All areas,IDACI 5,0.9810,,,,,,,6214,908,,
