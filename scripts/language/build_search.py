@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report Language: the static phrase-search tables for /explorer/language/ (implementation (a)).
+"""Report Language: the static phrase-search tables for /explorer/verbatim/ (implementation (a)).
 
 Reads the parsed, name-stripped corpus (outside the repository) and writes aggregate counts plus a fixed set of
 snippet sentences to data/derived/report_language/search/ (phrases.json.gz, snippets.json.gz, meta.json). Those files

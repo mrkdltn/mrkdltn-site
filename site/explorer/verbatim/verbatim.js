@@ -1,5 +1,5 @@
-// How inspectors write report cards (/explorer/language/).
-// Draws the agreed figures from /explorer/language/data/language.json (built by scripts/language/build_page.py from
+// Verbatim: how Ofsted writes report cards (/explorer/verbatim/).
+// Draws the agreed figures from /explorer/verbatim/data/language.json (built by scripts/language/build_page.py from
 // the committed tables in data/derived/report_language/), and runs the phrase search against static shards:
 //   data/search/NNN.json  phrase -> [counts by scope, snippet ids by scope]; NNN = FNV-1a 32-bit of the phrase mod nshard
 //   data/snip/NNN.json    the snippet sentences, `chunk` to a file
@@ -21,7 +21,7 @@
   const PERIODS = ['Nov 2025', 'Dec 2025 and Jan 2026', 'Feb 2026', 'Mar 2026', 'Apr 2026', 'May 2026', 'Jun 2026', 'Jul 2026', 'Sep 2026', 'Oct and Nov 2026'];
   const SCOPES = ['Any graded area', 'Inclusion', 'Curriculum and teaching', 'Achievement', 'Attendance and behaviour', 'Personal development and wellbeing', 'Early years', 'Post-16 provision', 'Leadership and governance', 'Next steps'];
   const AREA_KEYS = ['inclusion', 'curriculum_teaching', 'achievement', 'attendance_behaviour', 'personal_development', 'early_years', 'post16', 'leadership_governance'];
-  const SRC = 'Ofsted report cards, inspections 10 November 2025 to 28 November 2026 (Open Government Licence v3.0; names removed); pre-registered analysis, mrkdltn.com/explorer/language.';
+  const SRC = 'Ofsted report cards, inspections 10 November 2025 to 28 November 2026 (Open Government Licence v3.0; names removed); pre-registered analysis, mrkdltn.com/explorer/verbatim.';
   const cnt = (v) => Number(v).toLocaleString('en-GB');
   const pc = (v, d) => (v === null || v === undefined || isNaN(v) ? '' : (Math.round(v * 100 * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toFixed(d || 0) + '%');
   const sign = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
@@ -83,7 +83,7 @@
   const pad = (n) => String(n).padStart(3, '0');
   const cache = new Map();
   const getJSON = (url) => { if (!cache.has(url)) cache.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); }).catch((e) => { cache.delete(url); throw e; })); return cache.get(url); };
-  const shardURL = (key) => '/explorer/language/data/search/' + pad(fnv(key) % M.nshard) + '.json';
+  const shardURL = (key) => '/explorer/verbatim/data/search/' + pad(fnv(key) % M.nshard) + '.json';
   const res = document.getElementById('rl-res'), form = document.getElementById('rl-form'), qIn = document.getElementById('rl-q'), scIn = document.getElementById('rl-in');
   let S = null;   // the current result: {key, rec, scope}
   window.__rl = {};
@@ -162,7 +162,7 @@
     box.replaceChildren();
     if (!ids || !ids.length) { box.append(el('p', 'rl-msg', scope === 9 || scope === 0 ? 'No example sentences: none of the 2,000 sections in the fixed sample of sentences uses this phrase here.' : 'No example sentences: none of the 2,000 sections in the fixed sample of sentences uses this phrase in this area.')); return; }
     const chunks = [...new Set(ids.map((i) => Math.floor(i / M.chunk)))];
-    const files = await Promise.all(chunks.map((c) => getJSON('/explorer/language/data/snip/' + pad(c) + '.json')));
+    const files = await Promise.all(chunks.map((c) => getJSON('/explorer/verbatim/data/snip/' + pad(c) + '.json')));
     const by = {}; chunks.forEach((c, i) => { by[c] = files[i]; });
     const re = finderSafe(key);
     const ul = el('ul', 'rl-snips');
@@ -273,7 +273,7 @@
     host.replaceChildren(); OE.xd.dist = null;
     const c = distComp(), note = document.getElementById('rl-d-note'), dl = document.getElementById('rl-d-dl');
     const areaLab = D.areas.find((a) => a[0] === dist.area)[1];
-    const href = '/explorer/language/data/csv/distinctive-' + dist.area.replace(/_/g, '-') + '.csv';
+    const href = '/explorer/verbatim/data/csv/distinctive-' + dist.area.replace(/_/g, '-') + '.csv';
     dl.replaceChildren('Every eligible phrase\u2019s z-score for ' + lc(areaLab) + ', every comparison and run: ', Object.assign(el('a', '', 'download the CSV'), {href, download: ''}), '.');
     if (c.status !== 'run') { host.append(el('p', 'rl-msg', `Not run for ${lc(areaLab)} in this group of schools: each grade needs at least 30 sections.`)); note.textContent = ''; return; }
     const W = widthOf(host), two = W >= 760, gap = 40, pw = two ? (W - gap) / 2 : W, rh = 26, hh = 38;
@@ -538,9 +538,12 @@
 
   // the search can run as soon as its own small file is in; the figures wait for theirs
   const fromHash = () => { const h = location.hash.replace(/^#/, ''); if (!/^q=/.test(h)) return null; const p = new URLSearchParams(h); return {q: p.get('q') || '', sc: Number(p.get('in')) || 0}; };
-  getJSON('/explorer/language/data/search/meta.json').then((m) => { M = m; const h = fromHash(); if (h) { qIn.value = h.q; scIn.value = String(h.sc); search(h.q, h.sc, false); document.getElementById('search').scrollIntoView(); } })
+  // #area=achievement (no phrase) opens the page on one area: the search's scope and Words by grade. It never presets a grade.
+  const areaHash = (() => { const h = location.hash.replace(/^#/, ''); if (/^q=/.test(h)) return null; const k = new URLSearchParams(h).get('area'); return AREA_KEYS.includes(k) ? k : null; })();
+  if (areaHash) { dist.area = areaHash; scIn.value = String(AREA_KEYS.indexOf(areaHash) + 1); }
+  getJSON('/explorer/verbatim/data/search/meta.json').then((m) => { M = m; const h = fromHash(); if (h) { qIn.value = h.q; scIn.value = String(h.sc); search(h.q, h.sc, false); document.getElementById('search').scrollIntoView(); } })
     .catch((e) => { res.replaceChildren(el('p', 'rl-msg', 'The search could not be loaded. Please refresh the page.')); console.error(e); });
   form.addEventListener('submit', (e) => { if (!M) { e.preventDefault(); e.stopImmediatePropagation(); res.replaceChildren(el('p', 'rl-msg', 'Still loading the search. Try again in a moment.')); } }, true);
-  getJSON('/explorer/language/data/language.json').then((d) => { D = d; init(); })
+  getJSON('/explorer/verbatim/data/language.json').then((d) => { D = d; init(); if (areaHash) document.getElementById('distinctive').scrollIntoView(); })
     .catch((e) => { document.querySelectorAll('.rl-fig').forEach((f) => { f.replaceChildren(el('p', 'rl-msg', 'The figures could not be loaded. Please refresh the page.')); }); console.error(e); });
 })();
