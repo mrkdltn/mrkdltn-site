@@ -7,10 +7,10 @@
   const q = new URLSearchParams(location.search), host = document.getElementById('ax-secnav'), main = document.querySelector('main.ax');
   if (!host || !main || q.get('brief') || !main.querySelector('section[data-nav]')) return;
   const M = ['method', 'Method', ['Method', 'Feedback']], path = location.pathname;
-  const TABS = /\/attendance\/(school\/|index\.html$|$)/.test(path) ? [['overview', 'Overview', ['Summary', 'Three ways', 'Kinds of absence']], ['similar', 'Similar schools', ['Among similar', 'Similar table', 'Results']], ['compare', 'Compare', ['Position', 'Side by side']], ['time', 'Over time', ['Year by year', 'Rank', 'Since 2018/19']], M]
+  const TABS = /\/attendance\/(school\/|index\.html$|$)/.test(path) ? [['overview', 'Overview', ['Summary', 'Three ways', 'Kinds of absence']], ['similar', 'Similar schools', ['Among similar', 'What if', 'Similar table', 'Similar map', 'Moved', 'Results']], ['compare', 'Compare', ['Position', 'Side by side', 'Nearby']], ['time', 'Over time', ['Year by year', 'Rank', 'Since 2018/19']], M]
     : /\/attendance\/patterns\//.test(path) ? [['overview', 'Disadvantage', ['Free school meals', 'Circumstances']], ['time', 'Over time', ['Distribution', 'Severe absence', 'Day by day']], ['regions', 'Regions', ['Regions', 'Enforcement']], M]
     : /\/attendance\/areas\//.test(path) ? [['overview', 'This year', ['Summary', 'Day by day']], ['weeks', 'Week by week', ['Week by week', 'Weekdays']], ['reasons', 'Reasons', ['Reasons']], ['areas', 'Other areas', ['Map', 'Against last year']], M]
-    : [['overview', 'Overview', ['Summary', 'Side by side', 'Year by year', 'Compared']], ['pupils', 'Pupils', ['Pupil groups']], ['schools', 'Schools', ['School by school', 'The schools']], ['enforcement', 'Enforcement', ['Enforcement']], M];
+    : [['overview', 'Overview', ['Summary', 'Side by side', 'Year by year', 'Compared']], ['pupils', 'Pupils', ['Pupil groups']], ['schools', 'Schools', ['School by school', 'School map', 'The schools']], ['enforcement', 'Enforcement', ['Enforcement']], M];
   const slug = (n) => 'sec-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), tabOf = (nav) => (TABS.find((t) => t[2].includes(nav)) || TABS[0])[0];
   const want = location.hash.replace(/^#/, ''), fromHash = TABS.find((t) => t[2].some((n) => slug(n) === want));
   const T = {current: fromHash ? fromHash[0] : TABS.some((t) => t[0] === q.get('tab')) ? q.get('tab') : 'overview'};

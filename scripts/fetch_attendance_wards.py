@@ -59,7 +59,8 @@ def main():
                 if len(q) >= 8:
                     rr.append(q)
             wards[wc] = {'n': name, 'p': rr}
-        out['districts'][code] = {'name': d['name'], 'w': round((max(xs) - x0) / UNIT), 'h': round((max(ys) - y0) / UNIT), 'wards': wards}
+        # x0, y0: the south-west corner in metres on the National Grid, so schools can be placed on the same map
+        out['districts'][code] = {'name': d['name'], 'x0': round(x0), 'y0': round(y0), 'w': round((max(xs) - x0) / UNIT), 'h': round((max(ys) - y0) / UNIT), 'wards': wards}
     json.dump(out, open(OUT, 'w'), separators=(',', ':'), ensure_ascii=False)
     print(f'{len(feats)} wards in {len(lads)} districts; {os.path.getsize(OUT) // 1024} KB')
 

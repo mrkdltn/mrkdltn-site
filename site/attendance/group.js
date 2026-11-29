@@ -357,6 +357,24 @@
     el.hidden = false;
   }
 
+  /* A local authority's schools where they stand, over its ward outlines (lamap/<code>.json). Dots are slate: a school
+     is never coloured green or rust on an area page. */
+  let LAMAP = null, lamapFor = null;
+  function laMap() {
+    const card = $('gx-lamap-c'), el = $('gx-lamap'), M = MEAS[meas]; card.hidden = kind !== 'a' || meas === 'sev'; if (card.hidden) return;
+    if (lamapFor !== id) { lamapFor = id; LAMAP = null; d3.json(`/attendance/data/lamap/${id}.json`).then((j) => { if (lamapFor === id) { LAMAP = j; laMap(); } }).catch(() => { card.hidden = true; }); card.hidden = true; return; }
+    if (!LAMAP) { card.hidden = true; return; }
+    const ph = phase || (G.schools[0] && G.schools[0][2]), by = new Map(G.schools.map((s) => [s[0], s])), P = LAMAP.pts.map((p) => ({p, s: by.get(p[0])})).filter((d) => d.s && d.s[2] === ph && d.s[M.s] != null);
+    card.hidden = P.length < 2; if (card.hidden || !el.offsetParent) return;
+    el.innerHTML = ''; const W = Math.min(720, width(el)), k = W / LAMAP.w, H = Math.ceil(LAMAP.h * k), s = svg(el, W, H, 'Map of its schools'); s.style('max-width', '720px').style('margin', '0 auto').style('overflow', 'visible');
+    s.append('path').attr('d', LAMAP.rings.map((r) => 'M' + d3.range(r.length / 2).map((i) => (r[2 * i] * k).toFixed(1) + ',' + ((LAMAP.h - r[2 * i + 1]) * k).toFixed(1)).join('L') + 'Z').join('')).attr('fill', '#F4F5F8').attr('stroke', '#C9D0DB').attr('stroke-width', 0.8).attr('fill-rule', 'evenodd');
+    const rad = d3.scaleSqrt([0, d3.max(P, (d) => d.s[4])], [3, W < 520 ? 8 : 10]);
+    const g = s.append('g').selectAll('circle').data(P.sort((a, b) => b.s[4] - a.s[4])).join('circle').attr('cx', (d) => d.p[1] * k).attr('cy', (d) => (LAMAP.h - d.p[2]) * k).attr('r', (d) => rad(d.s[4])).attr('fill', MUTED).attr('fill-opacity', 0.7).attr('stroke', '#fff').attr('stroke-width', 1);
+    g.on('pointerenter pointermove', (ev, d) => showTip(ev, `<b>${esc(d.s[1])}</b><br>${cap(M.n)}: ${pc(d.s[M.s])}`)).on('pointerleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); picked(el, d.s[1], pc(d.s[M.s]), AXsearch.href(d.s[0])); });
+    key(el, [`<i style="background:${MUTED};border-radius:50%;width:10px"></i>Each of its ${PH[ph]}`, 'Boundaries: Office for National Statistics, OGL v3.0. Contains OS data © Crown copyright and database right 2026. Locations: DfE, Get Information about Schools']);
+    $('gx-lamap-r').innerHTML = `<b>${P.length}</b> of its ${PH[ph]} are shown where they stand. The map shows where schools are; it does not rank them, and a school’s figure describes its pupils wherever they live.`;
+  }
+
   function draw() {
     document.querySelectorAll('#gx-phase button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === phase)));
     document.querySelectorAll('#gx-meas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === meas)));
@@ -365,7 +383,7 @@
     const p = new URLSearchParams({k: kind, id}); if (phase) p.set('phase', phase); if (meas !== 'abs') p.set('m', meas); if (view !== 'now') p.set('v', view); if (pgOn()) p.set('g', pgsel); if (VS.length) p.set('vs', VS.map((o) => o.id).join(','));
     if (window.AXtabs && AXtabs.wanted !== 'overview') p.set('tab', AXtabs.wanted);
     history.replaceState(null, '', location.pathname + '?' + p.toString());      // always: a copied link must open this place
-    head(); compare(); groups(); strip(); hist(); over(); table();
+    head(); compare(); groups(); strip(); laMap(); hist(); over(); table();
   }
 
   d3.json('/attendance/data/bench.json').then((j) => {

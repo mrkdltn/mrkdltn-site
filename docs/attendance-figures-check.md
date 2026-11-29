@@ -726,3 +726,70 @@ The rest (how circles are sized, what a hexagon is, "tap to name it") are rightl
 ### Not checked in this pass
 
 Pupil-group changes and county pupil-group rates (fourth pass, items 2 and 3) were not recomputed. The Start here and briefing pages, saved images, and widths other than 390 and 1,300 px were not examined. Screenshots were sampled, not all read.
+
+## Eighth pass, 29 November 2026: the similar-schools sections
+
+Run on 29 November 2026 against the page code at commit `1afd1dc` and the data as built at 15:19 UTC that day (copied aside once the build had finished, because the working tree was being edited; the uncommitted build change adds map co-ordinates to the distribution files and nothing else checked here). Nothing was rebuilt. Every figure was recomputed in separate Python from `school_absence.csv`, `schools.csv`, `school_model.csv` and `ks4_model_v3.csv`, without the build's functions. The stored figures were checked for every school, not a sample. The sentences, table and charts were then read from the rendered school page (Playwright, 1,300 px) for a sample of 60 schools, seed 20261129: 20 secondary schools on the Ofsted Explorer's 50 (including URN 137181), 10 secondary schools on the attendance 20, and 30 primary schools (including URN 100000).
+
+**No figure on the page or in the data is wrong beyond one place in a rank. Two things are decided on rounded figures where the standing rule says unrounded: 34 ranks sit one place too low because of a tie at the stored precision, and the "differs most" heading under Kinds of absence named a different kind from the unrounded figures in 4 of 60 schools.** Nothing identifies a pupil: no record carries severe absence for the school itself.
+
+### Counts
+
+| | Checked | Agreed | Not |
+| --- | --- | --- | --- |
+| Which list a school uses, and the `ofs` mark (3,287 on the Ofsted 50, 132 secondary and 16,682 primary on the 20) | 20,115 primary and secondary records | 20,115 | 0 |
+| Similar schools kept (`nn`), member by member and in order | 20,101 | 20,101 | 0 |
+| `sim`: overall, unauthorised, persistent | 60,303 | 60,303 | 0 |
+| `simsev`: the figure where given (19,145), and withheld where it should be (956) | 20,101 | 20,101 | 0 |
+| `simk`: illness, unauthorised holiday | 40,202 | 40,202 | 0 |
+| `rk`: rank and number of schools, each full year from 2018/19 | 119,837 entries | 119,803 | 34, each one place lower than the unrounded rank (item 1) |
+| `rk`: school-years where I expected a rank and none is stored | 25 | | 25, explained (item 3) |
+| A school's own history `h`, every period and all six values, all 21,223 records | 1,629,558 | 1,629,558 | 0 |
+| `dist_P.json` and `dist_S.json`: which schools, enrolments, `abs`, `pa` | 60,309 | 60,309 | 0 |
+| `abs1` (a year earlier), allowing a single predecessor | 20,103 | 20,103 | 0 (484 come from a predecessor; 31 are empty) |
+| `a8` against `ks4_model_v3.csv`, secondary | 3,419 | 3,419 | 0 (132 empty) |
+| `bench.json` kinds: England and all 151 local authorities, every phase held | 890 | 890 | 0 |
+| A school's four kinds add to its overall absence and none is negative | 21,210 schools | 21,210 | 0 |
+| No severe-absence figure on a school's own record | 21,223 records | 21,223 | 0 |
+| Every `simsev` rests on 10 or more severely absent pupils (the smallest is exactly 10) and three or more schools | 19,145 | 19,145 | 0 |
+| Every rank between 1 and its n | 119,837 | 119,837 | 0 |
+| Page, sample of 60: "Among its similar schools" heading and sentence (schools counted, higher, lower, the same, the school's rate, median, both quartiles), and one dot for each school | 600 | 600 | 0 |
+| Page: the table, every row of every sampled school (overall, persistent, change in a year) | 5,565 in 1,855 rows | 5,565 | 0 (see the note on 101241) |
+| Page: "Attendance beside results", 20 schools (Attainment 8, schools with both figures, both counts, dots); hidden on the other 40 | 140 | 140 | 0 |
+| Page: Kinds of absence, the school's four figures | 240 | 240 | 0 |
+| Page: Kinds of absence, the gap from similar schools in the sentence, and the similar schools' overall rate on the chart | 120 | 120 | 0 |
+| Page: Kinds of absence, which kind "differs most" | 60 | 56 | 4 (item 2) |
+| Page: severe absence across the similar schools, and "never shown for a single school" | 120 | 120 | 0 |
+| Page: the rank chart shows the stored `rk` (59 schools; hidden for the one with none) | 60 | 60 | 0 |
+| Console errors | 180 page loads | none | 0 |
+
+The stored figures were held to within 0.02 of mine, and none fell outside it. For URN 137181 the page reads: 12 of 50 similar schools higher and 38 lower, median 7.8%, middle half 6.3% to 8.8%; 23 with lower absence and higher Attainment 8, 10 with higher absence and lower; 27th of 50 in 2018/19 and 44th of 51 in 2024/25; all as I make them. For URN 100000: 15 higher, 4 lower, 1 the same, median 5.2%, middle half 4.5% to 6.1%.
+
+A note on my own arithmetic. One table figure first disagreed: school 101241 (a similar school of 107439) shows 5.6% where I had 5.7%. The page is right. The rate is 25,983 of 459,877 sessions, 5.64999%; rounded to two places it becomes 565.00 and would then round up to 5.7%. The build stores 564.99 for exactly this case so that the tenth shown is the true one. Across all 21,210 schools the tenth shown for overall absence equals the tenth of the unrounded rate every time.
+
+### What differs, most serious first
+
+**1. Thirty-four ranks are one place too low because two schools tie at the stored precision. Build.** The rank counts similar schools with a strictly lower rate, compared on rates already rounded to hundredths of a point. Where a similar school is lower by less than that, it is not counted. Smallest case: URN 109827 in 2024/25 missed 2,330 of 41,439 sessions (5.62272%); its similar school 138922 missed 2,685 of 47,753 (5.62268%). Both are stored as 562.27, so 109827 is ranked 17th of 21 when it is 18th. The others: 144064, 105928, 138315, 141273, 103846, 144432 (2018/19); 141057, 142751, 115945, 116329, 111339, 116785, 146609, 143734, 113399, 144700 (2020/21); 139144, 136858, 140402 (2021/22); 136902, 149710, 142428, 137247, 118698, 112239 (2022/23); 106833, 119511, 140188, 122799, 141234 (2023/24); 100619, 148110, 138611 (2024/25). The n is right in all 34. The effect is one place and the two schools are indistinguishable at any precision shown, but the standing rule is that which place is lowest or highest is decided on unrounded figures.
+
+**2. "… is where it differs most from its similar schools" is decided on the rounded gaps, first in the list winning a tie. Page.** In 4 of the 60 sampled schools a different kind differs most on the stored figures: 136644 (heading: illness, +0.27 points; other authorised absence is −0.31), 150048 (heading: other authorised, +0.32; unauthorised holiday is −0.32, larger in the second decimal place), 147251 (illness, −0.49; other authorised is +0.54) and 105196 (illness, +0.26; other unauthorised is −0.34). In each the gaps tie once rounded to a tenth, so the sentence beneath, which gives the gap as shown, is true. The heading's "most" is the part that is not decided on unrounded figures.
+
+**3. Rules the page applies that I was not told, all confirmed by the data and none a fault.**
+- A rank is stored for a year only where 10 or more of the similar schools had figures, and the section appears only where a school has two or more such years. Twenty-five schools with a single full year (all new numbers with only 2024/25) therefore have no rank at all; 20,050 schools have ranks.
+- "Among its similar schools" needs five similar schools with figures, and "Attendance beside results" needs 10 with both figures. All 60 sampled schools met the first and all 20 linked schools the second.
+- The change in a year follows a single predecessor back for the earlier two terms, as the school's own history does: 484 of the 20,072 year-earlier figures held are a predecessor's.
+
+**4. Predecessors change most ranks, not a few.** Of the 119,837 stored ranks, 26,076 are what a count that ignores predecessors would give; in the other 93,761 either the school or at least one similar school is read through its predecessor that year, and n is up to 17 schools larger for it. Every one of those matched my own count once a single predecessor was followed back, so they are explained. The method text says a predecessor's figures are used, which is right; it may be worth knowing how often.
+
+**5. "The four add up to overall absence" is true of the figures and often not of what is shown.** Each kind is rounded once, so the four figures in the sentence differ from the school's overall rate by 0.1 in 8,519 of 21,210 schools. This follows from the rounding rule and is not an error; the section does not say it.
+
+### Not checked in this pass
+
+How the 20 and the 50 are chosen (the matching itself); persistent absence chosen in "Among its similar schools" (only overall absence was read from the page, though the stored persistent figures behind it were checked for every school); the table's sorting and fold; the positions of dots and lines in the charts, beyond their number and the figures behind them; local authority and England severe-absence figures on the school page; phone width; the DfE files were not downloaded again, so the raw files in the repository were taken as given. Three differences in the sample fall exactly on a half-tenth; the page rounds these away from zero and I did the same.
+
+### Fixed after the eighth pass (29 November 2026)
+
+- **Ranks.** A school's place among its similar schools is now decided on the unrounded rate (sessions missed over sessions possible), so a near-tie is no longer lost. The pass's example, URN 109827 in 2024/25, now reads 18th of 21.
+- **Kinds of absence heading.** Which kind "differs most" is now decided on the unrounded differences, with the rounded gap shown.
+- **Wording.** The method now says the four kinds are each rounded once, so the four shown can differ from the total shown by 0.1.
+
+Neither fix has itself been independently rechecked. The sections added on 29 November after this pass (the map of similar schools, schools near here, the slider, similar schools that moved, the local authority map) have had the builder's checks only.

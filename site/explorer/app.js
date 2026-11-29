@@ -205,6 +205,7 @@
   // the school's details, with the URN linked to its official DfE record and the inspection to its Ofsted page
   const OFSTED_TYPE = {Nursery: 20, Primary: 21, 'Alternative provision': 22, Secondary: 23, Special: 25};
   dash.draw('smeta', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); delete el.dataset.pre;
+    { const at = document.getElementById('oe-att'); if (at) { at.hidden = !!r.rc_only; at.href = '/attendance/school/' + r.urn + '/'; } }          /* the same school in the Attendance Explorer: secondary schools, which both tools cover */
     const date = r.insp_date ? d3.utcFormat('%-d %B %Y')(new Date(r.insp_date)) : '';
     const parts = r.rc_only
       ? [r.phase, r.town && r.town !== r.la && r.town !== 'London' ? r.town : '', r.la, r.region, r.postcode, r.mat ? r.mat : '']

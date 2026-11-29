@@ -123,6 +123,37 @@ def to_date(series, last):
     return rates_of(s)
 
 
+def en_to_lonlat(E, N):
+    """British National Grid easting and northing (metres) to WGS84 longitude and latitude, by the Ordnance Survey's
+    published formulae: the Airy 1830 projection undone, then the standard seven-parameter shift (good to about 5 m)."""
+    import math
+    a, b, F0, lat0, lon0, N0, E0 = 6377563.396, 6356256.909, 0.9996012717, math.radians(49), math.radians(-2), -100000, 400000
+    e2, n = 1 - b * b / (a * a), (a - b) / (a + b)
+    lat, M = lat0, 0
+    while N - N0 - M >= 0.00001:
+        lat += (N - N0 - M) / (a * F0)
+        M = b * F0 * ((1 + n + 1.25 * n * n + 1.25 * n ** 3) * (lat - lat0) - (3 * n + 3 * n * n + 2.625 * n ** 3) * math.sin(lat - lat0) * math.cos(lat + lat0)
+                      + (1.875 * n * n + 1.875 * n ** 3) * math.sin(2 * (lat - lat0)) * math.cos(2 * (lat + lat0)) - 35 / 24 * n ** 3 * math.sin(3 * (lat - lat0)) * math.cos(3 * (lat + lat0)))
+    sl, cl, tl = math.sin(lat), math.cos(lat), math.tan(lat)
+    nu = a * F0 / math.sqrt(1 - e2 * sl * sl); rho = a * F0 * (1 - e2) / (1 - e2 * sl * sl) ** 1.5; eta2 = nu / rho - 1
+    dE = E - E0
+    lat = (lat - tl / (2 * rho * nu) * dE ** 2 + tl / (24 * rho * nu ** 3) * (5 + 3 * tl * tl + eta2 - 9 * tl * tl * eta2) * dE ** 4
+           - tl / (720 * rho * nu ** 5) * (61 + 90 * tl * tl + 45 * tl ** 4) * dE ** 6)
+    lon = (lon0 + dE / (cl * nu) - dE ** 3 / (6 * cl * nu ** 3) * (nu / rho + 2 * tl * tl) + dE ** 5 / (120 * cl * nu ** 5) * (5 + 28 * tl * tl + 24 * tl ** 4)
+           - dE ** 7 / (5040 * cl * nu ** 7) * (61 + 662 * tl * tl + 1320 * tl ** 4 + 720 * tl ** 6))
+    # OSGB36 to WGS84
+    nu = a / math.sqrt(1 - e2 * math.sin(lat) ** 2)
+    x, y, z = nu * math.cos(lat) * math.cos(lon), nu * math.cos(lat) * math.sin(lon), nu * (1 - e2) * math.sin(lat)
+    tx, ty, tz, sc = 446.448, -125.157, 542.060, -20.4894e-6
+    rx, ry, rz = (math.radians(v / 3600) for v in (0.1502, 0.2470, 0.8421))
+    x2, y2, z2 = tx + (1 + sc) * x - rz * y + ry * z, ty + rz * x + (1 + sc) * y - rx * z, tz - ry * x + rx * y + (1 + sc) * z
+    a2, b2 = 6378137.0, 6356752.3141; e22 = 1 - b2 * b2 / (a2 * a2)
+    pp = math.hypot(x2, y2); lat = math.atan2(z2, pp * (1 - e22))
+    for _ in range(10):
+        nu = a2 / math.sqrt(1 - e22 * math.sin(lat) ** 2); lat = math.atan2(z2 + e22 * nu * math.sin(lat), pp)
+    return round(math.degrees(math.atan2(y2, x2)), 4), round(math.degrees(lat), 4)
+
+
 def landing():
     """The tool's front door is the school page, as the Ofsted Explorer's is (Mark, 29 November 2026): /attendance/ is
     a copy of school/index.html with its own address in the tags. Old Areas links (/attendance/#area=...) are sent on."""
@@ -354,7 +385,10 @@ def schools():
     shards = [dict() for _ in range(SHARDS)]
     las = sorted({meta[u]['la'] for u in current})
     index = {k: [] for k in ('urn', 'name', 'town', 'pc', 'la', 'ph')}
-    dist = {ph: {k: [] for k in ('urn', 'la', 'enrol', 'abs', 'pa', 'chg', 'fsm', 'eal', 'sen', 'ehcp', 'abs1', 'a8')} for ph in 'PSX'}
+    dist = {ph: {k: [] for k in ('urn', 'la', 'enrol', 'abs', 'pa', 'chg', 'fsm', 'eal', 'sen', 'ehcp', 'abs1', 'a8', 'e', 'n', 'lng', 'lat')} for ph in 'PSX'}
+    geo = {}
+    if os.path.exists(os.path.join(RAW, 'school_geo.csv')):      # scripts/fetch_attendance_geo.py: British National Grid, units of 100 m
+        geo = {r['urn']: (int(r['e']), int(r['n'])) for r in csv.DictReader(open(os.path.join(RAW, 'school_geo.csv'), encoding='utf-8'))}
     prev_as = terms[-2] if len(terms) > 1 else None
 
     def kinds(vs):
@@ -413,9 +447,11 @@ def schools():
                 v = mine.get(p)
                 if not shown(v):
                     continue
-                others = [w[2] for w in (raw_of(x).get(p) for x in nn) if shown(w)]
+                # placed on the unrounded rate (sessions missed over sessions possible), so a near-tie is not lost to rounding
+                exact = lambda w: w[8] / w[1] if w[8] is not None and w[1] else w[2] / 10000
+                others = [exact(w) for w in (raw_of(x).get(p) for x in nn) if shown(w)]
                 if len(others) >= 10:
-                    rk[p] = [1 + sum(1 for o in others if o < v[2]), len(others) + 1]
+                    rk[p] = [1 + sum(1 for o in others if o < exact(v)), len(others) + 1]
             if len(rk) >= 2:
                 rec['rk'] = rk
             ss = pool.sev([rows[x][latest] for x in nn])      # the group's severe absence, never the school's own
@@ -434,6 +470,8 @@ def schools():
             d['chg'].append(a[1] - b[1] if a and b else None)
             y1 = h.get(prev_as)
             d['abs1'].append(y1[1] if y1 else None); d['a8'].append(a8.get(u))
+            g = geo.get(u); ll = en_to_lonlat(g[0] * 100, g[1] * 100) if g else (None, None)
+            d['e'].append(g[0] if g else None); d['n'].append(g[1] if g else None); d['lng'].append(ll[0]); d['lat'].append(ll[1])
             c = ctx.get(u, [None] * 6)
             for i, k in enumerate(('fsm', 'eal', 'sen', 'ehcp')):
                 d[k].append(c[i])
@@ -453,6 +491,7 @@ def schools():
     for d in dist.values():
         assert all(0 <= x <= 10000 for x in d['abs'] + d['pa'])
     groups_build(current, meta, rows, raw_history, shown, pool, periods, latest, bench, names)
+    la_maps(current, meta, geo)
     patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names)
     prm_build()
 
@@ -710,6 +749,48 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
 
 
 # ---------------------------------------------------------------- patterns (the national picture)
+def la_maps(current, meta, geo):
+    """A map for each local authority: the outlines of its wards and a point for each of its schools, on one grid
+    (British National Grid, units of 50 m from the authority's south-west corner). Ward outlines: ONS, OGL v3.0.
+    A district is given to the authority most of its schools belong to, so a stray ward code cannot pull in another."""
+    path = os.path.join(RAW, 'ward_geo.json')
+    if not geo or not os.path.exists(path):
+        return
+    D = json.load(open(path))['districts']
+    if not all('x0' in d for d in D.values()):
+        print('attendance maps: ward_geo.json has no grid origins; re-run scripts/fetch_attendance_wards.py'); return
+    ward_lad = {w: k for k, d in D.items() for w in d['wards']}
+    votes = {}
+    for u in current:
+        d = ward_lad.get(meta[u]['ward_code'])
+        if d:
+            votes.setdefault(d, {}).setdefault(meta[u]['la'], 0)
+            votes[d][meta[u]['la']] += 1
+    owner = {}
+    for d, v in votes.items():
+        owner.setdefault(max(v, key=v.get), []).append(d)
+    out = os.path.join(OUT, 'lamap')
+    os.makedirs(out, exist_ok=True)
+    U = 50
+    for la, ds in owner.items():
+        X0, Y0 = min(D[d]['x0'] for d in ds), min(D[d]['y0'] for d in ds)
+        rings = []
+        for d in ds:
+            ox, oy = round((D[d]['x0'] - X0) / U), round((D[d]['y0'] - Y0) / U)
+            for w in D[d]['wards'].values():
+                for r in w['p']:
+                    rings.append([v + (ox if i % 2 == 0 else oy) for i, v in enumerate(r)])
+        w = max(v for r in rings for v in r[0::2]); h = max(v for r in rings for v in r[1::2])
+        pts = []
+        for u in current:
+            if meta[u]['la'] == la and u in geo:
+                x, y = round((geo[u][0] * 100 - X0) / U), round((geo[u][1] * 100 - Y0) / U)
+                if -20 <= x <= w + 20 and -20 <= y <= h + 20:      # a school whose location falls outside its authority is left off the map
+                    pts.append([int(u), x, y])
+        json.dump({'w': w, 'h': h, 'rings': rings, 'pts': pts}, open(os.path.join(out, la + '.json'), 'w'), separators=(',', ':'))
+    print(f'attendance maps: {len(owner)} local authorities with a map of their schools')
+
+
 def patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names):
     hist = {u: raw_history(u)[0] for u in current}
     out = {'fy': fy, 'model': model, 'gradient': {}, 'ridges': {}, 'regions': {}}

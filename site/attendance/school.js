@@ -98,7 +98,7 @@
       s.append('text').attr('x', narrow ? W - m.r : W - m.r + 10).attr('y', narrow ? y - 22 : y + 4).attr('text-anchor', narrow ? 'end' : 'start').style('fill', col).text(narrow ? (g === 0 ? 'same' : (g < 0 ? '−' : '+') + pts(g)) : pc(r[1]) + ' · ' + (g === 0 ? 'the same' : 'school ' + pts(g) + ' ' + (g < 0 ? 'lower' : 'higher'))); });
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(S.n)}, ${pc(mine)}`, `<i style="background:${MUTED};width:3px;height:14px"></i>The comparison`, `<i style="background:${AXc.VERD}"></i>Lower absence here`, `<i style="background:${AXc.RUST}"></i>Higher absence here`]);
     const gs = gap(mine, S.sim[M.b]);
-    $('sx-read-r').innerHTML = `Across the ${S.nn.length} schools most like it, ${M.n} was <b>${pc(S.sim[M.b])}</b>. The school’s ${pc(mine)} was ` + (gs === 0 ? 'the same.' : `<b>${pts(gs)}</b> points ${gs < 0 ? 'lower' : 'higher'}.`) + (now[0] < 200 ? ` In a school this small, one pupil is about ${(100 / now[0]).toFixed(1)} points of persistent absence, so a small gap means little.` : '');
+    $('sx-read-r').innerHTML = `Across the ${S.nn.length} schools most like it, ${M.n} was <b>${pc(S.sim[M.b])}</b>. The school’s ${pc(mine)} was ` + (gs === 0 ? 'the same.' : `<b>${pts(gs)}</b> points ${gs < 0 ? 'lower' : 'higher'}.`);
     { const sv = [[`England’s ${PH[S.ph]}`, e && e[4]], [`${B.la_names[S.la] || 'its local authority'}’s`, l && l[4]], [`its ${S.nn.length} similar schools`, S.simsev]].filter((r) => r[1] != null), el2 = $('sx-sev'); el2.hidden = !sv.length;
       el2.innerHTML = sv.length ? `<b>Severe absence</b>, the share of pupils who missed half or more of their sessions, is never shown for a single school. Across ${joinAnd(sv.map((r, k) => (k ? 'across ' : '') + `${r[0]}${k ? '' : ' it was'} <b>${pc(r[1])}</b>`))}.` : ''; }
     const c = S.ctx; $('sx-ctx').textContent = c ? `Its circumstances in the January 2026 census: ${c[4].toLocaleString('en-GB')} pupils; ${c[0].toFixed(1)}% eligible for free school meals; ${c[2].toFixed(1)}% with SEN support; ${c[3].toFixed(1)}% with an education, health and care plan; ${c[1].toFixed(1)}% with a first language other than English; ${c[5] ? 'rural' : 'urban'}.` : '';
@@ -230,7 +230,7 @@
       r[1].forEach((v, k) => { tipOn(sv.append('rect').datum({v, k, n: r[0]}).attr('x', x(acc)).attr('y', y).attr('width', Math.max(0, x(acc + v) - x(acc) - 1)).attr('height', bh).attr('fill', KIND[k][1]), (d) => `<b>${esc(d.n)}</b><br>${KIND[d.k][0]}: ${pc(d.v)} of sessions`); acc += v; });
       sv.append('text').attr('x', x(acc) + 6).attr('y', y + bh / 2 + 4).attr('class', r[2] ? 'strong' : null).text(pc(acc)); });
     key(el, KIND.map((k) => `<i style="background:${k[1]}"></i>${k[0]}`));
-    const cmp = rows[1], d = cmp ? mine.map((v, k) => [k, gap(v, cmp[1][k])]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0] : null, cn = cmp ? cmp[0].replace(/^Its/, 'its') : '';
+    const cmp = rows[1], d = cmp ? mine.map((v, k) => [k, gap(v, cmp[1][k]), Math.abs(v - cmp[1][k])]).sort((a, b) => b[2] - a[2])[0] : null          /* which kind differs most is decided on the unrounded figures */, cn = cmp ? cmp[0].replace(/^Its/, 'its') : '';
     finding(card.querySelector('h2'), 'Kinds of absence', d && d[1] !== 0 ? `${KIND[d[0]][0]} is where it differs most from ${cn}` : null);
     $('sx-kind-r').innerHTML = `Of the <b>${pc(now[1])}</b> of sessions missed at ${esc(S.n)}, illness was <b>${pc(mine[0])}</b>, other authorised absence <b>${pc(mine[1])}</b>, unauthorised holiday <b>${pc(mine[2])}</b> and other unauthorised absence <b>${pc(mine[3])}</b>.` + (d && d[1] !== 0 ? ` ${KIND[d[0]][0]} was <b>${pts(d[1])}</b> points ${d[1] > 0 ? 'higher' : 'lower'} than across ${cn} (${pc(cmp[1][d[0]])}).` : '');
   }
@@ -242,6 +242,8 @@
   function amongCard() {
     const card = $('sx-among-c'), el = $('sx-among'), M = MEAS[meas], R = simRows(); card.hidden = !S.nn || !S.sim; if (card.hidden || !R || !shownEl(card)) return;
     const k = meas === 'pa' ? 'pa' : 'abs', me = R.find((r) => r.me), oth = R.filter((r) => !r.me && r[k] != null); if (!me || me[k] == null || oth.length < 5) { card.hidden = true; return; }
+    { const play = random && guessFor !== urn, g = $('sx-guess'); g.hidden = !play; el.hidden = play; $('sx-among-r').hidden = play; card.querySelector('.sx-meas').hidden = play;
+      if (play) { const inp = $('sx-guess-n'); inp.max = oth.length; $('sx-guess-q').textContent = `Before you look: how many of its ${oth.length} similar schools do you think had higher overall absence than ${S.n}?`; finding(card.querySelector('h2'), 'Among its similar schools', 'Guess first'); return; } }
     const W = width(el), m = {l: 14, r: 14, t: 16, b: 30}, rad = W < 560 ? 5 : 6, xs = oth.map((r) => r[k]).concat([me[k]]), pad = (d3.max(xs) - d3.min(xs)) * 0.06 + 20;
     const x = d3.scaleLinear([d3.min(xs) - pad, d3.max(xs) + pad], [m.l, W - m.r]), placed = [];
     oth.slice().sort((a, b) => a[k] - b[k]).forEach((r) => { const cx = x(r[k]); let lane = 0; while (placed.some((q) => q.lane === lane && Math.abs(q.cx - cx) < rad * 2 + 1)) lane++; placed.push({cx, lane, r}); });
@@ -256,7 +258,7 @@
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(S.n)}, ${pc(me[k])}`, `<i style="background:${SOFT};border-radius:50%;width:10px"></i>Each similar school`, `<i style="background:#F4F5F8;border:1px solid ${SOFT}"></i>The middle half`, `<i class="ln" style="border-color:${MUTED};border-top-style:dashed"></i>The middle school`]);
     const hi = oth.filter((r) => gap(r[k], me[k]) > 0).length, lo = oth.filter((r) => gap(r[k], me[k]) < 0).length, same = oth.length - hi - lo;
     finding(card.querySelector('h2'), 'Among its similar schools', `${hi} of its ${oth.length} similar schools had higher ${M.n}, and ${lo} lower`);
-    $('sx-among-r').innerHTML = `Of the ${oth.length} similar schools, <b>${hi}</b> had higher ${M.n} than ${esc(S.n)}’s ${pc(me[k])}, <b>${lo}</b> lower${same ? ` and ${same} the same to one decimal place` : ''}. The middle school of the ${oth.length} had <b>${pc(med)}</b>, and the middle half ran from <b>${pc(q1)}</b> to <b>${pc(q3)}</b>.`;
+    $('sx-among-r').innerHTML = (guessFor === urn && guessVal != null && k === 'abs' ? `You said <b>${guessVal}</b>; it is <b>${hi}</b>. ` : '') + `Of the ${oth.length} similar schools, <b>${hi}</b> had higher ${M.n} than ${esc(S.n)}’s ${pc(me[k])}, <b>${lo}</b> lower${same ? ` and ${same} the same to one decimal place` : ''}. The middle school of the ${oth.length} had <b>${pc(med)}</b>, and the middle half ran from <b>${pc(q1)}</b> to <b>${pc(q3)}</b>.`;
     if (!names) getNames();
   }
 
@@ -306,7 +308,80 @@
     $('sx-rank-r').innerHTML = `In ${ay(a.p)}, ${esc(S.n)} had the <b>${ord(a.r)}</b> lowest overall absence of ${a.n} (itself and the similar schools with figures that year). In ${ay(b.p)} it had the <b>${ord(b.r)}</b> lowest of ${b.n}.`;
   }
 
-  function more() { if (!S) return; kindsCard(); amongCard(); simTable(); resultsCard(); rankCard(); }
+
+  /* ---------- maps, neighbours and things to try (29 November 2026) ---------- */
+  let gbP = null, GB = null, guessFor = null, guessVal = null, PULSE = null, pulseAsked = false, whatAt = null;
+  const km = (i, j) => Math.hypot(dist.e[i] - dist.e[j], dist.n[i] - dist.n[j]) / 10;
+  const nameOf = (u) => (names && names.get(u) ? names.get(u).name : 'A school');
+
+  function mapCard() {
+    const card = $('sx-map-c'), el = $('sx-map'); card.hidden = !S.nn || !S.sim || !dist || !dist.lng; if (card.hidden || !shownEl(card)) return;
+    const ix = new Map(dist.urn.map((u, i) => [u, i])), me = ix.get(+urn), pts2 = S.nn.map((u) => ix.get(u)).filter((i) => i != null && dist.lng[i] != null);
+    if (me == null || dist.lng[me] == null || pts2.length < 5) { card.hidden = true; return; }
+    if (!GB) { if (!gbP) gbP = d3.json('/explorer/data/gb.json').then((g) => { GB = g; if (S) mapCard(); }).catch(() => { GB = {features: []}; }); }
+    const W = width(el), H = Math.round(Math.min(640, Math.max(380, W * (W < 560 ? 1.15 : 0.7)))), sv = svg(el, W, H, 'A map of the school and its similar schools').style('overflow', 'hidden'), kmf = (k) => (k < 10 ? k.toFixed(1) : Math.round(k));
+    const all = pts2.concat([me]), proj = d3.geoMercator().fitExtent([[18, 18], [W - 18, H - 18]], {type: 'MultiPoint', coordinates: all.map((i) => [dist.lng[i], dist.lat[i]])}), path = d3.geoPath(proj);
+    if (GB) sv.append('g').selectAll('path').data(GB.features).join('path').attr('d', path).attr('fill', '#F4F5F8').attr('stroke', SOFT).attr('stroke-width', 0.8);
+    const xy = (i) => proj([dist.lng[i], dist.lat[i]]);
+    tipOn(sv.append('g').selectAll('circle').data(pts2).join('circle').attr('cx', (i) => xy(i)[0]).attr('cy', (i) => xy(i)[1]).attr('r', W < 560 ? 5 : 6).attr('fill', MUTED).attr('fill-opacity', 0.75).attr('stroke', '#fff').attr('stroke-width', 1),
+      (i) => `<b>${esc(nameOf(dist.urn[i]))}</b><br>Overall absence ${pc(dist.abs[i])}<br>${kmf(km(i, me))} km away`);
+    sv.append('path').attr('d', d3.symbol(d3.symbolDiamond, 170)()).attr('transform', `translate(${xy(me)})`).attr('fill', INK).attr('stroke', '#fff').attr('stroke-width', 1);
+    key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(S.n)}`, `<i style="background:${MUTED};border-radius:50%;width:10px"></i>Each similar school`]);
+    const d = pts2.map((i) => ({i, k: km(i, me)})).sort((a, b) => a.k - b.k), las = new Set(pts2.map((i) => dist.la[i])).size, near = d.filter((q) => q.k <= 40).length;
+    finding(card.querySelector('h2'), 'Where its similar schools are', near === 0 ? 'None of its similar schools is within 40 km' : `${near} of its ${pts2.length} similar schools ${near === 1 ? 'is' : 'are'} within 40 km`);
+    $('sx-map-r').innerHTML = `Its ${pts2.length} similar schools are in <b>${las}</b> local authorities. The nearest${names ? ', ' + esc(nameOf(dist.urn[d[0].i])) + ',' : ''} is <b>${kmf(d[0].k)} km</b> away and the furthest <b>${kmf(d[d.length - 1].k)} km</b>. Similar schools are matched on their pupils and circumstances, not on where they are.`;
+    if (!names) getNames().then(() => { if (S) mapCard(); });
+  }
+
+  function nearCard() {
+    const card = $('sx-near-c'); card.hidden = !dist || !dist.e; if (card.hidden || !shownEl(card)) return;
+    const me = dist.urn.indexOf(+urn); if (me < 0 || dist.e[me] == null) { card.hidden = true; return; }
+    if (!names) { $('sx-near').innerHTML = '<tbody><tr><td>Loading…</td></tr></tbody>'; getNames().then(() => { if (S) nearCard(); }); return; }
+    const rows = d3.range(dist.urn.length).filter((i) => i !== me && dist.e[i] != null && dist.abs[i] != null).map((i) => ({i, k: km(i, me)})).sort((a, b) => a.k - b.k).slice(0, 10);
+    if (rows.length < 3) { card.hidden = true; return; }
+    const row = (i, k, mine) => { const u = dist.urn[i], t = names.get(u); return `<tr${mine ? ' class="me"' : ''}><td>${mine ? '<b>' + esc(S.n) + '</b>' : `<a href="${AXsearch.href(u)}">${esc(nameOf(u))}</a>${t && t.town ? ' <small>' + esc(t.town) + '</small>' : ''}`}</td><td class="n">${mine ? '' : (k < 10 ? k.toFixed(1) : Math.round(k)) + ' km'}</td><td class="n">${pc(dist.abs[i])}</td><td class="n">${pc(dist.pa[i])}</td></tr>`; };
+    $('sx-near').innerHTML = '<thead><tr><th>School</th><th class="n">Distance</th><th class="n">Overall absence</th><th class="n">Persistent absence</th></tr></thead><tbody>' + row(me, 0, true) + rows.map((r) => row(r.i, r.k)).join('') + '</tbody>';
+    const hi = rows.filter((r) => gap(dist.abs[r.i], dist.abs[me]) > 0).length, lo = rows.filter((r) => gap(dist.abs[r.i], dist.abs[me]) < 0).length;
+    finding(card.querySelector('h2'), 'Schools near here', `${hi} of the ${rows.length} nearest ${PH[S.ph]} had higher overall absence, and ${lo} lower`);
+    $('sx-near-s').textContent = `The ${rows.length} ${PH[S.ph]} nearest to ${S.n} in a straight line, in the ${period(B.latest)}. Nearby schools can serve very different pupils, so this is a view of the neighbourhood, not a like-for-like comparison.`;
+  }
+
+  function whatIf() {
+    const card = $('sx-what-c'), R = simRows(), me = R && R.find((r) => r.me), oth = R ? R.filter((r) => !r.me && r.abs != null) : [];
+    card.hidden = !(S.sim && me && me.abs != null && oth.length >= 5); if (card.hidden || !shownEl(card)) return;
+    const sorted = oth.map((r) => r.abs).sort(d3.ascending), med = d3.quantile(sorted, 0.5), now = Math.round(me.abs / 10), lo = Math.min(now - 1, Math.round(sorted[0] / 10)), sl = $('sx-what');
+    if (sl.dataset.u !== urn) { sl.dataset.u = urn; sl.min = lo; sl.max = now; sl.step = 1; whatAt = Math.max(lo, Math.min(now, Math.round(med / 10))); sl.value = whatAt; }
+    const at = +sl.value, cut = now - at, below = oth.filter((r) => Math.round(r.abs / 10) > at).length, nowBelow = oth.filter((r) => Math.round(r.abs / 10) > now).length;
+    $('sx-what-v').textContent = (at / 10).toFixed(1) + '%';
+    finding(card.querySelector('h2'), 'What would it take?', now <= Math.round(med / 10) ? 'Its overall absence is already at or below the middle of its similar schools' : `Matching the middle of its similar schools would mean ${((now - Math.round(med / 10)) / 10).toFixed(1)} fewer sessions missed in every 100`);
+    $('sx-what-r').innerHTML = cut === 0 ? `At its present <b>${pc(me.abs)}</b>, ${esc(S.n)} has lower overall absence than <b>${nowBelow}</b> of its ${oth.length} similar schools. Move the slider to see what a lower figure would mean.`
+      : `At <b>${(at / 10).toFixed(1)}%</b> in place of ${pc(me.abs)}, pupils at ${esc(S.n)} would miss <b>${(cut / 10).toFixed(1)}</b> fewer sessions in every 100, about one more day in school for each pupil every <b>${Math.round(200 / (cut / 10) / 2)}</b> school days. It would then have lower overall absence than <b>${below}</b> of its ${oth.length} similar schools, against ${nowBelow} now.` + (at === Math.round(med / 10) ? ' That is the middle of its similar schools.' : '');
+  }
+
+  function movedCard() {
+    const card = $('sx-moved-c'), R = simRows(); card.hidden = !S.nn || !S.sim || !dist || !dist.chg; if (card.hidden || !R || !shownEl(card)) return;
+    const ix = new Map(dist.urn.map((u, i) => [u, i])), rows = R.filter((r) => !r.me && dist.chg[ix.get(r.urn)] != null).map((r) => ({urn: r.urn, c: gap(dist.chg[ix.get(r.urn)], 0), abs: r.abs})).sort((a, b) => a.c - b.c), mine = dist.chg[ix.get(+urn)];
+    if (rows.length < 10) { card.hidden = true; return; }
+    if (!names) { $('sx-moved').innerHTML = '<tbody><tr><td>Loading…</td></tr></tbody>'; getNames().then(() => { if (S) movedCard(); }); return; }
+    const fell = rows.filter((r) => r.c < 0).length, sg = (c) => (c === 0 ? '0.0' : (c > 0 ? '+' : '−') + pts(c));
+    $('sx-moved').innerHTML = `<thead><tr><th>School</th><th class="n">Change since ${ay(B.base)}</th><th class="n">Overall absence now</th></tr></thead><tbody>` + rows.slice(0, 5).map((r) => { const t = names.get(r.urn); return `<tr><td><a href="${AXsearch.href(r.urn)}">${esc(nameOf(r.urn))}</a>${t && t.town ? ' <small>' + esc(t.town) + '</small>' : ''}</td><td class="n">${sg(r.c)}</td><td class="n">${pc(r.abs)}</td></tr>`; }).join('') + '</tbody>';
+    finding(card.querySelector('h2'), 'Similar schools that moved', fell ? `Overall absence is lower than in ${ay(B.base)} at ${fell} of its ${rows.length} similar schools` : `Overall absence is higher than in ${ay(B.base)} at every one of its ${rows.length} similar schools`);
+    $('sx-moved-s').textContent = `The five similar schools where overall absence changed most towards lower absence between the full school years ${ay(B.base)} and ${ay(B.fy_last)}, in percentage points.` + (mine != null ? ` At ${S.n} the change was ${sg(gap(mine, 0))}.` : '') + ' A change in a school’s figure has many causes, and this list makes no claim about them.';
+  }
+
+  function clockLine() {
+    const el = $('sx-clock'); el.hidden = true; if (!shownEl($('sx-period'))) return;
+    if (!PULSE) { if (!pulseAsked) { pulseAsked = true; d3.json('/attendance/data/pulse.json').then((j) => { PULSE = j; if (S) clockLine(); }).catch(() => {}); } return; }
+    const yr = String(PULSE.years[PULSE.years.length - 1]), a = PULSE.ytd[S.la] && PULSE.ytd[S.la][yr] && PULSE.ytd[S.la][yr][S.ph], e = PULSE.ytd[PULSE.areas[0].c][yr][S.ph], days = PULSE.days[yr], last = days && days[days.length - 1];
+    if (!a || !e || a.abs == null || !last) return; const d = gap(a.abs, e.abs), la = B.la_names[S.la] || 'its local authority';
+    el.innerHTML = `<b>This school year so far.</b> The DfE publishes no in-year figures for a single school. Across ${esc(la)}’s ${PH[S.ph]}, <b>${pc(a.abs)}</b> of sessions have been missed since September ${yr}, up to ${date(last)}, ${d === 0 ? 'the same as' : pts(d) + ' points ' + (d < 0 ? 'lower than' : 'higher than')} England’s ${pc(e.abs)}. <a href="/attendance/areas/#area=${S.la}&phase=${S.ph}">See ${esc(la)} day by day</a>.`;
+    el.hidden = false;
+  }
+
+  function extras() { if (!S) return; const b = $('sx-brief'), h = AXsearch.href(urn); b.href = h + (h.includes('?') ? '&' : '?') + 'brief=governor&show=' + encodeURIComponent('Summary,Three ways,Among similar,Rank');
+    const now = S.h[B.latest], one = $('sx-one'); one.hidden = !(now && now[0]); if (now && now[0]) one.innerHTML = `<b>How much one pupil moves the figure.</b> With ${now[0].toLocaleString('en-GB')} pupils on roll, one pupil more or fewer who is persistently absent moves persistent absence by <b>${(100 / now[0]).toFixed(now[0] < 1000 ? 1 : 2)}</b> points, and one pupil who missed every session would add the same to overall absence. A gap smaller than a few pupils’ worth is not a firm difference.`;
+    clockLine(); mapCard(); nearCard(); whatIf(); movedCard(); }
+  function more() { if (!S) return; kindsCard(); amongCard(); simTable(); resultsCard(); rankCard(); extras(); }
   function go() { random = false; const h = vs.length ? '#vs=' + vs.join(',') : ''; history.replaceState(null, '', AXsearch.href(urn, h)); stamp(); draw(); }
   function open(u, push) {
     school(u).then((s) => { if (!s) { $('sx-name').textContent = 'School not found'; $('sx-meta').textContent = 'No school with that number is in the newest release. It may have closed or changed. Search for it by name below.'; $('sx-body').hidden = true; return; }
@@ -326,6 +401,8 @@
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; if (S) draw(); } }); addEventListener('ax-redraw', () => { if (S) { draw(); if (dist) { position(); changed(); } } });
     $('sx-simt').addEventListener('click', (e) => { const b = e.target.closest('.ax-sortbtn'); if (b) { simSort = b.dataset.s; simTable(); } });
     $('sx-simt-c').addEventListener('ax-csv', () => { if (!simAll) { simAll = true; simTable(); } });
+    $('sx-guess').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const v = $('sx-guess-n').value; guessFor = urn; guessVal = b.dataset.g === 'go' && v !== '' ? Math.max(0, Math.round(+v)) : null; if (meas !== 'abs' && guessVal != null) meas = 'abs'; amongCard(); });
+    $('sx-what').addEventListener('input', whatIf);
     $('sx-simt-more').addEventListener('click', () => { simAll = !simAll; simTable(); });
     addEventListener('popstate', () => { const p = AXsearch.urn(); if (p) open(p, false); });
     // with no school chosen, open on a secondary picked at random, as the Ofsted Explorer does; the address stays unchanged until someone chooses

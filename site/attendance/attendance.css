@@ -380,3 +380,14 @@ th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
 .ax-hero-search .ax-field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ax-hero-search .ax-select{border-radius:2px;border-color:#55627A}
 @media (max-width:480px){.ax-hero .ax-top{margin-top:18px}.ax-hero-in{padding-bottom:22px}.ax-hero .ax-top h1{font-size:30px}.ax-hero .ax-btn,.ax-hero .ax-pinbtn{min-height:44px;font-size:14px;padding:0 10px}}
+
+/* School page: guess first, the what-would-it-take slider, and the nearest schools */
+.ax-guess{background:#F6F3EC;border-left:3px solid #C9A24B;padding:16px 18px;margin:8px 0 4px;font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#0B1A2E;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ax-guess p{flex:1 1 100%;margin:0}
+.ax-guess input{width:84px;min-height:44px;font:inherit;padding:0 10px;border:1px solid #55627A;border-radius:2px;margin-left:8px}
+.ax-slide{display:block;font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:#0B1A2E;margin:10px 0 4px}
+.ax-slide b{font:400 30px/1 "Libre Caslon Display",Georgia,serif;margin-left:6px}
+.ax-slide input{display:block;width:100%;max-width:560px;min-height:44px;accent-color:#0B1A2E;margin-top:6px}
+.ax-near td:first-child{width:auto}
+#sx-near th:first-child,#sx-near td:first-child{width:auto;padding-right:8px;color:inherit}
+.ax-hero a.ax-btn{display:inline-flex;align-items:center;text-decoration:none}
