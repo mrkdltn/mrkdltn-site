@@ -237,3 +237,13 @@ class Upload(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LatestReportPdf(unittest.TestCase):
+    def test_full_inspection_label_is_accepted_and_monitoring_is_not(self):
+        import backfill
+        page = ('<a href="https://files.ofsted.gov.uk/v1/file/111">23 June 2026 : Monitoring visit: ( PDF ) Monitoring visit, pdf - 08 October 2026</a>'
+                '<a href="https://files.ofsted.gov.uk/v1/file/222">04 February 2026 : Full inspection: ( PDF ) Full inspection, pdf - 27 March 2026</a>')
+        url, _ = backfill.latest_report_pdf(page)
+        self.assertEqual(url, 'https://files.ofsted.gov.uk/v1/file/222')
+        self.assertEqual(backfill.latest_report_pdf('<a href="https://files.ofsted.gov.uk/v1/file/1">Monitoring visit</a>'), (None, ''))

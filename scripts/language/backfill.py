@@ -103,6 +103,17 @@ def verify(t, text, mi_row=None):
     return out
 
 
+def latest_report_pdf(provider_html):
+    """URL and date of the newest report card on a provider page. Ofsted files most under "School inspection" but
+    some under "Full inspection" (seen 29 November 2026); monitoring letters and other documents are never taken.
+    verify() then checks the URN, the inspection date and the grades, so an older full inspection is refused."""
+    for m in re.finditer(r'href="(https://files\.ofsted\.gov\.uk/v1/file/\d+)"[^>]*>(.*?)</a>', provider_html, re.S):
+        txt = re.sub(r'<[^>]+>|\s+', ' ', m.group(2))
+        if 'School inspection' in txt or 'Full inspection' in txt:
+            return m.group(1), fr.long_date(txt)
+    return None, ''
+
+
 def read_pdf(b):
     from pypdf import PdfReader
     reader = PdfReader(io.BytesIO(b))
@@ -117,7 +128,7 @@ def fetch_verified(t, mi_row, attempts=3, pause=10, get=None, extract=read_pdf, 
     for i in range(attempts):
         pdf, link_date = t['pdf'], ''
         if not pdf:
-            pdf, link_date = fr.latest_inspection_pdf(provider_page(t))
+            pdf, link_date = latest_report_pdf(provider_page(t))
         if not pdf:
             raise RuntimeError('no School inspection document on the provider page')
         b = get(pdf, binary=True)
