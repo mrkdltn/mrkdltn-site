@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Header options · Mark Dalton</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Three ways the site header could show the Ofsted Explorer and the Attendance Explorer, for review. Not linked from the site.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mark Dalton">
+<meta property="og:title" content="Header options · Mark Dalton">
+<meta property="og:description" content="Three ways the site header could show the Ofsted Explorer and the Attendance Explorer, for review. Not linked from the site.">
+<meta property="og:url" content="https://mrkdltn.com/nav-options/">
+<meta property="og:image" content="https://mrkdltn.com/assets/cards/contact.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: a long school corridor in morning sun, a few pupils far down it seen from behind. Title: Contact.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
+<meta name="theme-color" content="#0B1A2E">
+<link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+.opt-intro{max-width:660px;padding:40px 0 8px}
+.opt-intro h1{font-size:clamp(34px,4.6vw,52px)}
+.opt-intro p{font:400 19px/1.55 var(--serif-text);color:var(--ink-2)}
+.opt{margin:44px 0 0}
+.opt-cap{max-width:var(--width-page);margin:0 auto 12px;padding:0 var(--page-margin)}
+.opt-cap h2{font-size:30px;margin:0 0 6px}
+.opt-cap p{margin:0;font-size:16px;color:var(--ink-muted);max-width:70ch}
+.opt .site-head{position:relative;z-index:5}
+.opt-after{max-width:var(--width-page);margin:0 auto;padding:10px var(--page-margin) 0;font-size:15px;color:var(--ink-muted)}
+.opt-after b{color:var(--ink);font-weight:600}
+/* A: two links */
+.navA .nav-ex{display:none}
+/* B: one menu */
+.nav details{position:relative}
+.nav summary{list-style:none;cursor:pointer;padding:12px 0;white-space:nowrap}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.nav details[open] summary::after{transform:rotate(-135deg);margin-bottom:-1px}
+.nav .menu{position:absolute;right:-16px;top:100%;width:300px;background:#fff;color:#0B1A2E;border-top:2px solid var(--brass);box-shadow:0 10px 30px rgba(11,26,46,.25);padding:8px 0;z-index:40}
+.nav .menu a{display:block;padding:12px 18px;white-space:normal;color:#0B1A2E}
+.nav .menu a:hover{background:#F6F3EC;color:#0B1A2E}
+.nav .menu b{display:block;font-weight:600;font-size:16px}
+.nav .menu span{display:block;font-size:14px;color:#55627A;line-height:1.4;margin-top:2px}
+/* C: a pair under one name */
+.pair{display:inline-flex;align-items:center;gap:0 14px;padding-left:16px;border-left:1px solid var(--line)}
+.pair .pair-k{font-size:13px;color:var(--ink-muted);letter-spacing:.02em}
+.pair+a{padding-left:16px!important;border-left:1px solid var(--line)}
+@media (max-width:480px){
+ .navA .nav-li,.navC .nav-li{display:none}
+ .opt .nav{gap:0 10px;font-size:13.5px}.opt .brand{font-size:19px}
+ .nav .menu{right:-60px;width:min(300px,calc(100vw - 32px))}
+ .pair{gap:0 10px;padding-left:0;border-left:0}.pair .pair-k{display:none}.pair+a{padding-left:0!important;border-left:0}
+ .opt-intro{padding-top:24px}
+}
+</style>
+</head>
+<body class="stone">
+<main id="main">
+<div class="wrap"><div class="opt-intro"><p class="label">For review, 29 November 2026. Not linked from the site</p><h1>Three ways to put both explorers in the header</h1><p>Each header below is the real one, with the site's own styles. Open this page on your phone as well as a wide screen: the headers change at phone width exactly as they would on every page. The links work.</p></div></div>
+<section class="opt"><div class="opt-cap"><h2>A. Two links</h2><p>Each tool gets its own link. Nothing to open first.</p></div>
+<header class="site-head band midnight navA"><div class="wrap">
+  <a class="brand" href="/">Mark Dalton</a>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+</div></header>
+<p class="opt-after"><b>Wide screen:</b> Writing · Ofsted Explorer · Attendance Explorer · About · Contact · LinkedIn. <b>Phone:</b> Writing · Ofsted · Attendance · Contact; LinkedIn moves to the footer only.</p></section>
+
+<section class="opt"><div class="opt-cap"><h2>B. One menu</h2><p>A single “Explorers” item opens a short list with a line about each tool. One tap opens it, no page to load.</p></div>
+<header class="site-head band midnight navB"><div class="wrap">
+  <a class="brand" href="/">Mark Dalton</a>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><details><summary>Explorers</summary><div class="menu"><a href="/explorer/"><b>Ofsted Explorer</b><span>Any school's report card beside its results</span></a><a href="/attendance/"><b>Attendance Explorer</b><span>Absence by school and area, week by week</span></a></div></details><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+</div></header>
+<p class="opt-after"><b>Wide screen and phone:</b> Writing · Explorers ▾ · About · Contact · LinkedIn. Room for future tools; the header never grows.</p></section>
+
+<section class="opt"><div class="opt-cap"><h2>C. A pair under one name</h2><p>Both links sit together under a quiet “Explorers” label, marked off by thin rules, so they read as one family.</p></div>
+<header class="site-head band midnight navC"><div class="wrap">
+  <a class="brand" href="/">Mark Dalton</a>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><span class="pair"><span class="pair-k">Explorers</span><a href="/explorer/">Ofsted</a><a href="/attendance/">Attendance</a></span><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+</div></header>
+<p class="opt-after"><b>Wide screen:</b> Writing | Explorers Ofsted Attendance | About · Contact · LinkedIn. <b>Phone:</b> there is no room for the label or the rules, so it becomes the same as A: Writing · Ofsted · Attendance · Contact.</p></section>
+
+<div class="wrap"><p class="opt-after" style="padding:44px 0 0;max-width:70ch">In every option the tools also link to each other in their own headers, and the Ofsted Explorer's current name and addresses stay as they are.</p></div>
+</main>
+</body>
+</html>
