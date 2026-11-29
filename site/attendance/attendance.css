@@ -346,3 +346,19 @@ body.explorer{background:#ECE9E1}
 .ax-switch a{color:#F5F1E8}
 .ax-switch a:hover{background:#1B2C45}
 .ax-switch a::after{content:"\2192";margin-left:8px;color:#C9A24B}
+
+/* School page: the similar schools one by one */
+.ax-simt tr.me td{background:#F6F3EC}
+.ax-sortbtn{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:3px}
+.ax-sortbtn:focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
+th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
+#sx-simt-more{margin-top:12px}
+@media (max-width:560px){.ax-simt .sx-hide{display:none}}
+.ax-simt th:first-child,.ax-simt td:first-child{width:34px;padding-right:10px;color:#55627A}
+
+/* Your places: what moved since the last visit, and how fresh each kind of figure is */
+.ax-places-new{display:block;font:600 13px/1.3 "Hanken Grotesk",system-ui,sans-serif;color:#7A5C14;margin-top:2px}
+.ax-places-when{font:14px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#55627A;margin:10px 0 0;max-width:86ch}
+.ax-places-when a{color:#0B1A2E}
+#ax-places{margin-bottom:14px}
+@media (max-width:480px){.ax-places-when{padding:0 16px}}

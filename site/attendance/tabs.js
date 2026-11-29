@@ -7,9 +7,9 @@
   const q = new URLSearchParams(location.search), host = document.getElementById('ax-secnav'), main = document.querySelector('main.ax');
   if (!host || !main || q.get('brief') || !main.querySelector('section[data-nav]')) return;
   const M = ['method', 'Method', ['Method', 'Feedback']], path = location.pathname;
-  const TABS = /\/attendance\/school\//.test(path) ? [['overview', 'Overview', ['Summary', 'Three ways']], ['compare', 'Compare', ['Position', 'Side by side']], ['time', 'Over time', ['Year by year', 'Since 2018/19']], M]
+  const TABS = /\/attendance\/(school\/|index\.html$|$)/.test(path) ? [['overview', 'Overview', ['Summary', 'Three ways', 'Kinds of absence']], ['similar', 'Similar schools', ['Among similar', 'Similar table', 'Results']], ['compare', 'Compare', ['Position', 'Side by side']], ['time', 'Over time', ['Year by year', 'Rank', 'Since 2018/19']], M]
     : /\/attendance\/patterns\//.test(path) ? [['overview', 'Disadvantage', ['Free school meals', 'Circumstances']], ['time', 'Over time', ['Distribution', 'Severe absence', 'Day by day']], ['regions', 'Regions', ['Regions', 'Enforcement']], M]
-    : /\/attendance\/(index\.html)?$/.test(path) ? [['overview', 'This year', ['Summary', 'Day by day']], ['weeks', 'Week by week', ['Week by week', 'Weekdays']], ['reasons', 'Reasons', ['Reasons']], ['areas', 'Other areas', ['Map', 'Against last year']], M]
+    : /\/attendance\/areas\//.test(path) ? [['overview', 'This year', ['Summary', 'Day by day']], ['weeks', 'Week by week', ['Week by week', 'Weekdays']], ['reasons', 'Reasons', ['Reasons']], ['areas', 'Other areas', ['Map', 'Against last year']], M]
     : [['overview', 'Overview', ['Summary', 'Side by side', 'Year by year', 'Compared']], ['pupils', 'Pupils', ['Pupil groups']], ['schools', 'Schools', ['School by school', 'The schools']], ['enforcement', 'Enforcement', ['Enforcement']], M];
   const slug = (n) => 'sec-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), tabOf = (nav) => (TABS.find((t) => t[2].includes(nav)) || TABS[0])[0];
   const want = location.hash.replace(/^#/, ''), fromHash = TABS.find((t) => t[2].some((n) => slug(n) === want));
@@ -35,6 +35,7 @@
     off('gx-pg-f', T.current === 'schools'); off('gx-view-f', T.current === 'schools');          // the schools list does not follow the pupil group or the change view
     off('gx-meas-f', T.current === 'schools' && q.get('k') === 'y');          // a county's Schools tab lists its local authorities
     const pm = document.getElementById('px-meas-l'); off(pm && pm.closest('.ax-field'), T.current === 'time');          // Patterns, Over time: those charts are of overall and severe absence whatever is chosen
+    off('ax-places', T.current !== 'overview');          // saved places sit at the top of the first tab only
     const foot = document.getElementById('ax-places-foot'); if (foot) foot.classList.toggle('ax-tab-off', T.current !== 'overview');
     TABS.forEach(([key]) => { const ids = list.filter((x) => tabOf(x.dataset.nav) === key).map((x) => x.id).join(' '); if (ids) btn[key].setAttribute('aria-controls', ids); });
     TABS.forEach(([key]) => { const on = key === T.current; btn[key].classList.toggle('on', on); btn[key].setAttribute('aria-selected', String(on)); btn[key].tabIndex = on ? 0 : -1; });

@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   p = await mk(1300); for (const k of ['w', 'a', 'c', 'y']) { await p.goto('http://localhost:8765/attendance/group/?k=' + k); await p.waitForTimeout(2200); console.log('random', k, '|', (await p.locator('#gx-name').textContent()).slice(0, 30), '| kpis', await p.locator('#gx-kpis .ax-kpi').count(), '| address has id', /id=/.test(p.url())); }
   // trusts are not published: a trust address goes to the front page, the menu has no Trusts, and search offers no trust
   await p.goto('http://localhost:8765/attendance/group/?k=t&id=1337'); await p.waitForTimeout(2500);
-  const noTrust = { redirected: /\/attendance\/(#.*)?$/.test(p.url().split('8765')[1]), menu: (await p.locator('.ax-nav a').allTextContents()).join('|') };
+  const noTrust = { redirected: !/\/attendance\/group\//.test(p.url())          /* the front page opens a school, so the address moves on from the trust */, menu: (await p.locator('.ax-nav a').allTextContents()).join('|') };
   await p.goto('http://localhost:8765/attendance/group/?k=a&id=E08000025'); await p.waitForTimeout(2200); await p.fill('#gx-q', 'trust'); await p.waitForTimeout(1500); noTrust.search = (await p.locator('#gx-list li small').allTextContents()).filter((t) => /^Trust/.test(t)).length;
   console.log('trusts withheld:', JSON.stringify(noTrust)); if (!noTrust.redirected || /Trusts/.test(noTrust.menu) || noTrust.search) errs.push('TRUSTS ARE REACHABLE: ' + JSON.stringify(noTrust));
   console.log('errors:', errs.slice(0, 4)); await b.close();

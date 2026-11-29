@@ -254,10 +254,27 @@
   }
 
   /* ---------- card toolbars ---------- */
+  /* A card's table as a CSV file: the rows on screen, with the page's source line and address beneath, so a figure
+     taken away still says where it came from. */
+  function downloadCsv(card, what) {
+    try {
+      card.dispatchEvent(new CustomEvent('ax-csv'));          // a folded table opens in full first
+      const t = card.querySelector('table.ax-table'); if (!t) return false;
+      const q = (v) => { v = clean(v).replace(/−/g, '-'); if (/^[=@]/.test(v) || (/^[+-]/.test(v) && !/^[+-][\d.]+%?$/.test(v))) v = "'" + v; /* nothing a spreadsheet would run as a formula */ return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      const rows = Array.from(t.querySelectorAll('tr')).filter((r) => !r.hidden).map((r) => Array.from(r.children).map((c) => q(c.textContent)).join(','));
+      if (rows.length < 2) return false;
+      rows.push('', q(document.body.dataset.axSource || 'Source: Department for Education'), q(location.href));
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+      a.href = url; a.download = (clean(what || document.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'attendance') + '.csv';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); return true;
+    } catch (e) { return false; }
+  }
+
   function cards() {
     try {
       document.querySelectorAll('.ax .ax-card:not(.ax-method)').forEach((card) => {
-        if (!card.querySelector('.ax-chart, .ax-multi')) return;
+        const hasChart = !!card.querySelector('.ax-chart, .ax-multi'), hasTable = !!card.querySelector('table.ax-table');
+        if (!hasChart && !hasTable) return;
         if (Array.from(card.children).some((c) => c.classList && c.classList.contains('ax-tools'))) return;
         const bar = el('div', 'ax-tools'), h2 = card.querySelector('h2'), what = clean(h2 && h2.textContent);
         bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', what ? 'Share: ' + what : 'Share this chart');
@@ -266,7 +283,9 @@
         const st = el('span', 'ax-tools-status'); st.setAttribute('role', 'status');
         save.addEventListener('click', () => { saveImage(save.closest('.ax-card'), save); });
         copy.addEventListener('click', () => { copyText(location.href).then(() => flash(copy, 'Link copied'), () => flash(copy, 'Could not copy link')); });
-        bar.appendChild(save); bar.appendChild(copy); bar.appendChild(st); card.appendChild(bar);
+        if (hasChart) bar.appendChild(save);
+        if (hasTable) { const csv = el('button', 'ax-tool', 'Download CSV'); csv.type = 'button'; csv.addEventListener('click', () => { downloadCsv(csv.closest('.ax-card'), what) ? flash(csv, 'Downloaded') : flash(csv, 'Nothing to download'); }); bar.appendChild(csv); }
+        bar.appendChild(copy); bar.appendChild(st); card.appendChild(bar);
       });
     } catch (e) { /* the page works without the tools */ }
   }

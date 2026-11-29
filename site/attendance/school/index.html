@@ -30,9 +30,9 @@
 </div></header>
 
 <div class="ax-hero"><div class="ax-hero-in">
-  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/school/" data-v="schools" aria-current="page">Schools</a><a href="/attendance/" data-v="areas">Areas</a><a href="/attendance/patterns/" data-v="patterns">Patterns</a></nav>
+  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/" data-v="schools" aria-current="page">Schools</a><a href="/attendance/areas/" data-v="areas">Areas</a><a href="/attendance/patterns/" data-v="patterns">Patterns</a></nav>
   <header class="ax-top">
-    <p class="ax-label"><a href="/attendance/school/">Attendance Explorer</a> · Schools</p>
+    <p class="ax-label"><a href="/attendance/">Attendance Explorer</a> · Schools</p>
     <h1 id="sx-name">Find a school</h1>
     <p class="ax-date" id="sx-meta">Absence at every state-funded primary, secondary and special school in England, from the DfE’s termly statistics.</p>
     <nav class="ax-switch" id="sx-switch" aria-label="This school in" hidden><span aria-current="page">Attendance</span><a id="sx-switch-a" href="/explorer/">Report card and results</a></nav>
@@ -47,6 +47,7 @@
 </div></div>
 <nav class="ax-secnav noprint" aria-label="Sections"><div class="in" id="ax-secnav"></div></nav>
 <main class="ax">
+  <div id="ax-places"></div>
 
 
   <div id="sx-body" hidden>
@@ -65,7 +66,36 @@
     <p class="ax-reading" id="sx-read-r"></p>
     <p class="ax-sub" id="sx-sev" hidden></p>
     <p class="ax-sub" id="sx-ctx"></p>
-    <details class="ax-details" id="sx-sim-d"><summary id="sx-sim-s">The similar schools, in alphabetical order</summary><p class="ax-sub" id="sx-sim-o"></p><ul id="sx-sim"></ul></details>
+    <p class="ax-sub ax-keep" id="sx-sim-o"></p>
+  </section>
+
+  <section data-nav="Kinds of absence" class="ax-card" id="sx-kind-c">
+    <h2>Kinds of absence</h2>
+    <p class="ax-sub">The school’s overall absence split into four kinds that add up to it, beside the same split for its similar schools, its local authority and England. Illness and other authorised absence are agreed by the school; unauthorised holiday and other unauthorised absence are not.</p>
+    <div id="sx-kind" class="ax-chart"></div>
+    <p class="ax-reading" id="sx-kind-r"></p>
+  </section>
+
+  <section data-nav="Among similar" class="ax-card" id="sx-among-c">
+    <h2>Among its similar schools</h2>
+    <p class="ax-sub">Each dot is one of its similar schools, placed by its <span class="sx-meas-n"></span>. Dots are stacked only so they do not overlap. The shaded band is the middle half of the similar schools and the dashed line the middle school.</p>
+    <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
+    <div id="sx-among" class="ax-chart"></div>
+    <p class="ax-reading" id="sx-among-r"></p>
+  </section>
+
+  <section data-nav="Similar table" class="ax-card" id="sx-simt-c">
+    <h2>The similar schools, one by one</h2>
+    <p class="ax-sub ax-keep" id="sx-simt-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table ax-simt" id="sx-simt"></table></div>
+    <button type="button" class="ax-btn" id="sx-simt-more" hidden></button>
+  </section>
+
+  <section data-nav="Results" class="ax-card" id="sx-res-c" hidden>
+    <h2>Attendance beside results</h2>
+    <p class="ax-sub">The school and each of its similar schools, placed by overall absence in the autumn and spring terms and by Attainment 8 (2025/26 provisional, as the Ofsted Explorer shows it). Both are for the same school year. The chart shows where schools sit; it does not show that one causes the other.</p>
+    <div id="sx-res" class="ax-chart"></div>
+    <p class="ax-reading" id="sx-res-r"></p>
   </section>
 
   <section data-nav="Side by side" class="ax-card" id="sx-cmp-c">
@@ -93,6 +123,13 @@
     <p class="ax-reading" id="sx-hist-r"></p>
   </section>
 
+  <section data-nav="Rank" class="ax-card" id="sx-rank-c" hidden>
+    <h2>Its place among similar schools</h2>
+    <p class="ax-sub">Where the school stood, by overall absence, among the similar schools it has today, in each full school year since 2018/19. First is the lowest absence. No figures were published for 2019/20.</p>
+    <div id="sx-rank" class="ax-chart"></div>
+    <p class="ax-reading" id="sx-rank-r"></p>
+  </section>
+
   <section data-nav="Since 2018/19" class="ax-card">
     <h2>Since before the pandemic</h2>
     <p class="ax-sub">The change in overall absence between <span id="sx-base-n"></span>, set against the change at every other school of the same phase.</p>
@@ -115,6 +152,10 @@
     <p><b>Source.</b> Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/pupil-absence-in-schools-in-england">Pupil absence in schools in England</a>: <span id="sx-src"></span>. These are accredited official statistics from the school census. School details are from Get Information about Schools. Open Government Licence v3.0.</p>
     <p><b>Ofsted.</b> The attendance and behaviour grade is from the school’s most recent report card. It is shown as published, in Ofsted’s own colour, with the date of the inspection.</p>
     <p><b>What is not shown.</b> Rates only, never counts of pupils. No figures for a school with fewer than 10 pupils on roll. Severe absence, which is missing half or more of sessions, is never shown for a single school, where it usually describes a handful of children. The DfE publishes no absence figures by pupil group for individual schools, so none appears here.</p>
+    <p><b>Kinds of absence.</b> The DfE publishes each school’s illness and unauthorised holiday rates beside its overall and unauthorised absence. Other authorised absence is authorised absence less illness; other unauthorised absence is unauthorised absence less unauthorised holiday. The four add up to overall absence. For England, a local authority and the similar schools, each school’s illness and holiday rate is weighted by its possible sessions.</p>
+    <p><b>The similar schools one by one.</b> The dot chart and the table show each similar school’s own published figures for the same two terms. The middle school is the median of the similar schools and the middle half runs from the lower to the upper quartile; the school itself is left out of both. The change in a year is against the same two terms a year earlier. The table can be downloaded as a CSV file.</p>
+    <p><b>Place among similar schools.</b> For each full school year since 2018/19, the school is placed by overall absence among the similar schools it has today that had figures that year, with a predecessor school’s figures used where a school has since changed its number. First is the lowest absence. The similar schools are today’s, so this is not the group the school would have had at the time.</p>
+    <p><b>Attendance beside results.</b> For a secondary school with similar schools from the Ofsted Explorer, overall absence in the autumn and spring terms is set against Attainment 8 from the DfE’s Key stage 4 performance 2025/26 (provisional, 28 October 2026), as the Ofsted Explorer shows it. The chart shows where schools sit and makes no claim about cause.</p>
     <p><b>Severe absence.</b> The share of pupils who missed half or more of their sessions. It is never shown for a single school, where it usually describes a handful of children. The page gives it for England, the local authority and the similar schools, each taken together, and leaves it out where fewer than 10 pupils are severely absent.</p>
     <p><b>Small schools.</b> In a school of 100 pupils, one child is a full percentage point of persistent absence. Read small differences with that in mind.</p>
     <p><b>No expected rate.</b> No expected rate is calculated for any school. The page sets each school beside real schools in similar circumstances and leaves the reading to you.</p>
@@ -137,5 +178,6 @@
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/search.js"></script>
 <script src="/attendance/school.js"></script>
+<script src="/attendance/places.js"></script>
 </body>
 </html>

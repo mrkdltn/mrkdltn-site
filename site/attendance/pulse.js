@@ -65,7 +65,7 @@
     const first = P.days[cur][0], last = P.days[cur][P.days[cur].length - 1];
     $('ax-name').textContent = a.n + (ph === 'A' ? '' : ': ' + PHASE[ph]);
     document.body.dataset.axTitle = a.n + ': absence in ' + PHASE[ph];   // the title on saved images
-    if (window.AXtools) AXtools.setPlace({kind: 'area', id: a.c, name: a.n, href: '/attendance/#area=' + a.c});
+    if (window.AXtools) AXtools.setPlace({kind: 'area', id: a.c, name: a.n, href: '/attendance/areas/#area=' + a.c});
     const el = $('ax-reading');
     if (!y) { el.textContent = 'No rate is shown for ' + PHASE[ph] + ' in ' + a.n + '. The DfE’s release has no figures, or there were too few pupils to show one.'; $('ax-kpis').innerHTML = ''; return; }
     let t = `Pupils in ${PHASE[ph]} ${a.l === 'national' ? 'in England' : 'in ' + a.n} missed <b>${pc(y.abs)}</b> of their sessions between ${fmtD(first, {day: 'numeric', month: 'long'})} and ${fmtD(last, {day: 'numeric', month: 'long', year: 'numeric'})}`;

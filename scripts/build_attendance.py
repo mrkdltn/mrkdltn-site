@@ -123,7 +123,18 @@ def to_date(series, last):
     return rates_of(s)
 
 
+def landing():
+    """The tool's front door is the school page, as the Ofsted Explorer's is (Mark, 29 November 2026): /attendance/ is
+    a copy of school/index.html with its own address in the tags. Old Areas links (/attendance/#area=...) are sent on."""
+    src = open('site/attendance/school/index.html', encoding='utf-8').read()
+    out = src.replace('https://mrkdltn.com/attendance/school/', 'https://mrkdltn.com/attendance/')
+    hop = '<script>if(/(^|[#&])area=/.test(location.hash))location.replace("/attendance/areas/"+location.search+location.hash)</script>\n</head>'
+    assert out != src and out.count('</head>') == 1
+    open('site/attendance/index.html', 'w', encoding='utf-8').write(out.replace('</head>', hop))
+
+
 def main():
+    landing()
     files = sorted(glob.glob(os.path.join(RAW, 'pulse_2*.csv')))
     if not files:
         print('attendance: no raw data, nothing built'); return
@@ -245,6 +256,9 @@ def schools():
     terms = [p for p in periods if p.endswith('AS')]
     latest, fy_last = terms[-1], fy[-1]
     release = json.load(open(os.path.join(RAW, 'schools_release.json')))
+    if os.path.exists(os.path.join(RAW, 'pulse_release.json')):      # so every page can say how fresh each kind of figure is
+        pr = json.load(open(os.path.join(RAW, 'pulse_release.json')))
+        release['in_year'] = {'published': pr['published'], 'to': pr['to']}
 
     # Ofsted's attendance and behaviour grade, newest report card per school (stated as a fact, with its date)
     grade = {}
@@ -327,9 +341,11 @@ def schools():
             print(f"attendance: similar schools were matched on {model['period']} but the newest period is {latest}; re-run scripts/model_attendance.py")
     # Secondary schools take the Ofsted Explorer's 50 similar schools where it has them, so the two tools compare a
     # school with the same schools (Mark, 28 November 2026). Other schools keep the attendance match of 20.
-    ofs = {}
+    ofs, a8 = {}, {}
     if mod and os.path.exists(os.path.join(RAW, '..', 'ks4_model_v3.csv')):
-        ofs = {r['urn']: r['nn'].split() for r in csv.DictReader(open(os.path.join(RAW, '..', 'ks4_model_v3.csv'), encoding='utf-8')) if r.get('nn')}
+        ks4 = list(csv.DictReader(open(os.path.join(RAW, '..', 'ks4_model_v3.csv'), encoding='utf-8')))
+        ofs = {r['urn']: r['nn'].split() for r in ks4 if r.get('nn')}
+        a8 = {r['urn']: float(r['a8']) for r in ks4 if r.get('a8') not in ('', None)}      # Attainment 8, as the Ofsted Explorer shows it
 
     current = sorted((u for u in rows if latest in rows[u] or fy_last in rows[u]), key=int)
     current = [u for u in current if latest in rows[u]]            # the newest release defines who is listed
@@ -338,7 +354,28 @@ def schools():
     shards = [dict() for _ in range(SHARDS)]
     las = sorted({meta[u]['la'] for u in current})
     index = {k: [] for k in ('urn', 'name', 'town', 'pc', 'la', 'ph')}
-    dist = {ph: {k: [] for k in ('urn', 'la', 'enrol', 'abs', 'pa', 'chg', 'fsm', 'eal', 'sen', 'ehcp')} for ph in 'PSX'}
+    dist = {ph: {k: [] for k in ('urn', 'la', 'enrol', 'abs', 'pa', 'chg', 'fsm', 'eal', 'sen', 'ehcp', 'abs1', 'a8')} for ph in 'PSX'}
+    prev_as = terms[-2] if len(terms) > 1 else None
+
+    def kinds(vs):
+        """Illness and unauthorised holiday across several schools taken together: each school's rate weighted by its
+        sessions possible. Three schools or more."""
+        vs = [v for v in vs if v and v[1] and v[5] is not None and v[6] is not None]
+        po = sum(v[1] for v in vs)
+        return [hund(sum(v[5] * v[1] for v in vs) / po), hund(sum(v[6] * v[1] for v in vs) / po)] if len(vs) >= MIN_SCHOOLS and po else None
+    kin = {}
+    for (a, ph, p), vs in groups.items():
+        if p == latest and ph != 'A':
+            k = kinds(vs)
+            if k:
+                kin.setdefault(a, {})[ph] = k
+    memo = {}
+
+    def raw_of(x):
+        if x not in memo:
+            memo[x] = raw_history(x)[0] if x in rows else {}
+        return memo[x]
+    rank_years = [p for p in fy if p >= '2018']
     base = '2018'
     trust_n = {}
     for u in current:
@@ -367,6 +404,20 @@ def schools():
                 rec['ofs'] = 1
             rec['nn'] = [int(x) for x in nn]
             rec['sim'] = pool([rows[x][latest] for x in nn])
+            k = kinds([rows[x][latest] for x in nn])
+            if k:
+                rec['simk'] = k
+            # where the school stood among today's similar schools in each full year: 1 is the lowest overall absence
+            rk, mine = {}, raw_of(u)
+            for p in rank_years:
+                v = mine.get(p)
+                if not shown(v):
+                    continue
+                others = [w[2] for w in (raw_of(x).get(p) for x in nn) if shown(w)]
+                if len(others) >= 10:
+                    rk[p] = [1 + sum(1 for o in others if o < v[2]), len(others) + 1]
+            if len(rk) >= 2:
+                rec['rk'] = rk
             ss = pool.sev([rows[x][latest] for x in nn])      # the group's severe absence, never the school's own
             if ss is not None:
                 rec['simsev'] = ss
@@ -381,6 +432,8 @@ def schools():
             a, b = h.get(fy_last), h.get(base)
             d['urn'].append(int(u)); d['la'].append(las.index(m['la'])); d['enrol'].append(now[0]); d['abs'].append(now[1]); d['pa'].append(now[3])
             d['chg'].append(a[1] - b[1] if a and b else None)
+            y1 = h.get(prev_as)
+            d['abs1'].append(y1[1] if y1 else None); d['a8'].append(a8.get(u))
             c = ctx.get(u, [None] * 6)
             for i, k in enumerate(('fsm', 'eal', 'sen', 'ehcp')):
                 d[k].append(c[i])
@@ -391,7 +444,7 @@ def schools():
         json.dump(d, open(os.path.join(OUT, f'dist_{ph}.json'), 'w'), separators=(',', ':'))
     names = {a['code']: a['name'] for a in csv.DictReader(open(os.path.join(RAW, 'areas.csv'), encoding='utf-8'))}
     json.dump({'release': release, 'periods': periods, 'fy': fy, 'latest': latest, 'fy_last': fy_last, 'base': base, 'shards': SHARDS,
-               'min_enrol': MIN_ENROL, 'cols': SCOLS, 'la_names': {c: names.get(c, c) for c in las}, 'bench': bench},
+               'min_enrol': MIN_ENROL, 'cols': SCOLS, 'la_names': {c: names.get(c, c) for c in las}, 'bench': bench, 'kinds': kin},
               open(os.path.join(OUT, 'bench.json'), 'w'), separators=(',', ':'))
     withheld = sum(1 for u in current if not shown(rows[u][latest]))
     print(f'attendance schools: {len(current)} schools in {SHARDS} shards; {withheld} withheld (under {MIN_ENROL} enrolments); '

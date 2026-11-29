@@ -73,7 +73,7 @@
 
   function head() {
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop();
-    $('gx-kind').innerHTML = kind === 't' ? 'Trusts' : `<a href="/attendance/">Areas</a> · <a href="/attendance/group/?k=${kind}">${KINDS[kind]}</a>`;      // a breadcrumb in place of the row of kinds
+    $('gx-kind').innerHTML = kind === 't' ? 'Trusts' : `<a href="/attendance/areas/">Areas</a> · <a href="/attendance/group/?k=${kind}">${KINDS[kind]}</a>`;      // a breadcrumb in place of the row of kinds
     if (window.AXtools) AXtools.setPlace({kind: 'group', id: kind + ':' + id, name: G.name, href: glink(kind, id)});
     $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · Mark Dalton';
     const by = d3.rollup(G.schools, (v) => v.length, (s) => s[2]);
@@ -353,7 +353,7 @@
     if (!PULSE) { if (!pulseAsked) { pulseAsked = true; d3.json('/attendance/data/pulse.json').then((j) => { PULSE = j; clock(); }).catch(() => {}); } return; }
     const yr = String(PULSE.years[PULSE.years.length - 1]), a = PULSE.ytd[id] && PULSE.ytd[id][yr] && PULSE.ytd[id][yr][phase], e = PULSE.ytd[PULSE.areas[0].c][yr][phase], days = PULSE.days[yr], last = days && days[days.length - 1];
     if (!a || !e || a.abs == null || !last) return; const d = gap(a.abs, e.abs);
-    el.innerHTML = `<b>This school year so far.</b> The figures above are the latest termly ones and end at Easter ${+B.latest.slice(0, 4) + 1}. Since September ${yr}, up to ${date(last)}, its ${PH[phase]} have missed <b>${pc(a.abs)}</b> of sessions, ${d === 0 ? 'the same as' : pts(d) + ' points ' + (d < 0 ? 'lower than' : 'higher than')} England’s ${pc(e.abs)}. That is a different and shorter period, so it will not match the figures above. <a href="/attendance/#area=${id}&phase=${phase}">See this year week by week</a>.`;
+    el.innerHTML = `<b>This school year so far.</b> The figures above are the latest termly ones and end at Easter ${+B.latest.slice(0, 4) + 1}. Since September ${yr}, up to ${date(last)}, its ${PH[phase]} have missed <b>${pc(a.abs)}</b> of sessions, ${d === 0 ? 'the same as' : pts(d) + ' points ' + (d < 0 ? 'lower than' : 'higher than')} England’s ${pc(e.abs)}. That is a different and shorter period, so it will not match the figures above. <a href="/attendance/areas/#area=${id}&phase=${phase}">See this year week by week</a>.`;
     el.hidden = false;
   }
 
