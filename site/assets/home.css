@@ -122,6 +122,12 @@ html:not(.js) .bds{display:none}
 .wcard .t{font:400 clamp(23px,2.1vw,28px)/1.14 var(--display)}
 .wcard .d{font-size:16px;line-height:1.5;color:#33405A}
 .all{margin:18px 0 0;font-size:16px}
+/* the three tools: writing cards without a picture (no illustration on data tools), a midnight rule on top */
+.wcard.tool{border-top:4px solid #0B1A2E}
+.wcard.tool .b{flex:1;padding-top:22px}
+.wcard.tool .n{margin-top:auto;padding-top:6px;font:400 14px/1.45 var(--sans);color:#55627A}
+.wcard .new{font:600 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#0B1A2E;background:#C9A24B;border-radius:2px;padding:4px 6px 3px;margin-left:8px;vertical-align:1px}
+#tools+#writing{padding-top:56px}
 .about{display:flex;flex-wrap:wrap;gap:36px 64px;align-items:flex-start}
 .about img{flex:0 1 340px;width:340px;height:auto;aspect-ratio:4/5;object-fit:cover}
 .about .prose{flex:999 1 480px;min-width:0}
