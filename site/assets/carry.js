@@ -10,12 +10,10 @@
   const fill = () => { const n = src.textContent.trim(), p = src.dataset.carryPlace || '', f = src.dataset.carryFig || '';
     q('b').textContent = n; q('.carry-p').textContent = p; q('.carry-f').textContent = f; q('small').hidden = !(p || f); tag.title = n;
     tag.classList.toggle('has-f', !!f); };
-  fill(); new MutationObserver(fill).observe(src, {childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-carry-place', 'data-carry-fig']});
+  fill(); new MutationObserver(() => { fill(); soon(); }).observe(src, {childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-carry-place', 'data-carry-fig']});
   const show = (on) => { if (on === bar.classList.contains('carrying')) return; bar.classList.toggle('carrying', on); };
   tag.addEventListener('click', () => window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
-  if ('IntersectionObserver' in window) {
-    let h = bar.offsetHeight || 48;
-    const io = new IntersectionObserver((es) => { const e = es[es.length - 1]; show(!e.isIntersecting && e.boundingClientRect.top < h && named()); }, {rootMargin: '-' + h + 'px 0px 0px 0px'});
-    io.observe(src);
-  }
+  // follows scrolling directly (an IntersectionObserver missed instant jumps down the page on the preview)
+  const soon = () => show(src.getBoundingClientRect().bottom < bar.offsetHeight && named());
+  addEventListener('scroll', soon, {passive: true}); addEventListener('resize', soon); soon();
 })();
