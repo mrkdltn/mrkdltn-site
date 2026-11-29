@@ -20,10 +20,14 @@ html.oe-new-off .oe-new,html.oe-new-off .oe-new-sr{display:none}
   .oe-new{animation:oeNew .4s cubic-bezier(.2,.7,.2,1) .25s both}
   @keyframes oeNew{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
 }
+/* shorter labels on phones (Mark, 29 Nov 2026): Measures, Areas */
+.oe-opts .oe-os{display:none}
 @media (max-width:640px){
   .oe-opts .wrap{padding:6px 0 8px}
   .oe-opts-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;padding:5px var(--page-margin,16px)}
   .oe-opts-in::-webkit-scrollbar{display:none}
   .oe-opts a{flex:none;padding:8px 9px;gap:6px}
+  .oe-opts .oe-ol{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .oe-opts .oe-os{display:inline}
 }
 @media print{.oe-opts{display:none}}
