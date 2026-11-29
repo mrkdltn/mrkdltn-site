@@ -111,3 +111,9 @@ body.explorer .oe-hero #pick .oe-btn{display:inline-flex;align-items:center;just
 #c-status.bad{color:#A3402B}
 /* phones: the header stays one row with Contact in it (23 November 2026). About is on the home page, which the name links to. */
 @media (max-width:480px){.nav .nav-long,.nav a[href$="#about"]{display:none}}
+/* Header with both explorers (option A, 29 November 2026): below 900 px the two read "Ofsted" and "Attendance";
+   below 600 px About and LinkedIn leave the header (both stay on the page and in the footer) and the row does not wrap; below 480 px the links sit closer so it fits at 375 px */
+@media (max-width:900px){.nav .nav-long{display:none}}
+@media (max-width:760px){header.site-head .wrap .nav{gap:0 20px}}
+@media (max-width:600px){.site-head .wrap{flex-wrap:nowrap;align-items:center;gap:0 12px}header.site-head .wrap .nav{flex-wrap:nowrap;gap:0 14px}.nav a[href$="#about"],.site-head .nav .nav-li{display:none}}
+@media (max-width:480px){header.site-head .wrap .nav{gap:0 10px;font-size:13.5px}.site-head .wrap .brand{font-size:19px}}
