@@ -85,6 +85,8 @@ def page(template, r, has_card):
         h, n = re.subn(pat, lambda m: rep, h, count=1)
         if n != 1:
             raise SystemExit(f'school page template: no match for {pat}')
+    # the home page's one-line teaser for Verbatim stays on the home page; the options row stays on every page
+    h = re.sub(r'\n[ \t]*<p class="oe-alt oe-teaser">.*?</p>', '', h, count=1)
     # the school is named in a meta tag that dash.js reads, so the page needs no inline script (CSP)
     h = h.replace('<link rel="canonical"', f'<meta name="oe-urn" content="{e(urn)}">\n<link rel="canonical"', 1)
     if 'name="oe-urn"' not in h:

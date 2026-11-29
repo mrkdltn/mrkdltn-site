@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report Language page data: builds site/explorer/language/data/ from committed files only.
+"""Verbatim page data: builds site/explorer/verbatim/data/ from committed files only.
 
 Runs on every Cloudflare build (called by scripts/build_data.py), with the standard library alone. Inputs:
   data/derived/report_language/*.csv, *.csv.gz, summary.json   the agreed aggregate tables (results.md)
@@ -16,12 +16,12 @@ import csv, gzip, io, json, os, shutil, sys
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SRC = os.path.join(REPO, 'data', 'derived', 'report_language')
-OUT = os.path.join(REPO, 'site', 'explorer', 'language', 'data')
+OUT = os.path.join(REPO, 'site', 'explorer', 'verbatim', 'data')
 NSHARD = 128
 CHUNK = 250
 LEAN = 3.29
 TOP = 12
-SRCLINE = 'Ofsted report cards 10 Nov 2025 to 28 Nov 2026 (OGL v3.0); mrkdltn.com/explorer/language'
+SRCLINE = 'Ofsted report cards 10 Nov 2025 to 28 Nov 2026 (OGL v3.0); mrkdltn.com/explorer/verbatim'
 
 AREAS = [('inclusion', 'Inclusion'), ('curriculum_teaching', 'Curriculum and teaching'), ('achievement', 'Achievement'),
          ('attendance_behaviour', 'Attendance and behaviour'), ('personal_development', 'Personal development and wellbeing'),
