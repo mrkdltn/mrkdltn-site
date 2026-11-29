@@ -450,6 +450,8 @@ def write_sitemap():
             continue
         rel = os.path.relpath(os.path.join(root, 'index.html'), SITE).replace(os.sep, '/')
         is_school = rel.startswith('explorer/school/')
+        if rel == 'attendance/school/index.html':      # the same page as the tool's front door, /attendance/, which is listed
+            continue
         if not is_school:
             with open(os.path.join(SITE, rel), encoding='utf-8') as f:
                 if re.search(r'<meta name="robots" content="[^"]*noindex', f.read(8000)):
@@ -458,6 +460,8 @@ def write_sitemap():
         # or by their template if that changed later
         built = re.match(r'explorer/explore/[^/]+/', rel) is not None
         d = school if is_school else max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
+        if rel == 'attendance/index.html':             # built from the school page (build_attendance.landing), so dated by it
+            d = dates.get('site/attendance/school/index.html')
         if not d:
             undated.append(rel)
         n_school += is_school

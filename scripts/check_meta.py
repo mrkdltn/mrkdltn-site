@@ -183,7 +183,8 @@ def main():
                 if name == 'index.html':
                     url = 'https://mrkdltn.com/' + rel[:-len('index.html')]
                     # a page marked noindex is deliberately left out of the sitemap (site_meta.py skips it too)
-                    if not re.search(r'<meta name="robots" content="[^"]*noindex', head(p)):
+                    # nor is attendance/school/, the same page as the Attendance Explorer's front door, which is listed
+                    if rel != 'attendance/school/index.html' and not re.search(r'<meta name="robots" content="[^"]*noindex', head(p)):
                         pages.append(url)
                     if not rel.startswith('explorer/school/') and '<meta property="og:type" content="article">' in head(p):
                         articles.append(url)
