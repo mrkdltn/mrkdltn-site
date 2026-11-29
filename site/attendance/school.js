@@ -50,6 +50,8 @@
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop(), now = S.h[L], was = prevP && S.h[prevP];
     const la = B.la_names[S.la] || '', e = bench('E', S.ph, L), l = bench(S.la, S.ph, L);
     $('sx-name').textContent = S.n;
+    $('sx-name').dataset.carryPlace = [cap(PH[S.ph].replace(/ schools?$/, '')), la].filter(Boolean).join(' · ');
+    $('sx-name').dataset.carryFig = now && now[1] != null ? 'Absence ' + pc(now[1]) + (e ? ' · England ' + pc(e[0]) : '') : '';
     if (window.AXtools) AXtools.setPlace({kind: 'school', id: urn, name: S.n, href: AXsearch.href(urn)});
     $('sx-hint').hidden = !random;
     const link = (t, k, id) => (id ? `<a href="${AXsearch.ghref(k, id)}">${esc(t)}</a>` : esc(t));

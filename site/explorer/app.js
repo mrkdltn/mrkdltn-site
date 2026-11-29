@@ -197,7 +197,7 @@
       li.append(n, a, mt); li.addEventListener('pointerdown', (e) => { e.preventDefault(); OE.choose(r.urn); }); ul.append(li); });
   });
 
-  dash.draw('sname', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); if (el.textContent !== r.name) el.textContent = r.name; delete el.dataset.pre; mark(el, 'school', 'name'); document.documentElement.classList.toggle('oe-rconly', !!r.rc_only);
+  dash.draw('sname', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); if (el.textContent !== r.name) el.textContent = r.name; delete el.dataset.pre; el.dataset.carryPlace = [r.phase || 'Secondary', r.la].filter(Boolean).join(' · '); mark(el, 'school', 'name'); document.documentElement.classList.toggle('oe-rconly', !!r.rc_only);
     // secondary-results sections only make sense for secondaries; other phases keep the phase-specific deprivation chart
     const nonsec = (r.phase || 'Secondary') !== 'Secondary'; document.documentElement.classList.toggle('oe-nonsec', nonsec);
     const ms = document.getElementById('oe-more-s'); if (ms) ms.textContent = nonsec ? 'How ' + (PHL[r.phase] || 'schools') + ' across England are graded in each area, by pupils\' deprivation' : 'Every secondary on one chart, report card grades by deprivation, and how the replica checks out';
