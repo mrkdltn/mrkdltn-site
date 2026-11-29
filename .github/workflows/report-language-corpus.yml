@@ -1,0 +1,133 @@
+name: Report Language corpus
+
+# Builds the Report Language corpus on GitHub's machines and stores ONLY the name-stripped text in the private R2
+# bucket mrkdltn-report-language (v1/). Raw report text stays on the runner and is discarded with it. Lead-inspector
+# codes are never created here (parse.py --no-codes). How the job works: docs/report-language/corpus-job.md.
+#
+# Two modes:
+#   incremental (daily, and the default when run by hand): reads only report cards the bucket does not hold or that
+#     have changed, parses them against the stored corpus context, runs the name checks on them and uploads only them
+#     with the updated index and manifest. It refuses to run if parse.py has changed since the last full run.
+#   full: re-reads every report card (about 3.5 hours), re-parses all of them, rebuilds the name-check baseline and
+#     replaces the bucket's corpus. Needed after any change to parse.py.
+#
+# A push of this file to the report-language branch runs a full refresh (it deploys nothing: Cloudflare builds a
+# preview of the branch only). The schedule is active only once merged to main.
+on:
+  push:
+    branches: [report-language]
+    paths: ['.github/workflows/report-language-corpus.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'incremental: new and changed report cards only. full: re-read and re-parse everything (after any parse.py change)'
+        type: choice
+        options: [incremental, full]
+        default: incremental
+  schedule:
+    - cron: '41 7 * * *'   # after the daily report-card read; active only once merged to main
+    - cron: '23 2 3 * *'   # monthly full rebuild, so older reports are re-parsed with the corpus-wide context
+
+permissions:
+  contents: read
+
+concurrency:
+  group: report-language-corpus
+  cancel-in-progress: false
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      # push or the monthly schedule: full refresh; daily schedule: incremental; by hand: as chosen
+      MODE: ${{ (github.event_name == 'push' || github.event.schedule == '23 2 3 * *') && 'full' || inputs.mode || 'incremental' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Working folders (outside the checkout)
+        run: |
+          echo "DATA=$RUNNER_TEMP/report-language" >> "$GITHUB_ENV"
+          echo "GIAS=$RUNNER_TEMP/gias" >> "$GITHUB_ENV"
+          echo "NEW=$RUNNER_TEMP/new-urns.txt" >> "$GITHUB_ENV"
+          echo "mode: $MODE"
+
+      - name: Install
+        run: pip install "pypdf==5.*" "boto3>=1.34"
+
+      - name: Check the bucket can be reached
+        run: |
+          python3 - <<'PY'
+          import os, boto3
+          s3 = boto3.client('s3', endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID'].strip()}.r2.cloudflarestorage.com",
+                            aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'].strip(),
+                            aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'].strip(), region_name='auto')
+          s3.list_objects_v2(Bucket='mrkdltn-report-language', MaxKeys=1)
+          print('bucket reachable')
+          PY
+
+      - name: Incremental only - download the corpus state and check the parser version
+        if: env.MODE == 'incremental'
+        run: python3 scripts/language/upload_r2.py pull --data "$DATA"
+
+      - name: Full GIAS extract (federations and trusts for the parser; names for the checks)
+        run: |
+          mkdir -p "$GIAS"
+          python3 - <<'PY'
+          import datetime, os, sys
+          sys.path.insert(0, 'scripts')
+          import fetch_gias
+          text = fetch_gias.download()
+          path = os.path.join(os.environ['GIAS'], f'edubase_{datetime.date.today():%Y%m%d}.csv')
+          open(path, 'w', encoding='cp1252', errors='replace', newline='').write(text)
+          print('GIAS extract saved')
+          PY
+
+      - name: Read report cards (full about 3.5 hours; incremental only new and changed ones)
+        run: python3 scripts/language/backfill.py --out "$DATA" --new-list "$NEW"
+
+      - name: Parse and remove names (no inspector codes)
+        run: |
+          if [ "$MODE" = full ]; then
+            python3 scripts/language/parse.py --data "$DATA" --no-codes --gias-dir "$GIAS" \
+              --save-context "$DATA/state/context.json.gz" --counts "$RUNNER_TEMP/corpus-counts.md"
+          elif [ -s "$NEW" ]; then
+            python3 scripts/language/parse.py --data "$DATA" --no-codes --gias-dir "$GIAS" --urn-file "$NEW" \
+              --context "$DATA/state/context.json.gz" --save-context "$DATA/state/context.json.gz" --merge-index \
+              --counts "$RUNNER_TEMP/corpus-counts.md"
+          else
+            echo "no new or changed report cards"
+          fi
+
+      - name: Name checks (fail before upload on anything the full corpus does not accept)
+        run: |
+          if [ "$MODE" = full ]; then
+            python3 scripts/language/check_new.py --data "$DATA" --all --require-gias --gias-dir "$GIAS" \
+              --context "$DATA/state/context.json.gz" --write-baseline "$RUNNER_TEMP/baseline.json"
+          elif [ -s "$NEW" ]; then
+            python3 scripts/language/check_new.py --data "$DATA" --urn-file "$NEW" --require-gias --gias-dir "$GIAS" \
+              --context "$DATA/state/context.json.gz" --baseline "$DATA/meta.json"
+          fi
+
+      - name: Upload the name-stripped corpus to R2
+        run: |
+          if [ "$MODE" = full ]; then
+            python3 scripts/language/upload_r2.py push --data "$DATA" --mode full --baseline "$RUNNER_TEMP/baseline.json"
+          elif [ -s "$NEW" ]; then
+            python3 scripts/language/upload_r2.py push --data "$DATA" --mode incremental --urn-file "$NEW"
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "mode: $MODE"
+          [ -f "$DATA/manifest.jsonl" ] && echo "reports in the manifest: $(wc -l < "$DATA/manifest.jsonl")"
+          [ -f "$NEW" ] && echo "read in this run: $(wc -l < "$NEW")"
+          [ -f "$DATA/errors.jsonl" ] && echo "failures (retried next run): $(wc -l < "$DATA/errors.jsonl")" || echo "failures: 0"

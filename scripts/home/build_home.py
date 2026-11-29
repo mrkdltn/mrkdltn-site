@@ -39,6 +39,53 @@ def icon(name):
     return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ICONS[name]
 
 
+# ---- settings ------------------------------------------------------------
+# The school changes with the day (the head script picks one setting per calendar day; ?setting=<name>
+# forces one). A plate listed here swaps on that setting's days; the rest stay. Keys: w, t (stills),
+# alt, and optional vw, vt (clips, which day.js picks). Paths sit in HTML attributes so the build
+# fingerprints them, and the two inline scripts never change (their hashes are in site/_headers).
+# To add a setting: add its name to the list in ROTATION_HEAD and its plates here, then rehash.
+SWAPS = {
+    '00-facade': {'academy': dict(w='/assets/plates/academy-entrance.webp', t='/assets/plates/academy-entrance-v.webp',
+                                  vt='/assets/video/academy-entrance-v.mp4',
+                                  alt='Illustration: the glass and timber entrance of a modern secondary school in morning sun, a young tree on the forecourt.')},
+    '01-corridor': {'academy': dict(w='/assets/plates/academy-corridor.webp', t='/assets/plates/academy-corridor-v.webp',
+                                    vt='/assets/video/academy-corridor-v.mp4',
+                                    alt='Illustration: a bright modern school corridor in morning sun, three pupils far down it seen from behind.')},
+    '05-canteen': {'academy': dict(w='/assets/plates/academy-dining.webp', t='/assets/plates/academy-dining-v.webp',
+                                   alt='Illustration: an empty modern dining hall at midday, sunlight falling across long tables.')},
+}
+ROTATION_HEAD = r'''<meta name="hero-plates" data-classic-w="/assets/plates/00-facade.webp" data-classic-t="/assets/plates/00-facade-v.webp" data-academy-w="/assets/plates/academy-entrance.webp" data-academy-t="/assets/plates/academy-entrance-v.webp">
+<script>
+/* The school changes with the day: one setting per calendar day, the same on every visit that day.
+   ?setting=<name> shows a given setting, for checking. Each swappable <picture> carries
+   data-<setting>-w, -t, -alt and optional -vw, -vt (clips); paths live in the HTML so the build can
+   fingerprint them and this script's CSP hash never changes. Only the chosen pictures are fetched. */
+(function () {
+  var names = ['classic', 'academy'], d = new Date();
+  var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  var q = /[?&]setting=([a-z]+)/.exec(location.search);
+  var name = q && names.indexOf(q[1]) >= 0 ? q[1] : names[day % names.length];
+  document.documentElement.setAttribute('data-setting', name);
+  function at(el, k) { return el.getAttribute('data-' + name + '-' + k); }
+  var m = document.querySelector('meta[name="hero-plates"]');
+  [['landscape', 'w'], ['portrait', 't']].forEach(function (x) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'image'; l.href = at(m, x[1]); l.media = '(orientation:' + x[0] + ')';
+    document.head.appendChild(l);
+  });
+  // Called by an inline script straight after each <picture>, before the browser fetches it.
+  window.mdSet = function () {
+    var pic = document.currentScript && document.currentScript.previousElementSibling;
+    if (!pic || !at(pic, 'w')) return;
+    pic.querySelector('source').srcset = at(pic, 't');
+    var img = pic.querySelector('img');
+    img.src = at(pic, 'w'); img.alt = at(pic, 'alt');
+  };   // day.js picks the matching clip from the same attributes
+})();
+</script>'''
+
+
 # ---- the day -------------------------------------------------------------
 # path: thread in plate coordinates. It must start above the top edge and end
 # below the bottom edge with vertical segments, so the joins between plates
@@ -55,8 +102,9 @@ STOPS = [
          t=dict(path='M745,-300 V560 L560,672 V1500', badges=[('clock', '08:35', (250, 300), (745, 300))]),
          label='The corridor', h2='It starts before the first lesson.',
          body='Who is here, who is late, who has not been seen since Tuesday. The first evidence of the day is a register.',
-         note='Progress 8 returns with the summer 2027 results, the first score since 2024.',
-         link=('/writing/progress-8/', 'Progress 8: a lens refracted by context', 'p8')),
+         fig='7.0%', figsub='of sessions were missed by pupils in secondary schools in England between 7 September and 6 November 2026, against 7.2% at the same point last year.',
+         src='DfE, Pupil attendance in schools, published 19 November 2026.',
+         link=('/attendance/', 'Absence for any school or area in the Attendance Explorer', 'ex')),
     dict(key='02-classroom', time='09:50', ground='#E6EBEE', tone='day', side='left',
          alt='Illustration: a sunlit classroom with a display screen showing a grid of one hundred squares.',
          w=dict(path='M1100,-300 V262 H630 V485 H1000 V520 H1440 V1300',
@@ -160,16 +208,34 @@ def art(spec, vb, cls):
     return '<svg class="art %s" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" aria-hidden="true">%s</svg>' % (cls, w, h, inner)
 
 
+def picture(st, i):
+    k = st['key']
+    swaps = SWAPS.get(k, {})
+    classic = ('<picture><source media="(orientation:portrait)" srcset="/assets/plates/%s-v.webp" width="1080" height="1440">'
+               '<img src="/assets/plates/%s.webp" width="1600" height="900" alt="%s"%s></picture>') % (
+        k, k, e(st['alt']), ' fetchpriority="high"' if i == 0 else ' loading="lazy"')
+    if not swaps:
+        return classic
+    attrs = ''
+    for name, sw in swaps.items():
+        for f in ('w', 't', 'vw', 'vt', 'alt'):
+            if f in sw:
+                attrs += ' data-%s-%s="%s"' % (name, f, e(sw[f]))
+    if i == 0:
+        # The hero is chosen before anything is fetched: no src until mdSet() fills it; the classic copy for no script.
+        attrs = ' data-classic-w="/assets/plates/%s.webp" data-classic-t="/assets/plates/%s-v.webp" data-classic-alt="%s"' % (k, k, e(st['alt'])) + attrs
+        return ('<picture%s><source media="(orientation:portrait)" width="1080" height="1440"><img width="1600" height="900" alt="" fetchpriority="high"></picture>'
+                '<script>mdSet()</script><noscript>%s</noscript>') % (attrs, classic.replace(' fetchpriority="high"', ''))
+    return classic.replace('<picture>', '<picture%s>' % attrs, 1) + '<script>mdSet()</script>'
+
+
 def plate(st, i):
     k = st['key']
-    lazy = '' if i == 0 else ' loading="lazy"'
-    fetch = ' fetchpriority="high"' if i == 0 else ''
     return ('<div class="plate"><div class="frame"><div class="layer">'
-            '<picture><source media="(orientation:portrait)" srcset="/assets/plates/%s-v.webp" width="1080" height="1440">'
-            '<img src="/assets/plates/%s.webp" width="1600" height="900" alt="%s"%s%s></picture>'
+            '%s'
             '<video class="mv" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-w="/assets/video/%s.mp4" data-t="/assets/video/%s-v.mp4"></video>'
             '%s%s<div class="bds w" aria-hidden="true">%s</div><div class="bds t" aria-hidden="true">%s</div></div></div>') % (
-        k, k, e(st['alt']), lazy, fetch, k, k,
+        picture(st, i), k, k,
         art(st['w'], (1600, 900), 'w'), art(st['t'], (900, 1200), 't'), badges(st['w']), badges(st['t']))
 
 
@@ -254,6 +320,25 @@ ENTRIES = [
     ('/writing/ofsted-report-cards/', 'Analysis', 'November 2026', "I checked every Ofsted report card. Results alone don't explain the gap.", 'A year of report cards read against deprivation and against statistically similar schools.', '', '/assets/writing/report-cards.webp'),
 ]
 
+# Each figure here has its source on the tool's own page and in its method section.
+TOOLS = [
+    ('/explorer/', '', 'Ofsted Explorer', 'Any secondary school’s report card beside its GCSE results, read against England and its 50 most similar schools.',
+     '3,298 secondary schools. Report cards added daily.'),
+    ('/attendance/', 'New', 'Attendance Explorer', 'Absence for every state-funded school in England, and for every region, local authority, county, constituency and ward, read against England, the local authority and the schools most like it.',
+     'From the DfE’s termly absence statistics and fortnightly attendance data.'),
+    ('/explorer/verbatim/', 'New', 'Verbatim', 'How inspectors write report cards. Search any phrase and see how often it is used by grade, phase, area and month.',
+     '4,281 report cards published to 28 November 2026, every name removed.'),
+]
+
+
+def tool_cards():
+    out = []
+    for href, new, name, desc, note in TOOLS:
+        tag = ' <span class="new">%s</span>' % new if new else ''
+        out.append('<a class="wcard tool" href="%s"><span class="b"><span class="when">Free tool%s</span><span class="t">%s</span><span class="d">%s</span><span class="n">%s</span></span></a>' % (href, tag, e(name), e(desc), e(note)))
+    return '\n'.join(out)
+
+
 def page():
     head = '''<!doctype html>
 <html lang="en-GB">
@@ -261,14 +346,13 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mark Dalton · Leading schools. Challenging assumptions. Building what comes next.</title>
-<meta name="description" content="Mark Dalton, secondary principal, FRSA, FCCT. Writing and open tools on school accountability, disadvantage and the teaching workforce in England, including the Ofsted Explorer.">
+<meta name="description" content="Mark Dalton, secondary principal, FRSA, FCCT. Writing and open tools on school accountability, disadvantage and the teaching workforce in England, including the Ofsted Explorer, Verbatim and the Attendance Explorer.">
 <link rel="canonical" href="https://mrkdltn.com/">
 <meta property="og:title" content="Mark Dalton">
 <meta property="og:description" content="Leading schools. Challenging assumptions. Building what comes next. Writing and open tools on school accountability in England.">
 <meta name="theme-color" content="#C9D7E6">
 <link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/plates/00-facade.webp" media="(orientation:landscape)">
-<link rel="preload" as="image" href="/assets/plates/00-facade-v.webp" media="(orientation:portrait)">
+%s
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -277,13 +361,20 @@ def page():
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site-head over"><div class="wrap">
   <a class="brand" href="/">Mark Dalton</a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/"><span class="nav-long">Ofsted </span>Explorer</a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav>
 </div></header>
 <main id="main">
 <div class="day" id="day">
-''' % (LINKEDIN, LI_SVG)
+''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
     body = hero(STOPS[0]) + '\n' + '\n'.join(stop(s, i) for i, s in enumerate(STOPS) if i) + '\n' + national() + '\n</div>\n'
     about = '''<div class="paper" id="after">
+<section class="wrap block" id="tools">
+  <p class="label">Free tools</p>
+  <h2 class="sec-h">Read any school in context.</h2>
+  <div class="wcards tools">
+%s
+  </div>
+</section>
 <section class="wrap block" id="writing">
   <p class="label">Writing</p>
   <h2 class="sec-h">Challenging assumptions.</h2>
@@ -307,14 +398,14 @@ def page():
 </section>
 <footer class="site-foot"><div class="wrap">
   <span>© 2026 Mark Dalton. Views are my own.</span>
-  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
+  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
 </div></footer>
 </div>
 </main>
 <script src="/assets/day.js" defer></script>
 </body>
 </html>
-''' % (writing_cards(ENTRIES), LINKEDIN, LI_SVG, LINKEDIN)
+''' % (tool_cards(), writing_cards(ENTRIES), LINKEDIN, LI_SVG, LINKEDIN)
     return head + body + about
 
 

@@ -72,6 +72,7 @@ PAGES = [
     # the Explorer: its own data image, never an illustration
     dict(file='explorer/index.html', image=EXPLORER_IMG),
     dict(file='explorer/areas/index.html', image=EXPLORER_IMG),
+    dict(file='explorer/verbatim/index.html', image=EXPLORER_IMG),
     dict(file='explorer/updates/index.html', image=EXPLORER_IMG),
     dict(file='explorer/data/index.html', image=EXPLORER_IMG),
     dict(file='explorer/accessibility/index.html', image=EXPLORER_IMG),

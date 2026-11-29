@@ -43,6 +43,8 @@ html.loaded .oe-loading{display:none}
 .ar-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 14px;color:var(--color-fg)}
 .ar-hero p{max-width:46em;font-size:18px;line-height:1.55;color:var(--color-fg)}
 .ar-hero .asof{font-size:14px;color:var(--color-fg-muted)}
+.ar-hero .ar-xlink{font-size:16px;color:var(--color-fg-muted)}
+.ar-hero .ar-xlink a{color:var(--color-fg)}
 .ar section{margin:30px 0 0;padding:26px 28px 28px;background:#fff;border:1px solid var(--color-border-line);border-radius:2px}
 .ar h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:0 0 10px}
 .ar .lead{font-size:17px;line-height:1.55;max-width:48em;margin:0 0 8px}
@@ -74,17 +76,21 @@ html.loaded .oe-loading{display:none}
 .ar .back{margin:26px 0 0;font-size:16px}
 @media(max-width:640px){.ar-mode{align-items:stretch}.ar-mode .ml{flex-basis:100%;margin:0}.ar-mode button{flex:1 1 0;padding:8px 8px;line-height:1.25}.tb-row{grid-template-columns:1fr}.ar-hero{padding:22px 17px 14px}.ar-hero h1{font-size:34px}.ar section{margin-top:18px;padding:20px 16px 22px}.ar .back{margin-top:18px}.ar h2{font-size:25px}.ar-hero p{font-size:17px}}
 </style>
+<link rel="stylesheet" href="/explorer/opts.css">
+<script src="/explorer/opts.js"></script>
 </head>
 <body class="explorer">
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/" aria-current="page"><span class="nav-long">Ofsted </span>Explorer</a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/" aria-current="page">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
 </div></header>
+<nav class="oe-opts noprint" aria-label="Ofsted Explorer"><div class="wrap"><div class="oe-opts-in"><a href="/explorer/">Schools</a><a href="/explorer/verbatim/">Verbatim<span class="oe-new" aria-hidden="true">New</span><span class="oe-new-sr">, new feature</span></a><a href="/explorer/explore/"><span class="oe-ol">Explore by measure</span><span class="oe-os" aria-hidden="true">Measures</span></a><a href="/explorer/compare/">Compare</a><a href="/explorer/areas/" aria-current="page"><span class="oe-ol">Areas in context</span><span class="oe-os" aria-hidden="true">Areas</span></a><a href="/explorer/updates/">What&rsquo;s new</a></div></div></nav>
 <main class="oe-main"><div class="ar">
 <div class="ar-hero">
   <p class="eyebrow">Ofsted Explorer · national view</p>
   <h1>Report card areas in context</h1>
   <p>Ofsted's report cards grade each school in up to eight areas. This page sets those grades beside what we know about secondary schools' intakes and results, to see which areas track context most closely. It describes patterns across England; it says nothing about whether any single grade is right.</p>
+  <p class="ar-xlink">Grades vary with deprivation, but the words within a grade do not: in <a href="/explorer/verbatim/#deprivation">Verbatim</a>, report cards for schools in the most deprived fifth are no longer, no more hedged and no closer to the toolkit&rsquo;s wording than those at the same grade in the least deprived fifth.</p>
   <p class="asof" id="ar-asof">Loading the data…</p>
 </div>
 

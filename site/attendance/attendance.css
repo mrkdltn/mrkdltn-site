@@ -362,3 +362,21 @@ th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
 .ax-places-when a{color:#0B1A2E}
 #ax-places{margin-bottom:14px}
 @media (max-width:480px){.ax-places-when{padding:0 16px}}
+
+/* Header, 28 November 2026: the same header as the Ofsted Explorer's (.oe-hero in site/explorer/explorer.css),
+   so the two tools read as one family. Kicker in plain grey, title up to 64px, introduction in the interface face,
+   white buttons and the same space above and below; the search label stays for screen readers only. An empty
+   "Save" slot no longer indents the buttons beside it. */
+#ax-pin:empty{display:none}
+.ax-hero-in{padding-bottom:40px}
+.ax-hero .ax-top{margin-top:38px}
+.ax-hero .ax-top .ax-label{font:400 15px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:#A8B5C8}
+.ax-hero .ax-top .ax-label a{color:inherit;text-decoration:underline;text-decoration-color:#55627A;text-underline-offset:3px}
+.ax-hero .ax-top h1{font-size:clamp(40px,5.2vw,64px);margin:12px 0 10px}
+.ax-hero .ax-lede{font-family:var(--sans);font-size:19px;line-height:1.5;color:#DCE2EB;max-width:56ch}
+.ax-hero .ax-date{font-size:13px}
+.ax-hero .ax-btn,.ax-hero .ax-pinbtn{background:#fff;color:#0B1A2E;border:1px solid #fff;border-radius:2px;min-height:48px;padding:0 16px;font-size:15px}
+.ax-hero .ax-btn:hover,.ax-hero .ax-pinbtn:hover{background:#F5F1E8;border-color:#F5F1E8}
+.ax-hero-search .ax-field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ax-hero-search .ax-select{border-radius:2px;border-color:#55627A}
+@media (max-width:480px){.ax-hero .ax-top{margin-top:18px}.ax-hero-in{padding-bottom:22px}.ax-hero .ax-top h1{font-size:30px}.ax-hero .ax-btn,.ax-hero .ax-pinbtn{min-height:44px;font-size:14px;padding:0 10px}}

@@ -423,6 +423,9 @@
       const dot = document.createElement('i'); dot.style.background = GC[a.grade]; dot.title = a.grade; b.append(dot, a.area);
       b.addEventListener('click', () => { OE.areaSel = a.key; dash.draw('areas'); }); pick.append(b); });
     box.append(pick);
+    // the quiet line under the card opens Verbatim on the area shown: the area only, never this school's grade
+    const vl = document.getElementById('oe-vlink'), VK = {g_inc: 'inclusion', g_ct: 'curriculum_teaching', g_ach: 'achievement', g_ab: 'attendance_behaviour', g_pd: 'personal_development', g_ey: 'early_years', g_p16: 'post16', g_lg: 'leadership_governance'};
+    if (vl) vl.href = '/explorer/verbatim/' + (VK[OE.areaSel] ? '#area=' + VK[OE.areaSel] : '');
     d.data.filter((a) => a.key === OE.areaSel).forEach((a) => {
       const row = document.createElement('div'); row.className = 'oe-ar';
       const h = document.createElement('div'); h.className = 'h';
