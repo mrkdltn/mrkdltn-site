@@ -13,5 +13,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var c = document.querySelector('.oe-opts a[aria-current=page]'), r = c && c.parentNode;
   if (!r || r.scrollWidth <= r.clientWidth) return;
   var end = c.offsetLeft + c.offsetWidth + 20;
+  // while Verbatim is new, show it too when it fits beside the current item
+  var v = r.querySelector('a[href="/explorer/verbatim/"]');
+  if (v && v !== c && !document.documentElement.classList.contains('oe-new-off')) {
+    var e2 = Math.max(end, v.offsetLeft + v.offsetWidth + 20);
+    if (e2 - Math.min(c.offsetLeft, v.offsetLeft) + 20 <= r.clientWidth) end = e2;
+  }
   if (end > r.clientWidth) r.scrollLeft = end - r.clientWidth;
 });

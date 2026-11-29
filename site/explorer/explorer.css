@@ -416,3 +416,4 @@ body.explorer .oe-g b{margin-top:auto;padding-top:4px}
 /* the line under Areas in context that opens Verbatim on the area shown (29 November 2026) */
 .oe-vlink{margin:16px 0 0;font:14px/1.45 var(--sans);color:var(--color-fg-muted)}
 .oe-vlink a{color:var(--color-fg);text-underline-offset:3px}
+@media (min-width:641px){body.explorer .oe-hero .oe-teaser{margin-top:-16px}}
