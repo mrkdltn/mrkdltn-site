@@ -81,6 +81,8 @@
     $('gx-period').textContent = 'Absence in the ' + period(L); $('gx-table-p').textContent = period(L);
     $('gx-src').textContent = `“${B.release.autumn_spring.title}” (published ${date(B.release.autumn_spring.published)}) and “${B.release.full_year.title}” (published ${date(B.release.full_year.published)})`;
     const R = $('gx-reading'), K = $('gx-kpis'), now = phase && mine(L), was = phase && prevP && mine(prevP), e = phase && eng(phase, L);
+    $('gx-name').dataset.carryPlace = KIND[kind];      // the line under the name in the sticky bar (assets/carry.js); the figure names its phase, as phones show only the figure
+    $('gx-name').dataset.carryFig = now && now[0] != null ? PH[phase].replace(/ schools?$/, '').replace(/^./, (c) => c.toUpperCase()) + ' ' + pc(now[0]) + (e ? ' · England ' + pc(e[0]) : '') : '';
     finding($('gx-period'), 'Absence in the ' + period(L), now && e ? `Overall absence in its ${PH[phase]} is ${hl(gap(now[0], e[0]))} across England` + (was ? `, and ${gap(now[0], was[0]) === 0 ? 'unchanged from' : hl(gap(now[0], was[0]))} a year earlier` : '') : null);
     if (!now) { K.innerHTML = '';
       R.textContent = kind === 't' && !G.pooled ? `${G.name} has ${count(G.n)} schools. A figure for all of a trust’s schools taken together is given only for trusts with five or more, so its schools are listed below without one.`

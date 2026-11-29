@@ -42,7 +42,7 @@
     busy = false; if (moved) dispatchEvent(new Event('ax-redraw')); };
   T.show = (key, byUser) => { if (!btn[key] || btn[key].hidden) return; const changed = key !== T.current; wanted = key; T.current = key; apply();
     T.stamp();
-    if (byUser) { const top = main.getBoundingClientRect().top + scrollY - host.parentNode.offsetHeight; if (scrollY > top) scrollTo(0, top); if (host.scrollWidth > host.clientWidth) host.scrollTo({left: btn[key].offsetLeft - 40}); }
+    if (byUser) { const top = main.getBoundingClientRect().top + scrollY - host.parentNode.offsetHeight; if (scrollY > top) scrollTo(0, top); if (host.scrollWidth > host.clientWidth) host.scrollTo({left: btn[key].offsetLeft - 40 - (host.querySelector('.carry') ? host.querySelector('.carry').offsetWidth : 0)}); }
     if (changed) dispatchEvent(new Event('ax-redraw')); };          // charts drawn while their tab was closed had no width to draw into
   // write the open tab into the address, keeping whatever else the page holds there
   T.stamp = () => { const u = new URL(location.href); if (wanted === 'overview') u.searchParams.delete('tab'); else u.searchParams.set('tab', wanted); history.replaceState(history.state, '', u.pathname + u.search + (/^#(sec-|tab-)/.test(u.hash) ? '' : u.hash)); };

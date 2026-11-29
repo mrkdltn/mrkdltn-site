@@ -117,3 +117,20 @@ body.explorer .oe-hero #pick .oe-btn{display:inline-flex;align-items:center;just
 @media (max-width:760px){header.site-head .wrap .nav{gap:0 20px}}
 @media (max-width:600px){.site-head .wrap{flex-wrap:nowrap;align-items:center;gap:0 12px}header.site-head .wrap .nav{flex-wrap:nowrap;gap:0 14px}.nav a[href$="#about"],.site-head .nav .nav-li{display:none}}
 @media (max-width:480px){header.site-head .wrap .nav{gap:0 10px;font-size:13.5px}.site-head .wrap .brand{font-size:19px}}
+
+/* The place's name in the sticky section bar once its heading has scrolled away (assets/carry.js, 29 Nov 2026). Builds once on each appearance, never loops. */
+.carry{display:none;flex:none;align-items:center;gap:9px;max-width:420px;margin:0 14px 0 0;padding:6px 16px 6px 0;border:0;border-right:1px solid #C9A24B;background:#ECE9E1;position:sticky;left:0;z-index:2;font:inherit;color:#0B1A2E;text-align:left;cursor:pointer}
+.carrying .carry{display:flex;animation:carry-in .22s ease-out both}
+.carry>i{flex:none;width:9px;height:9px;background:#0B1A2E;transform:rotate(45deg)}
+.carry-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.carry b{font:600 14px/1.25 "Hanken Grotesk",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carry small{font:400 12.5px/1.25 "Hanken Grotesk",system-ui,sans-serif;color:#55627A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carry small[hidden]{display:none}
+.carry.has-f .carry-p:not(:empty)::after{content:" · "}
+.carry:hover b{text-decoration:underline;text-underline-offset:3px}
+.oe-nav.carrying .in a{padding-left:8px;padding-right:8px}.oe-nav .carry{max-width:280px}
+[data-carry]:not(.carrying) .carry+a,[data-carry]:not(.carrying) .carry+button{padding-left:0!important}
+@keyframes carry-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.carrying .carry{animation:none}}
+@media (max-width:600px){.carry small{font-size:12px}.carry,.oe-nav .carry{max-width:54vw;margin-right:10px;padding-right:12px}.carry.has-f .carry-p{display:none}.carry.has-f .carry-p::after{content:none}}
+@media print{.carry{display:none!important}}
