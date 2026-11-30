@@ -240,7 +240,7 @@
       const ratio = F.cw ? F.dw / F.cw : 1;
       L.push(`<b>Length.</b> The draft has <b>${n0(d.length)}</b> statements and <b>${n0(F.dw)}</b> words here, against <b>${n0(c.length)}</b> and <b>${n0(F.cw)}</b> in today’s curriculum${ratio > 1.15 ? `: it says more, at ${ratio.toFixed(1)} times the length` : ratio < 0.87 ? ': it says less' : ''}. Part of the difference is form: the draft breaks content into finer statements.`);
       const cp = dc.kept + dc.reworked;
-      L.push(`<b>Continuity.</b> ${pct(cp, d.length)} of the draft’s statements (${n0(cp)}) carry over or rework a statement of today’s curriculum; ${pct(dc.related, d.length)} share only a theme with one; ${pct(dc.new, d.length)} are new.`);
+      L.push(`<b>Continuity.</b> ${pct(cp, d.length)} of the draft’s statements (${n0(cp)}) carry over or rework a statement of today’s curriculum; ${pct(dc.related, d.length)} share only a theme with one; ${pct(dc.new, d.length)} are new.${checkRate('new/d') != null ? ` The tool errs on the side of “new”: in a hand check, about ${checkRate('new/d')}% of statements it called new had a counterpart a teacher would recognise.` : ''}`);
       const nw = strandCounts(d, 'new');
       if (dc.new) L.push(`<b>Where the new content is.</b> ${nw.slice(0, 3).map(([s, n]) => `${cap(s)} (${n0(n)} of ${n0(d.filter((r) => r.st === s).length)})`).join('; ')}${nw.length > 3 ? `, and ${words(nw.length - 3)} other strand${nw.length - 3 > 1 ? 's' : ''}` : ''}.`);
       const gw = strandCounts(c, 'gone');
@@ -590,13 +590,14 @@
 <tr><td><i class="cc-sw reworked"></i> Reworked</td><td>meaning ${b.rew_sem} or more, or meaning ${b.rew_sem2} or more with wording ${b.rew_lex2} or more, or wording ${b.rew_lex} or more</td></tr>
 <tr><td><i class="cc-sw related"></i> Related only</td><td>meaning ${b.rel_sem} or more, or wording ${b.rel_lex} or more: the same topic, not a counterpart</td></tr>
 <tr><td><i class="cc-sw new"></i> New / <i class="cc-sw gone"></i> Not in the draft</td><td>below that</td></tr></table>
-<p>The thresholds were set by reading samples of pairs at each level in English, computing, history, art and mathematics, so that “carried over” and “reworked” pairs are true counterparts and “related only” pairs share a topic but not content.</p>
+<p>The thresholds were first set by reading samples of pairs in English, computing, history, art and mathematics, then retuned on the hand check below, choosing the rule on half the checked pairs and testing it on the other half.</p>
+${checkHTML()}
 <h3>The measures</h3>
 <ul>
 <li><b>Shared content</b> (0 to 100): the share of the draft’s statements with a counterpart (carried over or reworked) today, and the share of today’s with one in the draft, combined as a harmonic mean, so a high score needs both. A key stage’s score counts statements taught in it.</li>
 <li><b>Timing</b>: for each draft statement with a counterpart, the key stage it sits in now against the key stage it sits in the draft.</li>
 <li><b>Builds on</b> (0 to 100): for each statement in a key stage, the meaning similarity of the closest statement in the key stage before, averaged. <b>Fresh</b>: the share of a key stage’s statements with no statement in any earlier key stage at a meaning of ${b.rew_sem2} or more. Both are computed within one curriculum, so the two curricula can be compared stage by stage.</li>
-<li><b>Words that rose and fell</b>: each word’s use in the draft against today’s, as a log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008), shown where the z-score is beyond 1.96 (1.645 for a single key stage, where there is less text).</li>
+<li><b>Words that rose and fell</b>: each word’s use in the draft against today’s, as a log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008), shown where the z-score is beyond 1.96. A single key stage is judged against the whole subject’s use of each word; where that leaves fewer than four words, the subject’s list is shown instead.</li>
 </ul>
 <h3>What to bear in mind</h3>
 <ul>
@@ -608,6 +609,17 @@
 </ul>
 <h3>Reproduce it</h3>
 <p>The scripts are <code>scripts/fetch_curriculum.py</code>, <code>scripts/curriculum_parse.py</code> and <code>scripts/build_curriculum.py</code> in the site’s repository.</p>`;
+  }
+
+  function checkRate(k) { const c = IDX.check && IDX.check.bands[k]; return c && c.n ? Math.round(100 * c.counterpart / c.n) : null; }
+  function checkHTML() {
+    const C = IDX.check; if (!C) return '';
+    const row = (k, label) => { const c = C.bands[k]; return c ? `<tr><td>${label}</td><td>${n0(c.n)}</td><td>${n0(c.counterpart)} (${Math.round(100 * c.counterpart / c.n)}%)</td></tr>` : ''; };
+    return `<h3>Checked by hand</h3>
+<p>${esc(C.how)} A reviewer’s “Same” or “Reworked” counts as a true counterpart. With the bands as published, the tool and the reviewers agree on whether a pair is a counterpart for <b>${C.agree}%</b> of pairs. When the tool says a statement has a counterpart (carried over or reworked), the reviewers agree <b>${C.precision}%</b> of the time; of the pairs the reviewers judged counterparts, the tool finds <b>${C.recall}%</b>.</p>
+<table><tr><th>Band given by the tool</th><th>Pairs checked</th><th>Judged a true counterpart</th></tr>
+${row('kept/d', 'Carried over')}${row('reworked/d', 'Reworked')}${row('related/d', 'Related only (draft)')}${row('new/d', 'New in the draft')}${row('related/c', 'Related only (today)')}${row('gone/c', 'Not in the draft')}</table>
+<p>So the tool is cautious: what it calls carried over or reworked can be relied on, but some of what it calls new, related only or not in the draft has a counterpart a teacher would recognise, often because one broad statement has been split into several. Read the “new” and “not in the draft” figures as upper bounds. The checked pairs and judgements are kept with the data (<code>data/raw/curriculum/check_pairs.json</code>).</p>`;
   }
 
   /* ---------- start ---------- */

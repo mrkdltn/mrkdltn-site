@@ -39,7 +39,7 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
 3. **Similarity**: meaning (all-MiniLM-L6-v2 sentence embeddings, run locally through fastembed; best of the statement alone and with its parent's words) and wording (TF-IDF cosine on stems and stem pairs). Counterpart = highest 0.7 × meaning + 0.3 × wording, same key stage preferred within 0.03.
 4. **Bands**, set by reading samples in English, computing, history, art and mathematics (30 Nov):
    - carried over: wording ≥ 0.70, or meaning ≥ 0.80 and wording ≥ 0.45
-   - reworked: meaning ≥ 0.75, or meaning ≥ 0.62 and wording ≥ 0.30, or wording ≥ 0.50
+   - reworked: meaning ≥ 0.72, or meaning ≥ 0.58 and wording ≥ 0.20, or wording ≥ 0.50 (retuned on the hand check; was 0.75 / 0.62 and 0.30 / 0.50)
    - related only: meaning ≥ 0.55 or wording ≥ 0.30
    - new (draft) / not in the draft (current): below that
    Why both measures: bge-small separated true from false pairs poorly; MiniLM separates them well but, within one subject, almost everything scores 0.5 to 0.6 on meaning, so meaning alone overstates matches; wording alone misses rewording and can pair "joining conversations" with "joining clauses".
@@ -47,6 +47,15 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
 6. **Progression**: "builds on" = mean, over a key stage's statements, of the best meaning similarity to the key stage before (within one curriculum); "fresh" = share with nothing at meaning 0.62 or more in any earlier key stage. "Where content sits" = key stage of a draft statement against its counterpart's key stage today; worded as placement, not movement, because the draft often returns to earlier content (reading fluency at key stage 3).
 7. **Words**: log-odds ratio with informative Dirichlet prior (Monroe, Colaresi and Quinn 2008), z beyond 1.96; a key stage is judged against the whole subject's words, and falls back to the subject list when it has fewer than four words.
 8. **Colours** (no judgement): ink carried over, slate reworked, pale slate related only, brass new, open paper box not in the draft. Today slate dot, draft ink diamond.
+
+## Hand check (30 Nov)
+
+230 pairs drawn at random across 12 subjects, stratified by band, judged blind by two independent reviewers (Same / Reworked / Related topic only / Unrelated) who saw only the two statements and their parents. Results in `data/raw/curriculum/check.json`, pairs and judgements in `check_pairs.json`.
+
+- With the first bands: agreement on counterpart or not 73% (kappa 0.48); when the tool said counterpart, reviewers agreed 92%; the tool found 60% of the counterparts reviewers saw. Carried over was right 40 of 40.
+- The reworked rule was retuned on the odd-numbered pairs and tested on the even: held-out agreement 77%, precision 94%, recall 66%. All pairs with the published bands: agreement 77%, precision 90.5%, recall 68.8%.
+- Under the published bands, reviewers found a true counterpart for 25% of "new" statements, 33% of "related only" draft statements and 40% of "not in the draft". The page says so in the Method tab and in the takeaways: read "new" and "not in the draft" as upper bounds. Most misses are a broad current statement split into narrower draft ones, which a one-to-one match cannot see.
+- Possible next step: match a current statement against groups of draft statements (a descriptor with its sub-statements), which would address the splitting.
 
 ## Known limits
 
@@ -58,7 +67,7 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
 
 1. Is the tool's name right ("Curriculum Compare"), and where should it live in the header, if anywhere? Until then it stays unlinked and `noindex`.
 2. The English reading in `notes.json` is a first draft written from the two texts: Mark to edit, approve or remove before anything is public. Readings for other subjects only on his say.
-3. Bands and the shared-content index (above): accept, or ask for an independent check of a sample of pairs (as the attendance figures had).
+3. Bands and the shared-content index: retuned after the hand check (above); accept, or ask for the group matching that would reduce over-counting of "new".
 4. Whether to add the appendices (English spelling and grammar; mathematics appendix 1) as a later step.
 
 ## Next, if Mark wants them

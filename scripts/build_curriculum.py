@@ -20,7 +20,7 @@ Method, in brief (the page's Method tab says it in full):
     0.7 x meaning + 0.3 x wording, preferring the same key stage on a near tie.
   - Bands (set by reading pairs at each level; see docs/curriculum-compare-plan.md):
       carried over   wording >= 0.70, or meaning >= 0.80 and wording >= 0.45
-      reworked       meaning >= 0.75, or meaning >= 0.62 and wording >= 0.30, or wording >= 0.50
+      reworked       meaning >= 0.72, or meaning >= 0.58 and wording >= 0.20, or wording >= 0.50
       related        meaning >= 0.55 or wording >= 0.30 (shares a topic, not a counterpart)
       new / not in the draft   below that
 Run by hand after fetch_curriculum.py (needs numpy and fastembed); the output is committed.
@@ -37,7 +37,7 @@ OUT = os.path.join(ROOT, 'site', 'curriculum', 'data')
 
 # bands, set by reading pairs at each level (docs/curriculum-compare-plan.md)
 KEEP_LEX, KEEP_SEM, KEEP_SEM_LEX = 0.70, 0.80, 0.45           # carried over
-REW_SEM, REW_SEM2, REW_LEX2, REW_LEX = 0.75, 0.62, 0.30, 0.50  # reworked
+REW_SEM, REW_SEM2, REW_LEX2, REW_LEX = 0.72, 0.58, 0.20, 0.50  # reworked (retuned on the blind check of 30 Nov)
 REL_SEM, REL_LEX = 0.55, 0.30                                  # related
 NEAR = 0.03                  # prefer the same key stage within this much of the best
 MODEL = 'sentence-transformers/all-MiniLM-L6-v2'
@@ -594,6 +594,7 @@ def main():
                   'rew_sem': REW_SEM, 'rew_sem2': REW_SEM2, 'rew_lex2': REW_LEX2, 'rew_lex': REW_LEX,
                   'rel_sem': REL_SEM, 'rel_lex': REL_LEX},
         'model': MODEL,
+        'check': json.load(open(os.path.join(RAW, 'check.json'), encoding='utf8')) if os.path.exists(os.path.join(RAW, 'check.json')) else None,
         'families': index,
     }
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf8') as f:
