@@ -55,7 +55,9 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
 - With the first bands: agreement on counterpart or not 73% (kappa 0.48); when the tool said counterpart, reviewers agreed 92%; the tool found 60% of the counterparts reviewers saw. Carried over was right 40 of 40.
 - The reworked rule was retuned on the odd-numbered pairs and tested on the even: held-out agreement 77%, precision 94%, recall 66%. All pairs with the published bands: agreement 77%, precision 90.5%, recall 68.8%.
 - Under the published bands, reviewers found a true counterpart for 25% of "new" statements, 33% of "related only" draft statements and 40% of "not in the draft". The page says so in the Method tab and in the takeaways: read "new" and "not in the draft" as upper bounds. Most misses are a broad current statement split into narrower draft ones, which a one-to-one match cannot see.
-- Possible next step: match a current statement against groups of draft statements (a descriptor with its sub-statements), which would address the splitting.
+- Built the same day at Mark's yes: **set matching**. A statement with no single counterpart is also compared with (a) a statement of the other curriculum read with its sub-statements and (b) the two or three closest statements read together, each at least 0.45 on meaning alone. If the set passes the same band rules it becomes the counterpart, shown as reworked and marked "(set)", every member listed. Parent-and-sub groups alone changed almost nothing (five statements in five subjects); sibling sets did the work.
+- Second blind check (80 set matches, `check_sets.json`): covered in 63 of 80; 42 of 52 for sets of two or three (81%), 19 of 26 for sets of four (73%), so sets are capped at three. Misses were mostly a narrow statement (one spelling pattern, one grammar point, one named period) set against general ones; a stricter meaning threshold would have kept only a fifth of sets, so it was not used. The Method tab reports this.
+- Effect: shared content rose (English 85, mathematics 91, science 74, languages 16); draft "new" fell most in science (99 to 85) and English (39 to 33).
 
 ## Known limits
 

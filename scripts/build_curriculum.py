@@ -39,6 +39,7 @@ OUT = os.path.join(ROOT, 'site', 'curriculum', 'data')
 KEEP_LEX, KEEP_SEM, KEEP_SEM_LEX = 0.70, 0.80, 0.45           # carried over
 REW_SEM, REW_SEM2, REW_LEX2, REW_LEX = 0.72, 0.58, 0.20, 0.50  # reworked (retuned on the blind check of 30 Nov)
 REL_SEM, REL_LEX = 0.55, 0.30                                  # related
+SET_MEMBER = 0.45            # a statement read in a set must be at least this close on its own
 NEAR = 0.03                  # prefer the same key stage within this much of the best
 MODEL = 'sentence-transformers/all-MiniLM-L6-v2'
 
@@ -340,6 +341,81 @@ def build_family(fam, draft, sources, current, aims_cur):
             j = pick(R[i], r, others)
             r['m'], r['s'], r['x'] = others[j]['id'], round(float(S[i, j]), 3), round(float(L[i, j]), 3)
             r['b'] = band(float(S[i, j]), float(L[i, j]), side)
+
+    # groups: a statement read together with its sub-statements. A broad statement in one curriculum is
+    # often split into several narrower ones in the other; matched one to one it looks new or missing.
+    # Where no single statement is a counterpart but a group is, the group becomes the counterpart
+    # (shown as reworked at most, and marked as a group).
+    def groups(rows):
+        ids = {r['id'] for r in rows}
+        kids = collections.defaultdict(list)
+        for r in rows:
+            if r.get('parent') in ids:
+                kids[r['parent']].append(r)
+        out = []
+        for r in rows:
+            if kids[r['id']]:
+                ks_ = []
+                for x in [r] + kids[r['id']]:
+                    ks_ += [k for k in x['ksl'] if k not in ks_]
+                out.append({'id': 'G:' + r['id'], 'head': r['id'], 'parent': None, 'ksl': ks_,
+                            'text': r['text'].rstrip(' :') + ': ' + '; '.join(k['text'] for k in kids[r['id']])})
+        return out
+    gc, gd = groups(mc), groups(md)
+    if gc and gd or (gc and md) or (gd and mc):
+        lexg = vectorise(allr + gc + gd)
+        Lc, Ld = lexg[len(allr):len(allr) + len(gc)], lexg[len(allr) + len(gc):]
+        Ld_rows, Lc_rows = lexg[nc:len(allr)], lexg[:nc]
+        Sg_c = embed(gc, context=False) if gc else None
+        Sg_d = embed(gd, context=False) if gd else None
+        for rows, own_sem, own_ctx, own_lex, G, Gsem, Glex, side in (
+                (md, semo[nc:], semv[nc:], Ld_rows, gc, Sg_c, Lc, 'd'),
+                (mc, semo[:nc], semv[:nc], Lc_rows, gd, Sg_d, Ld, 'c')):
+            if not G:
+                continue
+            SG = np.maximum(own_sem @ Gsem.T, own_ctx @ Gsem.T)
+            LG = own_lex @ Glex.T
+            RG = 0.7 * SG + 0.3 * LG
+            for i, r in enumerate(rows):
+                if r['b'] in ('kept', 'reworked'):
+                    continue
+                j = pick(RG[i], r, G)
+                bg = band(float(SG[i, j]), float(LG[i, j]), side)
+                if bg in ('kept', 'reworked'):
+                    r['m'], r['s'], r['x'], r['b'], r['g'] = G[j]['head'], round(float(SG[i, j]), 3), round(float(LG[i, j]), 3), 'reworked', 1
+    # sets: a statement against the two or three closest statements of the other curriculum read together,
+    # each of them at least related to it on its own. This catches a broad statement spread across sibling
+    # statements. Shown as reworked, with every member listed.
+    def sets_pass(rows, others, R, S, L, side):
+        todo = []
+        for i, r in enumerate(rows):
+            if r['b'] in ('kept', 'reworked') or not others:
+                continue
+            order = [int(j) for j in np.argsort(-R[i])[:6] if S[i, j] >= SET_MEMBER]
+            for k in (2, 3):              # sets of four were confirmed less often in the hand check
+                if len(order) >= k:
+                    todo.append((i, order[:k]))
+        if not todo:
+            return
+        texts = [{'id': 'S%d' % n, 'parent': None, 'text': '; '.join(others[j]['text'].rstrip(' :') for j in js)} for n, (i, js) in enumerate(todo)]
+        E = embed(texts, context=False)
+        best = {}
+        for n, (i, js) in enumerate(todo):
+            own = semo[nc:][i] if side == 'd' else semo[:nc][i]
+            ctx = semv[nc:][i] if side == 'd' else semv[:nc][i]
+            sem = float(max(own @ E[n], ctx @ E[n]))
+            lv = sum(lexv[(nc + j) if side == 'c' else j] for j in js)
+            lv = lv / max(np.linalg.norm(lv), 1e-9)
+            lex = float((lexv[nc + i] if side == 'd' else lexv[i]) @ lv)
+            b = band(sem, lex, side)
+            if b in ('kept', 'reworked') and (i not in best or sem > best[i][0]):
+                best[i] = (sem, lex, js)
+        for i, (sem, lex, js) in best.items():
+            r = rows[i]
+            r['m'], r['s'], r['x'], r['b'], r['g'] = others[js[0]]['id'], round(sem, 3), round(lex, 3), 'reworked', 1
+            r['set'] = [others[j]['id'] for j in js]
+    sets_pass(md, mc, RANK, SEM, LEX, 'd')
+    sets_pass(mc, md, RANK.T, SEM.T, LEX.T, 'c')
     by = {r['id']: r for r in mc + md}
 
     present = [k for k in KS_ORDER if any(k in r['ksl'] for r in mc + md)]
@@ -496,6 +572,10 @@ def build_family(fam, draft, sources, current, aims_cur):
                 o['sj'] = r['subjs']
         if 'm' in r:
             o['m'], o['s'], o['x'], o['b'] = sid.get(r['m']), r['s'], r['x'], r['b']
+            if r.get('g'):
+                o['g'] = 1
+            if r.get('set'):
+                o['set'] = [sid[x] for x in r['set']]
         return o
 
     # draft-only extras: word lists and phonemes, non-statutory items
@@ -592,7 +672,7 @@ def main():
                     'licence': 'Open Government Licence v3.0'},
         'bands': {'keep_lex': KEEP_LEX, 'keep_sem': KEEP_SEM, 'keep_sem_lex': KEEP_SEM_LEX,
                   'rew_sem': REW_SEM, 'rew_sem2': REW_SEM2, 'rew_lex2': REW_LEX2, 'rew_lex': REW_LEX,
-                  'rel_sem': REL_SEM, 'rel_lex': REL_LEX},
+                  'rel_sem': REL_SEM, 'rel_lex': REL_LEX, 'set_member': SET_MEMBER},
         'model': MODEL,
         'check': json.load(open(os.path.join(RAW, 'check.json'), encoding='utf8')) if os.path.exists(os.path.join(RAW, 'check.json')) else None,
         'families': index,

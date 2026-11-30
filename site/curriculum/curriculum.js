@@ -329,11 +329,20 @@
     rows.forEach((r) => { if (r.p && ids.has(r.p)) return; out.push(r); (kids.get(r.id) || []).forEach((k) => out.push(k)); });
     return out;
   }
+  function members(r) {
+    // a set or group match: every statement of the other curriculum it draws on
+    if (r.set) return r.set.map((id) => byId[id]).filter(Boolean);
+    if (r.g && byId[r.m]) { const h = byId[r.m]; return [h].concat((h._v === 'c' ? D.c : D.d).filter((x) => x.p === h.id)); }
+    return null;
+  }
+  function setHTML(r, list) {
+    return `<div class="cc-cur cc-set"><span class="cc-setl">Spread across ${words(list.length)} statements together:</span><ul>${list.map((o) => `<li>${marked(o.t, r.t)}<span class="cc-meta">${esc(stageText(o))}${o.st && o.st !== '(general)' ? ' · ' + esc(o.st) : ''}</span></li>`).join('')}</ul></div>`;
+  }
   function row(r, o, opts) {
-    const b = opts.band;
-    const cur = o ? `<div class="cc-cur${opts.weak ? ' none' : ''}">${opts.weak ? 'Closest: ' : ''}${marked(o.t, r.t)}<span class="cc-meta">${esc(stageText(o))}${o.st && o.st !== '(general)' ? ' · ' + esc(o.st) : ''}</span></div>` : '<div class="cc-cur none">No counterpart</div>';
-    const dr = `<div class="cc-dr">${o ? marked(r.t, o.t) : esc(r.t)}${r.hi ? '<span class="cc-hi">Higher-attaining pupils</span>' : ''}<span class="cc-meta">${esc(stageText(r))}${r.sj && D.draft_subjects.length > 1 ? ' · ' + r.sj.map((s) => esc(D.draft_names[s] || s)).join(', ') : ''}</span></div>`;
-    const mid = `<div class="cc-mid"><span class="cc-badge"><i class="cc-sw ${b}"></i>${BL[b]}</span>${o ? `<span class="cc-sc" title="Meaning and wording similarity, 0 to 1">meaning ${r.s.toFixed(2)} · words ${r.x.toFixed(2)}</span>` : ''}</div>`;
+    const b = opts.band, list = members(r);
+    const cur = list ? setHTML(r, list) : o ? `<div class="cc-cur${opts.weak ? ' none' : ''}">${opts.weak ? 'Closest: ' : ''}${marked(o.t, r.t)}<span class="cc-meta">${esc(stageText(o))}${o.st && o.st !== '(general)' ? ' · ' + esc(o.st) : ''}</span></div>` : '<div class="cc-cur none">No counterpart</div>';
+    const dr = `<div class="cc-dr">${list ? marked(r.t, list.map((x) => x.t).join(' ')) : o ? marked(r.t, o.t) : esc(r.t)}${r.hi ? '<span class="cc-hi">Higher-attaining pupils</span>' : ''}<span class="cc-meta">${esc(stageText(r))}${r.sj && D.draft_subjects.length > 1 ? ' · ' + r.sj.map((s) => esc(D.draft_names[s] || s)).join(', ') : ''}</span></div>`;
+    const mid = `<div class="cc-mid"><span class="cc-badge"><i class="cc-sw ${b}"></i>${BL[b]}${list ? ' (set)' : ''}</span>${o ? `<span class="cc-sc" title="Meaning and wording similarity, 0 to 1">meaning ${r.s.toFixed(2)} · words ${r.x.toFixed(2)}</span>` : ''}</div>`;
     return `<div class="cc-row${r.p ? ' sub' : ''}">${opts.flip ? dr + mid + cur : cur + mid + dr}</div>`;
   }
   function drawSide() {
@@ -590,6 +599,7 @@
 <tr><td><i class="cc-sw reworked"></i> Reworked</td><td>meaning ${b.rew_sem} or more, or meaning ${b.rew_sem2} or more with wording ${b.rew_lex2} or more, or wording ${b.rew_lex} or more</td></tr>
 <tr><td><i class="cc-sw related"></i> Related only</td><td>meaning ${b.rel_sem} or more, or wording ${b.rel_lex} or more: the same topic, not a counterpart</td></tr>
 <tr><td><i class="cc-sw new"></i> New / <i class="cc-sw gone"></i> Not in the draft</td><td>below that</td></tr></table>
+<p><b>Sets.</b> One broad statement is often split into several narrower ones, which no one-to-one match can see. So a statement with no single counterpart is also compared with the two or three closest statements of the other curriculum read together (each at least ${IDX.bands.set_member} on meaning by itself), and with a statement read together with its sub-statements. If the set passes the same rules, the set becomes its counterpart, shown as reworked and marked “(set)”, with every member listed in the side-by-side view.</p>
 <p>The thresholds were first set by reading samples of pairs in English, computing, history, art and mathematics, then retuned on the hand check below, choosing the rule on half the checked pairs and testing it on the other half.</p>
 ${checkHTML()}
 <h3>The measures</h3>
@@ -619,7 +629,8 @@ ${checkHTML()}
 <p>${esc(C.how)} A reviewer’s “Same” or “Reworked” counts as a true counterpart. With the bands as published, the tool and the reviewers agree on whether a pair is a counterpart for <b>${C.agree}%</b> of pairs. When the tool says a statement has a counterpart (carried over or reworked), the reviewers agree <b>${C.precision}%</b> of the time; of the pairs the reviewers judged counterparts, the tool finds <b>${C.recall}%</b>.</p>
 <table><tr><th>Band given by the tool</th><th>Pairs checked</th><th>Judged a true counterpart</th></tr>
 ${row('kept/d', 'Carried over')}${row('reworked/d', 'Reworked')}${row('related/d', 'Related only (draft)')}${row('new/d', 'New in the draft')}${row('related/c', 'Related only (today)')}${row('gone/c', 'Not in the draft')}</table>
-<p>So the tool is cautious: what it calls carried over or reworked can be relied on, but some of what it calls new, related only or not in the draft has a counterpart a teacher would recognise, often because one broad statement has been split into several. Read the “new” and “not in the draft” figures as upper bounds. The checked pairs and judgements are kept with the data (<code>data/raw/curriculum/check_pairs.json</code>).</p>`;
+<p>So the tool is cautious: what it calls carried over or reworked can be relied on, but some of what it calls new, related only or not in the draft has a counterpart a teacher would recognise, often because one broad statement has been split into several. Read the “new” and “not in the draft” figures as upper bounds. The checked pairs and judgements are kept with the data (<code>data/raw/curriculum/check_pairs.json</code>).</p>
+${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad statements split into several. A second blind check of ${n0(C.sets.n)} set matches found that the set covered the statement in ${n0(C.sets.counterpart_le3)} of the ${n0(C.sets.n_le3)} sets of two or three statements (${Math.round(100 * C.sets.counterpart_le3 / C.sets.n_le3)}%); sets of four did worse and are not used. Set matches are less certain than single ones, and most misses were a narrow statement, such as one spelling pattern, set against general ones: read a “(set)” match against its members. Pairs and judgements: <code>data/raw/curriculum/check_sets.json</code>.</p>` : ''}`;
   }
 
   /* ---------- start ---------- */

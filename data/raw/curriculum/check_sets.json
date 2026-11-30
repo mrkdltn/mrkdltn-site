@@ -1,0 +1,1450 @@
+[
+{
+"fam": "science",
+"side": "c",
+"target": "evaluate risks",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"evaluate the personal, social, economic and environmental implications of scientific developments, including risk, probability, consequences and available evidence",
+"how behaviours and environmental factors can increase or decrease risks to physical and mental health"
+],
+"s": 0.589,
+"x": 0.372,
+"id": 1,
+"judgement": "A",
+"conf": "medium",
+"note": "First item evaluates implications including risk"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "masses and sizes of nuclei, atoms and small molecules",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"the Dalton model of the atom described as tiny indivisible spheres",
+"the differences between atoms, elements, molecules and compounds",
+"the modern atomic model of the atom consisting of protons, neutrons and electrons, which have charge and relative mass",
+"molar mass as the mass of one mole of a substance, expressed as mass per mole, and the mass of a given substance is related to the amount of that substance in moles and vice versa"
+],
+"s": 0.664,
+"x": 0.302,
+"id": 2,
+"judgement": "C",
+"conf": "low",
+"note": "Relative and molar mass present; sizes of nuclei and atoms absent"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "planning experiments to make observations, test hypotheses or explore phenomena",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"plan approaches, based on prior knowledge, including by observing over time, looking for patterns, identifying and classifying, making simple comparisons and exploring objects or phenomena, to address scientific questions and make predictions by deciding what data to collect and how, including when to control variables, take repeat readings or use secondary sources",
+"follow, plan and adapt procedures, including investigations, to answer questions, explore phenomena or test hypotheses, justifying choices of method, apparatus, sampling technique, sample size, range, interval, control of variables and any repeated measurement"
+],
+"s": 0.739,
+"x": 0.239,
+"id": 3,
+"judgement": "A",
+"conf": "high",
+"note": "Planning investigations to test hypotheses and explore phenomena"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "using the present perfect form of verbs in contrast to the past tense",
+"target_parent": "develop their understanding of the concepts set out in English appendix 2 by:",
+"target_stage": "KS2",
+"members": [
+"with support, constructing sentences in the past and present tense",
+"maintaining present and past tense consistently and appropriately when writing a sequence of sentences",
+"understanding how to ensure subject–verb agreement in sentences",
+"understand the texts they read and those read to them by:"
+],
+"s": 0.608,
+"x": 0.337,
+"id": 4,
+"judgement": "C",
+"conf": "high",
+"note": "Past and present tense only; no present perfect"
+},
+{
+"fam": "languages",
+"side": "c",
+"target": "read carefully and show understanding of words, phrases and simple writing",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"use sound-spelling correspondences for writing words and simple sentences accurately, applying knowledge of vocabulary and sentence patterns to express basic information, ideas, thoughts and feelings",
+"recognise sound-spelling patterns and apply knowledge of familiar words in decoding, reading aloud and understanding short and longer texts",
+"use grapheme-phoneme correspondences, together with vocabulary and grammar from the minimum core content (relevant for French, German and Spanish) for decoding and reading aloud words, simple sentences and short texts, and to understand their meaning"
+],
+"s": 0.614,
+"x": 0.209,
+"id": 5,
+"judgement": "A",
+"conf": "medium",
+"note": "Decoding and understanding short texts covers reading for understanding"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "observe that forces can change movement of everyday solid objects",
+"target_parent": "",
+"target_stage": "KS1",
+"members": [
+"forces being needed to cause objects to stop or start moving, or to change their speed or direction of motion (qualitative only)",
+"compare how things move on different surfaces",
+"find out how the shapes of solid objects made from some materials can be changed by squashing, bending, twisting and stretching"
+],
+"s": 0.676,
+"x": 0.322,
+"id": 6,
+"judgement": "A",
+"conf": "high",
+"note": "Forces start, stop or change motion"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "express themselves clearly and effectively using a range of vocabulary and language features by:",
+"target_parent": "",
+"target_stage": "KS1",
+"members": [
+"indicate grammatical and other features by:",
+"indicate grammatical and other features by:",
+"use relevant strategies to build their vocabulary",
+"write accurately, fluently, effectively and at length for pleasure and information through:"
+],
+"s": 0.7,
+"x": 0.235,
+"id": 7,
+"judgement": "C",
+"conf": "low",
+"note": "Headers and vocabulary strategies; no shared expressive content"
+},
+{
+"fam": "art-and-design",
+"side": "d",
+"target": "applying both common and unconventional processes",
+"target_parent": "understand and experiment with a range of 2D and 3D materials, techniques and processes including, but not limited to, those used in drawing, painting, sculpture and digital media by:",
+"target_stage": "KS3",
+"members": [
+"to use a range of techniques and media, including painting",
+"to use drawing, painting and sculpture to develop and share their ideas, experiences and imagination",
+"to develop a wide range of art and design techniques in using colour, pattern, texture, line, shape, form and space"
+],
+"s": 0.745,
+"x": 0.108,
+"id": 8,
+"judgement": "B",
+"conf": "low",
+"note": "Range of techniques; unconventional processes not named"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "recognise the impact of diet, exercise, drugs and lifestyle on the way their bodies function",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"recognise that dietary requirements vary between individuals and across lifestyles",
+"the importance for humans of physical activity, a balanced diet and hygiene for physical and mental health"
+],
+"s": 0.63,
+"x": 0.213,
+"id": 9,
+"judgement": "B",
+"conf": "high",
+"note": "Diet, activity, lifestyle there; drugs missing"
+},
+{
+"fam": "geography",
+"side": "c",
+"target": "extend their locational knowledge and deepen their spatial awareness of the world’s countries, using maps of the world to focus on Africa, Russia, Asia (including China and India), and the Middle East, focusing on their environmental regions, including polar and hot deserts, key physical and human characteristics, countries and major cities",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"locate significant countries and locate some of their key human and physical features selected from Africa, Asia, Europe, North and South America",
+"develop their locational knowledge through up-to-date place-based case studies of different environments and human and physical interactions, including at least one case study chosen from Africa and Asia, which illustrate how human and physical features combine to form distinctive places",
+"identify the location of places using maps, atlases, globes, digital mapping and compass directions, and draw and use maps to locate landmarks and identify routes"
+],
+"s": 0.72,
+"x": 0.18,
+"id": 10,
+"judgement": "B",
+"conf": "medium",
+"note": "Africa and Asia locational; Russia, Middle East, deserts missing"
+},
+{
+"fam": "music",
+"side": "d",
+"target": "dynamics, timbre and texture",
+"target_parent": "listen attentively, using musical vocabulary when recalling detail, and recognise how musical elements are used in different styles, genres and traditions, through focusing on:",
+"target_stage": "KS2",
+"members": [
+"develop a deepening understanding of the music that they perform and to which they listen, and its history",
+"improvise and compose; and extend and develop musical ideas by drawing on a range of musical structures, styles, genres and traditions",
+"identify and use the interrelated dimensions of music expressively and with increasing sophistication, including use of tonalities, different types of scales and other musical devices"
+],
+"s": 0.728,
+"x": 0.073,
+"id": 11,
+"judgement": "B",
+"conf": "medium",
+"note": "Interrelated dimensions include dynamics, timbre, texture implicitly"
+},
+{
+"fam": "design-and-technology",
+"side": "d",
+"target": "chopping, dicing and slicing",
+"target_parent": "use a broad range of equipment, food skills, techniques, and cooking methods, safely, independently and precisely, including:",
+"target_stage": "KS3",
+"members": [
+"become competent in a range of cooking techniques [for example, selecting and preparing ingredients; using utensils and electrical equipment; applying heat in different ways; using awareness of taste, texture and smell to decide how to season dishes and combine ingredients; adapting and using their own recipes]",
+"select from and use a wider range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing], accurately",
+"select from and use a range of tools and equipment to perform practical tasks [for example, cutting, shaping, joining and finishing]"
+],
+"s": 0.767,
+"x": 0.035,
+"id": 12,
+"judgement": "B",
+"conf": "medium",
+"note": "Preparing ingredients and cutting; specific knife skills not named"
+},
+{
+"fam": "physical-education",
+"side": "c",
+"target": "use a range of tactics and strategies to overcome opponents in direct competition through team and individual games [for example, badminton, basketball, cricket, football, hockey, netball, rounders, rugby and tennis]",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"apply tactics and strategies including the principles of attacking and defending, maximising success",
+"participate, perform and compete in a wide range of age-appropriate individual and team activities with increasing focus and control",
+"create and refine strategies, maximising effectiveness in challenging physical situations",
+"refine activity and sport specific skills with control and accuracy"
+],
+"s": 0.757,
+"x": 0.138,
+"id": 13,
+"judgement": "A",
+"conf": "high",
+"note": "Tactics, attacking and defending, team and individual competition"
+},
+{
+"fam": "music",
+"side": "d",
+"target": "develop their awareness of the impact of musicians, individually and collectively, in the present day and in history, on community, society and the world",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"develop an understanding of the history of music",
+"develop a deepening understanding of the music that they perform and to which they listen, and its history",
+"appreciate and understand a wide range of high-quality live and recorded music drawn from different traditions and from great composers and musicians"
+],
+"s": 0.686,
+"x": 0.218,
+"id": 14,
+"judgement": "C",
+"conf": "medium",
+"note": "Music history and composers; not musicians' impact on society"
+},
+{
+"fam": "mathematics",
+"side": "d",
+"target": "use and interpret the language of probability (impossible, more / less / equally likely, evens, certain) to describe future events, placing these on the 0–1 probability scale",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"record, describe and analyse the frequency of outcomes of simple probability experiments involving randomness, fairness, equally and unequally likely outcomes, using appropriate language and the 0-1 probability scale",
+"understand that the probabilities of all possible outcomes sum to 1"
+],
+"s": 0.626,
+"x": 0.319,
+"id": 15,
+"judgement": "A",
+"conf": "high",
+"note": "Probability language and 0-1 scale"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "set up and manipulate apparatus and consider risk and ethical / environmental issues, including safe and sustainable selection of reagents, materials, energy use, quantities, waste and equipment",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"use appropriate techniques, apparatus, and materials during fieldwork and laboratory work, paying attention to health and safety",
+"evaluating risks both in practical science and the wider societal context, including perception of risk",
+"carrying out experiments appropriately, having due regard to the correct manipulation of apparatus, the accuracy of measurements and health and safety considerations",
+"evaluate risks"
+],
+"s": 0.64,
+"x": 0.206,
+"id": 16,
+"judgement": "B",
+"conf": "high",
+"note": "Apparatus, safety, risk; sustainability and ethics missing"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "present and perform for different audiences and purposes, including:",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"participate in discussions, presentations, performances, role play/improvisations and debates",
+"considering how their writing reflects the audiences and purposes for which it was intended"
+],
+"s": 0.657,
+"x": 0.219,
+"id": 17,
+"judgement": "B",
+"conf": "medium",
+"note": "Presentations and performances; audience mainly for writing"
+},
+{
+"fam": "design-and-technology",
+"side": "d",
+"target": "refine their ideas by making changes in response to simple feedback, criteria or contextual requirements, recognising that ideas can be improved to better meet intended purposes",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"evaluate their ideas and products against their own design criteria and consider the views of others to improve their work",
+"test, evaluate and refine their ideas and products against a specification, taking into account the views of intended users and other interested groups"
+],
+"s": 0.654,
+"x": 0.232,
+"id": 18,
+"judgement": "A",
+"conf": "high",
+"note": "Evaluate and refine against criteria and others' views"
+},
+{
+"fam": "music",
+"side": "c",
+"target": "identify and use the interrelated dimensions of music expressively and with increasing sophistication, including use of tonalities, different types of scales and other musical devices",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"identify and describe the distinctive musical characteristics of a range of styles, genres and traditions",
+"structure and structural devices",
+"recognise how musical elements can be combined and changed in specific ways to convey feelings and create different moods"
+],
+"s": 0.746,
+"x": 0.185,
+"id": 19,
+"judgement": "B",
+"conf": "low",
+"note": "Elements and structure; tonalities and scales missing"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "understand that scientific ideas developed across cultures over time as new evidence has emerged, and how scientists seek consistency and consensus",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"understand that scientific methods and theories develop as earlier explanations are modified to take account of new evidence and ideas, together with the importance of publishing results and peer review",
+"the ways in which scientific methods and theories develop over time",
+"identifying differences, similarities or changes related to simple scientific ideas and processes"
+],
+"s": 0.72,
+"x": 0.248,
+"id": 20,
+"judgement": "B",
+"conf": "high",
+"note": "Theories develop with new evidence, peer review; cultures missing"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "with support, constructing single-clause sentences orally, using the grammar of writing",
+"target_parent": "use sentence structure, grammar and punctuation, by:",
+"target_stage": "KS1",
+"members": [
+"write sentences by:",
+"saying out loud what they are going to write about",
+"composing a sentence orally before writing it",
+"sequencing sentences to form short narratives",
+"re-reading what they have written to check that it makes sense"
+],
+"s": 0.588,
+"x": 0.214,
+"id": 21,
+"judgement": "A",
+"conf": "medium",
+"note": "Composing a sentence orally before writing"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "to inform: using a structure to organise their ideas clearly and logically, considering what their audience might already know and what they might find interesting",
+"target_parent": "present and perform for different audiences and purposes, including:",
+"target_stage": "KS1",
+"members": [
+"identifying the audience for and purpose of the writing, selecting the appropriate form and using other similar writing as models for their own",
+"planning for different purposes and audiences, including selecting and organising information and ideas effectively and persuasively for formal spoken presentations and debates",
+"considering how their writing reflects the audiences and purposes for which it was intended"
+],
+"s": 0.671,
+"x": 0.273,
+"id": 22,
+"judgement": "B",
+"conf": "high",
+"note": "Organising information for spoken presentations to audiences"
+},
+{
+"fam": "history",
+"side": "d",
+"target": "Britain in its wider world: contested realms, connected peoples c. 1000 to c. 1250. This should result in a coherent understanding of Britain’s history, including struggles for power, changes in church and society and connections with the wider world. Teachers should incorporate local history where appropriate.",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"a study of an aspect or theme in British history that extends pupils’ chronological knowledge beyond 1066",
+"the development of Church, state and society in Britain 1509-1745",
+"the study of an aspect or theme in British history that consolidates and extends pupils’ chronological knowledge from before 1066",
+"challenges for Britain, Europe and the wider world 1901 to the present day"
+],
+"s": 0.656,
+"x": 0.207,
+"id": 23,
+"judgement": "C",
+"conf": "medium",
+"note": "Generic British themes; no c.1000-1250 period study"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "present and perform for different audiences and purposes, including:",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"participate in discussions, presentations, performances, role play/improvisations and debates",
+"considering how their writing reflects the audiences and purposes for which it was intended"
+],
+"s": 0.657,
+"x": 0.219,
+"id": 24,
+"judgement": "B",
+"conf": "medium",
+"note": "Presentations and performances; audience mainly for writing"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "calculations of energy requirements in a healthy daily diet",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"recognise that dietary requirements vary between individuals and across lifestyles",
+"the content of a healthy human diet and why carbohydrates, lipids, proteins, vitamins, minerals, dietary fibre and water are needed"
+],
+"s": 0.582,
+"x": 0.238,
+"id": 25,
+"judgement": "C",
+"conf": "high",
+"note": "Diet content only; no energy calculations"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "to express ideas: devising a short drama piece, refining it in response to feedback and performing it imaginatively in a group, making choices about their use of performance techniques to effectively convey meaning and support engagement",
+"target_parent": "present and perform for different audiences and purposes, including:",
+"target_stage": "KS2",
+"members": [
+"understanding how the work of dramatists is communicated effectively through performance and how alternative staging allows for different interpretations of a play",
+"participate in discussions, presentations, performances, role play/improvisations and debates",
+"giving short speeches and presentations, expressing their own ideas and keeping to the point",
+"adapting their writing for a wide range of purposes and audiences: to describe, narrate, explain, instruct, give and respond to information, and argue"
+],
+"s": 0.758,
+"x": 0.185,
+"id": 26,
+"judgement": "B",
+"conf": "medium",
+"note": "Role play, performance, drama staging; devising and feedback missing"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "rereading to check that their writing makes sense and that verbs to indicate time are used correctly and consistently, including verbs in the continuous form",
+"target_parent": "make simple additions, revisions and corrections to their own writing by:",
+"target_stage": "KS1",
+"members": [
+"re-reading what they have written to check that it makes sense and aligns with their plan and personal writing goals",
+"re-reading what they have written to check that it makes sense and aligns with their plan and the purpose of the writing",
+"re-reading what they have written to check that it makes sense",
+"restructuring their writing, and amending its grammar and vocabulary to improve coherence, consistency, clarity and overall effectiveness"
+],
+"s": 0.655,
+"x": 0.268,
+"id": 27,
+"judgement": "B",
+"conf": "medium",
+"note": "Re-reading and grammar consistency; verb continuous form not explicit"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "express themselves clearly and effectively using a range of vocabulary and language features by:",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"indicate grammatical and other features by:",
+"indicate grammatical and other features by:",
+"use relevant strategies to build their vocabulary",
+"write accurately, fluently, effectively and at length for pleasure and information through:"
+],
+"s": 0.7,
+"x": 0.235,
+"id": 28,
+"judgement": "C",
+"conf": "low",
+"note": "Headers and vocabulary strategies; no shared expressive content"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "with support, maintaining consistent and appropriate present and past tenses (as required) when writing a sequence of sentences",
+"target_parent": "use sentence structure, grammar and punctuation by:",
+"target_stage": "KS1",
+"members": [
+"the present and past tenses correctly and consistently, including the progressive form",
+"ensuring the consistent and correct use of tense throughout a piece of writing"
+],
+"s": 0.681,
+"x": 0.378,
+"id": 29,
+"judgement": "A",
+"conf": "high",
+"note": "Consistent present and past tense"
+},
+{
+"fam": "music",
+"side": "d",
+"target": "listen attentively and respond with increasing awareness and sensitivity to familiar and unfamiliar music, and be able to identify musical features and characteristics",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"listen with increasing discrimination to a wide range of music from great composers and musicians",
+"develop a deepening understanding of the music that they perform and to which they listen, and its history",
+"listen with concentration and understanding to a range of high-quality live and recorded music",
+"identify and use the interrelated dimensions of music expressively and with increasing sophistication, including use of tonalities, different types of scales and other musical devices"
+],
+"s": 0.697,
+"x": 0.251,
+"id": 30,
+"judgement": "A",
+"conf": "high",
+"note": "Listening with discrimination and identifying dimensions"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "words with the /iː/ sound spelt ei after c",
+"target_parent": "learn additional ways to spell particular sounds, including:",
+"target_stage": "KS2",
+"members": [
+"learning new ways of spelling phonemes for which 1 or more spellings are already known, and learn some words with each spelling, including a few common homophones",
+"using letter names to distinguish between alternative spellings of the same sound",
+"read further exception words, noting the unusual correspondences between spelling and sound, and where these occur in the word"
+],
+"s": 0.592,
+"x": 0.205,
+"id": 31,
+"judgement": "C",
+"conf": "medium",
+"note": "Generic alternative spellings; ei after c not named"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "the effect of temperature on the time taken for a chemical reaction",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"factors that influence the rate of reaction: varying temperature or concentration, changing the surface area of a solid reactant or by adding a catalyst",
+"Measurement of energy changes in chemical reactions (qualitative)",
+"changes with temperature in motion and spacing of particles"
+],
+"s": 0.609,
+"x": 0.279,
+"id": 32,
+"judgement": "A",
+"conf": "high",
+"note": "Temperature as rate factor"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "the present and past tenses correctly and consistently, including the progressive form",
+"target_parent": "develop their understanding of the concepts set out in English appendix 2 by:",
+"target_stage": "KS1",
+"members": [
+"maintaining present and past tense consistently and appropriately when writing a sequence of sentences",
+"with support, maintaining consistent and appropriate present and past tenses (as required) when writing a sequence of sentences"
+],
+"s": 0.612,
+"x": 0.417,
+"id": 33,
+"judgement": "B",
+"conf": "high",
+"note": "Consistent tense; progressive form missing"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "how a substance is held together by chemical bonds resulting from the electrostatic attraction between opposite charges",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"separation of positive or negative charges when objects are rubbed together: transfer of electrons, forces between charged objects",
+"atoms bond either by transferring electrons from one atom to another or by sharing electrons",
+"types of chemical bonding: ionic, covalent, and metallic",
+"changes of state of matter in terms of particle kinetics, energy transfers and the relative strength of chemical bonds and intermolecular forces"
+],
+"s": 0.629,
+"x": 0.244,
+"id": 34,
+"judgement": "B",
+"conf": "medium",
+"note": "Ionic, covalent bonding; electrostatic attraction not explicit"
+},
+{
+"fam": "music",
+"side": "d",
+"target": "use live instrumentation and digital technologies to rehearse, perform, improvise, compose and arrange, including:",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression",
+"listen with concentration and understanding to a range of high-quality live and recorded music",
+"improvise and compose music for a range of purposes using the interrelated dimensions of music"
+],
+"s": 0.651,
+"x": 0.22,
+"id": 35,
+"judgement": "B",
+"conf": "high",
+"note": "Performing, improvising, composing; digital technology and arranging missing"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "listening and responding in a variety of different contexts, both formal and informal, and evaluating content, viewpoints, evidence and aspects of presentation",
+"target_parent": "speak confidently, audibly and effectively, including through:",
+"target_stage": "KS4",
+"members": [
+"present for different audiences and purposes, including:",
+"making strategic choices about delivery to effectively convey meaning, communicate ideas and engage others",
+"making strategic choices about vocabulary, language features and structures to effectively convey meaning, communicate ideas and engage others, including considering whether Standard English is the most appropriate choice",
+"reflecting on and evaluating the effectiveness and impact of their spoken language",
+"to inform: communicating their understanding of a topic clearly and logically, selecting, critically evaluating and adapting content to demonstrate audience and context awareness",
+"to persuade: making clear, logical, well-reasoned, and balanced arguments using carefully selected evidence, evaluating different viewpoints and responding to alternative perspectives and challenges"
+],
+"s": 0.646,
+"x": 0.239,
+"id": 36,
+"judgement": "B",
+"conf": "medium",
+"note": "Evaluating viewpoints and evidence; less on listening to others"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "recognising vocabulary and structures that are appropriate for formal speech and writing, including subjunctive forms",
+"target_parent": "develop their understanding of the concepts set out in English appendix 2 by:",
+"target_stage": "KS2",
+"members": [
+"understanding the difference between vocabulary and structures typical of informal speech and those appropriate for formal speech and writing",
+"understanding the forms and structures of spoken language and how speech differs from writing",
+"analysing some of the differences between spoken and written language, including the differences between formal and informal registers, and between Standard English and other varieties of English",
+"drawing on new vocabulary and grammatical constructions from their reading and listening, and using these consciously in their writing and speech to achieve particular effects"
+],
+"s": 0.595,
+"x": 0.446,
+"id": 37,
+"judgement": "B",
+"conf": "high",
+"note": "Formal vocabulary and structures; subjunctive missing"
+},
+{
+"fam": "music",
+"side": "d",
+"target": "dynamics (loud/quiet)",
+"target_parent": "listen attentively to short extracts of music, recognise how musical elements are used, and respond with musical vocabulary to the sounds that they hear, focusing on:",
+"target_stage": "KS1",
+"members": [
+"develop a deepening understanding of the music that they perform and to which they listen, and its history",
+"listen with concentration and understanding to a range of high-quality live and recorded music",
+"play and perform in solo and ensemble contexts, using their voices and playing musical instruments with increasing accuracy, fluency, control and expression"
+],
+"s": 0.724,
+"x": 0.045,
+"id": 38,
+"judgement": "C",
+"conf": "medium",
+"note": "Generic listening; dynamics not named"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "energy being dissipated in nearly all mechanical and electrical energy transfers and when objects cool; and the process cannot be reversed",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"other processes that involve energy transfer: changing motion, dropping an object, completing an electrical circuit, stretching a spring, metabolism of food, burning fuels",
+"heating and thermal equilibrium: temperature difference between 2 objects leading to energy transfer from the hotter to the cooler one, through contact (conduction) or radiation; such transfers tending to reduce the temperature difference; use of insulators"
+],
+"s": 0.615,
+"x": 0.233,
+"id": 39,
+"judgement": "C",
+"conf": "medium",
+"note": "Energy transfers and equilibrium; dissipation and irreversibility absent"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "biological methods, including microscopy and fieldwork techniques, including sampling and constructing simple classification keys, which enable us to investigate organisms, cells, tissues, habitats and ecosystems over time",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"cells as the fundamental unit of living organisms, including how to observe, interpret and record cell structure using a light microscope",
+"developments in biology affecting classification",
+"explore and use classification keys to help group, identify and name a variety of living things in their local and wider environment",
+"the hierarchical organisation of multicellular organisms: from cells to tissues to organs to systems to organisms"
+],
+"s": 0.676,
+"x": 0.262,
+"id": 40,
+"judgement": "B",
+"conf": "high",
+"note": "Microscopy and keys; fieldwork sampling missing"
+},
+{
+"fam": "geography",
+"side": "d",
+"target": "the impact of the water cycle and rivers, and weathering and erosion on landscapes",
+"target_parent": "how landscapes form and change, through comparison made between the UK and elsewhere",
+"target_stage": "KS2",
+"members": [
+"physical geography, including: climate zones, biomes and vegetation belts, rivers, mountains, volcanoes and earthquakes, and the water cycle",
+"understand how human and physical processes interact to influence and change landscapes, environments and the climate; and how human activity relies on the effective functioning of natural systems",
+"name and locate counties and cities of the United Kingdom, geographical regions and their identifying human and physical characteristics, key topographical features (including hills, mountains, coasts and rivers), and land-use patterns; and understand how some of these aspects have changed over time",
+"physical geography relating to: geological timescales and plate tectonics; rocks, weathering and soils; weather and climate, including the change in climate from the Ice Age to the present; and glaciation, hydrology and coasts"
+],
+"s": 0.597,
+"x": 0.226,
+"id": 41,
+"judgement": "A",
+"conf": "medium",
+"note": "Rivers, water cycle, weathering, landscape change"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "giving short speeches and presentations, expressing their own ideas and keeping to the point",
+"target_parent": "speak confidently and effectively, including through:",
+"target_stage": "KS3",
+"members": [
+"expressing their ideas, feelings and experiences appropriately",
+"express themselves clearly and effectively using a range of vocabulary, language features, tenses and cohesive devices by:"
+],
+"s": 0.68,
+"x": 0.214,
+"id": 42,
+"judgement": "B",
+"conf": "low",
+"note": "Expressing ideas; speeches and presentations not named"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "listening to what others say and synthesising key ideas",
+"target_parent": "explore ideas and develop understanding through talk, including:",
+"target_stage": "KS2",
+"members": [
+"participate in discussion about what is read to them, taking turns and listening to what others say",
+"use spoken language to develop understanding through speculating, hypothesising, imagining and exploring ideas"
+],
+"s": 0.783,
+"x": 0.356,
+"id": 43,
+"judgement": "B",
+"conf": "medium",
+"note": "Listening to others; synthesising missing"
+},
+{
+"fam": "languages",
+"side": "d",
+"target": "notice how stress patterns, intonation or other features of spoken language can aid understanding and affect meaning, as appropriate for the language being taught",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"develop accurate pronunciation and intonation so that others understand when they are reading aloud or using familiar words and phrases*",
+"speak in sentences, using familiar vocabulary, phrases and basic language structures",
+"understand basic grammar appropriate to the language being studied, including (where relevant): feminine, masculine and neuter forms and the conjugation of high-frequency verbs; key features and patterns of the language; how to apply these, for instance, to build sentences; and how these differ from or are similar to English",
+"listen attentively to spoken language and show understanding by joining in and responding"
+],
+"s": 0.612,
+"x": 0.21,
+"id": 44,
+"judgement": "B",
+"conf": "medium",
+"note": "Intonation for being understood; stress and meaning narrower"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "displacement of a less reactive element by a more reactive element",
+"target_parent": "basic chemical reactions used to make or change important substances",
+"target_stage": "KS3",
+"members": [
+"chemical reactivity of elements in relation to their position in the Periodic Table",
+"combustion, thermal decomposition, oxidation and displacement reactions",
+"chemical reactions as the rearrangement of atoms",
+"factors that influence the rate of reaction: varying temperature or concentration, changing the surface area of a solid reactant or by adding a catalyst"
+],
+"s": 0.675,
+"x": 0.2,
+"id": 45,
+"judgement": "A",
+"conf": "high",
+"note": "Displacement reactions and reactivity"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "the phenomena of ‘action at a distance’ and the related concept of the field as the key to analysing electrical, magnetic and gravitational effects",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"identify magnetism, static electricity and gravity as non-contact forces that act at a distance",
+"the Earth having a magnetic field",
+"fields as regions in space where an object experiences a force"
+],
+"s": 0.699,
+"x": 0.255,
+"id": 46,
+"judgement": "A",
+"conf": "high",
+"note": "Non-contact forces and fields"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "understanding how to ensure subject–verb agreement in sentences",
+"target_parent": "use sentence structure, grammar and punctuation, by:",
+"target_stage": "KS2",
+"members": [
+"ensuring correct subject and verb agreement when using singular and plural, distinguishing between the language of speech and writing and choosing the appropriate register",
+"beginning to punctuate sentences using a capital letter and a full stop, question mark or exclamation mark",
+"using passive verbs to affect the presentation of information in a sentence"
+],
+"s": 0.654,
+"x": 0.424,
+"id": 47,
+"judgement": "A",
+"conf": "high",
+"note": "Subject-verb agreement"
+},
+{
+"fam": "mathematics",
+"side": "d",
+"target": "use and interpret the standard conventions for labelling and referring to the sides and angles of polygons; draw diagrams from written or oral description",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"use the standard conventions for labelling the sides and angles of triangle ABC, and know and use the criteria for congruence of triangles",
+"describe, sketch and draw using conventional terms and notations: points, lines, parallel lines, perpendicular lines, right angles, regular polygons, and other polygons that are reflectively and rotationally symmetric",
+"derive and illustrate properties of triangles, quadrilaterals, circles, and other plane figures [for example, equal lengths and angles] using appropriate language and technologies",
+"recognise angles as a property of shape or a description of a turn"
+],
+"s": 0.719,
+"x": 0.374,
+"id": 48,
+"judgement": "B",
+"conf": "medium",
+"note": "Triangle labelling conventions and drawing; polygons generalised"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "bonding of carbon leading to the vast array of natural and synthetic organic compounds that occur due to the ability of carbon to form families of similar compounds, chains and rings",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"atoms can form chemical bonds with each other to produce a molecule or compound",
+"the chemical reactions of carbon-based compounds using given structures (combustion, and reactions of carboxylic acids to produce salts) of the first four members of these homologous series",
+"recognise that all living organisms are made of molecules containing carbon",
+"how a substance’s bonding explains its properties"
+],
+"s": 0.649,
+"x": 0.248,
+"id": 49,
+"judgement": "B",
+"conf": "low",
+"note": "Homologous series and carbon molecules; chains and rings not explicit"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "the impacts of human activity on Earth systems, and how these impacts can be measured, monitored and addressed using chemistry, including:",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"the production of carbon dioxide by human activity and the impact on climate",
+"the composition of the Earth",
+"how organisms affect, and are affected by, their environment, including the accumulation of toxic materials"
+],
+"s": 0.651,
+"x": 0.259,
+"id": 50,
+"judgement": "B",
+"conf": "medium",
+"note": "CO2 and pollutants; measuring and monitoring missing"
+},
+{
+"fam": "design-and-technology",
+"side": "c",
+"target": "select from and use a wider, more complex range of materials, components and ingredients, taking into account their properties",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"select, shape and finish materials for the desired performance outcomes",
+"how materials behave in different situations and contexts, and how functionality and performance are influenced by more technical properties",
+"select and use appropriate tools and equipment for working and shaping materials with accuracy",
+"identify and make simple improvements in response to feedback and use and reuse materials and components responsibly to reduce waste"
+],
+"s": 0.597,
+"x": 0.262,
+"id": 51,
+"judgement": "B",
+"conf": "high",
+"note": "Selecting materials by properties; ingredients and components less"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "current through a series component being proportional to the voltage across it and inversely proportional to its resistance; and how to use the relationship: current = voltage ÷ resistance",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"exploring current, resistance and voltage relationships for different circuit elements; including their graphical representations",
+"drawing circuit diagrams; exploring equivalent resistance for resistors in series"
+],
+"s": 0.6,
+"x": 0.391,
+"id": 52,
+"judgement": "A",
+"conf": "medium",
+"note": "Current, voltage, resistance relationships"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "find out about and describe the basic needs of animals, including humans, for survival (water, food and air)",
+"target_parent": "",
+"target_stage": "KS1",
+"members": [
+"understand that most living things live in habitats to which they are suited and which meet their needs for survival",
+"recognise that animals cannot produce their own food, and so obtain it from plants and other animals",
+"the content of a healthy human diet and why carbohydrates, lipids, proteins, vitamins, minerals, dietary fibre and water are needed"
+],
+"s": 0.717,
+"x": 0.318,
+"id": 53,
+"judgement": "B",
+"conf": "high",
+"note": "Needs, food, water; air not explicit"
+},
+{
+"fam": "languages",
+"side": "c",
+"target": "identify and use tenses or other structures which convey the present, past, and future as appropriate to the language being studied",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"use basic punctuation relevant to the language of study",
+"talk about future events and intentions by using near future forms and other appropriate future constructions (EXTEND)",
+"recognise the sounds, sentence patterns and structures of the new language and how these relate to meaning",
+"draw on knowledge of other languages they know, including English, in conveying and negotiating meaning"
+],
+"s": 0.757,
+"x": 0.333,
+"id": 54,
+"judgement": "B",
+"conf": "low",
+"note": "Future forms only; present and past missing"
+},
+{
+"fam": "english",
+"side": "c",
+"target": "extending and applying the grammatical knowledge set out in English appendix 2 to the key stage 1 and 2 programmes of study to analyse more challenging texts",
+"target_parent": "consolidate and build on their knowledge of grammar and vocabulary through:",
+"target_stage": "KS3",
+"members": [
+"consolidating and building on the knowledge of sentence structure, grammar and punctuation taught in earlier key stages",
+"consolidating the knowledge of sentence structure, grammar and punctuation taught in key stages 1 and 2, and being given opportunities to use and extend it in a variety of ways",
+"understand increasingly challenging texts by:",
+"understand increasingly challenging texts by:"
+],
+"s": 0.737,
+"x": 0.369,
+"id": 55,
+"judgement": "B",
+"conf": "medium",
+"note": "Extending grammar knowledge; analysing texts link loose"
+},
+{
+"fam": "design-and-technology",
+"side": "c",
+"target": "identify and solve their own design problems and understand how to reformulate problems given to them",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"identify design problems and opportunities in products, everyday needs and situations",
+"identify what a design should be like and do, its purpose and who it is for",
+"discuss the strengths and weaknesses of their own ideas and prototypes, making simple changes to improve their designs"
+],
+"s": 0.621,
+"x": 0.288,
+"id": 56,
+"judgement": "B",
+"conf": "high",
+"note": "Identifying design problems; reformulation missing"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "the need to reduce greenhouse gas emissions and ways to reduce personal and collective emissions including through reducing energy use or using renewable energy sources.",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"renewable and non-renewable energy sources used on Earth, changes in how these are used",
+"fuels and energy resources",
+"potential effects of, and mitigation of, increased levels of carbon dioxide and methane on the Earth’s climate"
+],
+"s": 0.621,
+"x": 0.239,
+"id": 57,
+"judgement": "B",
+"conf": "high",
+"note": "Mitigation and renewables; personal emissions missing"
+},
+{
+"fam": "mathematics",
+"side": "c",
+"target": "find pairs of numbers that satisfy an equation with 2 unknowns",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+"solve linear inequalities in one variable, including those with the unknown on both sides of the equation, and represent the solution set on a number line",
+"transform equivalent expressions to solve a linear equation in one variable (including those with the unknown on both sides)"
+],
+"s": 0.6,
+"x": 0.211,
+"id": 58,
+"judgement": "C",
+"conf": "medium",
+"note": "Simultaneous equations differ from finding solution pairs"
+},
+{
+"fam": "music",
+"side": "d",
+"target": "analytical listening and discussion",
+"target_parent": "broaden and deepen their understanding of forms of notation, through using staff notation, chord symbols, and other genre-appropriate notation systems to inform:",
+"target_stage": "KS3",
+"members": [
+"use and understand staff and other musical notations",
+"use staff and other relevant notations appropriately and accurately in a range of musical styles, genres and traditions"
+],
+"s": 0.742,
+"x": 0.112,
+"id": 59,
+"judgement": "B",
+"conf": "low",
+"note": "Notation use; analytical listening not explicit"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "the /l/ or /əl/ sound spelt –le at the end of words",
+"target_parent": "learn additional ways to spell particular sounds, including:",
+"target_stage": "KS1",
+"members": [
+"learning new ways of spelling phonemes for which 1 or more spellings are already known, and learn some words with each spelling, including a few common homophones",
+"using letter names to distinguish between alternative spellings of the same sound",
+"read further exception words, noting the unusual correspondences between spelling and sound, and where these occur in the word",
+"read accurately by blending the sounds in words that contain the graphemes taught so far, especially recognising alternative sounds for graphemes"
+],
+"s": 0.668,
+"x": 0.205,
+"id": 60,
+"judgement": "C",
+"conf": "medium",
+"note": "Generic alternative spellings; -le not named"
+},
+{
+"fam": "art-and-design",
+"side": "d",
+"target": "discussing what they can see and sense",
+"target_parent": "engage with the work of a broad range of artists, craftspeople and designers from the past and present, reflecting global and local histories of art, craft and design; and make connections to their own experiences:",
+"target_stage": "KS1",
+"members": [
+"about the work of a range of artists, craft makers and designers, describing the differences and similarities between different practices and disciplines, and making links to their own work",
+"to use drawing, painting and sculpture to develop and share their ideas, experiences and imagination"
+],
+"s": 0.734,
+"x": 0.057,
+"id": 61,
+"judgement": "B",
+"conf": "medium",
+"note": "Describing artists' work; sensing not explicit"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "the difference between variation of extension with load for a spring and an elastic band, elastic limit, Hooke’s law and proportionality",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"force-extension linear relation; Hooke’s Law as a special case",
+"that proportionality, for example between weight and mass of an object or between force and extension in a spring, is an important aspect of many models in science",
+"opposing forces and equilibrium: weight held by stretched spring or supported on a compressed surface"
+],
+"s": 0.642,
+"x": 0.317,
+"id": 62,
+"judgement": "B",
+"conf": "high",
+"note": "Hooke's law and proportionality; elastic band, elastic limit missing"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "recognise that all living organisms are made of molecules containing carbon",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"aerobic and anaerobic respiration in living organisms, including the breakdown of organic molecules to enable all the other chemical processes necessary for life",
+"recognise that living things can be grouped in a variety of ways"
+],
+"s": 0.606,
+"x": 0.353,
+"id": 63,
+"judgement": "C",
+"conf": "medium",
+"note": "Organic molecules in respiration; not carbon basis of life"
+},
+{
+"fam": "mathematics",
+"side": "d",
+"target": "construct and evaluate mathematical arguments",
+"target_parent": "use geometric definitions, properties and precise notation to:",
+"target_stage": "KS4",
+"members": [
+"use mathematical language and properties precisely",
+"begin to reason deductively in geometry, number and algebra, including using geometrical constructions"
+],
+"s": 0.647,
+"x": 0.232,
+"id": 64,
+"judgement": "B",
+"conf": "medium",
+"note": "Deductive reasoning in geometry; evaluating arguments implicit"
+},
+{
+"fam": "art-and-design",
+"side": "d",
+"target": "practically exploring how the work might have been made",
+"target_parent": "engage with the work of a broad range of artists, craftspeople and designers from the past and present, reflecting global and local histories of art, craft and design; and make connections to their own experiences:",
+"target_stage": "KS1",
+"members": [
+"about the work of a range of artists, craft makers and designers, describing the differences and similarities between different practices and disciplines, and making links to their own work",
+"to use drawing, painting and sculpture to develop and share their ideas, experiences and imagination",
+"about great artists, architects and designers in history",
+"to use a range of techniques to record their observations in sketchbooks, journals and other media as a basis for exploring their ideas"
+],
+"s": 0.722,
+"x": 0.174,
+"id": 65,
+"judgement": "C",
+"conf": "medium",
+"note": "Studying artists; not practical exploration of making"
+},
+{
+"fam": "languages",
+"side": "d",
+"target": "develop independent use of language with less reliance on models to write sentences and short texts",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"write prose using an increasingly wide range of grammar and vocabulary, write creatively to express their own ideas and opinions, and translate short written text accurately into the foreign language",
+"write phrases from memory, and adapt these to create new sentences, to express ideas clearly",
+"speak in sentences, using familiar vocabulary, phrases and basic language structures"
+],
+"s": 0.593,
+"x": 0.269,
+"id": 66,
+"judgement": "B",
+"conf": "medium",
+"note": "Adapting phrases and creative writing toward independence"
+},
+{
+"fam": "mathematics",
+"side": "c",
+"target": "express missing number problems algebraically",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"use commutativity (for addition) and inverse relationships (for addition/subtraction) to check results and interpret missing-number and ‘difference’ contexts, including ‘how many more…?’",
+"calculate and express results exactly with:",
+"fractions"
+],
+"s": 0.679,
+"x": 0.226,
+"id": 67,
+"judgement": "C",
+"conf": "high",
+"note": "Missing-number arithmetic, not algebraic expression"
+},
+{
+"fam": "art-and-design",
+"side": "d",
+"target": "considering how they communicate visual or sensory information",
+"target_parent": "develop an understanding of a range of techniques and processes including, but not limited to, those used in drawing, painting and sculpture by:",
+"target_stage": "KS2",
+"members": [
+"to use drawing, painting and sculpture to develop and share their ideas, experiences and imagination",
+"to improve their mastery of art and design techniques, including drawing, painting and sculpture with a range of materials [for example, pencil, charcoal, paint, clay]",
+"to use a range of techniques and media, including painting",
+"to analyse and evaluate their own work, and that of others, in order to strengthen the visual impact or applications of their work"
+],
+"s": 0.74,
+"x": 0.192,
+"id": 68,
+"judgement": "B",
+"conf": "low",
+"note": "Visual impact and sharing ideas; sensory communication thin"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "making reasoned and evidence-based contributions that deepen, extend and refine ideas",
+"target_parent": "explore ideas and develop understanding through talk, including:",
+"target_stage": "KS2",
+"members": [
+"use spoken language to develop understanding through speculating, hypothesising, imagining and exploring ideas",
+"summarising the main ideas drawn from more than 1 paragraph, identifying key details that support the main ideas",
+"provide reasoned justifications for their views"
+],
+"s": 0.682,
+"x": 0.206,
+"id": 69,
+"judgement": "B",
+"conf": "high",
+"note": "Reasoned justifications for views"
+},
+{
+"fam": "design-and-technology",
+"side": "c",
+"target": "understand seasonality, and know where and how a variety of ingredients are grown, reared, caught and processed",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"know that food and drink come from plants, fungi or animals; that some plants and fungi are poisonous and cannot be eaten; and that food is grown, reared or caught, with some food being seasonal",
+"explore when and where ingredients are produced in the UK and globally and how climate, weather, seasons and other conditions affect this"
+],
+"s": 0.676,
+"x": 0.262,
+"id": 70,
+"judgement": "A",
+"conf": "high",
+"note": "Seasonality and where food is grown, reared, caught"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "the differences between speech and writing that are not absolute; some forms of speech are lexically and grammatically closer to writing and vice versa",
+"target_parent": "understand and compare different modes of communicating, including:",
+"target_stage": "KS2",
+"members": [
+"knowing and understanding the differences between spoken and written language, including differences associated with formal and informal registers, and between Standard English and other varieties of English",
+"analysing some of the differences between spoken and written language, including differences associated with formal and informal registers, and between Standard English and other varieties of English",
+"recognising vocabulary and structures that are appropriate for formal speech and writing, including subjunctive forms"
+],
+"s": 0.666,
+"x": 0.221,
+"id": 71,
+"judgement": "B",
+"conf": "high",
+"note": "Speech-writing differences; non-absolute nuance missing"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "using commas to separate items in lists",
+"target_parent": "use sentence structure, grammar and punctuation by:",
+"target_stage": "KS1",
+"members": [
+"using commas to clarify meaning or avoid ambiguity in writing",
+"using commas after fronted adverbials",
+"using a colon to introduce a list"
+],
+"s": 0.702,
+"x": 0.285,
+"id": 72,
+"judgement": "C",
+"conf": "high",
+"note": "Other comma uses and colon; not list commas"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "forces as vectors",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"analyse and represent forces, measured in newtons (N), using arrows and identify resultant forces in one dimension",
+"describe how these forces affect the movement of objects"
+],
+"s": 0.591,
+"x": 0.258,
+"id": 73,
+"judgement": "B",
+"conf": "high",
+"note": "Forces as arrows and resultants in one dimension"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "that proportionality, for example between weight and mass of an object or between force and extension in a spring, is an important aspect of many models in science",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"the difference between variation of extension with load for a spring and an elastic band, elastic limit, Hooke’s law and proportionality",
+"acceleration resulting from an unbalanced force; acceleration increases proportionally with force and decreases in inverse proportion with mass; understand and use the relationship: acceleration = resultant force ÷ mass",
+"observe that forces can change shape of everyday solid objects",
+"use well-defined quantities and relationships to make, test and refine explanations in physics"
+],
+"s": 0.643,
+"x": 0.249,
+"id": 74,
+"judgement": "A",
+"conf": "medium",
+"note": "Hooke's law and F=ma proportionality"
+},
+{
+"fam": "design-and-technology",
+"side": "d",
+"target": "identify what a design should be like and do, its purpose and who it is for",
+"target_parent": "",
+"target_stage": "KS1",
+"members": [
+"use research and develop design criteria to inform the design of innovative, functional, appealing products that are fit for purpose, aimed at particular individuals or groups",
+"identify and solve their own design problems and understand how to reformulate problems given to them"
+],
+"s": 0.661,
+"x": 0.259,
+"id": 75,
+"judgement": "A",
+"conf": "high",
+"note": "Design criteria, purpose and intended users"
+},
+{
+"fam": "english",
+"side": "d",
+"target": "reflecting on the effectiveness of their spoken language and responding to feedback",
+"target_parent": "present and perform for different audiences and purposes, including:",
+"target_stage": "KS2",
+"members": [
+"listening and responding in a variety of different contexts, both formal and informal, and evaluating content, viewpoints, evidence and aspects of presentation",
+"planning for different purposes and audiences, including selecting and organising information and ideas effectively and persuasively for formal spoken presentations and debates",
+"improvising, rehearsing and performing play scripts and poetry in order to generate language and discuss language use and meaning, using role, intonation, tone, volume, mood, silence, stillness and action to add impact"
+],
+"s": 0.717,
+"x": 0.228,
+"id": 76,
+"judgement": "B",
+"conf": "low",
+"note": "Evaluating presentation and discussing language use; own reflection thin"
+},
+{
+"fam": "science",
+"side": "d",
+"target": "velocity as speed in a given direction, and acceleration, measured in metres per second per second (m/s/s or m/s²), as the rate of change of velocity over time; use the relationship: acceleration = change in velocity ÷ time",
+"target_parent": "",
+"target_stage": "KS4",
+"members": [
+"speed and the quantitative relationship between average speed, distance and time (speed = distance ÷ time)",
+"speed of sound, estimating speeds and accelerations in everyday contexts",
+"amplitude, wavelength, frequency, relating velocity to frequency and wavelength"
+],
+"s": 0.634,
+"x": 0.249,
+"id": 77,
+"judgement": "B",
+"conf": "low",
+"note": "Speed and accelerations estimated; velocity and equation missing"
+},
+{
+"fam": "science",
+"side": "c",
+"target": "Earth’s magnetism, compass and navigation",
+"target_parent": "",
+"target_stage": "KS3",
+"members": [
+"the Earth having a magnetic field",
+"the structure of the Earth"
+],
+"s": 0.683,
+"x": 0.214,
+"id": 78,
+"judgement": "B",
+"conf": "high",
+"note": "Earth's magnetic field; compass and navigation missing"
+},
+{
+"fam": "mathematics",
+"side": "c",
+"target": "solve problems with addition and subtraction:",
+"target_parent": "",
+"target_stage": "KS1",
+"members": [
+"recall and use all addition and subtraction facts within 10 fluently (number bonds for each total from 1 to 10), and use them to calculate, represent and check greater additions and subtractions",
+"interpret situations involving combining and partitioning quantities; represent them with equations, and use addition or subtraction to determine an unknown total or part",
+"using compensation in subtraction by adjusting both numbers by the same amount to maintain the difference",
+"interpret one-step and two-step situations involving addition and subtraction, represent them with equations, and select operations and spatial representations that match the relationship"
+],
+"s": 0.649,
+"x": 0.431,
+"id": 79,
+"judgement": "A",
+"conf": "high",
+"note": "Addition and subtraction situations and unknowns"
+},
+{
+"fam": "languages",
+"side": "c",
+"target": "speak in sentences, using familiar vocabulary, phrases and basic language structures",
+"target_parent": "",
+"target_stage": "KS2",
+"members": [
+"recognise the sounds, sentence patterns and structures of the new language and how these relate to meaning",
+"use prior knowledge of vocabulary, including high-utility, powerful verbs and context for understanding simple texts that contain mostly familiar language"
+],
+"s": 0.682,
+"x": 0.256,
+"id": 80,
+"judgement": "C",
+"conf": "high",
+"note": "Receptive recognition, not speaking in sentences"
+}
+]

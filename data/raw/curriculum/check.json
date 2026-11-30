@@ -34,5 +34,12 @@
    "counterpart": 50
   }
  },
- "how": "230 pairs drawn at random across 12 subjects, stratified by band; each judged blind by one of two independent reviewers (Same, Reworked, Related topic only, Unrelated) without seeing the tool's band or scores."
+ "how": "230 pairs drawn at random across 12 subjects, stratified by band; each judged blind by one of two independent reviewers (Same, Reworked, Related topic only, Unrelated) without seeing the tool's band or scores.",
+ "sets": {
+  "n": 80,
+  "counterpart": 63,
+  "n_le3": 52,
+  "counterpart_le3": 42,
+  "how": "80 set or group matches drawn at random (50 draft statements, 30 of today's), judged blind by an independent reviewer: does the set, taken together, cover the statement's content?"
+ }
 }
