@@ -13,30 +13,37 @@ import collections, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'site', 'curriculum', 'data')
 
+# Lists revised after a blind check on 1 December 2026 (false friends removed: Hooke's and the distributive
+# law, written methods and reading numbers in mathematics, graphemes, security measures, biological diversity,
+# the reactivity of carbon, genes and environment; words added for what the reviewer found missing).
 THREADS = [
     ('oracy', 'Oracy and talk', 'Speaking, listening and discussion as something taught.',
-     ['oracy', 'spoken', 'speak*', 'talk*', 'discuss*', 'debat*', 'oral', 'orally', 'conversation*', 'presentation*', 'listen*']),
+     ['oracy', 'spoken', 'speak*', 'talk*', 'discuss*', 'debat*', 'oral', 'orally', 'conversation*', 'presentation', 'presentations', 'listen*', 'aloud', 'intonation', 'to persuade']),
     ('vocab', 'Vocabulary and subject language', 'Teaching the words and terms of a subject.',
-     ['vocabulary', 'terminology', 'subject-specific', 'technical terms', 'key terms', 'language of']),
-    ('reading', 'Reading and writing in every subject', 'Reading and writing as part of learning a subject.',
-     ['read', 'reading', 'reads', 'texts', 'write', 'writing', 'written']),
+     ['vocabulary', 'terminology', 'subject-specific', 'technical terms', 'key terms', 'conventional terms', 'language of', 'mathematical language', 'scientific language']),
+    ('reading', 'Reading and writing in every subject', 'Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).',
+     ['read', 'reading', 'reads', 'texts', 'write', 'writing', 'non-fiction', 'paragraph*']),
     ('ai', 'AI and digital technology', 'Artificial intelligence, digital tools, data online and digital media.',
-     ['AI', 'artificial intelligence', 'digital*', 'online', 'internet', 'computer', 'computers', 'computing', 'software', 'programs', 'programming']),
-    ('data', 'Data, number and measurement', 'Working with data, graphs, calculation and measurement outside mathematics as well as in it.',
-     ['data', 'dataset*', 'graph*', 'chart*', 'statistic*', 'calculat*', 'measur*', 'quantitative', 'numerical']),
+     ['AI', 'artificial intelligence', 'digital*', 'online', 'internet', 'social media', 'computer', 'computers', 'computing', 'software', 'programs', 'programming', 'emerging technolog*']),
+    ('data', 'Data, graphs and measurement', 'Collecting, presenting and interpreting data and measurements, in mathematics and beyond.',
+     ['data', 'dataset*', 'graph', 'graphs', 'graphical*', 'chart', 'charts', 'statistic*', 'calculat*', 'measurement*', 'measuring', 'quantitative']),
     ('climate', 'Sustainability and climate', 'The environment, climate change and sustainable choices.',
-     ['sustainab*', 'climate', 'environment*', 'biodiversity', 'carbon', 'renewable', 'net zero', 'pollution', 'conservation']),
+     ['sustainab*', 'climate', 'environmental', 'the environment', 'natural environment*', 'biodiversity', 'carbon emissions', 'carbon footprint', 'renewable', 'net zero', 'pollution', 'conservation']),
     ('democracy', 'Democracy, rights and the law', 'How people govern themselves, rights and responsibilities, and the law.',
-     ['democra*', 'rights', 'law', 'laws', 'legal', 'government*', 'parliament*', 'vote', 'voting', 'citizen*', 'justice']),
-    ('health', 'Health and wellbeing', 'Physical and mental health, safety and diet.',
-     ['health*', 'wellbeing', 'well-being', 'mental health', 'mental wellbeing', 'safe', 'safely', 'safety', 'diet', 'nutrition', 'exercise']),
+     ['democra*', 'rights', 'the law', 'laws', 'rule of law', 'legal', 'government*', 'parliament*', 'vote', 'voting', 'citizen*', 'justice', 'political']),
+    ('health', 'Health and wellbeing', 'Physical and mental health, safety, diet and keeping safe in relationships.',
+     ['health*', 'wellbeing', 'well-being', 'mental health', 'mental wellbeing', 'safe', 'safely', 'safety', 'diet', 'nutrition', 'exercise', 'bullying', 'harassment', 'abuse', 'harmful', 'menstrua*']),
     ('identity', 'Culture, identity and diversity', 'Cultures, communities, identities and different perspectives.',
-     ['cultur*', 'identit*', 'divers*', 'heritage', 'communit*', 'perspective*', 'tradition*']),
+     ['cultur*', 'identit*', 'cultural diversity', 'diverse communities', 'diverse backgrounds', 'heritage', 'communit*', 'perspective*', 'tradition*', 'families']),
     ('evidence', 'Evidence, sources and judgement', 'Weighing evidence, sources, bias and reliability.',
      ['evidence', 'primary source*', 'secondary source*', 'historical source*', 'sources of information', 'range of sources', 'bias', 'biased', 'misinformation', 'disinformation', 'reliab*', 'trustworth*', 'interpretation*']),
     ('careers', 'Work, money and the economy', 'Jobs, careers, industry, the economy and money.',
      ['career*', 'employ*', 'workplace', 'industr*', 'enterprise', 'economy', 'economic', 'financ*', 'money', 'business*']),
 ]
+
+
+# a thread whose words mean something else in a subject: mathematics reads and writes numbers
+EXCLUDE = {'mathematics': ('reading',)}
 
 
 def rx(words):
@@ -67,6 +74,8 @@ def main():
                     totals[(fam, ks, v)] += 1
                 hits, why = [], {}
                 for k, (pat, ai) in R.items():
+                    if k in EXCLUDE.get(fam, ()):
+                        continue
                     m = pat.search(r['t'])
                     a = ai and re.search(r'\bAI\b', r['t'])
                     if m or a:
@@ -92,7 +101,8 @@ def main():
         out_threads.append({'key': k, 'name': name, 'desc': desc, 'words': words, 'grid': grid,
                             'td': td, 'tc': tc, 'sd': subj_d, 'sc': subj_c})
         print('%-10s draft %4d in %2d subjects | today %4d in %2d subjects' % (k, td, subj_d, tc, subj_c))
-    json.dump({'threads': out_threads, 'families': [{'key': f, 'name': names[f]} for f in fams],
+    chk = os.path.join(ROOT, 'data', 'raw', 'curriculum', 'threads_check_summary.json')      # the blind hand check, kept apart
+    json.dump({'check': json.load(open(chk)) if os.path.exists(chk) else None, 'threads': out_threads, 'families': [{'key': f, 'name': names[f]} for f in fams],
                'totals': {'%s|%s|%s' % k: v for k, v in totals.items()}, 'rows': rows},
               open(os.path.join(DATA, 'threads.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 

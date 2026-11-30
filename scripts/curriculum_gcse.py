@@ -141,6 +141,19 @@ def parse(key):
     return items, heads
 
 
+def band(sem, lex, side):
+    """As the subject comparison's bands, with a stricter rule for reworked: GCSE statements are often
+    narrower than the curriculum statement they meet. Tuned on half of a blind hand check of 120 pairs
+    (1 December 2026) and tested on the other half."""
+    if lex >= 0.70 or (sem >= 0.80 and lex >= 0.45):
+        return 'kept'
+    if sem >= 0.80 or (sem >= 0.62 and lex >= 0.20) or lex >= 0.50:
+        return 'reworked'
+    if sem >= 0.55 or lex >= 0.30:
+        return 'related'
+    return 'new' if side == 'd' else 'gone'
+
+
 def build():
     draft = json.load(open(os.path.join(ROOT, 'data', 'raw', 'curriculum', '2028', 'draft.json'), encoding='utf8'))
     os.makedirs(OUT, exist_ok=True)
@@ -169,14 +182,14 @@ def build():
         for i, r in enumerate(g):
             j = bc.pick(RANK[i], dict(ksl=['KS4']), dr)
             r['m'], r['s'], r['x'] = j, round(float(SEM[i, j]), 3), round(float(LEX[i, j]), 3)
-            r['b'] = bc.band(r['s'], r['x'], 'd')
+            r['b'] = band(r['s'], r['x'], 'd')
         # draft key stage 4 statement -> closest GCSE statement
         for j, r in enumerate(dr):
             if r['ks'] != 'KS4':
                 continue
             i = int(RANK[:, j].argmax())
             r['m'], r['s'], r['x'] = i, round(float(SEM[i, j]), 3), round(float(LEX[i, j]), 3)
-            r['b'] = bc.band(r['s'], r['x'], 'c')
+            r['b'] = band(r['s'], r['x'], 'c')
         did = {}
         out_d = []
         for j, r in enumerate(dr):
@@ -224,7 +237,8 @@ def build():
                     r['bb'], r['also'] = o['b'], yname
             X['pair'] = yname
             json.dump(X, open(os.path.join(OUT, X['key'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    json.dump({'docs': index, 'published': '2026-11-30', 'consultation': 'https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/'},
+    chk = os.path.join(ROOT, 'data', 'raw', 'curriculum', 'gcse_check.json')      # the blind hand check, kept apart
+    json.dump({'check': json.load(open(chk)) if os.path.exists(chk) else None, 'docs': index, 'published': '2026-11-30', 'consultation': 'https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/'},
               open(os.path.join(OUT, 'index.json'), 'w', encoding='utf8'), separators=(',', ':'))
 
 

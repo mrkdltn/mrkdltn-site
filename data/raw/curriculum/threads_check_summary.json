@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-01",
+ "first": {
+  "n": 165,
+  "yes": 106,
+  "partly": 44,
+  "no": 15,
+  "recall": 44.0
+ },
+ "revised": {
+  "precision": {
+   "n": 148,
+   "yes": 104,
+   "partly": 41,
+   "no": 3
+  },
+  "recall": {
+   "found": 45,
+   "missed": 13,
+   "by": {
+    "health": {
+     "found": 9,
+     "missed": 3
+    },
+    "careers": {
+     "found": 4,
+     "missed": 0
+    },
+    "reading": {
+     "found": 7,
+     "missed": 4
+    },
+    "oracy": {
+     "found": 7,
+     "missed": 3
+    },
+    "democracy": {
+     "found": 3,
+     "missed": 0
+    },
+    "ai": {
+     "found": 5,
+     "missed": 0
+    },
+    "vocab": {
+     "found": 3,
+     "missed": 0
+    },
+    "evidence": {
+     "found": 2,
+     "missed": 3
+    },
+    "climate": {
+     "found": 3,
+     "missed": 0
+    },
+    "identity": {
+     "found": 2,
+     "missed": 0
+    }
+   }
+  }
+ },
+ "how": "165 statements, 15 from each thread, judged blind for whether they are about the theme; and 120 statements drawn at random from both curricula, tagged blind with every theme they address."
+}
