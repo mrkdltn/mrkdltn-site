@@ -193,3 +193,18 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
   .cc-controls .ax-field:nth-child(2),.cc-controls .ax-field:nth-child(3){flex:1 1 100%}
   .cc-seg button{min-height:40px}
 }
+
+/* the three pages: Subjects, GCSE, Threads */
+.cc-pages{position:relative;z-index:1;margin:0 0 2px}
+.cc-tcontrols .ax-field span{color:#A8B5C8}
+.cc-tcontrols .ax-chips{gap:6px}
+.cc-tchip{background:transparent;color:#D9DEE8;border-color:#2B3C55;min-height:38px}
+.cc-tchip[aria-pressed=true]{background:#C9A24B;color:#0B1A2E;border-color:#C9A24B;font-weight:600}
+.cc-tgrid td{padding:3px}
+.cc-tcell{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:38px;border:0;border-radius:2px;font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
+.cc-tcell .a{opacity:.7;font-weight:500}.cc-tcell .ar{opacity:.55;font-weight:400}
+.cc-tcell:hover,.cc-tcell:focus-visible{outline:2px solid #C9A24B;outline-offset:1px}
+.cc-wl li span:nth-child(2){font-size:13px;color:#55627A}
+@media (max-width:560px){.cc-tcell{height:34px;font-size:12px;gap:3px}.cc-tgrid td:first-child{font-size:13px}}
+.cc-tsel{display:none}
+@media (max-width:560px){#cc-threads{display:none}.cc-tsel{display:block;width:100%;box-sizing:border-box}}

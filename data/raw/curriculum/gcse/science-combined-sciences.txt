@@ -1,0 +1,1662 @@
+ 
+ 
+ 
+ 
+ 
+ 
+Combined Sciences 
+GCSE subject content   
+ 
+November 2026  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+2 
+ 
+Contents 
+Subject content ................................................................................................................. 4 
+Introduction ....................................................................................................................... 4 
+Subject aims and learning outcomes................................................................................. 4 
+Overall requirements of the content ............................................................................... 6 
+Thinking and working scientifically .................................................................................... 7 
+Scientific attitudes, language and ways of thinking and reasoning ............................ 7 
+Experimental skills and strategies .............................................................................. 9 
+Mathematical skills and techniques .......................................................................... 10 
+Biology: ideas and explanations ...................................................................................... 12 
+Aims and learning outcomes ....................................................................................... 12 
+Subject content for biology .......................................................................................... 12 
+Core concepts of biology .......................................................................................... 12 
+Ecosystems, biodiversity and sustainability ............................................................. 13 
+Variation, classification and evolution ....................................................................... 14 
+Plant, animal and human health ............................................................................... 14 
+Structures and processes of living organisms .......................................................... 15 
+Life cycles and inheritance ....................................................................................... 16 
+Human impact on the biological world ...................................................................... 17 
+Chemistry: ideas and explanations ................................................................................. 19 
+Aims and learning outcomes ....................................................................................... 19 
+Subject content for chemistry ...................................................................................... 19 
+Core concepts of chemistry ...................................................................................... 19 
+Chemical substances and bulk properties ................................................................ 20 
+Identifying substances .............................................................................................. 20 
+Behaviour of substances .......................................................................................... 20 
+Making and changing substances ............................................................................ 21 
+Organic chemistry .................................................................................................... 22 
+Controlling chemical reactions ................................................................................. 23 
+Earth and atmospheric science ................................................................................ 23 
+Physics: ideas and explanations ..................................................................................... 25 
+Aims and learning outcomes ....................................................................................... 25 
+Subject content for physics .......................................................................................... 25 
+Core concepts of physics ......................................................................................... 25 
+Forces and motion ................................................................................................... 26 
+Energy and thermal physics ..................................................................................... 27 
+Sound, waves and the electromagnetic spectrum .................................................... 28 
+Earth and Space Physics ......................................................................................... 28 
+Electricity and magnetism ........................................................................................ 29 
+Properties of matter and atoms ................................................................................ 31 
+Practical work in the sciences ......................................................................................... 32 
+Carrying out practical work .......................................................................................... 32 
+Apparatus and techniques ........................................................................................... 32 
+Biology ..................................................................................................................... 33 
+Chemistry ................................................................................................................. 34 
+ 
+3 
+ 
+Physics ..................................................................................................................... 34 
+Appendix 1. Symbols and nomenclature ......................................................................... 36 
+Appendix 2. Making sense of different types of relationships .......................................... 38 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4 
+ 
+Subject content  
+Introduction 
+This document sets out the subject aims and content coverage required for GCSEs in 
+combined sciences. The GCSE subject content sets out the knowledge, understanding 
+and skills common to all GCSE specifications in a given subject.  
+Together with the assessment objectives, it provides the framework for awarding 
+organisations to create the detail of their specifications. This supports progression to 
+further academic and vocational study, training or employment. 
+Students who study towards a science GCSE in schools and colleges should have the 
+opportunity to: 
+• work practically 
+• think critically 
+• reason about scientific ideas 
+• work collaboratively and seek consensus 
+• use scientific vocabulary, terminology and definitions accurately and 
+appropriately 
+Subject aims and learning outcomes 
+In subjects such as the sciences, where topics are taught in progressively greater depth 
+over the course of key stage 3 and key stage 4, GCSE outcomes may reflect or build 
+upon subject content which is typically taught at key stage 3. There is no expectation that 
+teaching of such content should be repeated during the GCSE course where it has 
+already been covered at an earlier stage.  
+The GCSE should also provide a strong scientific foundation for students who go on to 
+study the sciences at a higher level post-16. 
+The sciences should help students to develop capability in: 
+• scientific ways of thinking 
+• insights into how the sciences work 
+• curiosity about the natural world 
+• awareness of scientific ideas that have developed across many cultures 
+• appreciation of the relevance of the sciences to their everyday lives 
+ 
+5 
+ 
+The scope and nature of such study should be broad, coherent, practical and engaging, 
+thereby encouraging students to be inspired, motivated and challenged by the subject 
+and its achievements.  
+The sciences should enable students to develop knowledge and understanding, including 
+thinking and working scientifically, through experience and through practical and 
+investigative activity. 
+GCSE specifications in combined sciences should require students to develop and 
+demonstrate: 
+• knowledge and conceptual understanding of important core concepts (ideas, 
+explanations and laws) of the sciences, within the specific disciplines of biology, 
+chemistry and physics  
+• knowledge and understanding of the detailed content that supports those core 
+concepts 
+• knowledge and understanding of how scientific ideas, explanations and 
+applications interact across biology, chemistry and physics, including how laws, 
+models and principles from different areas of science can be connected and 
+applied together 
+• knowledge and understanding of how the sciences contribute to everyday life and 
+future prosperity, including how scientific knowledge and technologies are 
+expanding and being applied to current and future opportunities and challenges 
+• capability and proficiency in ways of thinking scientifically: reasoning, modelling, 
+solving problems, and using numerical techniques 
+• capability in procedural knowledge: planning and carrying out practical work and 
+enquiries to test or confirm ideas and explanations, making observations, taking 
+and recording measurements, handling apparatus, analysing results and 
+reviewing procedures, both in the laboratory, in the field and in other learning 
+environments 
+• understanding of the nature, processes and methods of the sciences 
+• the ability to evaluate scientific claims through analysis of the methodology, 
+evidence and conclusions, both qualitatively and quantitatively 
+ 
+ 
+ 
+6 
+ 
+Overall requirements of the content   
+When developing GCSE specifications in combined sciences, awarding organisations 
+must: 
+• include balanced content across biology, chemistry and physics, with a minimum 
+of 30% of content from each discipline 
+• require students to develop and apply appropriate mathematical and numerical 
+skills relevant to the subject, as set out in section 1C and the subject content 
+• require the development of practical capabilities and procedural knowledge, as set 
+out in section 3 
+The subject content sets out the important capabilities, ideas, explanations and 
+knowledge required for the biology, chemistry and physics components of the sciences. 
+Specifications must set out the level of understanding expected of students in relation to 
+this content. 
+This content sets out the full range of content for GCSE combined sciences. Higher tier 
+GCSE combined sciences specifications must assess all the content set out in this 
+guidance, whether it is marked ‘(higher)’ and underlined or is marked ‘all’. Foundation tier 
+GCSE combined sciences specifications must assess all the content set out in this 
+guidance, except for content which is marked ‘(higher)’ and underlined. 
+Specifications should ensure that capability in thinking and working scientifically is 
+developed through studying the ideas and explanations of the sciences. They should 
+provide examples of using those capabilities to study, learn and understand the subject 
+content. Thinking and working scientifically includes, but is not limited to, the ability to 
+plan, carry out and analyse the results of practical enquiries and procedures. 
+Students should be able to select and apply appropriate mathematical skills relevant to 
+the sciences. The mathematical content must not exceed the requirements specified in 
+GCSE mathematics for the appropriate tier. These skills and techniques should be 
+developed within the context of relevant scientific content and in a way that relates to 
+understanding both the science and the meaning of the numerical technique – not solely 
+applying mathematics.  
+Specifications must ensure that students apply scientific meaning to numerical 
+techniques to support understanding of the underlying science. Specifications should not 
+require students to recall an equation purely for the purpose of substituting in values or 
+rearrangement. Equations should be provided as a separate sheet or booklet alongside 
+ 
+7 
+ 
+the exam paper, or within the question in the exam paper itself, to improve accessibility of 
+assessments.  
+Appendices provide further details about: 
+• symbols and nomenclature 
+• making sense of different types of relationships 
+Thinking and working scientifically 
+GCSE specifications must require students to develop and demonstrate capability and 
+understanding of thinking and working scientifically. 
+These capabilities should be developed during the study of the ideas and explanations of 
+biology, chemistry and physics, including through practical work, and should be assessed 
+across the specification. 
+Scientific attitudes, language and ways of thinking and reasoning 
+GCSE specifications must require students to develop capability in the aspects of 
+scientific attitudes, language and ways of thinking and reasoning. GCSE specifications 
+must require students to engage with scientific ideas to critique and evaluate hypotheses 
+and explanations.  
+1. Thinking critically: 
+• (all) analyse, evaluate and make judgements about scientific information, claims 
+and explanations from a range of sources, including written, numerical, and 
+graphical  
+• (all) evaluate explanations and counterclaims by considering evidence and the 
+strengths and limitations of arguments 
+• (all) critique the reasoning used in scientific arguments and in media reports, 
+including identifying when claims are or are not supported by the evidence 
+• (all) understand that scientific ideas and explanations have developed across 
+many cultures and over time as new evidence has emerged, and that different 
+communities have contributed to the development of reliable knowledge 
+2. Analysis, reasoning and modelling: 
+• (all) use conceptual, physical or mathematical models to explain phenomena and 
+solve problems, recognising their assumptions, strengths and limitations 
+ 
+8 
+ 
+• (all) identify patterns, trends and relationships in observations, measurements and 
+datasets, including distinguishing correlation from causal explanations where 
+appropriate 
+• (all) use scientific laws, theories, observations, data and scientific principles to 
+reach justified conclusions, develop and refine explanations, and identify the best 
+available explanation for a phenomenon, including where evidence is incomplete. 
+This includes deductive, inductive and abductive reasoning, but students are not 
+required to recall these terms 
+• (all) use statistical measures and probabilities to support decisions and predictions 
+in scientific contexts 
+• (all) draw and justify conclusions using evidence, including considering anomalies, 
+uncertainty and the limitations of methods or models 
+3. Working collaboratively and seeking consensus: 
+• (all) recognise when measurements, datasets, arguments or explanations are 
+consistent with one another and when they are not 
+• (all) identify and evaluate different methods scientists use to reach consensus, 
+through collaboration and testing 
+• (all) understand that scientific explanations are developed through collaboration, 
+testing, refinement and critical appraisal of ideas and evidence 
+4. Seeking deep understanding and consistency: 
+• (all) apply scientific ideas, explanations and models from the course in familiar and 
+unfamiliar contexts 
+• (all) recognise when a statement, explanation or prediction is consistent with 
+scientific evidence and with relevant theories and laws, and identify when it is not 
+5. Scientific vocabulary: 
+• (all) use scientific vocabulary, terminology and definitions accurately and 
+appropriately in written explanations 
+• (all) use SI units, appropriate prefixes and powers of ten, symbols, scientific 
+conventions and accepted nomenclature when making measurements, recording 
+data, carrying out calculations and communicating explanations  
+• (all) understand and use accepted scientific nomenclature, including recognising 
+that some scientific terms and naming conventions have specific meanings   
+ 
+9 
+ 
+6. Applications and applying knowledge: 
+• (all) understand how the sciences contribute to addressing societal challenges, 
+including climate change, environmental sustainability, health and resource 
+security 
+• (all) evaluate the personal, social, economic and environmental implications of 
+scientific developments and make decisions based on evidence and argument 
+• (all) consider and evaluate risk in practical and wider scientific contexts, including 
+calculated risk, perceived risk, and the relationship between probability, 
+consequences and available evidence 
+Experimental skills and strategies 
+1. Planning experiments and procedures: 
+• (all) plan appropriate procedures, including investigations, to answer questions, 
+explore phenomena or test a hypothesis 
+• (all) suggest appropriate methods and apparatus using or adapting existing 
+techniques or protocols, planning for the control of variables 
+• (all) review methods and suggest improvements 
+• (all) identify independent, dependent and control variables   
+• (all) identify measurements to be taken, suggest appropriate measuring or 
+sampling techniques, including ranges, intervals, and sample sizes and the need 
+for repeat measurements and identify how to minimise uncertainty 
+2. Setting up and carrying out experiments and procedures: 
+• (all) describe how to use apparatus to make observations and take 
+measurements, using appropriate methods, tools and materials to carry out 
+experiments accurately and safely in a repeatable way 
+• (all) suggest how to minimise hazards  
+• (all) consider ethical and environmental issues of the methods used and how 
+resources are used sustainably at the time and in the future  
+3. Making, recording and reviewing observations: 
+• (all) review data and results in terms of accuracy, precision, repeatability and 
+reproducibility 
+4. Reviewing and interpreting results: 
+• (all) interpret observations and data to identify patterns, trends and relationships, 
+make inferences and draw conclusions, including recognising correlation and 
+distinguishing it from causation where appropriate 
+ 
+10 
+ 
+• (all) present reasoned explanations for patterns, trends and correlations in data, 
+relating findings to the original hypothesis and using outcomes to identify further 
+questions 
+• (all) review data and methods in terms of accuracy, precision, repeatability, 
+reproducibility, uncertainty and sources of random and systematic error, and use 
+this review to suggest refinements to methods  
+Mathematical skills and techniques 
+1. The content in this section sets out the mathematical techniques and skills 
+required across the sciences by discipline. In combined sciences, these skills and 
+techniques should be developed during the study of biology, chemistry and 
+physics and must be assessed across the specification. 
+2. The first subsection, titled ‘Making sense of relationships’, requires specifications 
+to enable students to understand different types of relationships, identify patterns 
+within them, and use numerical reasoning to interpret and apply these 
+relationships. Appendix 2 specifies the knowledge and skills students are 
+expected to demonstrate in understanding and applying different types of 
+relationships. 
+ 
+1. Making sense of relationships Biology Chemistry Physics 
+a. use symbols and numbers in decimal form 
+in equations  
+Yes 
+ 
+Yes  Yes  
+b. substitute values into equations  Yes  
+ 
+Yes  Yes  
+c. rearrange simple equations to change the 
+subject  
+Yes  
+ 
+Yes  Yes  
+d. use ideas of proportion and inverse 
+proportion to analyse relationships between 
+physical quantities 
+Yes  
+ 
+Yes  Yes  
+e. calculate unknown values using ratio, 
+proportion and inverse proportion  
+Yes  Yes  Yes  
+f. recognise, calculate and use rates (quantity 
+per unit time), including rate of change  
+Yes  
+ 
+Yes  Yes  
+g. recognise, calculate and use accumulated 
+change over time (of a rate) 
+Yes  
+ 
+Yes  Yes  
+ 
+11 
+ 
+2. Applying graphical skills    
+a. plot and interpret appropriate graphs to 
+represent relationships between variables  
+Yes  
+ 
+Yes  Yes  
+b. determine and interpret the slope of a graph Yes  
+ 
+Yes  Yes  
+c. determine and interpret areas under a 
+graph 
+No 
+ 
+No Yes  
+d. use graphical data to identify relationships, 
+make predictions within the limits of the 
+data, and support scientific conclusions 
+Yes  
+ 
+Yes  Yes  
+3. Use statistical methods    
+a. use sampling principles and techniques Yes 
+ 
+Yes  No 
+ 
+b. calculate and use arithmetic means to 
+summarise data  
+Yes  
+ 
+Yes  Yes  
+c. present data using appropriate tables, 
+charts and graphs 
+Yes  
+ 
+Yes  Yes  
+d. identify patterns, trends and outliers  Yes  
+ 
+Yes  Yes  
+e. understand simple probability Yes  
+ 
+Yes  Yes  
+f. evaluate data quality in terms of accuracy, 
+precision, repeatability and reproducibility 
+Yes  
+ 
+Yes  Yes  
+4. Applying numerical techniques in multi-step 
+calculations 
+   
+a. use appropriate significant figures or 
+decimal places 
+Yes  
+ 
+Yes  Yes  
+b. use estimation and a scientific calculator to 
+check orders of magnitude 
+Yes  
+ 
+Yes  Yes  
+c. select appropriate units and scales for 
+physical quantities, convert between units 
+and compare scientific scales with familiar 
+human contexts 
+Yes  
+ 
+Yes  Yes  
+d. perform multi-step calculations, including 
+negative numbers and standard form 
+Yes  
+ 
+Yes  Yes  
+e. recognise how physical units reflect the 
+mathematical relationships between 
+quantities 
+Yes  
+ 
+Yes  Yes  
+ 
+12 
+ 
+Biology: ideas and explanations  
+Aims and learning outcomes 
+Specifications should enable students to understand: 
+• the living world and how humans can use biological knowledge to support human 
+and environmental wellbeing  
+• the structures, functions and interconnectedness of organisms at different levels of 
+organisation, from molecules and cells to ecosystems 
+• biological processes including health and disease, reproduction, inheritance, 
+evolution, ecosystems, biodiversity and the cycling of materials 
+• how biological evidence is gathered and used 
+• how biological knowledge can inform sustainable living, food security, 
+conservation, disease prevention and responses to environmental change 
+ 
+Subject content for biology 
+Core concepts of biology 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following core concepts: 
+• biological science relies upon the collection of observations and measurements to 
+ask questions about the world and develop explanations, which are refined with 
+advances in technology and applications 
+• life is a property that emerges when biological structures are organised and work 
+together in an integrated way 
+• all organisms are made up of cells, which carry out characteristic processes as 
+part of a life cycle. Organisms grow by increasing the number and size of their 
+cells, and cells, tissues and organs become specialised for particular functions 
+• organisms can be identified and classified into a hierarchy of groups based on 
+their similarities and differences 
+• populations of organisms living in the same place interact to make up a biological 
+community. The physical environment in which the community lives, and upon 
+which it depends, forms a complex interdependent ecosystem 
+• adaptation and variation of organisms, competition and natural selection lead to 
+better survival of individuals with advantageous traits which are passed on to 
+subsequent generations, resulting in evolution over time 
+ 
+13 
+ 
+• each generation of organisms inherits characteristics from the one before, which 
+arise from genetic information stored in the DNA of the genome and are affected 
+by the environment 
+• asexual reproduction leads to genetically identical individuals, and sexual 
+reproduction leads to variation in individuals due to the combination of genetic 
+material from both parents 
+• humans can have positive and negative impacts on the biological world. Humans 
+can interact with ecosystems positively through conservation, habitat restoration, 
+and by developing sustainable systems, and this can benefit humans 
+• health is not just the absence of disease, but a measure of an individual’s ability to 
+cope with physical and social challenges and interactions 
+• some diseases in humans, other animals and plants are communicable and are  
+caused by a variety of pathogens. Some diseases are non-communicable 
+resulting from interacting factors including the organism’s genome, their 
+environment and aspects of their lifestyle 
+• substances essential to life, including water and carbon, continually cycle through 
+the living and non-living components of ecosystems 
+• chemical reactions that make and break down substances take place all the time 
+in living organisms including photosynthesis and cellular respiration 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+ 
+Ecosystems, biodiversity and sustainability 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Interdependence of organisms: 
+• (all) biomass originates with the producer and is transferred between trophic levels 
+in an ecosystem 
+• (all) the interdependence of animals and plants can involve specific symbiotic 
+relationships (mutualism, commensalism and parasitism) between species. To 
+include one example of each relationship 
+• (all) changes in population can result in species becoming extinct when conditions 
+change more quickly than they can adapt 
+• (all) some species have become extinct as a result of human activity and 
+environmental change  
+ 
+ 
+ 
+ 
+14 
+ 
+2. Environmental interactions and processes: 
+• (all) materials cycle through the abiotic and biotic components of an ecosystem, 
+including the carbon cycle and accumulation of toxic materials 
+• (all) abiotic and biotic factors can affect biodiversity within an ecosystem 
+• (higher) the role of microorganisms in the cycling of materials through ecosystems 
+ 
+3. Biodiversity and sustainability: 
+• (all) biodiversity can be measured and valued at genetic, species and ecosystem 
+levels  
+• (all) field investigation can be used to measure and recognise distribution (higher) 
+and frequency or abundance (all) of organisms in an ecosystem, and recognise 
+these can be affected by human impact 
+• (all) climate change and extreme weather events pose increasing challenges to 
+the welfare of animals, plants and ecosystems as part of complex, interdependent 
+systems, and this can impact ecosystem services upon which humans rely, and 
+human resource security 
+• (all) how higher biodiversity improves the resilience of ecosystems 
+ 
+Variation, classification and evolution 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Variation, adaptation and evolution: 
+• (all) there is usually extensive genetic variation within a population of a species 
+• (all) variation can be caused by differences in the genome and the environment 
+• (all) all variants arise from mutations (higher) and that most have no effect on the 
+phenotype, some influence phenotype and very few determine phenotype  
+• (all) evolution is a change in inherited characteristics of a population over many 
+generations, which through a process of natural selection, may result in the 
+formation of new species 
+• (all) fossils and domestication of species by selective breeding are examples of a 
+range of evidence for evolution  
+ 
+2. Classification: 
+• (all) hierarchical structure of classification includes species, genus and kingdoms 
+• (all) identification and classification of biological entities using observations at the 
+macroscopic, cellular and genome levels 
+ 
+Plant, animal and human health 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+ 
+15 
+ 
+1. Health and human lifestyles: 
+• (all) many non-communicable human diseases are caused by a number of 
+biological (including genetic), environmental and lifestyle factors 
+• (all) lifestyle factors that increase the likelihood of human diseases including low 
+levels of exercise, an imbalanced diet, obesity, alcohol, smoking or vaping, stress, 
+or the use of recreational drugs and substance misuse 
+• (higher) lifestyle factors that increase the likelihood of human diseases can affect 
+the incidence of non-communicable diseases at the individual, local, national and 
+global level 
+• (all) at least one example of a non-communicable disease – for example, cancer, 
+type 2 diabetes, mental ill health, or deficiency diseases 
+• (all) the use of vaccines and medicines in the prevention or treatment of disease 
+• (all) the process of discovering and developing potential new medicines and 
+vaccines (higher) including preclinical and clinical testing 
+• (all) the possible benefits and risks, including ethical considerations, of 
+developments in modern medicine to include treatment of infertility 
+ 
+2. Health and infectious disease: 
+• (all) communicable diseases are caused by viruses, bacteria, protists and fungi 
+and are spread in animals and plants. To include a minimum of one plant disease, 
+one sexually transmitted disease (such as HIV / AIDs) and one other common 
+human infection 
+• (all) pathogens cause the symptoms of disease in animals and plants 
+• (all) the role of the human immune system in defence against disease 
+• (all) physical plant defence responses including the leaf cuticle and cell wall 
+ 
+Structures and processes of living organisms 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Cell structure and function: 
+• (all) the main sub-cellular structures of eukaryotic (plants and animals) and 
+prokaryotic cells are related to their functions 
+• (all) sub-cellular structures include the nucleus, genetic material, plasmids, 
+mitochondria, chloroplasts, ribosomes and cell membranes 
+ 
+2. Exchange and transport systems: 
+• (all) the substances transported into and out of plants and animals in terms of the 
+requirements of those organisms 
+• (all) substances move into and out of cells through diffusion, osmosis and active 
+transport   
+• (all) the adaptations of the human circulatory system to its functions 
+• (all) the structure of xylem and phloem are adapted to their functions in the plant 
+• (all) water and mineral ion transport take place in plants 
+• (all) environmental factors which impact the rate of water uptake by a plant 
+ 
+16 
+ 
+ 
+3. Coordination and control:  
+• (all) the importance of maintaining a constant internal environment in response to 
+internal and external change 
+• (all) the structure of the nervous system (sensory receptors, neurones and 
+effectors) 
+• (higher) how the structure of a reflex arc is related to its function 
+ 
+4. Biological molecules: 
+• (all) all life depends on biological molecules made of carbon, hydrogen and 
+oxygen (higher) which can be represented using chemical formulae 
+• (all) sugars, amino acids, fatty acids and glycerol in the synthesis and breakdown 
+of carbohydrates, lipids and proteins 
+• (higher) the features of enzymes including the active site and enzyme specificity  
+ 
+5. Photosynthesis: 
+• (all) the process of photosynthesis in plants (higher) including the two-stage 
+model: the first stage requires light and water, and the second stage does not 
+need light but uses carbon dioxide to make glucose and oxygen 
+• (all) effect of temperature, light intensity and carbon dioxide concentration on the 
+rate of photosynthesis (higher) and the interaction of these factors in limiting the 
+rate of photosynthesis 
+ 
+6. Cellular respiration: 
+• (all) cellular respiration as a reaction which is continuously occurring in all living 
+cells 
+• (higher) during cellular respiration ATP is made as molecules of glucose 
+breakdown 
+• (all) the processes of aerobic and anaerobic respiration including different 
+reactants, products formed, and implications for the organism 
+ 
+Life cycles and inheritance 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Growth and development: 
+• (all) the process of mitosis in growth, including the cell cycle 
+• (all) the role of meiotic cell division in halving the chromosome number to form 
+gametes 
+• (all) stem cells mature due to the interaction of genomes and their environment 
+• (all) the function of stem cells in embryonic and adult animals and in meristems in 
+plants  
+ 
+17 
+ 
+• (all) some animals can learn, and do so through individual experience, by making 
+connections, or by social learning through observing others. To include at least 
+one example of an animal showing evidence of learning in its natural habitat 
+ 
+2. Reproduction: 
+• (all) the role of sexual and asexual reproduction in producing variation or genetic 
+similarity 
+• (all) the roles of hormones in human reproduction, including oestrogen and 
+progesterone in the menstrual cycle and menopause 
+• (higher) the interactions of oestrogen and progesterone in the control of the 
+menstrual cycle and menopause 
+• (all) hormonal and non-hormonal methods of contraception  
+• (all) lifestyle factors and behaviour can impact fertility and the growth and 
+development of the foetus during pregnancy 
+ 
+3. Inheritance and the genome: 
+• (all) the structure of DNA, including double helix, chromosome, gene, (higher) 
+allele 
+• (higher) the genome and how interaction with the environment can influence the 
+development of the phenotype of an organism 
+• (all) single gene inheritance, including dominant and recessive characteristics 
+(higher) and homozygous and heterozygous genotypes 
+• (all) most phenotypic features are the result of multiple genes rather than single 
+gene inheritance 
+• (all) the role of chromosomes in sex determination in humans  
+• (all) genetic technology as a process that involves modifying the genome of an 
+organism to change its phenotype 
+Human impact on the biological world  
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Human impact on causes and prevention of disease: 
+• (all) humans can reduce or prevent the spread of infectious diseases in animals, 
+to include efforts to reduce or prevent one sexually transmitted infection in 
+humans and one other infection in animals 
+• (all) humans can reduce or prevent the spread of infectious diseases in plants 
+• (all) disease control in crops (higher) including the impact of conservation, 
+pesticides, or avoiding monocultures which are more susceptible to disease 
+ 
+2. Positive and negative human impacts on the environment and ecosystems: 
+• (all) humans can improve the welfare of animals and plants, including through 
+conserving natural biodiversity and protecting or restoring species and habitats, 
+and how such efforts support other local animals (including humans) and plants. 
+To include one example of habitat restoration, and one example of species 
+conservation or reintroduction 
+ 
+18 
+ 
+• (all) humans can reduce the negative impacts of human activities on ecosystems 
+and biodiversity, including by avoiding habitat destruction, habitat fragmentation, 
+pollution, monocultures and reducing greenhouse gas emissions 
+• (all) humans can use ecosystem resources in sustainable ways, including through 
+regenerative agriculture and forestry which supports animals and plants, and by 
+avoiding unsustainable practices including overfishing and deforestation 
+• (higher) how sustainable systems have a positive impact on human resource 
+security 
+• (all) possible biotechnological and agricultural solutions, including the benefits and 
+risks of using gene technology in modern agriculture to meet the demands of the 
+growing human population and climate change 
+ 
+3. Exploring and explaining the biological world:  
+• (all) biological methods including observation and measurements of organisms 
+through field investigation, microscopy or genome analysis provide evidence for 
+biological explanations 
+• (all) modern evidence and technologies can refine explanations of inheritance, 
+evolution, classification, health and disease, for example through DNA analysis 
+and genome sequencing 
+• (all) use of models to identify effective ways to support ecosystems and 
+understand climate change’s impacts (higher) through understanding patterns 
+over time 
+ 
+ 
+ 
+ 
+19 
+ 
+Chemistry: ideas and explanations 
+Aims and learning outcomes 
+Specifications should enable students to understand: 
+• the material world, including how particles, structure, bonding and chemical 
+reactions explain the properties of substances, the changes they undergo, and the 
+ways in which substances can be identified, made and used 
+• how to use patterns in atomic structure, groups and periods to categorise 
+substances and explain or predict chemical properties, behaviours and reactions, 
+building on prior knowledge of the periodic table as an organising framework for 
+elements 
+• chemical concepts, methods and processes that explain natural phenomena and 
+technological applications 
+• how chemistry contributes to addressing practical and societal challenges and 
+creating new opportunities, including developing new materials, addressing 
+climate change, and developing industrial scale reactions 
+Subject content for chemistry 
+Core concepts of chemistry 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following core concepts: 
+• matter is composed of tiny particles called atoms and there are about 100 different 
+naturally occurring types of atoms called elements 
+• the periodic table organises elements in ways that reflect their atomic structure 
+and recurring patterns in their properties, supporting explanations and predictions 
+about chemical behaviour and reactions 
+• electrostatic attraction is an important force at the atomic level 
+• atoms bond by either transferring electrons from one atom to another or by 
+sharing electrons  
+• the reactivity of elements can be explained in terms of the arrangement of their 
+electrons 
+• a substance’s structure and bonding explain its properties  
+• reactions occur at different rates and can be influenced through changing 
+conditions 
+• chemical reactions involve the rearrangement of atoms or ions, and are used to 
+make or change important substances 
+• energy and mass are conserved in chemical reactions so can therefore be neither 
+created or destroyed 
+ 
+20 
+ 
+• using chemistry can have an environmental impact but can also offer solutions to 
+global challenges 
+Chemical substances and bulk properties 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Solutions: 
+• (all) using fixed ratios to describe mixture formulations 
+• (all) the terms dilute and concentrated in terms of relative mass of solute and 
+volume of solvent 
+• (all) calculating the concentration of a solution in terms of mass and volume 
+(higher) and moles and volume 
+• (higher) determining the concentration of substances in solution using titrations 
+2. Water’s bulk properties: 
+• (all) water molecules are attracted to each other more strongly than other covalent 
+molecules, referred to as a hydrogen bond, and this gives water unique bulk 
+properties, including a higher-than-expected boiling point and high heat capacity  
+• (higher) water’s properties that make it an effective solvent for gases, liquids and 
+solids to produce aqueous solutions 
+• (all) non-aqueous solvents as solvents other than water, that can be used when 
+water is not appropriate 
+ 
+Identifying substances 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Identifying and separating mixtures: 
+• (all) separation processes that exploit solubility differences, including 
+crystallisation, recrystallisation and thin layer chromatography 
+• (all) using melting point (and other appropriate) data to distinguish pure from 
+impure substances  
+• (all) the advantages of instrumental methods of analysis (sensitivity, accuracy and 
+speed) 
+ 
+Behaviour of substances 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Electrostatic attraction: 
+• (all) an atom as being held together by the balance of electrostatic attraction and 
+repulsion between sub-atomic particles 
+• (all) a substance is held together by chemical bonds resulting from electrostatic 
+attraction between opposite charges  
+ 
+21 
+ 
+• (all) dot and cross diagrams for simple ionic and covalent substances to show the 
+transfer or sharing of electrons 
+• (all) the nature and arrangement of chemical bonds in ionic compounds, simple 
+molecules, giant covalent structures, and metals 
+ 
+2. Explaining properties by a substance’s bonding: 
+• (all) energy transfers and the relative strength of chemical bonds and 
+intermolecular forces that explain the different temperatures at which changes of 
+state occur  
+• (higher) the properties of diamond, graphite and graphene as carbon allotropes in 
+terms of their structures and bonding  
+• (all) how a material’s ability to conduct electricity depends on the availability of 
+charged particles to move 
+ 
+Making and changing substances 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Representing chemical reactions and amount of substance: 
+• (all) how to calculate relative formula masses of species separately and in a 
+balanced chemical equation  
+• (higher) molar mass as the mass of one mole of a substance, expressed as mass 
+per mole, and the mass of a given substance is related to the amount of that 
+substance in moles and vice versa  
+• (higher) the stoichiometry of an equation, deduced from the masses of reactants 
+and products 
+• (all) using a balanced equation to calculate masses of reactants or products  
+• (all) using chemical symbols to write the formulae of elements and simple covalent 
+and ionic compounds  
+• (all) using the names and symbols of common elements and compounds and the 
+principle of conservation of mass to write balanced chemical equations (higher) 
+and half equations 
+ 
+2. Fundamental chemical reactions: 
+• (all) the law of conservation of mass  
+• (all) observed changes in mass in non-enclosed systems during a chemical 
+reaction, in the context of the particle model  
+• (all) the relationship between the reactions of elements and the arrangement of 
+electrons in their atoms and hence to their atomic number  
+• (all) metabolic processes (catabolic and anabolic) as naturally occurring chemical 
+reactions important for life and chemical industries, including respiration and 
+fermentation  
+• (higher) reduction and oxidation in terms of gain or loss of electrons, identifying 
+which species are oxidised and which are reduced 
+ 
+22 
+ 
+ 
+3. Reactions of metals: 
+• (all) the principles of industrial processes used to extract metals, including 
+extraction of a non-ferrous metal, using the position of carbon in the reactivity 
+series 
+• (higher) how metals can be obtained and purified by means other than reduction 
+with carbon, including chemical treatment and thermal purification 
+• (all) the reaction between metals and acids to form a salt plus hydrogen  
+• (all) how the reactivity of metals with water or dilute acids is related to the 
+tendency of the metal to form its positive ion 
+• (all) ways to prevent the corrosion of metals, including sacrificial protection 
+• (higher) how iron and aluminium can be used as fuels 
+ 
+4. Neutralisation: 
+• (all) acids form hydrogen ions when they dissolve in water and solutions of alkalis 
+contain hydroxide ions  
+• (all) aqueous neutralisation reactions generalised to hydrogen ions reacting with 
+hydroxide ions to form water  
+• (higher) the terms dilute and concentrated (amount of substance) and weak and 
+strong (degree of ionisation) in relation to acids  
+• (higher) neutrality and relative acidity and alkalinity in terms of the effect of the 
+concentration of hydrogen ions on the numerical value of pH (whole numbers 
+only) 
+ 
+ 
+5. Optimising synthetic routes: 
+• (all) how chemists evaluate and balance energy demand, reaction conditions, 
+safety and waste produced when designing at-scale industrial processes to 
+improve yields and maximise sustainability 
+• (all) the sustainability benefits of using catalysts in terms of increasing the rate of 
+reaction and lowering the energy demand (via lowering the activation energy) 
+ 
+Organic chemistry 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Carbon-based compounds: 
+• (all) a functional group as a specific grouping of atoms that largely dictate the 
+chemical properties of that substance 
+• (all) how to recognise and identify members of a homologous series by their 
+functional group 
+• (all) the structural formulae, using displayed formulae, of the first four members of 
+straight chain alkanes and alkenes, (higher) alcohols, and carboxylic acids 
+ 
+23 
+ 
+• (all) the chemical reactions of carbon-based compounds using given structures, 
+including combustion, (higher) addition across a double bond, and reactions of 
+carboxylic acids to produce salts (all) of the first four members of these 
+homologous series  
+ 
+2. The petrochemical industry: 
+• (all) that the petrochemical industry produces many of the products and materials 
+we use in our everyday lives, from petroleum and natural gas, and there can be 
+competing demands for these limited resources 
+• (all) the environmental impact of the extraction, separation and use of carbon-
+based compounds and the mitigations chemistry provides 
+ 
+Controlling chemical reactions 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Kinetics: 
+• (all) practical methods for determining the rate of a given reaction  
+• (all) the effect on rates of reaction of changes in temperature, concentration, 
+catalyst, and surface area 
+• (all) the effects on rates of reaction of changes in temperature and concentration 
+in terms of frequency and energy of collision between particles  
+• (all) the effects on rates of reaction of changes in the size of the pieces of a 
+reacting solid in terms of surface area to volume ratio  
+• (all) the effects of catalysts on rates of reaction and in terms of lowering the 
+activation energy and associated sustainability benefits 
+ 
+2. Thermodynamics: 
+• (all) the conservation of energy during a chemical reaction 
+• (all) the difference between endothermic and exothermic reactions based on the 
+temperature change of the surroundings  
+• (all) reaction profile diagrams to represent an exothermic and an endothermic 
+reaction, identifying activation energy 
+ 
+Earth and atmospheric science 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Measuring and monitoring the impact of chemistry on the earth and 
+atmosphere: 
+• (all) that increased global temperatures affect sea levels, via the melting of land 
+ice and by water expanding through the process of thermal expansion 
+ 
+24 
+ 
+• (all) the oceans as an important carbon sink, and that temperature, acidity and 
+salinity influence the oceans’ ability to absorb CO2 
+• (all) human activity results in the production and leaching of pollutants into water 
+sources, and its impacts 
+• (all) the burning of certain fuels or waste can lead to poor air quality 
+ 
+2. Causes of climate change and mitigations: 
+• (all) evidence across multiple sources for human causes of climate change over 
+time and the resultant effects, including from the analysis of tree rings, ice cores, 
+gas levels in the atmosphere and acidity levels of the ocean   
+• (all) adaptations to the impacts of increased levels of carbon dioxide and methane 
+on the Earth’s climate 
+• (all) natural mitigations to climate change, including the role of trees, oceans and 
+peatland as effective carbon sinks 
+• (all) how the amounts of greenhouse gases reaching the atmosphere can be 
+reduced, including the reduction of fossil fuel burning through electrification of 
+industry and transport, increased or protected carbon sinks, and the use of carbon 
+capture and storage where appropriate 
+ 
+ 
+ 
+25 
+ 
+Physics: ideas and explanations 
+Aims and learning outcomes 
+Specifications should enable students to understand: 
+• the physical world through models, theories, laws and mathematical relationships  
+• how physics explains observable phenomena at different scales, including sub-
+atomic, everyday, planetary and cosmological scales 
+• how physical quantities, measurements and relationships are used to describe, 
+explain and predict the behaviour of systems  
+• how physics underpins technologies and informs responses to scientific, 
+technological and environmental challenges, including energy, electricity 
+generation, climate change, communication, road safety, medicine and space 
+observation 
+Subject content for physics 
+Core concepts of physics 
+Specifications must require students to develop and demonstrate deep knowledge and 
+understanding of the following core concepts: 
+1. Cross-cutting: 
+• reducibility: explaining phenomena by identifying the constituents of a system and 
+considering the mechanisms and processes that describe their behaviour. Once 
+understood, a small set of basic ideas and explanations provides the basis for 
+explaining many phenomena 
+• equilibrium occurs when two or more external influences are in balance (statically 
+or dynamically) 
+• change is caused by a difference (in pressure, voltage or temperature) 
+• conservation: the idea that the amount of some quantities (for example mass, 
+energy, electric charge, and momentum) are the same after an event as they were 
+before, and this provides physicists with extremely powerful analytical tools 
+• dissipation: every event results in greater disorder if we take everything that is 
+involved into account 
+ 
+2. Domain-based: 
+• interactions: objects interacting with each other, giving rise to pairs of forces 
+• fields: regions in which an object may experience a force 
+• inertia: the tendency of an object to remain at rest or continue moving at the same 
+velocity unless acted on by an unbalanced force 
+• energy transfers: there are two ways to change the energy stored in a system: by 
+working on it or heating it 
+• sound: as a longitudinal, or pressure wave in matter 
+ 
+26 
+ 
+• radiation: all matter emits radiation in the infra-red region of the electromagnetic 
+spectrum (a spectrum that includes light) and that the frequency increases as that 
+matter gets hotter 
+• the Earth and planets: bodies that orbit the Sun, one of billions of stars in our 
+galaxy, which is one of billions of galaxies in the Universe 
+• charge: a fundamental property of matter  
+• electromagnetism: electricity and magnetism are two facets of a single 
+phenomenon: electromagnetism  
+• the nuclear atom: the idea that atoms have an internal structure that includes a 
+nucleus 
+• nuclear decay: the process by which unstable nuclei emit ionising radiation 
+ 
+Forces and motion 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Measuring and analysing forces: 
+• (all) isolating an object and representing the forces acting with force arrow 
+diagrams, resultant forces in one dimension 
+• (all) balanced forces and unbalanced resultant forces acting on an object 
+ 
+2. Interactions and forces at a distance:  
+• (all) interactions between objects due to contact or at a distance (gravitational, 
+electrostatic and magnetic) 
+• (all) two objects interacting and exerting forces on each other; the forces in this 
+interaction pair are of the same type, equal in size and act in opposite directions. 
+This is Newton's third law; this pair of forces is distinct from two balanced forces 
+acting on the same object 
+• (higher) gravitational field strength as the force per unit mass; the gravitational 
+force on an object is proportional to both its mass and the gravitational field 
+strength (Relationship 1) 
+ 
+3. Describing motion:  
+• (all) speed as the rate of covering distance (Relationships 8 and 13) and velocity 
+as speed in a given direction 
+• (all) acceleration as the rate of change of velocity (Relationships 9 and 14) 
+• (all) graphs of distance against time, and velocity against time, including 
+interpreting lines and slopes of graphs 
+• (higher) interpreting the area under a velocity-time graph as the distance that has 
+been accumulated over a given time 
+4. Forces affecting motion: 
+• (all) a moving object continuing to move at the same speed in the same direction if 
+the forces acting on it are balanced; this is Newton’s first law of motion 
+ 
+27 
+ 
+• (higher) inertia as a measure of how hard it is to alter the motion of an object; it 
+depends on the mass of an object 
+• (all) acceleration increasing in proportion to the net force and decreasing (in 
+inverse proportion) with the mass (Relationship 18); this is Newton’s second law  
+• (all) vehicle safety, stopping distances and crumple zones in relation to 
+accelerations 
+ 
+Energy and thermal physics  
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Storing and transferring energy: 
+• (all) changes in terms of physical processes and mechanisms (forces); and 
+analysing the energy stored at the start and end of a process  
+• (all) the total amount of energy stored by a system being conserved; it can be 
+stored in different ways: chemically, gravitationally, kinetically, thermally (higher) 
+and elastically 
+• (all) change in energy stored gravitationally by lifting an object on Earth 
+(Relationship 22) 
+• (all) energy transferred by working mechanically; the amount of work is 
+proportional to the force (higher) and the distance moved in the direction of the 
+force (Relationship 23) 
+• (all) energy stored kinetically associated with a moving object (Relationship 21) 
+(higher) (the total effort needed to get it moving)  
+ 
+2. Dissipation and efficiency: 
+• (all) how energy dissipates in nearly all mechanical and electrical energy transfers 
+and when hot objects cool;  
+• (all) changes that involve energy dissipation cannot be reversed 
+• (all) efficiency; improving efficiency by reducing dissipation (Relationships 5 and 6) 
+• (all) power as the rate at which energy is transferred (Relationship 10) 
+ 
+3. Energy stored thermally, heating and cooling: 
+• (all) energy being transferred by heating from hotter to cooler objects (by radiation, 
+conduction or convection);conduction in terms of particles 
+• (higher) the rate at which energy is transferred is proportional to the temperature 
+difference 
+• (all) how thermal insulators reduce the rate at which energy is transferred and how 
+they can be used in the home to control the rate of cooling or heating and improve 
+efficiency 
+• (all) convection in fluids in terms of density changes caused by heating and 
+cooling, resulting in convection currents 
+• (all) cooling by evaporation and warming by condensation explained using the 
+particle model of matter 
+ 
+28 
+ 
+• (all) change in energy stored thermally by an object being proportional to both its 
+mass and the change of temperature 
+• (higher) raising the temperature of an object or system by mechanical or electrical 
+working; the rate at which temperature rises increases proportionally with the input 
+power and decreases (in inverse proportion) to the mass of the object 
+(Relationship 20) 
+ 
+Sound, waves and the electromagnetic spectrum 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Sound:  
+• (all) sound being produced by a source and travels through a medium as a 
+longitudinal wave, which can be detected by the ear or a microphone 
+• (all) amplitude of a sound wave and how it relates to perceived loudness 
+• (all) frequency of a sound wave as the rate of oscillation (Relationships 11 and 
+16); and how it relates to perceived pitch 
+ 
+2. Waves: 
+• (all) waves carrying information and transferring energy without permanently 
+affecting the medium; the ‘source -> medium -> detector’ model of waves 
+• (all) the wavelength of a wave increases in proportion to the wave speed and 
+decreases (in inverse proportion) with the frequency of the vibration that produced 
+it (Relationship 2) 
+ 
+3. The electromagnetic spectrum: 
+• (all) visible light comprising a range of wavelengths, each corresponding to a 
+different colour and being part of a larger spectrum of electromagnetic waves 
+(gamma to radio) whose wavelengths range from smaller than an atom to a few 
+kilometres; all electromagnetic waves are transverse and travel through a vacuum 
+at the same speed 
+• (all) different parts of the electromagnetic spectrum having different uses in 
+medicine and communications; higher-frequency electromagnetic radiation has 
+more damaging effects on living tissue 
+Earth and Space Physics 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Cosmology: 
+• (all) changes over time in scientific models of the Solar System and the Universe, 
+including geocentric and heliocentric models, supported by observational evidence  
+• (all) the Sun as a star, and the existence of many other stars in our galaxy and 
+many other galaxies in the Universe 
+ 
+29 
+ 
+• (higher) the main stages in the life cycle of stars, dependent on the mass of the 
+star 
+(all) the light year as a measure of astronomical distance, and the use of scale, 
+(higher) standard form and powers of ten to compare distances, sizes and 
+timescales in the Universe 
+(higher) the evidence that the Universe is expanding, including red-shift data from 
+distant galaxies and the cosmic microwave background radiation 
+2. Radiation, equilibrium temperature and climate: 
+• (all) all matter emits electromagnetic radiation with a frequency that depends on 
+the temperature of the matter 
+• (all) the Earth’s equilibrium temperature as a balance between energy absorbed 
+from the Sun and energy radiated into space 
+• (all) greenhouse gases absorb and re-radiate some wavelengths of 
+electromagnetic radiation, altering the amount of radiation which leaves the 
+Earth’s system and increasing its equilibrium temperature 
+• (all) the causal link between increases in greenhouse gases in the atmosphere 
+and temperature rises at the Earth’s surface 
+• (all) reducing greenhouse gas emissions limiting how much the climate will warm, 
+including ways to reduce personal and collective emissions through improving 
+efficiency, electrification, reducing energy use, and using renewable energy 
+sources 
+ 
+3. Exploring space: 
+• (all) factors that influence design and use of telescopes and space probes; 
+examples of ethical, environmental and economic impacts of satellite use and 
+human spaceflight including the effects of space debris 
+• (higher) space mission observations expanding our understanding of weather and 
+climate 
+• (higher) satellite functions related to their features and location 
+• (all) conclusions from data about planets in our Solar System 
+ 
+Electricity and magnetism 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Static charges: 
+• (all) charge as a fundamental property of matter 
+• (all) the interaction and forces between two charged objects 
+• (all) how objects become charged by contact (higher) specifically by electron 
+transfer 
+ 
+2. Moving charges:   
+• (all) circuit diagrams for components in series and parallel 
+• (all) electric current as the rate at which charge passes a point in a circuit 
+(Relationships 7 and 12) 
+ 
+30 
+ 
+• (all) for electrical charge to flow there must be a closed loop and a supply voltage; 
+the current in a series circuit is the same everywhere 
+• (all) resistance describing how strongly a component opposes the flow of charge; 
+the total resistance is a sum of the resistors in series 
+• (all) electric current increasing proportionally with the supply voltage and 
+decreasing (in inverse proportion) with resistance in the circuit (Relationship 19) 
+• (all) parallel circuits containing two or more loops, with the current in each loop 
+limited by the resistance of the components in that loop 
+• (all) adding components in parallel increasing the total current drawn from the 
+supply, depleting the energy source at a higher rate; devices in each parallel loop 
+being controlled by a separate switch, applications to home circuits 
+ 
+3. Electromagnetism: 
+• (all) a current through a straight wire producing a magnetic field; a current-carrying 
+loop producing a magnetic field like a bar magnet; adding more than one loop 
+increasing the magnetic field strength 
+• (all) the motor effect - how a current carrying loop moves in a magnetic field 
+(including loudspeakers) (higher) and how it is used to produce movement in 
+motors. Does not include Fleming’s left-hand rule or 3D reasoning 
+ 
+4. Electricity generation: 
+• (all) how traditional fossil-fuel power stations burn a fuel to generate electricity 
+• (higher) how nuclear power stations take advantage of nuclear-fuelled reactions 
+which give rise to energy changes that are about a million times greater than 
+those from burning an equivalent mass of fossil fuel in oxygen 
+• (all) methods of renewable power generation, including tidal barrages, 
+hydroelectric power, wind farms, solar farms, and geothermal power including 
+heat pumps 
+• (all) comparisons of electricity generation and demand at the scale of homes, 
+communities and regions in the UK 
+• (all) comparisons of the carbon cost and environmental impact of the different 
+forms of electricity generation 
+ 
+5. Energy supply and mains electricity: 
+• (all) electrical power increasing proportionally with both voltage and current 
+(Relationship 24) 
+• (all) the national grid distributing electricity that is generated away from where it is 
+used, with some renewable generation more locally, for example domestic solar 
+panels 
+• (all) electrical power measured in kilowatts (kW) as the rate of doing electrical 
+work (Relationship 10) 
+• (all) transferring energy by electrical working; electrical work increasing 
+proportionally with the power of an appliance and the time it is allowed to run 
+(Relationship 15)  
+• (higher) calculating energy transferred by electrical working in joules (J) or kilowatt 
+hours (kWh); kWh is the unit used in everyday contexts including electricity supply 
+ 
+31 
+ 
+Properties of matter and atoms 
+Specifications must require students to develop and demonstrate knowledge and 
+understanding of the following. 
+1. Density and floating: 
+• (all) the density of a material as the ratio of its mass shared over its volume 
+(Relationship 4) 
+• (all) less dense objects or fluids floating on denser fluids 
+ 
+2. Pressure in fluids and the atmosphere: 
+• (higher) pressure in fluids acting in all directions and arising from the movement of 
+particles and producing a force on a surface (Relationship 17) 
+• (higher) pressure in a fluid increasing proportionally with depth to support the load 
+of the particles above (Relationship 3); atmospheric pressure decreasing with 
+height due to the reduced load of the particles above 
+3. The nuclear atom: 
+• (all) the nuclear atom having a nucleus made up of positively charged protons and 
+neutral neutrons, with negatively charged electrons existing in the space around 
+the nucleus 
+• (all) the relative size of the nucleus compared to the rest of the atom which is 
+mostly empty space 
+ 
+4. Radioactivity and ionising radiation: 
+• (all) unstable isotopes that emit ionising radiation from the nucleus; the three main 
+types of nuclear radiation, alpha, beta and gamma; their different properties 
+explained in terms of their nature and structure 
+• (all) applications of ionising radiations including medical diagnosis and treatment 
+• (all) ionising radiations damaging living cells, increasing the risk of harmful DNA 
+mutations over time 
+• (all) the difference between contamination and irradiation 
+ 
+5. Radioactive decay: 
+• (all) half-lives  
+• (higher) nuclear decay as a random process 
+• (higher) how half-life can be used to calculate the activity of a sample after a given 
+number of half-lives; and to calculate the age of a sample, including radio-carbon 
+dating  
+ 
+ 
+32 
+ 
+Practical work in the sciences 
+GCSE specifications must ensure that students undertake sufficient practical work at 
+sufficient frequency to develop and later demonstrate their procedural knowledge and 
+experimental skills, as set out in section 1. 
+Carrying out practical work 
+Practical activities are an essential part of learning the sciences, enabling students to: 
+• (all) develop procedural knowledge by planning, carrying out and reviewing 
+procedures or enquiries 
+• (all) develop manipulative skills and familiarity with important pieces of apparatus 
+• (all) see and experience phenomena that need to be seen or experienced in order 
+to fully sense their meaning  
+• (all) challenge students’ preconceived ideas 
+• (all) understand and remember scientific ideas and explanations of phenomena 
+• (all) understand that the sciences are empirical 
+Both teacher demonstration and direct practical experience are essential components of 
+science education. Specifications must require students to be given the opportunity to 
+take part in and observe practical work (through teacher demonstrations) to further 
+embed their learning.   
+Specifications should require students to carry out their own practical work, comprising 
+these two activity types:  
+• scientific techniques and procedures, in the laboratory or in the field 
+• scientific enquiries and investigations 
+Teacher demonstrations are useful for modelling scientific procedure, thus enabling 
+students to develop their own skills. Students are not expected to have detailed 
+knowledge of specific practical activities. However, they should have knowledge of the 
+apparatus and techniques described in the following section. 
+Apparatus and techniques 
+The following list includes core apparatus and techniques that provide opportunities for 
+the choice and use of appropriate laboratory apparatus for a variety of experimental 
+problem-solving and/or enquiry-based activities that students should experience. 
+.  
+ 
+33 
+ 
+Safety is an overriding requirement for all practical work. Centres are responsible for 
+ensuring appropriate safety procedures are followed whenever their students complete 
+practical work. 
+Use and production of appropriate scientific diagrams to set up and record apparatus and 
+procedures used in practical work is common to all science subjects and should be 
+included wherever appropriate.  
+The list is not exhaustive but provides the required baseline for specifications. 
+Specifications must require that students have repeated opportunities to use and apply 
+the skills and techniques set out in this section, and that these capabilities are applied 
+across the full specification content. 
+Biology 
+1. Aims for practical work in biology: 
+• through practical work, students should develop confidence in observing, 
+measuring and investigating biological processes, and in using evidence from 
+fieldwork, microscopy and other techniques to explain patterns in the living world 
+ 
+2. Knowledge, understanding and skills for practical work in biology: 
+• (all) make and record accurate measurements, including length, area, mass, time, 
+temperature and the volume of liquids and gases where appropriate 
+• (all) use appropriate apparatus and techniques to investigate the effects of 
+environmental factors on organisms, including the effect of temperature, light 
+intensity and carbon dioxide concentration on the rate of photosynthesis 
+• (all) observe and measure biological changes and processes, including rates of 
+photosynthesis and water uptake 
+• (all) use organisms, specimens and fieldwork techniques safely and appropriately 
+to investigate the impact of abiotic and biotic factors, including human activity, on 
+ecosystems and organisms, including on their distribution  
+• (all) apply appropriate sampling, recording and field investigation techniques to 
+recognise patterns over time and investigate the effects of human activity and 
+environmental change on ecosystems 
+• (all) use microscopes, agar plates and other appropriate techniques and 
+magnification to observe biological specimens and microorganisms safely, 
+investigate communicable disease, and produce labelled scientific drawings 
+ 
+34 
+ 
+Chemistry 
+1. Aims for practical work in chemistry:  
+• through practical work, students should develop confidence in observing, 
+measuring and investigating substances and reactions, and in using appropriate 
+apparatus and techniques to explain the properties of matter and chemical 
+change. Students should evaluate benefits and drawbacks of microscale 
+experimentation 
+2. Knowledge, understanding and skills for practical work in chemistry: 
+• (all) control temperature using appropriate heating methods and techniques and 
+safely and carefully transfer solids, liquids and gases and hot and cold objects 
+• (all) make and record accurate measurements of temperature, pH, mass, time, 
+and the volumes of liquids and gases using appropriate equipment. This includes 
+quantitative changes during a reaction 
+• (all) compare the physical and chemical properties of substances through 
+observations and the use of simple qualitative reagents 
+• (all) knowledge of how to set up and use appropriate chemistry apparatus 
+including specialist glassware and microscale apparatus 
+• (all) use appropriate techniques to separate the components of a homogeneous 
+mixture 
+• (all) analyse and identify unknown substances using appropriate techniques 
+• (all) synthesise and purify substances, including the purification of an impure solid 
+using recrystallisation 
+• (all) evaluate the sustainability of a reaction considering reagents, energy use and 
+the amounts and type of waste produced  
+• (higher) use accurate technique to successfully determine the end point of a 
+titration 
+Physics 
+1. Aims for practical work in physics:  
+• through practical work, students should develop confidence in measuring, 
+observing and investigating physical phenomena, and in using evidence to identify 
+and reinforce understanding of relationships across physics 
+2. Knowledge, understanding and skills for practical work in physics: 
+• (all) make and record accurate measurements, including length, area, mass, time, 
+volume and temperature, and use these measurements to determine quantities 
+including density, energy transferred by working mechanically, and frequency 
+ 
+35 
+ 
+• (all) use appropriate apparatus and techniques for measuring and determining 
+quantities relating to motion, including time intervals, speed, acceleration, free fall 
+and the effects of forces including friction and stopping forces 
+• (all) use appropriate apparatus to measure and observe the effects of forces, 
+including gravitational and other forces on objects, and interactions between 
+bodies 
+• (all) use appropriate apparatus (including but not limited to ammeters, voltmeters, 
+indicators, and batteries or power supplies) to measure and determine values of 
+quantities relating to electric circuits including current, voltage and resistance; 
+construct and check series and parallel circuits including switches, and explore the 
+characteristics of common circuit elements using circuit diagrams and accepted 
+symbols 
+• (all) use appropriate apparatus to observe and represent magnetic fields, 
+investigate interactions between magnets and magnetic materials, and investigate 
+magnetic fields around current-carrying conductors and electromagnets and 
+devices that use electromagnetic effects including loudspeakers 
+• (all) use appropriate apparatus and techniques to observe and investigate waves 
+in fluids and solids, and to investigate sound, when interacting with matter 
+• (all) use appropriate apparatus to investigate thermal radiation, energy changes 
+and transfers, and associated quantities including work done and power 
+ 
+ 
+36 
+ 
+ 
+Appendix 1. Symbols and nomenclature 
+The subjects are abbreviated as: 
+• B: biology 
+• C: chemistry 
+• P: physics 
+Quantity Quantity 
+symbol 
+Unit(s) Unit 
+symbol(s) 
+Subject 
+force F newton N B, P 
+gravitational 
+field strength 
+g newton per kilogram N/kg P 
+mass m kilogram kg B, C, P 
+time t seconds s B, C, P 
+distance d metres m B, C, P 
+speed, 
+velocity 
+v metres per second m/s B, P 
+acceleration a metres per second per second;  
+metres per second squared 
+m/s/s 
+m/s2 
+P 
+electric 
+charge 
+Q coulomb C P 
+electric 
+current 
+I ampere A P 
+electrical 
+resistance 
+R ohm Ω P 
+voltage V volt V P 
+pressure P pascal Pa B, P 
+density ρ kilogram per metre cubed kg/m3 C, P 
+ 
+37 
+ 
+Quantity Quantity 
+symbol 
+Unit(s) Unit 
+symbol(s) 
+Subject 
+amplitude A metre m P 
+frequency f hertz Hz B, P 
+wavelength λ metre m P 
+temperature T kelvin K P 
+temperature T degrees Celsius °C B, C 
+energy E joules J B, C, P 
+power P watts W P 
+amount of 
+substance 
+ mole mol C 
+volume  millilitre ml B, C 
+volume  centimetre cubed cm3 B, C 
+volume  decimetre cubed dm3 C 
+ 
+ 
+ 
+38 
+ 
+Appendix 2. Making sense of different types of relationships  
+Students should be able to recall or construct foundational equations needed to answer 
+questions. For other equations, they should be able to demonstrate general capability in 
+understanding, thinking with, and applying provided relationships in a range of situations. 
+Specifications must require students to develop and demonstrate deep knowledge and 
+understanding of the following: 
+• (all) the similarities, repeated patterns and differences between different types of 
+relationship 
+• (all) the sense and reason behind different types of relationship 
+• (all) how to use those relationships – within the types as described in this 
+appendix 
+ 
+A. Relationships that involve proportionality  
+Specifications must ensure that students acquire capability in understanding, reasoning 
+with and analysing situations that involve proportionality expressed in words, 
+mathematical form or on a graph.  
+Specifications must require students to develop and demonstrate the ability to: 
+• (all) recognise when to apply proportional reasoning based on a proportional 
+relationship expressed in words, in mathematical form or on a graph 
+• (all) understand how and why the dependent variable changes proportionally with 
+the independent variable 
+• (all) solve problems using the pattern that, if the independent variable is doubled, 
+the dependent variable is doubled; if it is tripled, the dependent variable is tripled; 
+etc 
+• (all) determine a new value of the dependent variable if independent variable is 
+increased by a whole number proportion 
+• (higher) determine a new value of the dependent variable if independent variable 
+is changed by any ratio 
+• (all) apply the relationship to calculate unknown values of the dependent variable 
+• (all) rearrange the relationship to determine any one of the variables if the other 
+two are provided 
+ 
+B. Relationships that involve inverse proportionality  
+Specifications must ensure that students acquire capability in understanding, reasoning 
+with and analysing situations that involve inverse proportionality expressed in words, 
+mathematical form or on a graph.  
+Specifications must require students to develop and demonstrate the ability to: 
+• (all) recognise when to apply inverse proportion based on a proportional 
+relationship expressed in words, in mathematical form or on a graph 
+ 
+39 
+ 
+• (all) understand how and why the dependent variable changes inversely 
+proportionally with the independent variable 
+• (all) solve problems using the pattern that, if the independent variable is doubled, 
+the dependent variable is halved; if it is tripled, the dependent variable is a third; 
+etc 
+• (all) determine a new value of the dependent variable if independent variable is 
+increased by a whole number proportion 
+• (higher) determine a new value of the dependent variable if independent variable 
+is changed by any ratio 
+• (all) apply the relationship to calculate unknown values of the dependent variable 
+• (all) rearrange the relationship to determine any one of the variables if the other 
+two are provided 
+ 
+C. Compensating relationships 
+Specifications must ensure that students acquire capability in understanding, reasoning 
+with and analysing situations and relationships in which one quantity compensates for 
+another expressed in words or mathematical form.  
+Specifications must require students to develop and demonstrate the ability to: 
+• (all) recognise when a relationship, expressed in words or mathematical form, 
+describes a situation in which two quantities are related in a way in which one can 
+compensate for the other (if one increases, the other can decrease) 
+• (all) understand how and why one quantity will decrease (in inverse proportion) to 
+any changes in the other quantity 
+• (all) solve problems using the pattern that, if one quantity is doubled, the other 
+quantity is halved; if it is tripled, the other quantity is a third; etc 
+• (all) determine a new value of either quantity if the other one is increased by a 
+whole number proportion 
+• (higher) determine a new value of either quantity if the other is changed by any 
+ratio 
+• (higher) apply the relationship to calculate one unknown quantity  
+ 
+D. Sharing relationships 
+Specifications must ensure that students acquire capability in understanding, reasoning 
+with and analysing situations and relationships in which one quantity is shared over 
+another expressed in words or mathematical form.  
+Specifications must require students to develop and demonstrate the ability to: 
+• (all) recognise when a relationship, expressed in words or mathematical form, 
+describes a situation in which one quantity is shared over another quantity 
+• (all) recognise that ‘per’ means ‘shared over’ or ‘divided by’ 
+• (all) apply the relationship density = mass ÷ volume to calculate unknown values 
+of density, mass and volume 
+ 
+40 
+ 
+• (higher) reason that the mass of an object is the mass per unit volume × the 
+volume; be able to determine masses for given densities and volumes 
+ 
+E. Rates (and accumulations) 
+Specifications must ensure that students acquire capability in understanding, reasoning 
+with and analysing relationships that are defined as the rate at which another quantity 
+varies (with time) expressed in words, mathematical form or on a graph.  
+Specifications must require students to develop and demonstrate the ability to: 
+• (all) recognise that the defined quantity will have a unit of the form (changing 
+quantity) per second (or other unit of time) 
+• (all) recognise that defined rate can be found by sharing the changing quantity 
+over the time taken for the change to take place 
+• (all) recognise that ‘per’ means ‘shared’ over or ‘divided by’ 
+• (all) reason that the defined rate is the changing quantity ÷ time; be able to 
+determine values of the defined quantity for given changes in the changing 
+quantity and times 
+• (all) reason that changing quantity will be accumulated over time; so that its value 
+after a given time is the defined rate multiplied by the time taken for the change 
+• (all) be able to determine changes in the changing quantity for given values of the 
+defined rate and time 
+• (higher) apply the defining relationship to calculate unknown values of the defined 
+rate, the changing quantity and the time 
+ 
+F. Definitions that constrain a rate 
+Specifications must ensure that students acquire capability in understanding, reasoning 
+with and analysing relationships that constrain a rate of change expressed in words, 
+mathematical form or on a graph. These take the form: rate of change = push ÷ difficulty.   
+Specifications must require students to develop and demonstrate the ability to: 
+• (all) recognise when to apply reasoning relating to a definition of the form ‘rate of 
+change = push ÷ difficulty’ 
+•  
+• (all) reason that increasing push will increase the rate and increasing difficulty will 
+reduce the rate 
+• (all) use ideas of proportionality and inverse proportionality in this relationship 
+ 
+G. Important relationships collected by type 
+These can be provided to students who should be able to select and then use the correct 
+relationship. There should also be opportunity for students to decide if a relationship is 
+needed before selecting and using the appropriate relationship.   
+ 
+General 
+1. (higher) gravitational force = mass × gravitational field strength 
+ 
+41 
+ 
+2. (all) wavelength = speed ÷ frequency 
+3. (higher) pressure in a fluid ∝ depth 
+Ratios 
+4. (all) density = mass ÷ volume 
+5. (all) percentage efficiency = 100 × energy stored usefully after ÷ energy stored 
+usefully before 
+6. (all) percentage efficiency = 100 × useful power output ÷ total power input 
+Definitions based on rates 
+7. (all) current is rate at which charge passes a point:  current = charge ÷ time  
+8. (all) speed is the rate of covering distance:   speed = distance ÷ time 
+9. (all) acceleration is the rate of change of velocity:  acceleration = change in 
+velocity ÷ time 
+10. (all) power is the rate at which energy is transferred:  power = energy transferred 
+÷ time 
+11. (all) frequency is the rate of oscillations or cycles:  frequency = cycles ÷ time 
+Accumulations of quantities (at a rate) 
+12. (all) charge = current × time 
+13. (all) distance = speed × time 
+14. (higher) change in velocity = acceleration × time 
+15. (all) energy transferred = power × time 
+energy transferred by working electrically = electrical power × time 
+16. (all) cycles = frequency × time 
+17. (higher) force on a surface = fluid pressure × area 
+Relationships that constrain a rate 
+18. (all) acceleration = force ÷ mass 
+19. (all) current = voltage ÷ resistance 
+20. (all) rate of temperature increase ∝ power ÷ mass 
+Ways in which energy can be stored 
+21. (all) energy stored kinetically = 1/2 × mass × velocity2 
+22. (all) change in energy stored gravitationally = mass × gravitational field strength × 
+height 
+Compensating relationships 
+23. (all) energy transferred by working mechanically = force × distance 
+24. (all) electrical power = voltage × current 
+ 
+ 
+ 
+42 
+ 
+ 
+© Crown copyright 2026 
+This publication is licensed under the terms of the Open Government Licence v3.0, 
+except where otherwise stated. To view this licence, visit 
+nationalarchives.gov.uk/doc/open-government-licence/version/3.  
+ 
+Where we have identified any third-party copyright information, you will need to obtain 
+permission from the copyright holders concerned. 
+ 
+About this publication: 
+ 
+enquiries  www.gov.uk/contact-dfe   
+download  www.gov.uk/government/publications  
+Follow us on X: @educationgovuk 
+Connect with us on Facebook: facebook.com/educationgovuk   
+ 

@@ -71,6 +71,14 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
 - **Draft or today?**: a statement from the chosen subject and stage; the reader says which curriculum it is from, sees the answer, its match and its counterpart, and a running score. Carried-over statements are left out.
 - Not done, and why: generated imagery in the header (rule 7). Names and the "compare another document" idea are for Mark to choose (below).
 
+## GCSE and Threads (Mark, 1 December: "build the GCSE subject content elements too and cross subject threads")
+
+Two more pages, with a menu across the three (Subjects · GCSE · Threads), the same hero, notice, section menu, statement lists, Print and Save as slide (shared in `site/curriculum/common.js`; the main page keeps its own copies).
+
+- **GCSE** (`/curriculum/gcse/`, `?g=`): the eight draft GCSE subject content documents the DfE published with the consultation (art and design, computing, English language, English literature, geography, mathematics, combined sciences, single sciences), read from the PDFs by `scripts/curriculum_gcse.py` (bullets, lettered items and numbered "(all)/(all+)/(higher)" statements; sections from each document's contents; footnotes and Yes/No table columns dropped). Each GCSE statement is matched to the draft curriculum at key stage 3 or 4 (key stage 4 preferred), and each draft key stage 4 statement to the GCSE content, with the same measures and bands. For English, a key stage 4 statement counts as in the GCSE if either English GCSE has its counterpart. First readings: mathematics 86% and combined sciences 80% of GCSE content have a counterpart in the curriculum; art and design 14% and computing 26%; 35 of the draft's 70 English key stage 4 statements are in neither English GCSE, most of them oracy.
+- **Threads** (`/curriculum/threads/`, `?t=`): eleven themes (oracy; vocabulary; reading and writing; AI and digital; data and measurement; sustainability; democracy and law; health; culture and identity; evidence and sources; work and the economy), traced by published word lists (`scripts/curriculum_threads.py`), checked against samples to remove false friends (present, work, mental, sources, algorithm). Each statement records the word that brought it in. Every thread is larger in the draft; AI and digital technology grows most (27 statements in 4 subjects today, 216 in 10 in the draft).
+- Not checked by hand yet: the GCSE matches and the thread memberships. A blind check like the subjects' is the next step if Mark wants the figures quoted.
+
 ## Known limits
 
 - Granularity: the draft is written in finer statements, so a broad current statement can look "not in the draft" when its content is divided up. The page says so in three places.
