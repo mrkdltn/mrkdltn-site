@@ -160,7 +160,7 @@
   }
   const rnd = document.getElementById('oe-random');
   if (rnd) rnd.addEventListener('click', () => { const d = dash.data('ks4'); if (d.status === 'ok') { const r = OE.pickRandom(d.data.filter((x) => x.urn !== P().urn)); OE.choose(r.urn); } });
-  const idsr = document.getElementById('oe-idsr'); if (idsr) idsr.addEventListener('change', () => dash.setParams({idsr: idsr.value || null}));
+  const idsr = document.getElementById('oe-idsr'); if (idsr) { let it; const put = () => { clearTimeout(it); dash.setParams({idsr: idsr.value || null}); }; /* react as a list is pasted or typed, not only when the box loses focus (feedback, 28 Nov) */ idsr.addEventListener('input', () => { clearTimeout(it); it = setTimeout(put, 350); }); idsr.addEventListener('change', put); }
   [['oe-x', 'x'], ['oe-area', 'area'], ['oe-phase', 'phase'], ['oe-area2', 'area2']].forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.addEventListener('change', () => dash.setParams({[k]: el.value})); });
   dash.onData(() => {
     const p = P(), d = dash.data('ks4');
@@ -331,7 +331,12 @@
     const x = o.data[0]; el.replaceChildren();
     const b1 = document.createElement('b'); b1.textContent = x.found; mark(b1, 'official', 'found');
     const b2 = document.createElement('b'); b2.textContent = x.mean === null ? '—' : f1(x.mean); mark(b2, 'official', 'mean');
-    el.append('Matched ', b1, ' of ' + x.pasted + ' URNs to 2025/26 results. Their average Attainment 8 is ', b2, r ? '; the replica group averages ' + f1(+r.ss_mean) + '.' : '.'); });
+    el.append('Matched ', b1, ' of ' + x.pasted + ' URNs to 2025/26 results. Their average Attainment 8 is ', b2, r ? '; the replica group averages ' + f1(+r.ss_mean) + '.' : '.');
+    const miss = x.pasted - x.found; if (!miss) return; /* say why URNs were left out (feedback, 28 Nov) */
+    const ks = dash.data('ks4'); const inK = new Set(ks.status === 'ok' ? ks.data.map((s) => s.urn) : []); const noA8 = x.ids.filter((u) => inK.has(u)).length - x.found; const out = miss - noA8;
+    const bits = []; if (out) bits.push(out === 1 ? '1 is not a secondary school with 2025/26 results here: it may be a primary, special or closed school, or its URN may have changed' : out + ' are not secondary schools with 2025/26 results here: they may be primary, special or closed schools, or their URNs may have changed');
+    if (noA8) bits.push(noA8 === 1 ? '1 is a secondary school with no published 2025/26 Attainment 8' : noA8 + ' are secondary schools with no published 2025/26 Attainment 8');
+    el.append((bits.length > 1 ? ' Of the ' + miss + ' left out, ' : ' The other ') + bits.join('; ') + '.' + (out >= 10 ? ' An official list for a secondary school holds only secondary schools, so check the URNs came from this school’s own similar schools.' : '')); });
 
   dash.draw('neigh', (tb) => { const n = dash.data('neigh'); tb.replaceChildren(); if (n.status !== 'ok') return;
     const ok = (v, f) => (v === null || v === '' || isNaN(+v) ? '—' : f(+v));
