@@ -31,21 +31,23 @@
   <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
 </div></header>
 
-<div class="ax-hero"><div class="ax-hero-in">
+<div class="ax-hero cc-hero"><canvas id="cc-tex" class="cc-tex"></canvas><div class="ax-hero-in">
   <header class="ax-top">
-    <p class="ax-label">Curriculum Compare · Draft of 30 November 2026</p>
+    <p class="ax-label">Curriculum Compare</p>
     <h1 id="cc-h1">The draft national curriculum beside the current one</h1>
-    <p class="ax-lede" id="cc-lede">Every statutory statement of the draft national curriculum for England, set beside its closest counterpart in the curriculum schools teach now. See what is carried over, what is reworked, what is new and what the draft leaves out, subject by subject and key stage by key stage.</p>
+    <p class="cc-notice"><b>Draft for consultation</b><span class="cc-nl">. The DfE published this draft on 30 November 2026; the consultation closes at 11:59pm on 7 February 2027.</span><span class="cc-ns">, closes 7 February 2027.</span> <a href="https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/" target="_blank" rel="noopener">Respond to the consultation ↗</a> <a id="cc-draft-link" href="https://nationalcurriculum.uk/" target="_blank" rel="noopener">Read this subject in the draft ↗</a> <a href="https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child" target="_blank" rel="noopener">Consultation documents ↗</a></p>
   </header>
   <div class="cc-controls" aria-label="Choose what to compare">
     <label class="ax-field"><span>Subject</span>
       <select id="cc-subj" class="ax-select"></select></label>
     <div class="ax-field"><span id="cc-ks-l">Key stage</span>
       <div class="ax-seg cc-seg" id="cc-ks" role="group" aria-labelledby="cc-ks-l"></div></div>
+    <div class="ax-field" hidden><span id="cc-part-l">Part</span>
+      <div class="ax-seg cc-seg" id="cc-part" role="group" aria-labelledby="cc-part-l"></div></div>
   </div>
 </div></div>
 
-<nav class="ax-secnav noprint" aria-label="Parts of this page"><div class="in" id="cc-tabs" role="tablist"></div></nav>
+<nav class="ax-secnav noprint cc-secnav" aria-label="Sections of this page"><div class="in" id="cc-tabs"></div></nav>
 
 <main class="ax cc" id="cc-main">
   <p class="cc-loading" id="cc-loading">Loading the two curricula…</p>
@@ -66,14 +68,14 @@
   <section class="ax-card" data-tab="overview">
     <p class="cc-kick">How the two curricula match</p>
     <h2 id="cc-mix-h"></h2>
-    <p class="ax-sub">Each statement is matched with its closest counterpart in the other curriculum, by meaning and by wording. The upper bar is the draft, the lower bar the current curriculum.</p>
+    <p class="ax-sub">Each statement is matched with its closest counterpart in the other curriculum, by meaning and by wording. The upper bar is the draft, the lower bar the current curriculum. Select any part of a bar to list its statements.</p>
     <div id="cc-mix" class="cc-chart"></div>
     <div class="cc-key" id="cc-key"></div>
   </section>
   <section class="ax-card" data-tab="overview">
     <p class="cc-kick">Words that rose and fell</p>
     <h2 id="cc-words-h"></h2>
-    <p class="ax-sub">Words used more in the draft than in the current curriculum, and less, against what their overall use would predict. A longer bar is a clearer difference; a word appears only where the difference is unlikely to be chance.</p>
+    <p class="ax-sub">Words used more in the draft than in the current curriculum, and less, against what their overall use would predict. A longer bar is a clearer difference; a word appears only where the difference is unlikely to be chance. Select a word to list the statements that use it.</p>
     <div class="ax-two cc-words" id="cc-words"></div>
   </section>
 
@@ -84,6 +86,7 @@
     <p class="ax-sub">The draft on the right, its closest counterpart in the current curriculum on the left. Words the two share are <mark class="cc-mk">marked</mark>. Choose which kinds of match to show, or search for a word.</p>
     <div class="cc-filter">
       <div class="ax-chips" id="cc-chips" role="group" aria-label="Kinds of match to show"></div>
+      <label class="ax-field cc-q"><span>Strand</span><select id="cc-strand" class="ax-select"></select></label>
       <label class="ax-field cc-q"><span>Search the statements</span><input id="cc-q" class="ax-select" type="search" placeholder="For example, Shakespeare" autocomplete="off"></label>
     </div>
     <p class="cc-count" id="cc-count" role="status"></p>
@@ -105,14 +108,14 @@
   <section class="ax-card" data-tab="progression" data-title="Progression">
     <p class="cc-kick">How much, at each stage</p>
     <h2 id="cc-vol-h"></h2>
-    <p class="ax-sub">Statutory statements in each key stage, current curriculum and draft. Switch to words to see length rather than number.</p>
+    <p class="ax-sub">Statutory statements in each key stage, current curriculum and draft. Switch to words to see length rather than number. Select a bar to list its statements.</p>
     <div class="ax-seg cc-mini" id="cc-vol-m" role="group" aria-label="Measure"><button type="button" data-m="n" aria-pressed="true">Statements</button><button type="button" data-m="w" aria-pressed="false">Words</button></div>
     <div id="cc-vol" class="cc-chart"></div>
   </section>
   <section class="ax-card" data-tab="progression">
     <p class="cc-kick">Where content sits</p>
     <h2 id="cc-move-h"></h2>
-    <p class="ax-sub">Every draft statement with a counterpart in the current curriculum, placed by the key stage it sits in now (rows) and in the draft (columns). The diagonal is content at the same stage in both; above it, the draft places it later; below it, earlier.</p>
+    <p class="ax-sub">Every draft statement with a counterpart in the current curriculum, placed by the key stage it sits in now (rows) and in the draft (columns). The diagonal is content at the same stage in both; above it, the draft places it later; below it, earlier. Select a square to list its statements.</p>
     <div class="ax-two cc-move">
       <div id="cc-matrix" class="cc-chart"></div>
       <div id="cc-move-list"></div>
@@ -132,21 +135,29 @@
   <section class="ax-card" data-tab="strands" data-title="Strands">
     <p class="cc-kick">Strands</p>
     <h2 id="cc-str-h"></h2>
-    <p class="ax-sub">Each strand of the draft, by how its statements match the current curriculum. Longest first.</p>
+    <p class="ax-sub">Each strand of the draft, by how its statements match the current curriculum. Longest first. Select a strand’s name, or any part of its bar, to list the statements.</p>
     <div id="cc-strands" class="cc-chart"></div>
   </section>
   <section class="ax-card" data-tab="strands">
     <p class="cc-kick">From the current strands to the draft’s</p>
     <h2 id="cc-flow-h"></h2>
-    <p class="ax-sub">Where matched content goes: each band runs from a strand of the current curriculum (left) to the strand of the draft that holds its counterpart (right), its width the number of draft statements. Content that is new, or only loosely related to anything today, enters at the bottom left; content the draft leaves out ends at the bottom right.</p>
+    <p class="ax-sub">Where matched content goes: each band runs from a strand of the current curriculum (left) to the strand of the draft that holds its counterpart (right), its width the number of draft statements. Content that is new, or only loosely related to anything today, enters at the bottom left; content the draft leaves out ends at the bottom right. Select a band or a strand to list its statements.</p>
     <div id="cc-flow" class="cc-chart cc-flowwrap"></div>
+  </section>
+
+  <!-- Draft or today? -->
+  <section class="ax-card cc-playcard" data-tab="play" data-title="Draft or today?">
+    <p class="cc-kick">Draft or today?</p>
+    <h2 id="cc-play-h"></h2>
+    <p class="ax-sub">A statement from the subject and key stage chosen above. Is it from today’s curriculum or the draft? Statements carried over almost word for word are left out.</p>
+    <div id="cc-play"></div>
   </section>
 
   <!-- All subjects -->
   <section class="ax-card" data-tab="all" data-title="All subjects">
     <p class="cc-kick">All subjects</p>
     <h2 id="cc-all-h"></h2>
-    <p class="ax-sub"><b>Shared content</b>, 0 to 100: of each curriculum’s statements, the share that has a counterpart (carried over or reworked) in the other, combined as a harmonic mean so that a high score needs both. A blank cell is a key stage one of the two curricula does not cover. Choose a subject to open it.</p>
+    <p class="ax-sub">Select a figure to open that subject at that key stage. <b>Shared content</b>, 0 to 100: of each curriculum’s statements, the share that has a counterpart (carried over or reworked) in the other, combined as a harmonic mean so that a high score needs both. A blank cell is a key stage one of the two curricula does not cover.</p>
     <div id="cc-heat" class="cc-chart"></div>
   </section>
   <section class="ax-card" data-tab="all">

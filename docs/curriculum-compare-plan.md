@@ -59,6 +59,18 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
 - Second blind check (80 set matches, `check_sets.json`): covered in 63 of 80; 42 of 52 for sets of two or three (81%), 19 of 26 for sets of four (73%), so sets are capped at three. Misses were mostly a narrow statement (one spelling pattern, one grammar point, one named period) set against general ones; a stricter meaning threshold would have kept only a fifth of sets, so it was not used. The Method tab reports this.
 - Effect: shared content rose (English 85, mathematics 91, science 74, languages 16); draft "new" fell most in science (99 to 85) and English (39 to 33).
 
+## Mark's review of 1 December, and what changed
+
+- **One scrolling page** in place of tabs, with a sticky section menu that shows where the reader is (Overview, Side by side, Progression, Strands, Draft or today?, All subjects, Method) and a permanent "Consultation closes 7 February 2027" link. Old `tab=` links scroll to the section.
+- **Everything clickable lists its statements** in a panel under the chart: bars of the match chart, words that rose and fell, statements per key stage, each square of the where-content-sits grid, each strand and strand segment, each band and strand of the flow. The heat table's figures open that subject at that key stage. Side by side has a strand filter.
+- **Parts**: science splits into biology, chemistry and physics (also English and drama, design and technology and food and nutrition), as the draft does. Today's statements follow the part through their counterpart, or by name at key stage 4 (Biology, Chemistry, Physics). Shared content is now worked out on the page from the statements shown, so it follows the part; progression's "builds on" and "fresh" stay whole-subject. `p=` in the address.
+- **A change of subject, key stage or part** goes back to the start of the page and briefly marks the heading.
+- **Hero**: slimmer; the background is drawn from the data (every statement of the draft, one mark each, coloured by its match), not generated imagery, as rule 7 requires; static, no motion.
+- **Consultation**: a notice under the heading (published 30 Nov 2026, closes 11:59pm on 7 Feb 2027) with links to respond, to the consultation documents, and to the draft's own page for the subject, part and key stage chosen (nationalcurriculum.uk's paths: ks3 and ks4; year1, year3&4 for subjects set out by year; ks1 and ks2 otherwise; primary and secondary for RSHE).
+- **Print and slides**: every card has Print (that card only) and Save as slide (1920 x 1080 PNG, as the Ofsted Explorer's slides: charts are drawn from their SVG, figures as tiles, take-aways as text, with sources and the consultation date on every slide).
+- **Draft or today?**: a statement from the chosen subject and stage; the reader says which curriculum it is from, sees the answer, its match and its counterpart, and a running score. Carried-over statements are left out.
+- Not done, and why: generated imagery in the header (rule 7). Names and the "compare another document" idea are for Mark to choose (below).
+
 ## Known limits
 
 - Granularity: the draft is written in finer statements, so a broad current statement can look "not in the draft" when its content is divided up. The page says so in three places.

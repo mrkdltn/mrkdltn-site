@@ -12,9 +12,12 @@
   const BANDS = [['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New in the draft'], ['gone', 'Not in the draft']];
   const BL = Object.fromEntries(BANDS);
   const COL = {kept: '#0B1A2E', reworked: '#55627A', related: '#B9C1CE', new: '#C9A24B', gone: '#F1ECE0', cur: '#8A96A8', dr: '#0B1A2E'};
-  const TABS = [['overview', 'Overview'], ['side', 'Side by side'], ['progression', 'Progression'], ['strands', 'Strands'], ['all', 'All subjects'], ['method', 'Method']];
+  const TABS = [['overview', 'Overview'], ['side', 'Side by side'], ['progression', 'Progression'], ['strands', 'Strands'], ['play', 'Draft or today?'], ['all', 'All subjects'], ['method', 'Method']];
+  const CLOSES = '7 February 2027';
+  const CONSULT = 'https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/';
+  const PARTRX = {biology: /^Biology\b/i, chemistry: /^Chemistry\b/i, physics: /^Physics\b/i, 'food-and-nutrition': /nutrition/i};
   const P = new URLSearchParams(location.search);
-  const st = {s: P.get('s') || 'english', ks: P.get('ks') || 'KS3', tab: P.get('tab') || 'overview',
+  const st = {s: P.get('s') || 'english', ks: P.get('ks') || 'KS3', tab: P.get('tab') || 'overview', part: P.get('p') || '',
     show: {kept: true, reworked: true, related: true, new: true}, q: '', lim: 80, vm: 'n'};
   let IDX = null, D = null, byId = {};
   const cache = {};
@@ -47,6 +50,16 @@
     const out = []; for (let k = +m[1]; k <= +(m[2] || m[1]); k++) out.push('KS' + k); return out;
   }
   const inKS = (r) => st.ks === 'all' || r._k.includes(st.ks);
+  // a part of a subject the draft splits (science: biology, chemistry, physics; English: drama; design and technology: food)
+  const partD = (r) => !st.part || (r.sj || [D.draft_subjects[0]]).includes(st.part);
+  function partC(r) {
+    if (!st.part) return true;
+    const rx = PARTRX[st.part]; if (rx && rx.test(r.st || '')) return true;
+    if (Object.entries(PARTRX).some(([k, x]) => k !== st.part && D.draft_subjects.includes(k) && x.test(r.st || ''))) return false;
+    const ms = (r.set || [r.m]).map((id) => byId[id]).filter(Boolean);
+    return ms.some((o) => partD(o));
+  }
+  const partName = () => st.part ? (D.draft_names[st.part] || st.part) : '';
   const matchable = (r) => !r.k && !r.ns;
   const stageText = (r) => r.y && r.y.length ? (r.y.length > 1 ? 'Years ' + r.y.map((y) => y.slice(1)).join(' and ') : 'Year ' + r.y[0].slice(1)) : (r.ks.includes('-') ? 'Key stages ' + r.ks.slice(2).replace('-', ' and ') : KSNum[r.ks] || r.ks);
 
@@ -78,8 +91,14 @@
     tip.style.top = (y + h + 24 > innerHeight ? y - h - 12 : y + 16) + 'px';
   }
   const tipOff = () => { tip.hidden = true; };
-  function tipped(node, html) {
-    node.style.cursor = 'default';
+  function tipped(node, html, pick) {
+    node.style.cursor = pick ? 'pointer' : 'default';
+    if (pick) {
+      node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button');
+      node.addEventListener('click', (e) => { e.stopPropagation(); tipOff(); pick(); });
+      node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      html += '<br><i>Select to list the statements</i>';
+    }
     node.addEventListener('mouseenter', (e) => tipOn(e, html));
     node.addEventListener('mousemove', tipMove);
     node.addEventListener('mouseleave', tipOff);
@@ -90,31 +109,39 @@
   /* ---------- address ---------- */
   function stamp() {
     const q = new URLSearchParams();
-    q.set('s', st.s); q.set('ks', st.ks); if (st.tab !== 'overview') q.set('tab', st.tab);
+    q.set('s', st.s); q.set('ks', st.ks); if (st.part) q.set('p', st.part);
     history.replaceState(null, '', location.pathname + '?' + q.toString());
   }
 
-  /* ---------- tabs ---------- */
-  function tabs() {
+  /* ---------- sections: one scrolling page, with a menu that travels and shows where you are ---------- */
+  function sectionsNav() {
     const host = $('cc-tabs');
     TABS.forEach(([k, label]) => {
-      const a = document.createElement('a'); a.href = '#' + k; a.textContent = label; a.setAttribute('role', 'tab'); a.dataset.k = k; a.id = 'cct-' + k;
-      a.addEventListener('click', (e) => { e.preventDefault(); showTab(k); });
-      a.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
-        const i = TABS.findIndex((t) => t[0] === k), n = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length][0];
-        showTab(n); $('cct-' + n).focus();
-      });
+      const first = document.querySelector(`#cc-main section[data-tab="${k}"]`); if (!first) return;
+      first.id = first.id || 'sec-' + k;
+      const a = document.createElement('a'); a.href = '#sec-' + k; a.textContent = label; a.dataset.k = k;
+      a.addEventListener('click', (e) => { e.preventDefault(); jump(k); });
       host.appendChild(a);
     });
+    const c = document.createElement('a'); c.href = CONSULT; c.className = 'cc-consult-link'; c.target = '_blank'; c.rel = 'noopener';
+    c.textContent = `Consultation closes ${CLOSES} \u2197`; host.appendChild(c);
+    let tick = null;
+    addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = null; spy(); }); }, {passive: true});
   }
-  function showTab(k) {
-    if (!TABS.some((t) => t[0] === k)) k = 'overview';
-    st.tab = k;
-    document.querySelectorAll('#cc-tabs a').forEach((a) => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; });
-    document.querySelectorAll('#cc-main section[data-tab]').forEach((s) => { s.hidden = s.dataset.tab !== k; });
-    stamp();
-    draw();
+  const navH = () => ($('cc-tabs').closest('nav').offsetHeight || 48);
+  function jump(k) {
+    const sec = document.querySelector(`#cc-main section[data-tab="${k}"]`); if (!sec) return;
+    scrollTo({top: sec.getBoundingClientRect().top + scrollY - navH() - 8, behavior: 'smooth'});
+  }
+  function spy() {
+    const off = navH() + 40;
+    let cur = TABS[0][0];
+    document.querySelectorAll('#cc-main section[data-tab]').forEach((x) => { if (!x.hidden && x.getBoundingClientRect().top - off <= 0) cur = x.dataset.tab; });
+    document.querySelectorAll('#cc-tabs a[data-k]').forEach((a) => {
+      const on = a.dataset.k === cur; if (a.classList.contains('on') === on) return;
+      a.classList.toggle('on', on);
+      if (on) { const p = a.parentNode; if (a.offsetLeft < p.scrollLeft || a.offsetLeft + a.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollTo({left: a.offsetLeft - 16, behavior: 'smooth'}); }
+    });
   }
 
   /* ---------- controls ---------- */
@@ -122,12 +149,12 @@
     const sel = $('cc-subj');
     IDX.families.forEach((f) => { const o = document.createElement('option'); o.value = f.key; o.textContent = f.name; sel.appendChild(o); });
     sel.value = st.s;
-    sel.addEventListener('change', () => { st.s = sel.value; st.lim = 80; load(); });
+    sel.addEventListener('change', () => { st.s = sel.value; st.lim = 80; st.part = ''; drill(null); load().then(changed); });
     const seg = $('cc-ks');
     [['all', 'All'], ['KS1', 'KS1'], ['KS2', 'KS2'], ['KS3', 'KS3'], ['KS4', 'KS4']].forEach(([k, l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
       b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
-      b.addEventListener('click', () => { st.ks = k; st.lim = 80; segSync(); stamp(); draw(); });
+      b.addEventListener('click', () => { st.ks = k; st.lim = 80; drill(null); segSync(); stamp(); draw(); changed(); });
       seg.appendChild(b);
     });
     BANDS.slice(0, 4).forEach(([k, l]) => {
@@ -136,10 +163,30 @@
       b.addEventListener('click', () => { st.show[k] = !st.show[k]; b.setAttribute('aria-pressed', st.show[k]); st.lim = 80; drawSide(); });
       $('cc-chips').appendChild(b);
     });
+    $('cc-strand').addEventListener('change', (e) => { st.strand = e.target.value; st.lim = 80; drawSide(); });
     let t = null;
     $('cc-q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim(); st.lim = 80; drawSide(); }, 160); });
     $('cc-vol-m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.vm = b.dataset.m; $('cc-vol-m').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); drawVolume(); });
     let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  }
+  function changed() {
+    // a new subject, part or key stage redraws the whole page: go back to its start and mark the change
+    const top = $('cc-main').getBoundingClientRect().top + scrollY - navH() - 8;
+    if (scrollY > top) scrollTo({top, behavior: 'smooth'});
+    const h = $('cc-h1'); h.classList.remove('cc-flash'); void h.offsetWidth; h.classList.add('cc-flash');
+  }
+  function partsSync() {
+    const host = $('cc-part'), field = host.closest('.ax-field');
+    const parts = D.draft_subjects.length > 1 ? D.draft_subjects : [];
+    field.hidden = !parts.length;
+    if (!parts.includes(st.part)) st.part = '';
+    host.innerHTML = '';
+    [''].concat(parts).forEach((k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = k ? (D.draft_names[k] || k) : 'All';
+      b.setAttribute('aria-pressed', st.part === k);
+      b.addEventListener('click', () => { st.part = k; drill(null); partsSync(); stamp(); draw(); changed(); });
+      host.appendChild(b);
+    });
   }
   function segSync() {
     const present = D ? D.present : KS;
@@ -159,16 +206,18 @@
     byId = {};
     D.d.forEach((r) => { r._v = 'd'; r._k = ksl(r); byId[r.id] = r; });
     D.c.forEach((r) => { r._v = 'c'; r._k = ksl(r); byId[r.id] = r; });
-    segSync(); stamp(); draw();
+    segSync(); partsSync(); stamp(); draw();
   }
 
   /* ---------- figures for the chosen stage ---------- */
   function figures() {
-    const d = D.d.filter((r) => matchable(r) && inKS(r)), c = D.c.filter((r) => inKS(r));
+    const d = D.d.filter((r) => matchable(r) && inKS(r) && partD(r)), c = D.c.filter((r) => inKS(r) && partC(r));
     const cnt = (rows) => { const o = {kept: 0, reworked: 0, related: 0, new: 0, gone: 0}; rows.forEach((r) => { o[r.b] = (o[r.b] || 0) + 1; }); return o; };
     const sum = (rows) => rows.reduce((a, r) => a + (r.t.match(/[A-Za-z0-9']+/g) || []).length, 0);
-    const S = D.stages[st.ks] || D.stages.all;
-    return {d, c, dc: cnt(d), cc: cnt(c), dw: sum(d), cw: sum(c), idx: S ? S.idx : null, hasCur: D.cur_subjects.length > 0};
+    const dc = cnt(d), cc = cnt(c);
+    const a = d.length ? (dc.kept + dc.reworked) / d.length : 0, b = c.length ? (cc.kept + cc.reworked) / c.length : 0;
+    const idx = d.length && c.length && a + b ? 200 * a * b / (a + b) : null;      // as the build computes it: harmonic mean of the two shares
+    return {d, c, dc, cc, dw: sum(d), cw: sum(c), idx, hasCur: D.cur_subjects.length > 0};
   }
 
   /* ---------- draw ---------- */
@@ -177,7 +226,8 @@
     document.documentElement.classList.add('cc-ready');
     const F = figures();
     hero(F);
-    ({overview: () => drawOverview(F), side: drawSide, progression: drawProgression, strands: drawStrands, all: drawAll, method: drawMethod})[st.tab]();
+    drawOverview(F); drawSide(); drawProgression(); drawStrands(); drawPlay(); drawAll(); drawMethod();
+    tools();
   }
 
   function hero(F) {
@@ -186,15 +236,28 @@
     if (!F.hasCur) h = `${subjName()} has no programme of study in today’s national curriculum: all ${n0(F.d.length)} of the draft’s statements at ${ksLabel()} are new to it`;
     else if (!F.c.length) h = `${subjName()} has no ${ksLabel()} in today’s curriculum: the draft adds ${n0(F.d.length)} statements there`;
     else if (!F.d.length) h = `The draft has no ${subjIn()} at ${ksLabel()}`;
-    else h = `${Math.round(share)}% of the draft’s ${subjIn()} at ${ksLabel()} carries over or reworks today’s curriculum`;
+    else h = `${Math.round(share)}% of the draft’s ${st.part ? (partName() === 'English' ? 'English' : partName().toLowerCase()) : subjIn()} at ${ksLabel()} carries over or reworks today’s curriculum`;
     $('cc-h1').textContent = h;
+    // the draft's own page for this subject and stage: key stages 3 and 4 are ks3 and ks4; primary subjects set out
+    // by year use year1, year3&4 and so on, the rest ks1 and ks2 (the pattern nationalcurriculum.uk uses)
+    const slug = st.part || D.draft_subjects[0];
+    let path = 'overview';
+    if (slug.startsWith('relationships')) path = st.ks === 'all' ? 'overview' : (st.ks === 'KS1' || st.ks === 'KS2') ? 'primary' : 'secondary';
+    else if (st.ks === 'KS3' || st.ks === 'KS4') path = st.ks.toLowerCase();
+    else if (st.ks !== 'all') {
+      const y = D.d.find((r) => (r.sj || [D.draft_subjects[0]]).includes(slug) && r._k.includes(st.ks) && r.y && r.y.length);
+      path = y ? 'year' + y.y.map((v) => v.slice(1)).join('&') : st.ks.toLowerCase();
+    }
+    const link = $('cc-draft-link');
+    link.href = `https://nationalcurriculum.uk/subjects/${slug}/by-keystage/${path}`;
+    link.textContent = `Read ${st.part ? partName().toLowerCase().replace('english', 'English') : subjIn()} in the draft ↗`;
     document.title = `${subjName()}, ${ksLabel()} · Curriculum Compare · Mark Dalton`;
   }
 
   /* ---------- overview ---------- */
   function drawOverview(F) {
     const {d, c, dc, cc} = F;
-    $('cc-ov-kick').textContent = `${subjName()} · ${st.ks === 'all' ? 'All key stages' : KSNum[st.ks]}`;
+    $('cc-ov-kick').textContent = `${subjName()}${st.part ? ' · ' + partName() : ''} · ${st.ks === 'all' ? 'All key stages' : KSNum[st.ks]}`;
     const ratio = F.cw ? F.dw / F.cw : null;
     $('cc-ov-h').textContent = !F.hasCur || !c.length ? `The draft sets out ${n0(d.length)} statements here, with nothing to compare in today’s curriculum`
       : ratio > 1.15 ? `The draft is longer: ${n0(F.dw)} words against ${n0(F.cw)} now, ${ratio.toFixed(1)} times as many`
@@ -222,7 +285,7 @@
   function moves() {
     const out = [];
     D.d.forEach((r) => {
-      if (!matchable(r) || !(r.b === 'kept' || r.b === 'reworked') || !r.m) return;
+      if (!matchable(r) || !partD(r) || !(r.b === 'kept' || r.b === 'reworked') || !r.m) return;
       const o = byId[r.m]; if (!o) return;
       const from = o._k[0], to = r._k[0];
       out.push({r, o, from, to, dir: KS.indexOf(to) - KS.indexOf(from)});
@@ -292,7 +355,7 @@
         const v = cnt[k] || 0; if (!v) return;
         const w = bw * v / n;
         const r = el('rect', {x, y: y + 22, width: Math.max(w - 1, 1), height: 26, fill: COL[k], stroke: k === 'gone' ? '#8A96A8' : 'none'}, s);
-        tipped(r, `<b>${BL[k]}</b><br>${n0(v)} of ${n0(n)} (${pct(v, n)})`);
+        tipped(r, `<b>${BL[k]}</b><br>${n0(v)} of ${n0(n)} (${pct(v, n)})`, () => drill('cc-mix', `${lab === 'Today' ? 'Today’s statements' : 'Draft statements'}: ${lc(BL[k])}`, (i ? F.c : F.d).filter((x) => x.b === k)));
         if (w > 34) text(s, x + 6, y + 40, pct(v, n), {fill: k === 'related' || k === 'gone' || k === 'new' ? '#0B1A2E' : '#fff', style: 'fill:' + (k === 'related' || k === 'gone' || k === 'new' ? '#0B1A2E' : '#fff'), 'font-weight': 600});
         x += w;
       });
@@ -307,11 +370,16 @@
     const W = wordsFor();
     const scope = W.all && st.ks !== 'all' ? ' (all key stages)' : '';
     const max = Math.max(1, ...W.rose.map((x) => Math.abs(x.z)), ...W.fell.map((x) => Math.abs(x.z)));
-    const list = (arr, cls) => arr.length ? `<ul class="cc-wl ${cls}">${arr.map((x) => `<li><span class="w">${esc(x.w)}</span><span><span class="bar" style="display:block;width:${Math.round(100 * Math.abs(x.z) / max)}%"></span></span><span class="c">${n0(x.d)} · ${n0(x.c)}</span></li>`).join('')}</ul>` : '<p class="cc-empty">No word stands out.</p>';
+    const list = (arr, cls) => arr.length ? `<ul class="cc-wl ${cls}">${arr.map((x) => `<li><button type="button" class="w cc-wbtn" data-w="${esc(x.w)}">${esc(x.w)}</button><span><span class="bar" style="display:block;width:${Math.round(100 * Math.abs(x.z) / max)}%"></span></span><span class="c">${n0(x.d)} · ${n0(x.c)}</span></li>`).join('')}</ul>` : '<p class="cc-empty">No word stands out.</p>';
     $('cc-words').innerHTML = `<div><h3>More in the draft${scope}</h3>${list(W.rose, 'rose')}</div><div><h3>Less in the draft</h3>${list(W.fell, 'fell')}</div>`;
     $('cc-words-h').textContent = !D.cur_subjects.length ? 'Nothing to compare with today’s curriculum'
       : W.rose.length ? `The draft leans on “${W.rose[0].w}”${W.rose[1] ? ` and “${W.rose[1].w}”` : ''}${W.fell.length ? `; today’s curriculum on “${W.fell[0].w}”` : ''}`
       : W.fell.length ? `Today’s curriculum leans on “${W.fell[0].w}”${W.fell[1] ? ` and “${W.fell[1].w}”` : ''} more than the draft does` : 'No word’s use differs clearly between the two';
+    $('cc-words').querySelectorAll('.cc-wbtn').forEach((b) => b.addEventListener('click', () => {
+      const F = figures(), w = stem(b.dataset.w.toLowerCase());
+      const has = (r) => stems(r.t).has(w);
+      drill('cc-words', `Statements using “${b.dataset.w}”`, F.d.filter(has).concat(F.c.filter(has)));
+    }));
     const note = document.querySelector('#cc-words + .cc-wnote'); if (!note) { const p = document.createElement('p'); p.className = 'ax-sub cc-wnote'; p.style.marginTop = '12px'; $('cc-words').after(p); }
     document.querySelector('.cc-wnote').textContent = (W.all && st.ks !== 'all' ? `One key stage has too little text for clear differences, so these words are for ${subjIn()} at all key stages. ` : '') + 'Figures after each word: times used in the draft · in today’s curriculum. Common words such as “pupils” and “including” are set aside, and endings are trimmed, so “writing” and “writes” count together.';
   }
@@ -349,7 +417,14 @@
     if (!D) return;
     const F = figures(), q = st.q.toLowerCase();
     document.querySelectorAll('#cc-chips [data-n]').forEach((s) => { const k = s.dataset.n; s.textContent = ' ' + n0(F.dc[k] || 0); });
-    let rows = F.d.filter((r) => st.show[r.b]);
+    const sel = $('cc-strand'), strands = [...new Set(F.d.map((r) => r.st))];
+    if (sel.dataset.sig !== strands.join('|')) {
+      sel.dataset.sig = strands.join('|');
+      sel.innerHTML = '<option value="">All strands</option>' + strands.map((x) => `<option>${esc(x)}</option>`).join('');
+      if (!strands.includes(st.strand)) st.strand = '';
+      sel.value = st.strand || '';
+    }
+    let rows = F.d.filter((r) => st.show[r.b] && (!st.strand || r.st === st.strand));
     if (q) rows = rows.filter((r) => r.t.toLowerCase().includes(q) || (r.m && byId[r.m] && byId[r.m].t.toLowerCase().includes(q)) || (r.st || '').toLowerCase().includes(q));
     const sjo = (r) => r.sj ? D.draft_subjects.indexOf(r.sj[0]) : 0;
     rows = orderRows(rows.map((r, i) => [r, i]).sort((a, b) => sjo(a[0]) - sjo(b[0]) || a[1] - b[1]).map((x) => x[0]));
@@ -392,7 +467,8 @@
 
   function drawVolume() {
     const host = $('cc-vol'), W = width(host), present = D.present, m = st.vm;
-    const val = (side, k) => { const s = D.stages[k]; return s ? s[side][m] : 0; };
+    const wc = (rows) => rows.reduce((a, r) => a + (m === 'n' ? 1 : (r.t.match(/[A-Za-z0-9']+/g) || []).length), 0);
+    const val = (side, k) => wc((side === 'd' ? D.d.filter((x) => matchable(x) && partD(x)) : D.c.filter(partC)).filter((x) => x._k.includes(k)));
     const max = Math.max(1, ...present.map((k) => Math.max(val('d', k), val('c', k))));
     const H = 240, B = 30, T = 14, L = 46, gw = (W - L) / present.length, bw = Math.min(46, gw / 3.2);
     const s = svg(host, W, H);
@@ -404,7 +480,7 @@
       [['c', COL.cur, -1], ['d', COL.dr, 1]].forEach(([side, col, dir]) => {
         const v = val(side, k), x = cx + (dir < 0 ? -bw - 3 : 3);
         const r = el('rect', {x, y: y(v), width: bw, height: Math.max(0, H - B - y(v)), fill: col}, s);
-        tipped(r, `<b>${KSNum[k]}, ${side === 'd' ? 'the draft' : 'today'}</b><br>${n0(v)} ${m === 'n' ? 'statements' : 'words'}`);
+        tipped(r, `<b>${KSNum[k]}, ${side === 'd' ? 'the draft' : 'today'}</b><br>${n0(v)} ${m === 'n' ? 'statements' : 'words'}`, () => drill('cc-vol', `${KSNum[k]}, ${side === 'd' ? 'the draft' : 'today’s curriculum'}`, (side === 'd' ? D.d.filter((x) => matchable(x) && partD(x)) : D.c.filter(partC)).filter((x) => x._k.includes(k))));
         if (v) text(s, x + bw / 2, y(v) - 5, n0(v), {'text-anchor': 'middle', class: 'ink', 'font-size': 11});
       });
       text(s, cx, H - 10, KSNum[k].replace('Key stage', 'KS'), {'text-anchor': 'middle', class: 'ink', 'font-weight': 600});
@@ -439,7 +515,7 @@
       const fill = v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3';
       const r = el('rect', {x: L + cs * j + 1, y: T + cs * i + 1, width: cs - 2, height: cs - 2, fill, stroke: i === j ? '#C9A24B' : 'none', 'stroke-width': i === j ? 2 : 0}, s);
       if (st.ks !== 'all' && (a === st.ks || b === st.ks)) r.setAttribute('opacity', 1); else if (st.ks !== 'all') r.setAttribute('opacity', 0.45);
-      tipped(r, `<b>Counterpart today at ${KSN[a]}, draft at ${KSN[b]}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}${i === j ? ' at the same stage' : j > i ? ' later in the draft' : ' earlier in the draft'}`);
+      tipped(r, `<b>Counterpart today at ${KSN[a]}, draft at ${KSN[b]}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}${i === j ? ' at the same stage' : j > i ? ' later in the draft' : ' earlier in the draft'}`, v ? () => drill('cc-matrix', `Draft at ${KSN[b]}, counterpart today at ${KSN[a]}`, mv.filter((m) => m.from === a && m.to === b).map((m) => m.r)) : null);
       if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${t > 0.35 ? '#fff' : '#0B1A2E'}`, 'font-size': 14});
     }));
     const later = mv.filter((m) => m.dir > 0).length, earlier = mv.filter((m) => m.dir < 0).length, same = mv.length - later - earlier;
@@ -489,10 +565,11 @@
     const rh = 46, H = rh * list.length + 6, s = svg(host, W, H);
     list.forEach(([name, o], i) => {
       const y = i * rh;
-      text(s, 0, y + 14, name.length > 70 ? name.slice(0, 68) + '…' : name, {class: 'ink', 'font-weight': 600});
+      const nm = text(s, 0, y + 14, name.length > 70 ? name.slice(0, 68) + '…' : name, {class: 'ink', 'font-weight': 600});
+      tipped(nm, `<b>${esc(name)}</b><br>${n0(o.n)} statements`, () => drill('cc-strands', name, F.d.filter((x) => x.st === name)));
       text(s, W, y + 14, n0(o.n), {'text-anchor': 'end'});
       let x = 0; const bw = (W - 40) * o.n / max;
-      ['kept', 'reworked', 'related', 'new'].forEach((k) => { const v = o[k] || 0; if (!v) return; const w = bw * v / o.n; const r = el('rect', {x, y: y + 20, width: Math.max(1, w - 1), height: 16, fill: COL[k]}, s); tipped(r, `<b>${esc(name)}</b><br>${BL[k]}: ${n0(v)} of ${n0(o.n)}`); x += w; });
+      ['kept', 'reworked', 'related', 'new'].forEach((k) => { const v = o[k] || 0; if (!v) return; const w = bw * v / o.n; const r = el('rect', {x, y: y + 20, width: Math.max(1, w - 1), height: 16, fill: COL[k]}, s); tipped(r, `<b>${esc(name)}</b><br>${BL[k]}: ${n0(v)} of ${n0(o.n)}`, () => drill('cc-strands', `${name}: ${lc(BL[k])}`, F.d.filter((x) => x.st === name && x.b === k))); x += w; });
     });
     if (!$('cc-str-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-str-key'; k.innerHTML = keyHTML(['kept', 'reworked', 'related', 'new']); host.after(k); }
     const newest = list.filter((x) => x[1].n >= 3).map(([n, o]) => [n, (o.new || 0) / o.n]).sort((a, b) => b[1] - a[1])[0];
@@ -535,15 +612,26 @@
       const d = `M${x0},${ya}C${mx},${ya} ${mx},${yb} ${x1},${yb}L${x1},${yb + hb}C${mx},${yb + hb} ${mx},${ya + ha} ${x0},${ya + ha}Z`;
       const col = a === NEWN ? COL.new : b === GONE ? '#B9C1CE' : a === b ? COL.kept : COL.reworked;
       const p = el('path', {d, fill: col, 'fill-opacity': a === b ? 0.55 : 0.4}, s);
-      tipped(p, `<b>${esc(a)}</b> → <b>${esc(b)}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}`);
+      tipped(p, `<b>${esc(a)}</b> → <b>${esc(b)}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}`, () => drill('cc-flow', `${a} → ${b}`, flowRows(F, a, b)));
       p.addEventListener('mouseenter', () => p.setAttribute('fill-opacity', 0.85)); p.addEventListener('mouseleave', () => p.setAttribute('fill-opacity', a === b ? 0.55 : 0.4));
     });
-    PL.forEach((p, n) => { el('rect', {x: x0 - 4, y: p.y, width: 4, height: p.h, fill: n === NEWN ? COL.new : '#0B1A2E'}, s); text(s, x0 - 10, p.y + Math.min(p.h / 2 + 4, 14), lab(n, maxc), {'text-anchor': 'end', class: 'ink', 'font-size': narrow ? 11 : 12}); });
-    PR.forEach((p, n) => { el('rect', {x: x1, y: p.y, width: 4, height: p.h, fill: n === GONE ? '#8A96A8' : '#0B1A2E'}, s); text(s, x1 + 10, p.y + Math.min(p.h / 2 + 4, 14), lab(n, maxc), {class: 'ink', 'font-size': narrow ? 11 : 12}); });
+    PL.forEach((p, n) => { tipped(el('rect', {x: 0, y: p.y, width: x0, height: p.h, fill: 'transparent'}, s), `<b>${esc(n)}</b>`, () => drill('cc-flow', n, flowRows(F, n, null))); el('rect', {x: x0 - 4, y: p.y, width: 4, height: p.h, fill: n === NEWN ? COL.new : '#0B1A2E'}, s); text(s, x0 - 10, p.y + Math.min(p.h / 2 + 4, 14), lab(n, maxc), {'text-anchor': 'end', class: 'ink', 'font-size': narrow ? 11 : 12}); });
+    PR.forEach((p, n) => { tipped(el('rect', {x: x1, y: p.y, width: rw, height: p.h, fill: 'transparent'}, s), `<b>${esc(n)}</b>`, () => drill('cc-flow', n, flowRows(F, null, n))); el('rect', {x: x1, y: p.y, width: 4, height: p.h, fill: n === GONE ? '#8A96A8' : '#0B1A2E'}, s); text(s, x1 + 10, p.y + Math.min(p.h / 2 + 4, 14), lab(n, maxc), {class: 'ink', 'font-size': narrow ? 11 : 12}); });
     const cross = [...links.entries()].filter(([k]) => { const [a, b] = k.split('\u0001'); return a !== NEWN && b !== GONE && a !== b; }).reduce((t, [, v]) => t + v, 0);
     const matched = [...links.entries()].filter(([k]) => { const [a, b] = k.split('\u0001'); return a !== NEWN && b !== GONE; }).reduce((t, [, v]) => t + v, 0);
     $('cc-flow-h').textContent = matched ? `${pct(matched - cross, matched)} of matched content stays in a strand of the same name; the rest is regrouped` : 'Nothing here is matched to today’s curriculum';
     if (!$('cc-flow-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-flow-key'; k.innerHTML = '<span><i class="cc-sw kept"></i>Same strand name</span><span><i class="cc-sw reworked"></i>Regrouped</span><span><i class="cc-sw new"></i>New, or only loosely related</span><span><i class="cc-sw related"></i>Not in the draft</span>'; host.after(k); }
+  }
+
+  function flowRows(F, a, b) {
+    const NEWN = 'New, or only loosely related', GONE = 'Not in the draft';
+    if (b === GONE) return F.c.filter((r) => r.b === 'gone' && (a == null || r.st === a));
+    if (a === GONE) return [];
+    return F.d.filter((r) => {
+      const linked = (r.b === 'kept' || r.b === 'reworked') && byId[r.m];
+      const from = linked ? byId[r.m].st : NEWN;
+      return (a == null || from === a) && (b == null || r.st === b);
+    }).concat(a != null && b == null ? F.c.filter((r) => r.b === 'gone' && r.st === a) : []);
   }
 
   /* ---------- all subjects ---------- */
@@ -552,8 +640,11 @@
     const cols = ['KS1', 'KS2', 'KS3', 'KS4'];
     const cell = (v) => v == null ? '<span class="cell na">–</span>' : `<span class="cell" style="background:${mix('#F1ECE0', '#0B1A2E', Math.min(1, v / 100))};color:${v > 50 ? '#fff' : '#0B1A2E'}">${Math.round(v)}</span>`;
     const ranked = fams.filter((f) => f.idx != null).sort((a, b) => b.idx - a.idx);
-    $('cc-heat').innerHTML = `<table class="cc-heat"><thead><tr><th>Subject</th>${cols.map((k) => `<th>${k}</th>`).join('')}<th>All</th></tr></thead><tbody>${fams.map((f) => `<tr class="${f.key === st.s ? 'on' : ''}"><td><a href="?s=${f.key}&ks=${st.ks}" data-s="${f.key}">${esc(f.name)}</a></td>${cols.map((k) => `<td>${cell(f.ks[k] ? f.ks[k].idx : null)}</td>`).join('')}<td>${cell(f.idx)}</td></tr>`).join('')}</tbody></table>`;
-    $('cc-heat').querySelectorAll('a[data-s]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); st.s = a.dataset.s; st.tab = 'overview'; load().then(() => showTab('overview')); scrollTo({top: 0, behavior: 'smooth'}); }));
+    const go = (k, v) => v == null ? cell(v) : `<button type="button" class="cc-cellbtn" data-k="${k}" aria-label="Open this subject at ${k === 'all' ? 'all key stages' : KSN[k]}">${cell(v)}</button>`;
+    $('cc-heat').innerHTML = `<table class="cc-heat"><thead><tr><th>Subject</th>${cols.map((k) => `<th>${k}</th>`).join('')}<th>All</th></tr></thead><tbody>${fams.map((f) => `<tr class="${f.key === st.s ? 'on' : ''}" data-s="${f.key}"><td><a href="?s=${f.key}&ks=${st.ks}" data-s="${f.key}">${esc(f.name)}</a></td>${cols.map((k) => `<td>${go(k, f.ks[k] ? f.ks[k].idx : null)}</td>`).join('')}<td>${go('all', f.idx)}</td></tr>`).join('')}</tbody></table>`;
+    const open = (s_, k) => { st.s = s_; st.part = ''; if (k) st.ks = k; drill(null); $('cc-subj').value = s_; load().then(changed); };
+    $('cc-heat').querySelectorAll('a[data-s]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.s); }));
+    $('cc-heat').querySelectorAll('.cc-cellbtn').forEach((b) => b.addEventListener('click', () => open(b.closest('tr').dataset.s, b.dataset.k)));
     $('cc-all-h').textContent = ranked.length ? `${ranked[0].name} shares most with today’s curriculum; ${lc(ranked[ranked.length - 1].name)} shares least` : '';
     // sizes: dumbbell
     const host = $('cc-size'), W = width(host), list = IDX.families.slice().sort((a, b) => b.d.n - a.d.n);
@@ -566,6 +657,8 @@
       if (f.c.n) el('line', {x1: x(f.c.n), x2: x(f.d.n), y1: y, y2: y, stroke: '#B9C1CE', 'stroke-width': 2}, s);
       if (f.c.n) { const c = el('circle', {cx: x(f.c.n), cy: y, r: 6, fill: COL.cur}, s); tipped(c, `<b>${esc(f.name)}, today</b><br>${n0(f.c.n)} statements`); }
       const d = el('rect', {x: x(f.d.n) - 6, y: y - 6, width: 12, height: 12, fill: COL.dr, transform: `rotate(45 ${x(f.d.n)} ${y})`}, s); tipped(d, `<b>${esc(f.name)}, the draft</b><br>${n0(f.d.n)} statements`);
+      const hit = el('rect', {x: 0, y: y - rh / 2, width: L - 4, height: rh, fill: 'transparent'}, s);
+      tipped(hit, `<b>${esc(f.name)}</b>`, () => { st.s = f.key; st.part = ''; drill(null); $('cc-subj').value = f.key; load().then(changed); });
     });
     if (!$('cc-size-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-size-key'; k.innerHTML = '<span><i class="cc-sw cur" style="border-radius:50%"></i>Today</span><span><i class="cc-sw dr" style="transform:rotate(45deg) scale(.85)"></i>The draft</span>'; host.after(k); }
     const longer = IDX.families.filter((f) => f.c.n && f.d.n > f.c.n).length, both = IDX.families.filter((f) => f.c.n).length;
@@ -633,14 +726,170 @@ ${row('kept/d', 'Carried over')}${row('reworked/d', 'Reworked')}${row('related/d
 ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad statements split into several. A second blind check of ${n0(C.sets.n)} set matches found that the set covered the statement in ${n0(C.sets.counterpart_le3)} of the ${n0(C.sets.n_le3)} sets of two or three statements (${Math.round(100 * C.sets.counterpart_le3 / C.sets.n_le3)}%); sets of four did worse and are not used. Set matches are less certain than single ones, and most misses were a narrow statement, such as one spelling pattern, set against general ones: read a “(set)” match against its members. Pairs and judgements: <code>data/raw/curriculum/check_sets.json</code>.</p>` : ''}`;
   }
 
+  /* ---------- statements behind a mark: a list that opens under the chart ---------- */
+  function counterpartLine(r) {
+    const other = r._v === 'd' ? 'Today' : 'In the draft', list = members(r);
+    if (list) return `<span class="cc-dl-o"><b>${other}, across ${words(list.length)}:</b> ${list.map((o) => esc(o.t)).join(' · ')}</span>`;
+    const o = r.m && byId[r.m]; if (!o) return '';
+    const close = r.b === 'kept' || r.b === 'reworked';
+    return `<span class="cc-dl-o"><b>${close ? other : 'Closest ' + other.toLowerCase()}:</b> ${esc(o.t)} <i>(${esc(stageText(o))})</i></span>`;
+  }
+  function drill(hostId, title, rows) {
+    if (!hostId) { document.querySelectorAll('.cc-drill').forEach((x) => x.remove()); return; }
+    const host = $(hostId), sec = host.closest('section');
+    sec.querySelectorAll('.cc-drill').forEach((x) => x.remove());
+    const box = document.createElement('div'); box.className = 'cc-drill'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', title);
+    let lim = 40;
+    const render = () => {
+      const shown = rows.slice(0, lim);
+      box.innerHTML = `<div class="cc-dhead"><p><b>${esc(title)}</b> · ${n0(rows.length)} statement${rows.length === 1 ? '' : 's'}</p><button type="button" class="cc-btn cc-close" aria-label="Close this list">Close</button></div>`
+        + (rows.length ? `<ol class="cc-dl">${shown.map((r) => `<li><span class="cc-badge"><i class="cc-sw ${r.b || 'new'}"></i>${BL[r.b] || ''}${r._v === 'c' ? ' · today' : ' · draft'}</span><span class="cc-dl-t">${esc(r.t)}</span><span class="cc-meta">${esc(stageText(r))}${r.st && r.st !== '(general)' ? ' · ' + esc(r.st) : ''}</span>${counterpartLine(r)}</li>`).join('')}</ol>` : '<p class="cc-empty">No statements.</p>')
+        + (rows.length > lim ? `<button type="button" class="cc-btn cc-dmore">Show all ${n0(rows.length)}</button>` : '');
+      box.querySelector('.cc-close').addEventListener('click', () => { box.remove(); host.focus && host.focus(); });
+      const more = box.querySelector('.cc-dmore'); if (more) more.addEventListener('click', () => { lim = rows.length; render(); });
+    };
+    render();
+    const after = host.nextElementSibling && host.nextElementSibling.classList.contains('cc-key') ? host.nextElementSibling : host;
+    after.after(box);
+    const r = box.getBoundingClientRect(); if (r.top > innerHeight - 80) box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+
+  /* ---------- print a section, or save it as a slide (1920 x 1080 PNG, as the Ofsted Explorer's slides) ---------- */
+  function tools() {
+    document.querySelectorAll('#cc-main section.ax-card').forEach((sec) => {
+      if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
+      const t = document.createElement('div'); t.className = 'cc-tools noprint';
+      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>';
+      t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : slide(sec, b); });
+      sec.prepend(t);
+    });
+  }
+  function printOne(sec) {
+    document.body.classList.add('cc-print-one'); sec.classList.add('cc-print-target');
+    const done = () => { document.body.classList.remove('cc-print-one'); sec.classList.remove('cc-print-target'); removeEventListener('afterprint', done); };
+    addEventListener('afterprint', done);
+    print();
+    setTimeout(done, 1500);
+  }
+  const SERIF = '"Libre Caslon Display", Georgia, serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
+  function svgImage(svgEl) {
+    const clone = svgEl.cloneNode(true), src = svgEl.querySelectorAll('text'), dst = clone.querySelectorAll('text');
+    src.forEach((t, i) => { const cs = getComputedStyle(t); ['fill', 'font-size', 'font-weight'].forEach((k) => dst[i].setAttribute(k, cs.getPropertyValue(k))); dst[i].setAttribute('font-family', SANS); });
+    clone.setAttribute('xmlns', NS);
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+  }
+  async function slide(sec, btn) {
+    const W = 1920, H = 1080, M = 96, C = {ground: '#0B1A2E', ink: '#F5F1E8', muted: '#A8B5C8', brass: '#C9A24B', sheet: '#FFFFFF', text: '#0B1A2E', sub: '#55627A'};
+    btn.disabled = true; const old = btn.textContent; btn.textContent = 'Drawing…';
+    try {
+      if (document.fonts) await Promise.all([`400 60px ${SERIF}`, `400 24px ${SANS}`, `600 24px ${SANS}`].map((f) => document.fonts.load(f).catch(() => null)));
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+      const font = (sz, w, fam) => { x.font = `${w || 400} ${sz}px ${fam || SANS}`; };
+      const txt = (t, a, b, o) => { o = o || {}; font(o.size || 24, o.w, o.fam); x.fillStyle = o.fill || C.ink; x.textBaseline = 'top'; x.textAlign = o.align || 'left'; x.fillText(t, a, b); };
+      const wrap = (t, sz, w, fam, max) => { font(sz, w, fam); const out = []; let cur = ''; String(t).split(/\s+/).forEach((wd) => { const tr = cur ? cur + ' ' + wd : wd; if (x.measureText(tr).width <= max || !cur) cur = tr; else { out.push(cur); cur = wd; } }); if (cur) out.push(cur); return out; };
+      x.fillStyle = C.ground; x.fillRect(0, 0, W, H);
+      const label = ['CURRICULUM COMPARE', subjName().toUpperCase(), st.part ? partName().toUpperCase() : '', st.ks === 'all' ? 'ALL KEY STAGES' : KSNum[st.ks].toUpperCase()].filter(Boolean).join('  ·  ');
+      txt(label, M, 56, {size: 22, w: 600, fill: C.brass});
+      txt('mrkdltn.com/curriculum', W - M, 56, {size: 22, fill: C.muted, align: 'right'});
+      const h2 = (sec.querySelector('h2') || {}).textContent || '';
+      let sz = 60, lines = wrap(h2, sz, 400, SERIF, W - 2 * M);
+      while (lines.length > 2 && sz > 40) { sz -= 4; lines = wrap(h2, sz, 400, SERIF, W - 2 * M); }
+      lines.slice(0, 2).forEach((l, i) => txt(l + (i === 1 && lines.length > 2 ? '…' : ''), M, 100 + i * (sz + 10), {size: sz, fam: SERIF}));
+      const top = 100 + Math.min(2, lines.length) * (sz + 10) + 30, bot = H - 110;
+      x.fillStyle = C.sheet; x.fillRect(M, top, W - 2 * M, bot - top);
+      const pad = 40, bx = M + pad, by = top + pad, bw = W - 2 * M - 2 * pad, bh = bot - top - 2 * pad;
+      const svgs = [...sec.querySelectorAll('.cc-chart svg')].filter((v) => v.getBoundingClientRect().width > 0);
+      const kpis = sec.querySelector('.ax-kpis'), take = sec.querySelector('.cc-take'), table = sec.querySelector('.cc-heat');
+      if (svgs.length) {
+        const ims = await Promise.all(svgs.map(svgImage));
+        const gap = 40, each = (bw - gap * (ims.length - 1)) / ims.length;
+        ims.forEach((im, i) => { const k = Math.min(each / im.width, bh / im.height, 2.2); x.drawImage(im, bx + i * (each + gap), by, im.width * k, im.height * k); });
+      } else if (kpis) {
+        const tiles = [...kpis.querySelectorAll('.ax-kpi')], tw = (bw - 24 * (tiles.length - 1)) / tiles.length;
+        tiles.forEach((t, i) => {
+          const tx = bx + i * (tw + 24); x.fillStyle = '#F6F3EC'; x.fillRect(tx, by, tw, 240);
+          txt(t.querySelector('.k').textContent, tx + 20, by + 20, {size: 22, fill: C.sub});
+          txt(t.querySelector('.v').textContent, tx + 20, by + 64, {size: 76, fam: SERIF, fill: C.text});
+          wrap(t.querySelector('.d').textContent, 20, 400, SANS, tw - 40).slice(0, 2).forEach((l, j) => txt(l, tx + 20, by + 170 + j * 26, {size: 20, fill: C.sub}));
+        });
+        const read = sec.querySelector('.ax-reading');
+        if (read) wrap(read.textContent, 26, 400, SANS, bw).slice(0, 6).forEach((l, j) => txt(l, bx, by + 290 + j * 38, {size: 26, fill: C.text}));
+      } else if (take) {
+        let yy = by;
+        [...take.querySelectorAll('li')].forEach((li) => {
+          if (yy > by + bh - 40) return;
+          const ls = wrap(li.textContent, 24, 400, SANS, bw - 30);
+          x.fillStyle = C.brass; x.fillRect(bx, yy + 10, 10, 10);
+          ls.forEach((l) => { if (yy <= by + bh - 30) txt(l, bx + 30, yy, {size: 24, fill: C.text}); yy += 34; });
+          yy += 12;
+        });
+      } else {
+        const body = (table ? table.innerText : sec.innerText.replace(h2, '')).split('\n').map((t) => t.trim()).filter(Boolean).filter((t) => !/^(Print|Save as slide)$/.test(t));
+        let yy = by;
+        body.forEach((t) => { wrap(t, 24, 400, SANS, bw).forEach((l) => { if (yy <= by + bh - 30) txt(l, bx, yy, {size: 24, fill: C.text}); yy += 32; }); });
+      }
+      txt('Sources: Draft national curriculum in England (2028), DfE, release ' + IDX.draft.release + '; National curriculum in England: programmes of study (gov.uk). Contains public sector information licensed under the OGL v3.0.', M, H - 86, {size: 18, fill: C.muted});
+      txt(`The draft is out for consultation until ${CLOSES}. Matching by Curriculum Compare: a reading of the texts, not a judgement.`, M, H - 58, {size: 18, fill: C.muted});
+      const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+      const name = ['curriculum', st.s, st.part, st.ks.toLowerCase(), sec.dataset.tab].filter(Boolean).join('-') + '.png';
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e) { alert('The slide could not be drawn in this browser.'); }
+    btn.disabled = false; btn.textContent = old;
+  }
+
+  /* ---------- the hero's texture: every statement of the draft, one mark each, by its match today ---------- */
+  function texture() {
+    const cv = $('cc-tex'); if (!cv || !IDX) return;
+    const marks = [];
+    IDX.families.forEach((f) => { ['kept', 'reworked', 'related', 'new'].forEach((k) => { for (let i = 0; i < (f.d[k] || 0); i++) marks.push(k); }); });
+    const cell = 7, cols = 96, rows = Math.ceil(marks.length / cols);
+    cv.width = cols * cell; cv.height = rows * cell;
+    const x = cv.getContext('2d'), col = {kept: '#F5F1E8', reworked: '#A8B5C8', related: '#55627A', new: '#C9A24B'};
+    marks.forEach((k, i) => { x.fillStyle = col[k]; x.fillRect((i % cols) * cell, Math.floor(i / cols) * cell, cell - 2, cell - 2); });
+    cv.setAttribute('aria-hidden', 'true');
+    cv.title = `${n0(marks.length)} statements of the draft, one mark each`;
+  }
+
+  /* ---------- Draft or today? A statement is shown; say which curriculum it comes from ---------- */
+  const game = {right: 0, n: 0, cur: null, seen: new Set(), key: ''};
+  function drawPlay() {
+    const key = st.s + st.ks + st.part;
+    if (game.key !== key) { game.key = key; game.right = 0; game.n = 0; game.cur = null; game.seen.clear(); }
+    const F = figures();
+    // carried-over statements read almost the same in both, so they are left out of the game
+    const pool = F.d.filter((r) => r.b !== 'kept').concat(F.c.filter((r) => r.b !== 'kept'));
+    const host = $('cc-play');
+    $('cc-play-h').textContent = game.n ? `${n0(game.right)} right out of ${n0(game.n)}` : 'Can you tell the draft from today’s curriculum?';
+    if (pool.length < 4) { host.innerHTML = '<p class="cc-empty">Too few statements here to play. Choose another key stage.</p>'; return; }
+    if (!game.cur || !pool.includes(game.cur)) {
+      const fresh = pool.filter((r) => !game.seen.has(r.id)); const from = fresh.length ? fresh : pool;
+      game.cur = from[Math.floor(Math.random() * from.length)]; game.seen.add(game.cur.id); game.answered = false;
+    }
+    const r = game.cur;
+    host.innerHTML = `<blockquote class="cc-q-st">${esc(r.t)}</blockquote>
+      <p class="cc-q-meta">${esc(subjName())} · ${esc(stageText(r))}</p>
+      <div class="cc-q-btns" role="group" aria-label="Which curriculum is this from?"><button type="button" class="cc-btn" data-v="c">Today’s curriculum</button><button type="button" class="cc-btn" data-v="d">The draft</button></div>
+      <div class="cc-q-out" role="status"></div>`;
+    host.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => {
+      if (game.answered) return; game.answered = true; game.n++;
+      const ok = b.dataset.v === r._v; if (ok) game.right++;
+      host.querySelectorAll('[data-v]').forEach((x) => { x.disabled = true; x.classList.toggle('cc-right', x.dataset.v === r._v); x.classList.toggle('cc-wrong', x === b && !ok); });
+      host.querySelector('.cc-q-out').innerHTML = `<p><b>${ok ? 'Right.' : 'Not this time.'}</b> It is from ${r._v === 'd' ? 'the draft' : 'today’s curriculum'} (${esc(stageText(r))}${r.st && r.st !== '(general)' ? ', ' + esc(r.st) : ''}). ${BL[r.b] ? 'Its match: ' + lc(BL[r.b]) + '.' : ''}</p>${counterpartLine(r) ? `<p>${counterpartLine(r)}</p>` : ''}<button type="button" class="cc-btn cc-next">Next statement</button>`;
+      $('cc-play-h').textContent = `${n0(game.right)} right out of ${n0(game.n)}`;
+      host.querySelector('.cc-next').addEventListener('click', () => { game.cur = null; drawPlay(); });
+    }));
+  }
+
   /* ---------- start ---------- */
   async function start() {
-    tabs();
+    sectionsNav();
     try { IDX = await getJSON('/curriculum/data/index.json'); }
     catch (e) { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; return; }
     controls();
+    texture();
     await load();
-    showTab(st.tab);
+    if (P.get('tab') && P.get('tab') !== 'overview') setTimeout(() => jump(P.get('tab')), 300);       // older links that named a tab
   }
   start();
 })();
