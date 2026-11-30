@@ -1095,7 +1095,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 102673,Merton,London,,London,SW19 7HB,Open,,,Not applicable,,
 102674,Merton,London,,London,SW20 0JL,Open,1900-01-01,,Not applicable,,
 102679,Merton,London,,London,SW20 9AD,Open,,,Not applicable,,
-102681,Merton,London,,London,SW19 4NS,Open,,,Not applicable,,152757
+102681,Merton,London,,London,SW19 4NS,Closed,,2026-11-30,Not applicable,,152757
 102697,Merton,London,,Mitcham/ Raynes Park,CR4 3BE,Open,,,Not applicable,,
 102698,Merton,London,,Morden,SM4 5LT,Open,,,Not applicable,,
 102699,Merton,London,,Mitcham,CR4 3AF,Open,,,Not applicable,126972 126973,
@@ -1583,7 +1583,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 104060,Solihull,West Midlands,,Birmingham,B37 7BA,Open,,,Not applicable,,
 104065,Solihull,West Midlands,,Solihull,B90 1QW,Open,,,Not applicable,,
 104074,Solihull,West Midlands,,Solihull,B90 4HG,Open,,,Not applicable,,152791
-104076,Solihull,West Midlands,,Solihull,B92 7QF,Open,,,Not applicable,104043,152711
+104076,Solihull,West Midlands,,Solihull,B92 7QF,Closed,,2026-11-30,Not applicable,104043,152711
 104079,Solihull,West Midlands,,Solihull,B91 2AZ,Open,,,Not applicable,,
 104084,Solihull,West Midlands,,Solihull,B90 4EH,Open,,,Not applicable,,
 104087,Solihull,West Midlands,,Coventry,CV7 7LW,Open,,,Not applicable,,
@@ -1643,8 +1643,8 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 104241,Walsall,West Midlands,,Sutton Coldfield,B74 3PL,Open,,,Not applicable,,
 104255,Walsall,West Midlands,,Walsall,WS9 0RN,Open,,,Not applicable,,
 104259,Walsall,West Midlands,,Willenhall,WV14 7BL,Open,,,Not applicable,,
-104269,Walsall,West Midlands,,Walsall,WS3 2ED,Open,1900-01-01,,Not applicable,,150458
-104271,Walsall,West Midlands,,Walsall,WS2 0JH,Open,1900-01-01,,Not applicable,,150459
+104269,Walsall,West Midlands,,Walsall,WS3 2ED,Closed,1900-01-01,2026-11-30,Not applicable,,150458
+104271,Walsall,West Midlands,,Walsall,WS2 0JH,Closed,1900-01-01,2026-11-30,Not applicable,,150459
 104274,Walsall,West Midlands,,Walsall,WS2 7LU,Open,,,Not applicable,,
 104278,Wolverhampton,West Midlands,,Wolverhampton,WV10 9JN,Open,,,Not applicable,,
 104279,Wolverhampton,West Midlands,,Wolverhampton,WV11 2LH,Open,,,Not applicable,,
@@ -2146,7 +2146,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 105777,Rochdale,North West,,Rochdale,OL16 4UU,Closed,,2026-10-31,Not applicable,,152669
 105778,Rochdale,North West,,Rochdale,OL11 4QW,Open,,,Not applicable,,152577
 105780,Rochdale,North West,,Rochdale,OL16 2XW,Open,,,Not applicable,,
-105781,Rochdale,North West,,Rochdale,OL11 5XP,Open,,,Not applicable,,152578
+105781,Rochdale,North West,,Rochdale,OL11 5XP,Closed,,2026-11-30,Not applicable,,152578
 105783,Rochdale,North West,,Rochdale,OL11 1TA,Open,,,Not applicable,,
 105785,Rochdale,North West,,Littleborough,OL15 9HW,Open,,,Not applicable,,
 105786,Rochdale,North West,,Manchester,M24 1JZ,Open,,,Not applicable,,
@@ -2453,7 +2453,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 106586,Barnsley,Yorkshire and the Humber,,Sheffield,S36 9LN,Open,,,Not applicable,,
 106587,Barnsley,Yorkshire and the Humber,,Barnsley,S36 6HJ,Open,,,Not applicable,,
 106588,Barnsley,Yorkshire and the Humber,,Sheffield,S36 9RD,Open,,,Not applicable,,
-106589,Barnsley,Yorkshire and the Humber,,Barnsley,S75 4QT,Open,,,Not applicable,,152759
+106589,Barnsley,Yorkshire and the Humber,,Barnsley,S75 4QT,Closed,,2026-11-30,Not applicable,,152759
 106602,Barnsley,Yorkshire and the Humber,,Barnsley,S75 4LR,Open,,,Not applicable,,
 106603,Barnsley,Yorkshire and the Humber,,Barnsley,S75 2RJ,Open,,,Not applicable,,
 106611,Barnsley,Yorkshire and the Humber,,Barnsley,S70 6JL,Open,,,Not applicable,,
@@ -2464,16 +2464,16 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 106629,Barnsley,Yorkshire and the Humber,,Barnsley,S72 9EJ,Open,,,Not applicable,,
 106632,Barnsley,Yorkshire and the Humber,,Barnsley,S70 6JL,Open,,,Not applicable,,
 106637,Barnsley,Yorkshire and the Humber,,Barnsley,S75 3DA,Open,,,Not applicable,,
-106640,Barnsley,Yorkshire and the Humber,,Barnsley,S74 9DL,Open,,,Not applicable,,152853
-106641,Barnsley,Yorkshire and the Humber,,Barnsley,S73 8AF,Open,1900-01-01,,Not applicable,,152850
-106643,Barnsley,Yorkshire and the Humber,,Rotherham,S63 9JY,Open,1900-01-01,,Not applicable,,152851
+106640,Barnsley,Yorkshire and the Humber,,Barnsley,S74 9DL,Closed,,2026-11-30,Not applicable,,152853
+106641,Barnsley,Yorkshire and the Humber,,Barnsley,S73 8AF,Closed,1900-01-01,2026-11-30,Not applicable,,152850
+106643,Barnsley,Yorkshire and the Humber,,Rotherham,S63 9JY,Closed,1900-01-01,2026-11-30,Not applicable,,152851
 106653,Barnsley,Yorkshire and the Humber,,Sheffield,S36 7BX,Open,,,Not applicable,,
 106666,Doncaster,Yorkshire and the Humber,,Doncaster,DN5 7SB,Open,1994-04-01,,Not applicable,,152817
 106676,Doncaster,Yorkshire and the Humber,,Doncaster,DN5 0TE,Open,,,Not applicable,,
 106677,Doncaster,Yorkshire and the Humber,,Doncaster,DN5 0QR,Open,1900-01-01,,Not applicable,,
 106703,Doncaster,Yorkshire and the Humber,,Doncaster,DN5 8NQ,Open,,,Not applicable,,
 106707,Doncaster,Yorkshire and the Humber,,Doncaster,DN5 7RN,Open,,,Not applicable,,
-106715,Doncaster,Yorkshire and the Humber,,Doncaster,DN11 9AP,Open,,,Not applicable,,152779
+106715,Doncaster,Yorkshire and the Humber,,Doncaster,DN11 9AP,Closed,,2026-11-30,Not applicable,,152779
 106718,Doncaster,Yorkshire and the Humber,,Doncaster,DN7 5BG,Open,,,Not applicable,,
 106722,Doncaster,Yorkshire and the Humber,,Doncaster,DN5 7SD,Open,,,Not applicable,,
 106725,Doncaster,Yorkshire and the Humber,,Doncaster,DN11 9JA,Open,,,Not applicable,,
@@ -3453,7 +3453,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 110026,West Berkshire,South East,,Thatcham,RG18 0UR,Open,,,Not applicable,,
 110027,Bracknell Forest,South East,,Bracknell Forest,RG12 9AP,Open,,,Not applicable,,
 110031,Windsor and Maidenhead,South East,,Windsor,SL4 5EN,Open,,,Not applicable,,
-110035,Slough,South East,,Slough,SL1 6HW,Open,,,Not applicable,110036,152755
+110035,Slough,South East,,Slough,SL1 6HW,Closed,,2026-11-30,Not applicable,110036,152755
 110037,West Berkshire,South East,,Thatcham,RG18 9HU,Open,,,Not applicable,,
 110038,Reading,South East,,Reading,RG4 6SS,Open,,,Not applicable,,
 110041,Wokingham,South East,,Woodley,RG5 3BH,Open,,,Not applicable,,
@@ -3502,7 +3502,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 110256,Milton Keynes,South East,,Milton Keynes,MK12 5JG,Open,,,Not applicable,,
 110257,Milton Keynes,South East,,Milton Keynes,MK12 5HU,Open,,,Not applicable,,
 110260,Buckinghamshire,South East,,High Wycombe,HP12 4LR,Open,,,Not applicable,,
-110261,Buckinghamshire,South East,,High Wycombe,HP13 7HT,"Open, but proposed to close",1900-01-01,2026-11-30,Not applicable,,152693
+110261,Buckinghamshire,South East,,High Wycombe,HP13 7HT,Closed,1900-01-01,2026-11-30,Not applicable,,152693
 110265,Buckinghamshire,South East,,Farnham Common,SL2 3TZ,Open,,,Not applicable,,
 110268,Buckinghamshire,South East,,High Wycombe,HP15 6UG,Open,,,Not applicable,,
 110269,Buckinghamshire,South East,,Gerrards Cross,SL9 9PB,Open,,,Not applicable,,
@@ -3892,7 +3892,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 111338,Cheshire West and Chester,North West,,Northwich,CW8 2AY,Open,,,Not applicable,,
 111339,Cheshire East,North West,,Stoke-on-Trent,ST7 2PG,Open,,,Not applicable,,
 111341,Cheshire West and Chester,North West,,Northwich,CW8 3BY,Open,,,Not applicable,,
-111342,Cheshire East,North West,,Crewe,CW2 8AD,Open,,,Not applicable,,152749
+111342,Cheshire East,North West,,Crewe,CW2 8AD,Closed,,2026-11-30,Not applicable,,152749
 111343,Cheshire East,North West,,Nantwich,CW5 7PX,Open,1900-01-01,,Not applicable,,
 111347,Cheshire East,North West,,Nantwich,CW5 7DA,Open,,,Not applicable,,
 111349,Cheshire West and Chester,North West,,Chester,CH4 9HD,"Open, but proposed to close",1900-01-01,2027-02-28,Not applicable,,152902
@@ -3900,7 +3900,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 111351,Cheshire West and Chester,North West,,Ellesmere Port,CH65 6TQ,Open,,,Not applicable,,
 111360,Cheshire East,North West,,Macclesfield,SK10 3AT,Open,,,Not applicable,,
 111363,Warrington,North West,,Warrington,WA2 0QJ,Open,,,Not applicable,111200,
-111365,Warrington,North West,,Warrington,WA2 8LQ,Open,,,Not applicable,,151972
+111365,Warrington,North West,,Warrington,WA2 8LQ,Closed,,2026-11-30,Not applicable,,151972
 111366,Warrington,North West,,Warrington,WA1 4QL,Open,,,Not applicable,,
 111367,Warrington,North West,,Warrington,WA5 4PN,Open,,,Not applicable,,
 111368,Warrington,North West,,Warrington,WA3 7BD,Open,,,Not applicable,,
@@ -4070,7 +4070,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 112156,Cumberland,North West,,Frizington,CA26 3PF,Open,,,Not applicable,,
 112157,Cumberland,North West,,Millom,LA18 4HA,Open,,,Not applicable,,
 112158,Cumberland,North West,,Whitehaven,CA28 6QS,Open,,,Not applicable,,
-112159,Cumberland,North West,,Millom,LA18 4LP,"Open, but proposed to close",1900-01-01,2026-11-30,Not applicable,,152044
+112159,Cumberland,North West,,Millom,LA18 4LP,Closed,1900-01-01,2026-11-30,Not applicable,,152044
 112160,Cumberland,North West,,Millom,LA18 5DT,Open,,,Not applicable,,
 112161,Cumberland,North West,,Moor Row,CA24 3JW,Open,,,Not applicable,,
 112162,Cumberland,North West,,Whitehaven,CA28 8UX,Open,,,Not applicable,,
@@ -4288,7 +4288,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 112539,Derbyshire,East Midlands,,Dronfield,S18 1RY,Open,,,Not applicable,,
 112540,Derbyshire,East Midlands,,Dronfield,S18 1RY,Open,,,Not applicable,,
 112541,Derbyshire,East Midlands,,Dronfield,S18 8YB,Open,,,Not applicable,,
-112543,Derbyshire,East Midlands,,Eckington,S21 4BE,Open,,,Not applicable,,152736
+112543,Derbyshire,East Midlands,,Eckington,S21 4BE,Closed,,2026-11-30,Not applicable,,152736
 112544,Derbyshire,East Midlands,,Sheffield,S21 5RS,Open,,,Not applicable,,
 112545,Derbyshire,East Midlands,,Sheffield,S21 3UR,Open,,,Not applicable,,
 112547,Derbyshire,East Midlands,,Derby,DE65 6HP,Open,,,Not applicable,,
@@ -4422,7 +4422,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 112823,Derbyshire,East Midlands,,Buxton,SK17 0AS,Open,,,Not applicable,,
 112824,Derbyshire,East Midlands,,Swadlincote,DE11 7ES,Open,,,Not applicable,,
 112826,Derbyshire,East Midlands,,Heanor,DE75 7GQ,Open,1900-01-01,,Not applicable,,152800
-112827,Derbyshire,East Midlands,,Nottingham,NG16 4DT,Open,,,Not applicable,,152863
+112827,Derbyshire,East Midlands,,Nottingham,NG16 4DT,Closed,,2026-11-30,Not applicable,,152863
 112829,Derbyshire,East Midlands,,Heanor,DE75 7EQ,Open,,,Not applicable,,
 112830,Derbyshire,East Midlands,,DERBY,DE21 5BR,Open,,,Not applicable,,
 112832,Derbyshire,East Midlands,,Ashbourne,DE6 3LD,Open,,,Not applicable,,
@@ -5744,7 +5744,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 116671,Worcestershire,West Midlands,,Droitwich,WR9 9EQ,Open,,,Not applicable,,
 116672,Worcestershire,West Midlands,,Droitwich,WR9 8BW,Open,1900-01-01,,Not applicable,,
 116673,Worcestershire,West Midlands,,Evesham,WR11 4QA,Open,1900-01-01,,Not applicable,,
-116674,"Herefordshire, County of",West Midlands,,Hereford,HR2 0EY,Open,,,Not applicable,,152750
+116674,"Herefordshire, County of",West Midlands,,Hereford,HR2 0EY,Closed,,2026-11-30,Not applicable,,152750
 116676,Worcestershire,West Midlands,,Worcester,WR7 4BS,Open,,,Not applicable,,
 116677,"Herefordshire, County of",West Midlands,,Hereford,HR2 8RQ,Open,,,Not applicable,,
 116678,Worcestershire,West Midlands,,Stourbridge,DY9 0NS,Open,,,Not applicable,116962,
@@ -6499,7 +6499,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 118665,Kent,South East,,Canterbury,CT4 8DE,Open,,,Not applicable,,
 118666,Kent,South East,,Ashford,TN26 3JB,Open,,,Not applicable,,
 118672,Kent,South East,,Ashford,TN26 3QJ,Open,,,Not applicable,,
-118673,Kent,South East,,Ashford,TN25 5JQ,Open,,,Not applicable,,152747
+118673,Kent,South East,,Ashford,TN25 5JQ,Closed,,2026-11-30,Not applicable,,152747
 118675,Kent,South East,,Folkestone,CT20 3JJ,Open,,,Not applicable,,
 118676,Kent,South East,,Folkestone,CT19 6AL,Open,,,Not applicable,,
 118678,Kent,South East,,Hythe,CT21 5RL,Open,,,Not applicable,,
@@ -6546,7 +6546,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 118738,Kent,South East,,Ashford,TN23 1ND,Open,,,Not applicable,,
 118740,Kent,South East,,Tenterden,TN30 7EA,Open,,,Not applicable,,
 118741,Kent,South East,,Canterbury,CT4 6TT,Open,,,Not applicable,,
-118744,Kent,South East,,Hythe,CT21 4QS,Open,,,Not applicable,,152748
+118744,Kent,South East,,Hythe,CT21 4QS,Closed,,2026-11-30,Not applicable,,152748
 118745,Kent,South East,,Canterbury,CT3 2JD,Open,,,Not applicable,,
 118748,Kent,South East,,Dover,CT16 1QX,Open,,,Not applicable,,
 118750,Kent,South East,,Broadstairs,CT10 3EP,Open,,,Not applicable,,
@@ -6663,7 +6663,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 119147,Lancashire,North West,,Poulton-le-Fylde,FY6 0LR,Open,,,Not applicable,,
 119148,Lancashire,North West,,Thornton-Cleveleys,FY5 4JP,Open,,,Not applicable,,
 119149,Lancashire,North West,,Thornton-Cleveleys,FY5 2TY,Open,,,Not applicable,,
-119151,Lancashire,North West,,Preston,PR2 3QT,"Open, but proposed to close",1900-01-01,2026-11-30,Not applicable,,152745
+119151,Lancashire,North West,,Preston,PR2 3QT,Closed,1900-01-01,2026-11-30,Not applicable,,152745
 119152,Lancashire,North West,,Preston,PR2 7EE,Open,,,Not applicable,,
 119153,Lancashire,North West,,Preston,PR2 8ER,Open,,,Not applicable,,
 119154,Lancashire,North West,,Preston,PR3 2EP,Open,,,Not applicable,,
@@ -6747,7 +6747,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 119273,Lancashire,North West,,Lancaster,LA1 4HT,Open,,,Not applicable,,
 119275,Lancashire,North West,,Clitheroe,BB7 2LN,Open,,,Not applicable,,
 119276,Lancashire,North West,,Poulton-le-Fylde,FY6 8JB,Open,,,Not applicable,,
-119277,Lancashire,North West,,Fleetwood,FY7 8DD,"Open, but proposed to close",1900-01-01,2026-11-30,Not applicable,,152798
+119277,Lancashire,North West,,Fleetwood,FY7 8DD,Closed,1900-01-01,2026-11-30,Not applicable,,152798
 119278,Lancashire,North West,,PRESTON,PR1 9HJ,Open,,,Not applicable,,
 119279,Lancashire,North West,,Preston,PR4 3HX,Open,,,Not applicable,,
 119280,Lancashire,North West,,Rossendale,BB4 6DX,Open,,,Not applicable,,
@@ -7965,7 +7965,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 122702,Nottingham,East Midlands,,Nottingham,NG5 1BH,Open,,,Not applicable,,
 122717,Nottinghamshire,East Midlands,,Nottingham,NG17 7BT,Open,,,Not applicable,,
 122722,Nottinghamshire,East Midlands,,Nottingham,NG17 8JY,Open,,,Not applicable,,
-122727,Nottinghamshire,East Midlands,,Mansfield,NG19 0NT,Open,,,Not applicable,,152559
+122727,Nottinghamshire,East Midlands,,Mansfield,NG19 0NT,Closed,,2026-11-30,Not applicable,,152559
 122729,Nottinghamshire,East Midlands,,Worksop,S81 0LR,Open,,,Not applicable,,
 122730,Nottinghamshire,East Midlands,,Worksop,S81 0LR,Open,,,Not applicable,,
 122731,Nottinghamshire,East Midlands,,Mansfield,NG20 0TE,Open,,,Not applicable,,
@@ -8027,7 +8027,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 123031,Oxfordshire,South East,,Thame,OX9 7AB,Open,,,Not applicable,,
 123034,Oxfordshire,South East,,Thame,OX9 3DH,Open,,,Not applicable,,
 123036,Oxfordshire,South East,,Chinnor,OX39 4RF,Open,,,Not applicable,,
-123037,Oxfordshire,South East,,Henley-on-Thames,RG9 5DA,Open,,,Not applicable,,152852
+123037,Oxfordshire,South East,,Henley-on-Thames,RG9 5DA,Closed,,2026-11-30,Not applicable,,152852
 123038,Oxfordshire,South East,,Reading,RG4 9RJ,Open,,,Not applicable,,
 123039,Oxfordshire,South East,,,RG8 0JS,Open,,,Not applicable,,
 123040,Oxfordshire,South East,,Reading,RG8 0QY,Open,,,Not applicable,,
@@ -9329,7 +9329,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 132768,Warrington,North West,,Warrington,WA4 3EA,Open,2001-09-01,,New Provision,,
 132770,Nottinghamshire,East Midlands,,Mansfield,NG19 8PG,Open,2001-09-01,,Result of Amalgamation,122447 122448,
 132771,Northumberland,North East,,Newcastle-upon-Tyne,NE20 9QB,Open,2000-09-01,,Not applicable,,
-132786,Milton Keynes,South East,,Milton Keynes,MK4 2SH,Open,2001-09-01,,New Provision,,152760
+132786,Milton Keynes,South East,,Milton Keynes,MK4 2SH,Closed,2001-09-01,2026-11-30,New Provision,,152760
 132787,Milton Keynes,South East,,Milton Keynes,MK5 7XX,Open,2001-09-01,,New Provision,,
 132789,Newham,London,,London,E12 5PY,Open,2001-09-01,,New Provision,,
 132793,Liverpool,North West,,Liverpool,L4 8UA,Open,2001-04-23,,Result of Amalgamation,104654 104655,
@@ -9842,7 +9842,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 135629,Southampton,South East,OASIS COMMUNITY LEARNING,Southampton,SO19 9NA,Open,2008-09-01,,New Provision,116452 116455,
 135630,Kent,South East,LEIGH ACADEMIES TRUST,Longfield,DA3 7PH,Open,2008-09-01,,New Provision,118819,
 135631,Slough,South East,THE ARBIB EDUCATION TRUST,Slough,SL3 7EF,Open,2008-09-01,,New Provision,110077,
-135632,Cumberland,North West,CHANGING LIVES LEARNING TRUST,Egremont,CA22 2DQ,"Open, but proposed to close",2008-09-01,2026-11-30,New Provision,112386 112387,152908
+135632,Cumberland,North West,,Egremont,CA22 2DQ,Closed,2008-09-01,2026-11-30,New Provision,112386 112387,152908
 135634,Northumberland,North East,,Morpeth,NE61 5LZ,Open,2008-09-01,,Change Religious Character,122231,
 135635,Cheshire West and Chester,North West,,Winsford,CW7 3EP,Open,2009-01-01,,Result of Amalgamation,111139 111264,
 135640,Sunderland,North East,,Sunderland,SR3 4EE,Open,2008-09-01,,New Provision,,
