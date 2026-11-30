@@ -1,0 +1,69 @@
+# Curriculum Compare: plan and method notes
+
+Started 30 November 2026, the day the draft national curriculum was published. Branch `curriculum-compare`, preview only. The page is `noindex`, not in the sitemap and not linked from anywhere on the site.
+
+## What it is
+
+`/curriculum/` sets every statutory statement of the draft national curriculum for England (2028) beside its closest counterpart in the current national curriculum, for 12 subjects and RSHE, at each key stage. Mark asked for: side-by-side views by year and key stage, an evaluative reading of differences, where key things are similar and different, statistics of similarity and difference, a progression measure, good graphics, and a way to explore.
+
+Tabs (the address holds `?s=<subject>&ks=<KS1..KS4|all>&tab=<tab>`):
+
+| Tab | What it shows |
+| --- | --- |
+| Overview | Finding heading; figures (shared content, statements, words, new, not in the draft); "What to take away" (written from the figures); a reading (hand-written, `site/curriculum/data/notes.json`, English only so far); how the two match (stacked bars); words that rose and fell |
+| Side by side | Every draft statement with its counterpart, shared words marked, filter by kind of match, search; what the draft leaves out; aims |
+| Progression | Statements or words per key stage; where content sits (key stage today against key stage in the draft, a matrix, with examples); how each stage builds on the last, and how much is fresh |
+| Strands | Each draft strand by kind of match; a flow from today's strands to the draft's |
+| All subjects | Shared content by subject and key stage (heat table); size of each subject then and now |
+| Method | Sources, rules, measures, what to bear in mind |
+
+## Sources
+
+- Draft: `oaknational/national-curriculum-dataset` on GitHub, release 0.1.0 (30 Nov 2026), Turtle files, Open Government Licence v3.0. Published with nationalcurriculum.uk. Attribution line in the footer.
+- Current: gov.uk content API, the HTML attachment of each programme of study (12 subjects), Open Government Licence v3.0.
+
+## Pipeline (by hand; the output is committed)
+
+```bash
+python -m pip install --user -r requirements-curriculum.txt   # rdflib, numpy, fastembed
+python scripts/fetch_curriculum.py            # data/raw/curriculum/2014/*.html and 2028/draft.json
+python scripts/build_curriculum.py            # site/curriculum/data/*.json (about a minute; downloads the model once)
+```
+
+The build is not part of the Cloudflare build: it needs a sentence model. Rerun both when the DfE republishes the draft (check the dataset's releases) and commit the output.
+
+## Method decisions (for Mark to confirm or change)
+
+1. **Unit**: a statutory bullet. Non-statutory guidance, examples, purpose of study, attainment targets left out; aims compared separately. Languages word lists and phonemes counted, not matched.
+2. **Families**: science = biology + chemistry + physics; English includes drama; design and technology includes food and nutrition. RSHE has no current programme of study, so it is shown as wholly new to the national curriculum (the statutory guidance is not compared).
+3. **Similarity**: meaning (all-MiniLM-L6-v2 sentence embeddings, run locally through fastembed; best of the statement alone and with its parent's words) and wording (TF-IDF cosine on stems and stem pairs). Counterpart = highest 0.7 × meaning + 0.3 × wording, same key stage preferred within 0.03.
+4. **Bands**, set by reading samples in English, computing, history, art and mathematics (30 Nov):
+   - carried over: wording ≥ 0.70, or meaning ≥ 0.80 and wording ≥ 0.45
+   - reworked: meaning ≥ 0.75, or meaning ≥ 0.62 and wording ≥ 0.30, or wording ≥ 0.50
+   - related only: meaning ≥ 0.55 or wording ≥ 0.30
+   - new (draft) / not in the draft (current): below that
+   Why both measures: bge-small separated true from false pairs poorly; MiniLM separates them well but, within one subject, almost everything scores 0.5 to 0.6 on meaning, so meaning alone overstates matches; wording alone misses rewording and can pair "joining conversations" with "joining clauses".
+5. **Shared content index**: harmonic mean of the two directions' share with a counterpart (carried over or reworked), 0 to 100.
+6. **Progression**: "builds on" = mean, over a key stage's statements, of the best meaning similarity to the key stage before (within one curriculum); "fresh" = share with nothing at meaning 0.62 or more in any earlier key stage. "Where content sits" = key stage of a draft statement against its counterpart's key stage today; worded as placement, not movement, because the draft often returns to earlier content (reading fluency at key stage 3).
+7. **Words**: log-odds ratio with informative Dirichlet prior (Monroe, Colaresi and Quinn 2008), z beyond 1.96; a key stage is judged against the whole subject's words, and falls back to the subject list when it has fewer than four words.
+8. **Colours** (no judgement): ink carried over, slate reworked, pale slate related only, brass new, open paper box not in the draft. Today slate dot, draft ink diamond.
+
+## Known limits
+
+- Granularity: the draft is written in finer statements, so a broad current statement can look "not in the draft" when its content is divided up. The page says so in three places.
+- English appendices 1 and 2 (spelling, grammar) are not compared; the draft writes much of that content into the statements.
+- Meaning scores come from a general-purpose model; read the statements.
+
+## Decisions for Mark
+
+1. Is the tool's name right ("Curriculum Compare"), and where should it live in the header, if anywhere? Until then it stays unlinked and `noindex`.
+2. The English reading in `notes.json` is a first draft written from the two texts: Mark to edit, approve or remove before anything is public. Readings for other subjects only on his say.
+3. Bands and the shared-content index (above): accept, or ask for an independent check of a sample of pairs (as the attendance figures had).
+4. Whether to add the appendices (English spelling and grammar; mathematics appendix 1) as a later step.
+
+## Next, if Mark wants them
+
+- An independent check of 200 random pairs across subjects, scored by hand, to report agreement for each band.
+- Download as CSV for each subject and key stage; save a chart as an image (the Attendance Explorer's `tools.js`).
+- Year-by-year view for mathematics, English and science at key stages 1 and 2 (the data holds years; the controls show key stages).
+- A cross-subject view of themes the draft adds everywhere (oracy, AI, sustainability).

@@ -1,0 +1,4 @@
+# Curriculum Compare, run by hand (scripts/fetch_curriculum.py, scripts/build_curriculum.py); not part of the Cloudflare build
+rdflib>=7
+numpy>=1.26
+fastembed>=0.9

@@ -1,0 +1,623 @@
+/* Curriculum Compare: the draft national curriculum (2028) beside the current one.
+   Data: /curriculum/data/index.json and /curriculum/data/<subject>.json, built by scripts/build_curriculum.py.
+   The address holds the choice: ?s=<subject>&ks=<KS1..KS4|all>&tab=<tab>. Every heading states a finding,
+   worked out from the figures on the page; none is a judgement of either curriculum. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const KS = ['KS1', 'KS2', 'KS3', 'KS4'];
+  const KSN = {KS1: 'key stage 1', KS2: 'key stage 2', KS3: 'key stage 3', KS4: 'key stage 4', all: 'all key stages'};
+  const KSNum = {KS1: 'Key stage 1', KS2: 'Key stage 2', KS3: 'Key stage 3', KS4: 'Key stage 4'};
+  const BANDS = [['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New in the draft'], ['gone', 'Not in the draft']];
+  const BL = Object.fromEntries(BANDS);
+  const COL = {kept: '#0B1A2E', reworked: '#55627A', related: '#B9C1CE', new: '#C9A24B', gone: '#F1ECE0', cur: '#8A96A8', dr: '#0B1A2E'};
+  const TABS = [['overview', 'Overview'], ['side', 'Side by side'], ['progression', 'Progression'], ['strands', 'Strands'], ['all', 'All subjects'], ['method', 'Method']];
+  const P = new URLSearchParams(location.search);
+  const st = {s: P.get('s') || 'english', ks: P.get('ks') || 'KS3', tab: P.get('tab') || 'overview',
+    show: {kept: true, reworked: true, related: true, new: true}, q: '', lim: 80, vm: 'n'};
+  let IDX = null, D = null, byId = {};
+  const cache = {};
+
+  /* ---------- small helpers ---------- */
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const n0 = (x) => Number(x || 0).toLocaleString('en-GB');
+  const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
+  const pc = (a, b) => b ? 100 * a / b : 0;
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const words = (n) => ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || n0(n);
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const svg = (host, w, h) => { host.innerHTML = ''; return el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}, host); };
+  const text = (p, x, y, t, a) => { const e = el('text', Object.assign({x, y}, a || {}), p); e.textContent = t; return e; };
+  const width = (host) => Math.max(280, host.clientWidth || host.parentNode.clientWidth || 600);
+  const subjName = () => D ? D.name : '';
+  const subjIn = () => !D ? '' : /^(English|Relationships)/.test(D.name) ? D.name.replace('Relationships, sex and health education', 'relationships, sex and health education') : D.name.toLowerCase();
+  const ksLabel = () => st.ks === 'all' ? 'all key stages' : KSN[st.ks];
+  const where = () => st.ks === 'all' ? subjName() : `${subjName()} at ${ksLabel()}`;
+
+  function ksl(r) {
+    if (r.y && r.y.length) {
+      const out = [];
+      r.y.forEach((y) => { const n = +y.slice(1), k = n <= 2 ? 'KS1' : n <= 6 ? 'KS2' : n <= 9 ? 'KS3' : 'KS4'; if (!out.includes(k)) out.push(k); });
+      return out;
+    }
+    const m = /^KS(\d)(?:-(\d))?$/.exec(r.ks || '');
+    if (!m) return [r.ks];
+    const out = []; for (let k = +m[1]; k <= +(m[2] || m[1]); k++) out.push('KS' + k); return out;
+  }
+  const inKS = (r) => st.ks === 'all' || r._k.includes(st.ks);
+  const matchable = (r) => !r.k && !r.ns;
+  const stageText = (r) => r.y && r.y.length ? (r.y.length > 1 ? 'Years ' + r.y.map((y) => y.slice(1)).join(' and ') : 'Year ' + r.y[0].slice(1)) : (r.ks.includes('-') ? 'Key stages ' + r.ks.slice(2).replace('-', ' and ') : KSNum[r.ks] || r.ks);
+
+  /* stemming, as in scripts/build_curriculum.py, to mark the words two statements share */
+  const STOP = new Set(('a an and are as at be been being but by can do does for from has have how if in into is it its of on or so such than that the their them then there these they this those through to under up upon use used using was were what when where which while who whom why will with within without would may might must should also any all both each either more most other others own same some very e g eg i ie etc pupil pupils taught teach teaching include includes including key stage stages year years range ways way different appropriate increasingly simple simply various variety well often example examples relevant number one two three able ability begin beginning continue continuing developing develop develops understand understanding know knowing knowledge learn learning apply applying make making themselves we our you your his her about across after against along among around before behind below beneath beside between beyond during except near over since toward towards via whether yet just only not no nor too').split(' '));
+  const SUF = [['isations', 'ise'], ['isation', 'ise'], ['izations', 'ise'], ['ization', 'ise'], ['ational', 'ate'], ['ations', 'ate'], ['ation', 'ate'], ['ising', 'ise'], ['izing', 'ise'], ['nesses', ''], ['ness', ''], ['ments', ''], ['ment', ''], ['ities', ''], ['ity', ''], ['ingly', ''], ['ings', ''], ['ing', ''], ['ied', 'y'], ['ies', 'y'], ['edly', ''], ['ed', ''], ['ly', ''], ['es', ''], ['s', ''], ['ical', 'ic'], ['al', ''], ['ive', ''], ['er', '']];
+  function stem(w) {
+    if (w.length <= 4) return w;
+    for (const [s, r] of SUF) {
+      if (w.endsWith(s) && w.length - s.length >= 4 && !(s === 's' && /(ss|us|is)$/.test(w))) { w = w.slice(0, w.length - s.length) + r; break; }
+    }
+    if (w.endsWith('e') && w.length > 5) w = w.slice(0, -1);
+    return w;
+  }
+  const stems = (t) => new Set((t.toLowerCase().replace(/[’‘]/g, "'").replace(/'s\b/g, '').match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w)).map(stem));
+  function marked(t, other) {
+    if (!other) return esc(t);
+    const S = stems(other);
+    return esc(t).replace(/[A-Za-z0-9]+/g, (w) => { const l = w.toLowerCase(); return !STOP.has(l) && S.has(stem(l)) ? '<mark>' + w + '</mark>' : w; });
+  }
+
+  /* ---------- tooltip ---------- */
+  const tip = $('cc-tip');
+  function tipOn(e, html) { tip.innerHTML = html; tip.hidden = false; tipMove(e); }
+  function tipMove(e) {
+    const x = (e.touches ? e.touches[0].clientX : e.clientX), y = (e.touches ? e.touches[0].clientY : e.clientY);
+    const w = tip.offsetWidth, h = tip.offsetHeight, W = innerWidth;
+    tip.style.left = Math.max(8, Math.min(W - w - 8, x + 14)) + 'px';
+    tip.style.top = (y + h + 24 > innerHeight ? y - h - 12 : y + 16) + 'px';
+  }
+  const tipOff = () => { tip.hidden = true; };
+  function tipped(node, html) {
+    node.style.cursor = 'default';
+    node.addEventListener('mouseenter', (e) => tipOn(e, html));
+    node.addEventListener('mousemove', tipMove);
+    node.addEventListener('mouseleave', tipOff);
+    node.addEventListener('touchstart', (e) => tipOn(e, html), {passive: true});
+  }
+  document.addEventListener('touchstart', (e) => { if (!e.target.closest('svg')) tipOff(); }, {passive: true});
+
+  /* ---------- address ---------- */
+  function stamp() {
+    const q = new URLSearchParams();
+    q.set('s', st.s); q.set('ks', st.ks); if (st.tab !== 'overview') q.set('tab', st.tab);
+    history.replaceState(null, '', location.pathname + '?' + q.toString());
+  }
+
+  /* ---------- tabs ---------- */
+  function tabs() {
+    const host = $('cc-tabs');
+    TABS.forEach(([k, label]) => {
+      const a = document.createElement('a'); a.href = '#' + k; a.textContent = label; a.setAttribute('role', 'tab'); a.dataset.k = k; a.id = 'cct-' + k;
+      a.addEventListener('click', (e) => { e.preventDefault(); showTab(k); });
+      a.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
+        const i = TABS.findIndex((t) => t[0] === k), n = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length][0];
+        showTab(n); $('cct-' + n).focus();
+      });
+      host.appendChild(a);
+    });
+  }
+  function showTab(k) {
+    if (!TABS.some((t) => t[0] === k)) k = 'overview';
+    st.tab = k;
+    document.querySelectorAll('#cc-tabs a').forEach((a) => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('#cc-main section[data-tab]').forEach((s) => { s.hidden = s.dataset.tab !== k; });
+    stamp();
+    draw();
+  }
+
+  /* ---------- controls ---------- */
+  function controls() {
+    const sel = $('cc-subj');
+    IDX.families.forEach((f) => { const o = document.createElement('option'); o.value = f.key; o.textContent = f.name; sel.appendChild(o); });
+    sel.value = st.s;
+    sel.addEventListener('change', () => { st.s = sel.value; st.lim = 80; load(); });
+    const seg = $('cc-ks');
+    [['all', 'All'], ['KS1', 'KS1'], ['KS2', 'KS2'], ['KS3', 'KS3'], ['KS4', 'KS4']].forEach(([k, l]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
+      b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
+      b.addEventListener('click', () => { st.ks = k; st.lim = 80; segSync(); stamp(); draw(); });
+      seg.appendChild(b);
+    });
+    BANDS.slice(0, 4).forEach(([k, l]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-chip'; b.dataset.b = k; b.setAttribute('aria-pressed', 'true');
+      b.innerHTML = `<span class="cc-sw ${k}"></span>${l}<span class="cc-n" data-n="${k}"></span>`;
+      b.addEventListener('click', () => { st.show[k] = !st.show[k]; b.setAttribute('aria-pressed', st.show[k]); st.lim = 80; drawSide(); });
+      $('cc-chips').appendChild(b);
+    });
+    let t = null;
+    $('cc-q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim(); st.lim = 80; drawSide(); }, 160); });
+    $('cc-vol-m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.vm = b.dataset.m; $('cc-vol-m').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); drawVolume(); });
+    let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  }
+  function segSync() {
+    const present = D ? D.present : KS;
+    if (st.ks !== 'all' && !present.includes(st.ks)) st.ks = present.includes('KS3') ? 'KS3' : present[0];
+    $('cc-ks').querySelectorAll('button').forEach((b) => {
+      const k = b.dataset.k; b.disabled = k !== 'all' && !present.includes(k); b.setAttribute('aria-pressed', k === st.ks);
+      b.title = b.disabled ? `${subjName()} has no ${KSN[k]} in either curriculum` : '';
+    });
+  }
+
+  /* ---------- loading ---------- */
+  async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
+  async function load() {
+    if (!IDX.families.some((f) => f.key === st.s)) st.s = 'english';
+    $('cc-subj').value = st.s;
+    D = cache[st.s] || (cache[st.s] = await getJSON(`/curriculum/data/${st.s}.json`));
+    byId = {};
+    D.d.forEach((r) => { r._v = 'd'; r._k = ksl(r); byId[r.id] = r; });
+    D.c.forEach((r) => { r._v = 'c'; r._k = ksl(r); byId[r.id] = r; });
+    segSync(); stamp(); draw();
+  }
+
+  /* ---------- figures for the chosen stage ---------- */
+  function figures() {
+    const d = D.d.filter((r) => matchable(r) && inKS(r)), c = D.c.filter((r) => inKS(r));
+    const cnt = (rows) => { const o = {kept: 0, reworked: 0, related: 0, new: 0, gone: 0}; rows.forEach((r) => { o[r.b] = (o[r.b] || 0) + 1; }); return o; };
+    const sum = (rows) => rows.reduce((a, r) => a + (r.t.match(/[A-Za-z0-9']+/g) || []).length, 0);
+    const S = D.stages[st.ks] || D.stages.all;
+    return {d, c, dc: cnt(d), cc: cnt(c), dw: sum(d), cw: sum(c), idx: S ? S.idx : null, hasCur: D.cur_subjects.length > 0};
+  }
+
+  /* ---------- draw ---------- */
+  function draw() {
+    if (!D) return;
+    document.documentElement.classList.add('cc-ready');
+    const F = figures();
+    hero(F);
+    ({overview: () => drawOverview(F), side: drawSide, progression: drawProgression, strands: drawStrands, all: drawAll, method: drawMethod})[st.tab]();
+  }
+
+  function hero(F) {
+    const share = F.d.length ? pc(F.dc.kept + F.dc.reworked, F.d.length) : 0;
+    let h;
+    if (!F.hasCur) h = `${subjName()} has no programme of study in today’s national curriculum: all ${n0(F.d.length)} of the draft’s statements at ${ksLabel()} are new to it`;
+    else if (!F.c.length) h = `${subjName()} has no ${ksLabel()} in today’s curriculum: the draft adds ${n0(F.d.length)} statements there`;
+    else if (!F.d.length) h = `The draft has no ${subjIn()} at ${ksLabel()}`;
+    else h = `${Math.round(share)}% of the draft’s ${subjIn()} at ${ksLabel()} carries over or reworks today’s curriculum`;
+    $('cc-h1').textContent = h;
+    document.title = `${subjName()}, ${ksLabel()} · Curriculum Compare · Mark Dalton`;
+  }
+
+  /* ---------- overview ---------- */
+  function drawOverview(F) {
+    const {d, c, dc, cc} = F;
+    $('cc-ov-kick').textContent = `${subjName()} · ${st.ks === 'all' ? 'All key stages' : KSNum[st.ks]}`;
+    const ratio = F.cw ? F.dw / F.cw : null;
+    $('cc-ov-h').textContent = !F.hasCur || !c.length ? `The draft sets out ${n0(d.length)} statements here, with nothing to compare in today’s curriculum`
+      : ratio > 1.15 ? `The draft is longer: ${n0(F.dw)} words against ${n0(F.cw)} now, ${ratio.toFixed(1)} times as many`
+      : ratio < 0.87 ? `The draft is shorter: ${n0(F.dw)} words against ${n0(F.cw)} now`
+      : `The draft is about the same length: ${n0(F.dw)} words against ${n0(F.cw)} now`;
+    const k = (label, v, dsc, cls) => `<div class="ax-kpi ${cls || ''}"><div class="k">${label}</div><div class="v">${v}</div><div class="d">${dsc}</div></div>`;
+    $('cc-kpis').innerHTML = (F.hasCur && c.length ? k('Shared content', F.idx == null ? '–' : Math.round(F.idx), 'of 100; both ways', 'me') : '')
+      + k('Statements in the draft', n0(d.length), F.hasCur ? `${n0(c.length)} now` : 'none now')
+      + k('Words in the draft', n0(F.dw), F.hasCur ? `${n0(F.cw)} now` : 'none now')
+      + k('New in the draft', pct(dc.new, d.length), `${n0(dc.new)} statements with no counterpart`)
+      + (F.hasCur && c.length ? k('Not in the draft', pct(cc.gone, c.length), `${n0(cc.gone)} of today’s statements`) : '');
+    $('cc-ov-read').innerHTML = !F.hasCur ? `Relationships, sex and health education is not part of the current national curriculum’s programmes of study; it is taught under separate statutory guidance, which this tool does not compare. The draft brings it into the national curriculum, so every statement here counts as new to it.`
+      : !c.length ? `Today’s curriculum has no ${subjIn()} at ${ksLabel()}, so everything the draft sets out there is new to the national curriculum.`
+      : `Of the draft’s <b>${n0(d.length)}</b> statements, <b>${n0(dc.kept)}</b> carry over the current curriculum closely, <b>${n0(dc.reworked)}</b> rework it, <b>${n0(dc.related)}</b> share only a theme with something in it and <b>${n0(dc.new)}</b> are new. Of today’s <b>${n0(c.length)}</b> statements, <b>${n0(cc.kept + cc.reworked)}</b> have a counterpart in the draft and <b>${n0(cc.gone)}</b> have nothing close.`;
+    takeaways(F);
+    drawMix(F);
+    $('cc-words').closest('section').hidden = !F.hasCur;
+    if (F.hasCur) drawWords();
+  }
+
+  function strandCounts(rows, band) {
+    const m = new Map(); rows.forEach((r) => { if (band && r.b !== band) return; m.set(r.st, (m.get(r.st) || 0) + 1); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }
+  function moves() {
+    const out = [];
+    D.d.forEach((r) => {
+      if (!matchable(r) || !(r.b === 'kept' || r.b === 'reworked') || !r.m) return;
+      const o = byId[r.m]; if (!o) return;
+      const from = o._k[0], to = r._k[0];
+      out.push({r, o, from, to, dir: KS.indexOf(to) - KS.indexOf(from)});
+    });
+    return out;
+  }
+
+  function takeaways(F) {
+    const {d, c, dc, cc} = F, L = [];
+    if (!F.hasCur || !c.length) {
+      const top = strandCounts(d).slice(0, 3);
+      const ns = strandCounts(d).length;
+      L.push(`The draft sets out <b>${n0(d.length)}</b> statements in <b>${n0(ns)}</b> strand${ns === 1 ? '' : 's'} here: ${top.map(([s, n]) => `${lc(s)} (${n0(n)})`).join(ns > 3 ? ', ' : ' and ')}${ns > 3 ? ', and others' : ''}.`);
+    } else {
+      const ratio = F.cw ? F.dw / F.cw : 1;
+      L.push(`<b>Length.</b> The draft has <b>${n0(d.length)}</b> statements and <b>${n0(F.dw)}</b> words here, against <b>${n0(c.length)}</b> and <b>${n0(F.cw)}</b> in today’s curriculum${ratio > 1.15 ? `: it says more, at ${ratio.toFixed(1)} times the length` : ratio < 0.87 ? ': it says less' : ''}. Part of the difference is form: the draft breaks content into finer statements.`);
+      const cp = dc.kept + dc.reworked;
+      L.push(`<b>Continuity.</b> ${pct(cp, d.length)} of the draft’s statements (${n0(cp)}) carry over or rework a statement of today’s curriculum; ${pct(dc.related, d.length)} share only a theme with one; ${pct(dc.new, d.length)} are new.`);
+      const nw = strandCounts(d, 'new');
+      if (dc.new) L.push(`<b>Where the new content is.</b> ${nw.slice(0, 3).map(([s, n]) => `${cap(s)} (${n0(n)} of ${n0(d.filter((r) => r.st === s).length)})`).join('; ')}${nw.length > 3 ? `, and ${words(nw.length - 3)} other strand${nw.length - 3 > 1 ? 's' : ''}` : ''}.`);
+      const gw = strandCounts(c, 'gone');
+      L.push(cc.gone ? `<b>Left out.</b> ${n0(cc.gone)} of today’s ${n0(c.length)} statements have nothing close in the draft${gw.length ? `, most in ${lc(gw[0][0])}` : ''}. ${cc.related ? `A further ${n0(cc.related)} have only a loosely related statement there.` : ''}`
+        : `<b>Left out.</b> Every one of today’s ${n0(c.length)} statements has at least a related statement in the draft${cc.related ? `, though ${n0(cc.related)} only loosely` : ''}.`);
+      const mv = moves().filter((m) => st.ks === 'all' || m.to === st.ks || m.from === st.ks);
+      const later = mv.filter((m) => m.dir > 0), earlier = mv.filter((m) => m.dir < 0);
+      if (later.length || earlier.length) {
+        const intoHere = st.ks === 'all' ? '' : ` In the draft’s ${ksLabel()}, ${n0(mv.filter((m) => m.to === st.ks && m.dir !== 0).length)} have their counterpart at another stage today; ${n0(mv.filter((m) => m.from === st.ks && m.dir !== 0).length)} of today’s ${ksLabel()} statements have theirs at another stage in the draft.`;
+        L.push(`<b>Timing.</b> Of the draft statements touching ${ksLabel()} that have a counterpart today, ${n0(later.length)} sit${later.length === 1 ? 's' : ''} at a later key stage than that counterpart and ${n0(earlier.length)} at an earlier one.${intoHere} Some of these are the draft returning to earlier content, not moving it.`);
+      }
+      const W = wordsFor();
+      if ((W.rose || []).length || (W.fell || []).length) L.push(`<b>Vocabulary${W.all && st.ks !== 'all' ? ', across all key stages' : ''}.</b> ${W.rose.length ? `Used more in the draft: <i>${W.rose.slice(0, 6).map((x) => esc(x.w)).join(', ')}</i>.` : ''} ${W.fell.length ? `Used less: <i>${W.fell.slice(0, 6).map((x) => esc(x.w)).join(', ')}</i>.` : ''}`);
+      if (st.ks !== 'all') {
+        const pd = (D.prog.d || []).find((x) => x.ks === st.ks), pcur = (D.prog.c || []).find((x) => x.ks === st.ks);
+        if (pd && pcur && pd.build != null && pcur.build != null) {
+          const gap = pd.build - pcur.build;
+          L.push(`<b>Progression.</b> ${cap(ksLabel())} in the draft ${Math.abs(gap) < 3 ? 'builds on the key stage before about as closely as now' : gap > 0 ? 'builds more closely on the key stage before than now' : 'builds less closely on the key stage before than now'} (${Math.round(pd.build)} against ${Math.round(pcur.build)} on a 0 to 100 scale); ${pd.fresh != null ? `${Math.round(pd.fresh)}% of its statements are fresh to the subject at this stage, against ${Math.round(pcur.fresh)}% now` : ''}.`);
+        }
+      }
+    }
+    $('cc-take').innerHTML = L.map((x) => `<li>${x}</li>`).join('');
+    notes();
+  }
+
+  async function notes() {
+    const host = $('cc-notes'); host.innerHTML = ''; host.hidden = true;
+    if (!cache.notes) cache.notes = getJSON('/curriculum/data/notes.json').catch(() => null);
+    const N = await cache.notes;
+    const n = N && N[st.s]; if (!n) return;
+    const parts = (n.all || []).concat((n[st.ks] || []));
+    if (!parts.length) return;
+    host.hidden = false;
+    host.innerHTML = `<h3>${esc(n.title || 'A reading')}</h3>` + parts.map((p) => `<p>${p}</p>`).join('') + (n.by ? `<p class="cc-by">${esc(n.by)}</p>` : '');
+  }
+
+  function keyHTML(list) { return list.map((k) => `<span><i class="cc-sw ${k}"></i>${BL[k]}</span>`).join(''); }
+
+  function drawMix(F) {
+    const host = $('cc-mix'), W = width(host), H = 118, L = 0, bw = W - L;
+    const s = svg(host, W, H);
+    const rows = [['The draft', F.d.length, ['kept', 'reworked', 'related', 'new'], F.dc], ['Today', F.c.length, ['kept', 'reworked', 'related', 'gone'], F.cc]];
+    rows.forEach(([lab, n, keys, cnt], i) => {
+      const y = i * 58;
+      text(s, 0, y + 13, `${lab} · ${n0(n)} statements`, {class: 'ink', 'font-weight': 600});
+      let x = L;
+      if (!n) { text(s, 0, y + 40, 'No statements at this stage', {}); return; }
+      keys.forEach((k) => {
+        const v = cnt[k] || 0; if (!v) return;
+        const w = bw * v / n;
+        const r = el('rect', {x, y: y + 22, width: Math.max(w - 1, 1), height: 26, fill: COL[k], stroke: k === 'gone' ? '#8A96A8' : 'none'}, s);
+        tipped(r, `<b>${BL[k]}</b><br>${n0(v)} of ${n0(n)} (${pct(v, n)})`);
+        if (w > 34) text(s, x + 6, y + 40, pct(v, n), {fill: k === 'related' || k === 'gone' || k === 'new' ? '#0B1A2E' : '#fff', style: 'fill:' + (k === 'related' || k === 'gone' || k === 'new' ? '#0B1A2E' : '#fff'), 'font-weight': 600});
+        x += w;
+      });
+    });
+    $('cc-key').innerHTML = keyHTML(['kept', 'reworked', 'related', 'new', 'gone']);
+    const cp = F.dc.kept + F.dc.reworked;
+    $('cc-mix-h').textContent = !F.c.length ? 'Everything here is new to the national curriculum'
+      : `${cap(words(Math.round(cp / Math.max(F.d.length, 1) * 10)))} in ten of the draft’s statements have a counterpart today; ${pct(F.cc.kept + F.cc.reworked, F.c.length)} of today’s have one in the draft`;
+  }
+
+  function drawWords() {
+    const W = wordsFor();
+    const scope = W.all && st.ks !== 'all' ? ' (all key stages)' : '';
+    const max = Math.max(1, ...W.rose.map((x) => Math.abs(x.z)), ...W.fell.map((x) => Math.abs(x.z)));
+    const list = (arr, cls) => arr.length ? `<ul class="cc-wl ${cls}">${arr.map((x) => `<li><span class="w">${esc(x.w)}</span><span><span class="bar" style="display:block;width:${Math.round(100 * Math.abs(x.z) / max)}%"></span></span><span class="c">${n0(x.d)} · ${n0(x.c)}</span></li>`).join('')}</ul>` : '<p class="cc-empty">No word stands out.</p>';
+    $('cc-words').innerHTML = `<div><h3>More in the draft${scope}</h3>${list(W.rose, 'rose')}</div><div><h3>Less in the draft</h3>${list(W.fell, 'fell')}</div>`;
+    $('cc-words-h').textContent = !D.cur_subjects.length ? 'Nothing to compare with today’s curriculum'
+      : W.rose.length ? `The draft leans on “${W.rose[0].w}”${W.rose[1] ? ` and “${W.rose[1].w}”` : ''}${W.fell.length ? `; today’s curriculum on “${W.fell[0].w}”` : ''}`
+      : W.fell.length ? `Today’s curriculum leans on “${W.fell[0].w}”${W.fell[1] ? ` and “${W.fell[1].w}”` : ''} more than the draft does` : 'No word’s use differs clearly between the two';
+    const note = document.querySelector('#cc-words + .cc-wnote'); if (!note) { const p = document.createElement('p'); p.className = 'ax-sub cc-wnote'; p.style.marginTop = '12px'; $('cc-words').after(p); }
+    document.querySelector('.cc-wnote').textContent = (W.all && st.ks !== 'all' ? `One key stage has too little text for clear differences, so these words are for ${subjIn()} at all key stages. ` : '') + 'Figures after each word: times used in the draft · in today’s curriculum. Common words such as “pupils” and “including” are set aside, and endings are trimmed, so “writing” and “writes” count together.';
+  }
+
+  function wordsFor() {
+    const K = st.ks !== 'all' && D.words_ks && D.words_ks[st.ks];
+    return K && K.rose.length + K.fell.length >= 4 ? K : {rose: D.rose, fell: D.fell, all: true};
+  }
+
+  /* ---------- side by side ---------- */
+  function orderRows(rows) {
+    // a parent statement first, then its sub-statements, keeping the published order otherwise
+    const ids = new Set(rows.map((r) => r.id)), kids = new Map(), out = [];
+    rows.forEach((r) => { if (r.p && ids.has(r.p)) { if (!kids.has(r.p)) kids.set(r.p, []); kids.get(r.p).push(r); } });
+    rows.forEach((r) => { if (r.p && ids.has(r.p)) return; out.push(r); (kids.get(r.id) || []).forEach((k) => out.push(k)); });
+    return out;
+  }
+  function row(r, o, opts) {
+    const b = opts.band;
+    const cur = o ? `<div class="cc-cur${opts.weak ? ' none' : ''}">${opts.weak ? 'Closest: ' : ''}${marked(o.t, r.t)}<span class="cc-meta">${esc(stageText(o))}${o.st && o.st !== '(general)' ? ' · ' + esc(o.st) : ''}</span></div>` : '<div class="cc-cur none">No counterpart</div>';
+    const dr = `<div class="cc-dr">${o ? marked(r.t, o.t) : esc(r.t)}${r.hi ? '<span class="cc-hi">Higher-attaining pupils</span>' : ''}<span class="cc-meta">${esc(stageText(r))}${r.sj && D.draft_subjects.length > 1 ? ' · ' + r.sj.map((s) => esc(D.draft_names[s] || s)).join(', ') : ''}</span></div>`;
+    const mid = `<div class="cc-mid"><span class="cc-badge"><i class="cc-sw ${b}"></i>${BL[b]}</span>${o ? `<span class="cc-sc" title="Meaning and wording similarity, 0 to 1">meaning ${r.s.toFixed(2)} · words ${r.x.toFixed(2)}</span>` : ''}</div>`;
+    return `<div class="cc-row${r.p ? ' sub' : ''}">${opts.flip ? dr + mid + cur : cur + mid + dr}</div>`;
+  }
+  function drawSide() {
+    if (!D) return;
+    const F = figures(), q = st.q.toLowerCase();
+    document.querySelectorAll('#cc-chips [data-n]').forEach((s) => { const k = s.dataset.n; s.textContent = ' ' + n0(F.dc[k] || 0); });
+    let rows = F.d.filter((r) => st.show[r.b]);
+    if (q) rows = rows.filter((r) => r.t.toLowerCase().includes(q) || (r.m && byId[r.m] && byId[r.m].t.toLowerCase().includes(q)) || (r.st || '').toLowerCase().includes(q));
+    const sjo = (r) => r.sj ? D.draft_subjects.indexOf(r.sj[0]) : 0;
+    rows = orderRows(rows.map((r, i) => [r, i]).sort((a, b) => sjo(a[0]) - sjo(b[0]) || a[1] - b[1]).map((x) => x[0]));
+    const shown = rows.slice(0, st.lim);
+    $('cc-count').textContent = rows.length ? `${n0(rows.length)} statement${rows.length === 1 ? '' : 's'} of the draft${rows.length > shown.length ? `; showing the first ${n0(shown.length)}` : ''}` : 'No statement matches these choices.';
+    let html = '', lastSt = null, lastSs = null;
+    const head = '<div class="cc-head" aria-hidden="true"><span>Today’s curriculum</span><span style="text-align:center">Match</span><span>The draft</span></div>';
+    shown.forEach((r) => {
+      if (r.st !== lastSt) {
+        const all = F.d.filter((x) => x.st === r.st).length;
+        html += `<h3 class="cc-strand">${esc(r.st)}<small>${n0(all)} statement${all === 1 ? '' : 's'} in the draft${D.draft_subjects.length > 1 && r.sj ? ' · ' + esc(D.draft_names[r.sj[0]] || '') : ''}</small></h3>` + head;
+        lastSt = r.st; lastSs = null;
+      }
+      if (r.ss && r.ss !== lastSs) { html += `<p class="cc-sub">${esc(r.ss)}</p>`; lastSs = r.ss; }
+      const o = r.m ? byId[r.m] : null;
+      html += row(r, o, {band: r.b, weak: r.b === 'related' || r.b === 'new'});
+    });
+    if (rows.length > shown.length) html += `<div class="cc-more"><button type="button" class="cc-btn" id="cc-more">Show ${n0(Math.min(120, rows.length - shown.length))} more</button></div>`;
+    $('cc-sbs').innerHTML = html;
+    const more = $('cc-more'); if (more) more.addEventListener('click', () => { st.lim += 120; drawSide(); });
+    $('cc-sbs-h').textContent = !F.c.length ? `All ${n0(F.d.length)} statements, with nothing in today’s curriculum to set them against`
+      : `${n0(F.dc.kept)} statements carry over closely, ${n0(F.dc.reworked)} are reworked and ${n0(F.dc.new)} are new`;
+    // what the draft leaves out
+    const gone = orderRows(F.c.filter((r) => r.b === 'gone'));
+    $('cc-gone-h').textContent = !F.c.length ? 'Nothing to compare at this stage'
+      : gone.length ? `${cap(words(gone.length))} of today’s ${n0(F.c.length)} statements have nothing close in the draft` : `Every one of today’s ${n0(F.c.length)} statements has something close in the draft`;
+    $('cc-gone').innerHTML = gone.length ? '<div class="cc-head" aria-hidden="true"><span>Today’s curriculum</span><span style="text-align:center">Match</span><span>Closest in the draft</span></div>'
+      + gone.map((r) => { const o = r.m ? byId[r.m] : null; return `<div class="cc-row"><div class="cc-cur">${o ? marked(r.t, o.t) : esc(r.t)}<span class="cc-meta">${esc(stageText(r))}${r.st && r.st !== '(general)' ? ' · ' + esc(r.st) : ''}</span></div><div class="cc-mid"><span class="cc-badge"><i class="cc-sw gone"></i>${BL.gone}</span>${o ? `<span class="cc-sc">meaning ${r.s.toFixed(2)} · words ${r.x.toFixed(2)}</span>` : ''}</div><div class="cc-dr cc-cur none">${o ? 'Closest: ' + marked(o.t, r.t) + `<span class="cc-meta">${esc(stageText(o))}</span>` : 'Nothing in the draft'}</div></div>`; }).join('') : '';
+    // aims
+    const A = D.aims || {d: [], c: []};
+    $('cc-aims-h').textContent = !A.c.length ? `The draft sets ${words(A.d.length)} aims for ${subjIn()}` : `${cap(words(A.d.filter((a) => a.b === 'kept' || a.b === 'reworked').length))} of the draft’s ${words(A.d.length)} aims carry over or rework one of today’s ${words(A.c.length)}`;
+    $('cc-aims').className = 'cc-aims';
+    $('cc-aims').innerHTML = '<div class="cc-head" aria-hidden="true"><span>Today’s aims</span><span style="text-align:center">Match</span><span>The draft’s aims</span></div>'
+      + A.d.map((a) => { const o = a.m != null && A.c[a.m]; const weak = a.b === 'related' || a.b === 'new'; return `<div class="cc-row"><div class="cc-cur${weak || !o ? ' none' : ''}">${o ? (weak ? 'Closest: ' : '') + marked(o.t, a.t) : 'No aim today'}</div><div class="cc-mid"><span class="cc-badge"><i class="cc-sw ${a.b}"></i>${BL[a.b]}</span></div><div class="cc-dr">${o ? marked(a.t, o.t) : esc(a.t)}</div></div>`; }).join('')
+      + A.c.filter((a, j) => a.b === 'gone').map((a) => `<div class="cc-row"><div class="cc-cur">${esc(a.t)}</div><div class="cc-mid"><span class="cc-badge"><i class="cc-sw gone"></i>${BL.gone}</span></div><div class="cc-dr cc-cur none">No close aim in the draft</div></div>`).join('');
+  }
+
+  /* ---------- progression ---------- */
+  function drawProgression() { drawVolume(); drawMatrix(); drawBuild(); }
+
+  function drawVolume() {
+    const host = $('cc-vol'), W = width(host), present = D.present, m = st.vm;
+    const val = (side, k) => { const s = D.stages[k]; return s ? s[side][m] : 0; };
+    const max = Math.max(1, ...present.map((k) => Math.max(val('d', k), val('c', k))));
+    const H = 240, B = 30, T = 14, L = 46, gw = (W - L) / present.length, bw = Math.min(46, gw / 3.2);
+    const s = svg(host, W, H);
+    const y = (v) => T + (H - B - T) * (1 - v / max);
+    const ticks = niceTicks(max);
+    ticks.forEach((t) => { el('line', {x1: L, x2: W, y1: y(t), y2: y(t), stroke: '#EEF1F5'}, s); text(s, L - 8, y(t) + 4, n0(t), {'text-anchor': 'end'}); });
+    present.forEach((k, i) => {
+      const cx = L + gw * i + gw / 2;
+      [['c', COL.cur, -1], ['d', COL.dr, 1]].forEach(([side, col, dir]) => {
+        const v = val(side, k), x = cx + (dir < 0 ? -bw - 3 : 3);
+        const r = el('rect', {x, y: y(v), width: bw, height: Math.max(0, H - B - y(v)), fill: col}, s);
+        tipped(r, `<b>${KSNum[k]}, ${side === 'd' ? 'the draft' : 'today'}</b><br>${n0(v)} ${m === 'n' ? 'statements' : 'words'}`);
+        if (v) text(s, x + bw / 2, y(v) - 5, n0(v), {'text-anchor': 'middle', class: 'ink', 'font-size': 11});
+      });
+      text(s, cx, H - 10, KSNum[k].replace('Key stage', 'KS'), {'text-anchor': 'middle', class: 'ink', 'font-weight': 600});
+    });
+    if (!$('cc-vol-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-vol-key'; k.innerHTML = '<span><i class="cc-sw cur"></i>Today</span><span><i class="cc-sw dr"></i>The draft</span>'; host.after(k); }
+    const tot = (side) => present.reduce((a, k) => a + val(side, k), 0);
+    const grow = present.map((k) => [k, val('c', k) ? val('d', k) / val('c', k) : Infinity]).filter((x) => isFinite(x[1])).sort((a, b) => b[1] - a[1]);
+    $('cc-vol-h').textContent = !D.cur_subjects.length ? `The draft sets out ${n0(tot('d'))} ${m === 'n' ? 'statements' : 'words'} across ${words(present.length)} key stages`
+      : grow.length ? `The draft adds most at ${KSN[grow[0][0]]}, where it is ${grow[0][1].toFixed(1)} times today’s ${m === 'n' ? 'statement count' : 'length'}` : 'The draft covers key stages today’s curriculum does not';
+  }
+  function niceTicks(max) {
+    const step = Math.pow(10, Math.floor(Math.log10(max))), f = max / step, s = f > 5 ? step * 2 : f > 2 ? step : step / 2;
+    const out = []; for (let v = 0; v <= max; v += s) out.push(Math.round(v)); return out;
+  }
+
+  function drawMatrix() {
+    const host = $('cc-matrix'), mv = moves(), present = D.present.filter((k) => mv.some((m) => m.from === k || m.to === k));
+    const list = $('cc-move-list');
+    if (!mv.length) { host.innerHTML = '<p class="cc-empty">No matched content to place.</p>'; list.innerHTML = ''; $('cc-move-h').textContent = 'Nothing in the draft is matched to today’s curriculum'; return; }
+    const N = {}; mv.forEach((m) => { const k = m.from + '>' + m.to; N[k] = (N[k] || 0) + 1; });
+    const max = Math.max(...Object.values(N));
+    const W = Math.min(width(host), 420), L = 54, T = 34, cs = Math.min(76, (W - L) / present.length), H = T + cs * present.length + 8;
+    const s = svg(host, L + cs * present.length + 4, H);
+    text(s, L + cs * present.length / 2, 12, 'In the draft', {'text-anchor': 'middle', class: 'ink', 'font-weight': 600});
+    present.forEach((k, i) => {
+      text(s, L + cs * i + cs / 2, T - 6, k, {'text-anchor': 'middle'});
+      text(s, L - 8, T + cs * i + cs / 2 + 4, k, {'text-anchor': 'end'});
+    });
+    const tl = text(s, 10, T + cs * present.length / 2, 'Today', {class: 'ink', 'font-weight': 600, 'text-anchor': 'middle', transform: `rotate(-90 10 ${T + cs * present.length / 2})`});
+    present.forEach((a, i) => present.forEach((b, j) => {
+      const v = N[a + '>' + b] || 0, t = v / max;
+      const fill = v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3';
+      const r = el('rect', {x: L + cs * j + 1, y: T + cs * i + 1, width: cs - 2, height: cs - 2, fill, stroke: i === j ? '#C9A24B' : 'none', 'stroke-width': i === j ? 2 : 0}, s);
+      if (st.ks !== 'all' && (a === st.ks || b === st.ks)) r.setAttribute('opacity', 1); else if (st.ks !== 'all') r.setAttribute('opacity', 0.45);
+      tipped(r, `<b>Counterpart today at ${KSN[a]}, draft at ${KSN[b]}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}${i === j ? ' at the same stage' : j > i ? ' later in the draft' : ' earlier in the draft'}`);
+      if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${t > 0.35 ? '#fff' : '#0B1A2E'}`, 'font-size': 14});
+    }));
+    const later = mv.filter((m) => m.dir > 0).length, earlier = mv.filter((m) => m.dir < 0).length, same = mv.length - later - earlier;
+    $('cc-move-h').textContent = `${pct(same, mv.length)} of matched draft content sits at the same key stage as its counterpart today; ${n0(later)} statements sit later and ${n0(earlier)} earlier`;
+    const focus = mv.filter((m) => m.dir !== 0 && (st.ks === 'all' || m.to === st.ks || m.from === st.ks)).sort((a, b) => Math.abs(b.dir) - Math.abs(a.dir) || b.r.s - a.r.s).slice(0, 6);
+    list.innerHTML = focus.length ? `<h3 class="cc-h3">Draft statements whose counterpart today sits at another key stage${st.ks === 'all' ? '' : ', into or out of ' + ksLabel()}</h3><p class="ax-sub">Some are content taught at a different age; some are the draft returning to something today’s curriculum leaves at an earlier stage, such as reading fluency at key stage 3.</p><ul class="cc-moves">${focus.map((m) => `<li><b>${m.from} today → ${m.to} in the draft</b>${esc(m.r.t)}</li>`).join('')}</ul>` : `<p class="cc-empty">No matched content moves into or out of ${ksLabel()}.</p>`;
+  }
+  function mix(a, b, t) {
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  }
+
+  function dotChart(host, key, max, fmt) {
+    const W = width(host), present = D.present, H = 46 * present.length + 34, L = 58, R = 16;
+    const s = svg(host, W, H), x = (v) => L + (W - L - R) * v / max;
+    [0, max / 2, max].forEach((t) => { el('line', {x1: x(t), x2: x(t), y1: 6, y2: H - 22, stroke: '#EEF1F5'}, s); text(s, x(t), H - 6, fmt(t), {'text-anchor': 'middle'}); });
+    present.forEach((k, i) => {
+      const y = 22 + 46 * i;
+      text(s, L - 8, y + 4, k, {'text-anchor': 'end', class: 'ink', 'font-weight': 600});
+      const c = (D.prog.c || []).find((p) => p.ks === k), d = (D.prog.d || []).find((p) => p.ks === k);
+      const cv = c && c[key], dv = d && d[key];
+      if (cv == null && dv == null) { text(s, L, y + 4, k === present[0] ? 'First stage: nothing before it' : 'Not in both curricula', {}); return; }
+      if (cv != null && dv != null) el('line', {x1: x(cv), x2: x(dv), y1: y, y2: y, stroke: '#B9C1CE', 'stroke-width': 2}, s);
+      if (cv != null) { const e = el('circle', {cx: x(cv), cy: y, r: 7, fill: COL.cur}, s); tipped(e, `<b>${KSNum[k]}, today</b><br>${fmt(cv)}`); }
+      if (dv != null) { const e = el('rect', {x: x(dv) - 7, y: y - 7, width: 14, height: 14, fill: COL.dr, transform: `rotate(45 ${x(dv)} ${y})`}, s); tipped(e, `<b>${KSNum[k]}, the draft</b><br>${fmt(dv)}`); }
+    });
+  }
+  function drawBuild() {
+    const has = (D.prog.d || []).some((p) => p.build != null);
+    if (!has) { $('cc-build').innerHTML = $('cc-fresh').innerHTML = '<p class="cc-empty">One key stage only: nothing to build on.</p>'; $('cc-build-h').textContent = 'There is only one key stage to compare'; return; }
+    dotChart($('cc-build'), 'build', 100, (v) => Math.round(v));
+    dotChart($('cc-fresh'), 'fresh', Math.max(40, ...(D.prog.d || []).concat(D.prog.c || []).map((p) => p.fresh || 0)), (v) => Math.round(v) + '%');
+    if (!$('cc-build-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-build-key'; k.innerHTML = '<span><i class="cc-sw cur" style="border-radius:50%"></i>Today</span><span><i class="cc-sw dr" style="transform:rotate(45deg) scale(.85)"></i>The draft</span>'; $('cc-fresh').closest('.ax-two').after(k); }
+    const ds = (D.prog.d || []).filter((p) => p.build != null), cs = (D.prog.c || []).filter((p) => p.build != null);
+    const avg = (a) => a.reduce((t, p) => t + p.build, 0) / Math.max(a.length, 1);
+    if (!cs.length) { $('cc-build-h').textContent = `In the draft, each key stage builds on the last at about ${Math.round(avg(ds))} on the 0 to 100 scale`; return; }
+    const g = avg(ds) - avg(cs);
+    $('cc-build-h').textContent = Math.abs(g) < 3 ? 'Each key stage builds on the one before about as closely in the draft as today'
+      : g > 0 ? `In the draft each key stage builds more closely on the one before: ${Math.round(avg(ds))} against ${Math.round(avg(cs))} today` : `In the draft each key stage builds less closely on the one before: ${Math.round(avg(ds))} against ${Math.round(avg(cs))} today`;
+  }
+
+  /* ---------- strands ---------- */
+  function drawStrands() {
+    const F = figures(), host = $('cc-strands'), W = width(host);
+    const m = new Map(); F.d.forEach((r) => { if (!m.has(r.st)) m.set(r.st, {n: 0}); const o = m.get(r.st); o.n++; o[r.b] = (o[r.b] || 0) + 1; });
+    const list = [...m.entries()].sort((a, b) => b[1].n - a[1].n), max = Math.max(1, ...list.map((x) => x[1].n));
+    const rh = 46, H = rh * list.length + 6, s = svg(host, W, H);
+    list.forEach(([name, o], i) => {
+      const y = i * rh;
+      text(s, 0, y + 14, name.length > 70 ? name.slice(0, 68) + '…' : name, {class: 'ink', 'font-weight': 600});
+      text(s, W, y + 14, n0(o.n), {'text-anchor': 'end'});
+      let x = 0; const bw = (W - 40) * o.n / max;
+      ['kept', 'reworked', 'related', 'new'].forEach((k) => { const v = o[k] || 0; if (!v) return; const w = bw * v / o.n; const r = el('rect', {x, y: y + 20, width: Math.max(1, w - 1), height: 16, fill: COL[k]}, s); tipped(r, `<b>${esc(name)}</b><br>${BL[k]}: ${n0(v)} of ${n0(o.n)}`); x += w; });
+    });
+    if (!$('cc-str-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-str-key'; k.innerHTML = keyHTML(['kept', 'reworked', 'related', 'new']); host.after(k); }
+    const newest = list.filter((x) => x[1].n >= 3).map(([n, o]) => [n, (o.new || 0) / o.n]).sort((a, b) => b[1] - a[1])[0];
+    $('cc-str-h').textContent = !list.length ? 'No strands at this stage' : newest && newest[1] >= 0.25 && F.c.length ? `${cap(newest[0])} has the most new content: ${Math.round(newest[1] * 100)}% of its statements` : `${cap(words(list.length))} strands; ${lc(list[0][0])} is the largest, with ${n0(list[0][1].n)} statements`;
+    drawFlow(F);
+  }
+
+  function drawFlow(F) {
+    const host = $('cc-flow');
+    if (!F.c.length) { host.innerHTML = '<p class="cc-empty">Nothing in today’s curriculum at this stage to trace.</p>'; $('cc-flow-h').textContent = 'No current strands to trace from'; return; }
+    const NEWN = 'New, or only loosely related', GONE = 'Not in the draft';
+    const links = new Map(), add = (a, b) => { const k = a + '\u0001' + b; links.set(k, (links.get(k) || 0) + 1); };
+    F.d.forEach((r) => { if ((r.b === 'kept' || r.b === 'reworked') && byId[r.m]) add(byId[r.m].st, r.st); else add(NEWN, r.st); });
+    F.c.forEach((r) => { if (r.b === 'gone') add(r.st, GONE); });
+    const L = new Map(), R = new Map();
+    links.forEach((v, k) => { const [a, b] = k.split('\u0001'); L.set(a, (L.get(a) || 0) + v); R.set(b, (R.get(b) || 0) + v); });
+    const order = (M, last) => [...M.entries()].sort((a, b) => (a[0] === last) - (b[0] === last) || b[1] - a[1]);
+    const left = order(L, NEWN);
+    // right-hand strands in the order of where their content comes from, so fewer bands cross
+    const li = new Map(left.map(([n], i) => [n, i])), bary = new Map();
+    links.forEach((v, k) => { const [a, b] = k.split(''); const o = bary.get(b) || [0, 0]; o[0] += li.get(a) * v; o[1] += v; bary.set(b, o); });
+    const right = [...R.entries()].sort((a, b) => (a[0] === GONE) - (b[0] === GONE) || bary.get(a[0])[0] / bary.get(a[0])[1] - bary.get(b[0])[0] / bary.get(b[0])[1]);
+    const total = [...links.values()].reduce((a, b) => a + b, 0);
+    const W = width(host), narrow = W < 640, lw = narrow ? W * 0.36 : Math.min(300, W * 0.3), rw = lw, gap = 6;
+    const unitH = Math.max(3, Math.min(14, 640 / total));
+    const colH = (arr) => arr.reduce((a, x) => a + Math.max(x[1] * unitH, 14) + gap, 0);
+    const H = Math.max(colH(left), colH(right)) + 10;
+    const s = svg(host, W, H);
+    const place = (arr) => { let y = 0; const pos = new Map(); arr.forEach(([n, v]) => { const h = Math.max(v * unitH, 14); pos.set(n, {y, h, used: 0, v}); y += h + gap; }); return pos; };
+    const PL = place(left), PR = place(right);
+    const x0 = lw, x1 = W - rw;
+    const lab = (n, max) => n.length > max ? n.slice(0, max - 1) + '…' : n;
+    const maxc = Math.floor(lw / (narrow ? 6.2 : 6.6));
+    // links, largest first, stacked within each node
+    [...links.entries()].sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+      const [a, b] = k.split('\u0001'), pa = PL.get(a), pb = PR.get(b);
+      const ha = pa.h * v / pa.v, hb = pb.h * v / pb.v;
+      const ya = pa.y + pa.used, yb = pb.y + pb.used; pa.used += ha; pb.used += hb;
+      const mx = (x0 + x1) / 2;
+      const d = `M${x0},${ya}C${mx},${ya} ${mx},${yb} ${x1},${yb}L${x1},${yb + hb}C${mx},${yb + hb} ${mx},${ya + ha} ${x0},${ya + ha}Z`;
+      const col = a === NEWN ? COL.new : b === GONE ? '#B9C1CE' : a === b ? COL.kept : COL.reworked;
+      const p = el('path', {d, fill: col, 'fill-opacity': a === b ? 0.55 : 0.4}, s);
+      tipped(p, `<b>${esc(a)}</b> → <b>${esc(b)}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}`);
+      p.addEventListener('mouseenter', () => p.setAttribute('fill-opacity', 0.85)); p.addEventListener('mouseleave', () => p.setAttribute('fill-opacity', a === b ? 0.55 : 0.4));
+    });
+    PL.forEach((p, n) => { el('rect', {x: x0 - 4, y: p.y, width: 4, height: p.h, fill: n === NEWN ? COL.new : '#0B1A2E'}, s); text(s, x0 - 10, p.y + Math.min(p.h / 2 + 4, 14), lab(n, maxc), {'text-anchor': 'end', class: 'ink', 'font-size': narrow ? 11 : 12}); });
+    PR.forEach((p, n) => { el('rect', {x: x1, y: p.y, width: 4, height: p.h, fill: n === GONE ? '#8A96A8' : '#0B1A2E'}, s); text(s, x1 + 10, p.y + Math.min(p.h / 2 + 4, 14), lab(n, maxc), {class: 'ink', 'font-size': narrow ? 11 : 12}); });
+    const cross = [...links.entries()].filter(([k]) => { const [a, b] = k.split('\u0001'); return a !== NEWN && b !== GONE && a !== b; }).reduce((t, [, v]) => t + v, 0);
+    const matched = [...links.entries()].filter(([k]) => { const [a, b] = k.split('\u0001'); return a !== NEWN && b !== GONE; }).reduce((t, [, v]) => t + v, 0);
+    $('cc-flow-h').textContent = matched ? `${pct(matched - cross, matched)} of matched content stays in a strand of the same name; the rest is regrouped` : 'Nothing here is matched to today’s curriculum';
+    if (!$('cc-flow-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-flow-key'; k.innerHTML = '<span><i class="cc-sw kept"></i>Same strand name</span><span><i class="cc-sw reworked"></i>Regrouped</span><span><i class="cc-sw new"></i>New, or only loosely related</span><span><i class="cc-sw related"></i>Not in the draft</span>'; host.after(k); }
+  }
+
+  /* ---------- all subjects ---------- */
+  function drawAll() {
+    const fams = IDX.families.filter((f) => f.idx != null || f.key === 'rshe');
+    const cols = ['KS1', 'KS2', 'KS3', 'KS4'];
+    const cell = (v) => v == null ? '<span class="cell na">–</span>' : `<span class="cell" style="background:${mix('#F1ECE0', '#0B1A2E', Math.min(1, v / 100))};color:${v > 50 ? '#fff' : '#0B1A2E'}">${Math.round(v)}</span>`;
+    const ranked = fams.filter((f) => f.idx != null).sort((a, b) => b.idx - a.idx);
+    $('cc-heat').innerHTML = `<table class="cc-heat"><thead><tr><th>Subject</th>${cols.map((k) => `<th>${k}</th>`).join('')}<th>All</th></tr></thead><tbody>${fams.map((f) => `<tr class="${f.key === st.s ? 'on' : ''}"><td><a href="?s=${f.key}&ks=${st.ks}" data-s="${f.key}">${esc(f.name)}</a></td>${cols.map((k) => `<td>${cell(f.ks[k] ? f.ks[k].idx : null)}</td>`).join('')}<td>${cell(f.idx)}</td></tr>`).join('')}</tbody></table>`;
+    $('cc-heat').querySelectorAll('a[data-s]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); st.s = a.dataset.s; st.tab = 'overview'; load().then(() => showTab('overview')); scrollTo({top: 0, behavior: 'smooth'}); }));
+    $('cc-all-h').textContent = ranked.length ? `${ranked[0].name} shares most with today’s curriculum; ${lc(ranked[ranked.length - 1].name)} shares least` : '';
+    // sizes: dumbbell
+    const host = $('cc-size'), W = width(host), list = IDX.families.slice().sort((a, b) => b.d.n - a.d.n);
+    const L = Math.min(190, W * 0.38), R = 40, rh = 30, H = rh * list.length + 30, max = Math.max(...list.map((f) => Math.max(f.d.n, f.c.n)));
+    const s = svg(host, W, H), x = (v) => L + (W - L - R) * v / max;
+    niceTicks(max).forEach((t) => { el('line', {x1: x(t), x2: x(t), y1: 0, y2: H - 22, stroke: '#EEF1F5'}, s); text(s, x(t), H - 6, n0(t), {'text-anchor': 'middle'}); });
+    list.forEach((f, i) => {
+      const y = 14 + i * rh;
+      text(s, L - 10, y + 4, f.name.length > 26 && W < 500 ? f.name.replace('Relationships, sex and health education', 'RSHE') : f.name, {'text-anchor': 'end', class: 'ink', 'font-weight': f.key === st.s ? 700 : 400});
+      if (f.c.n) el('line', {x1: x(f.c.n), x2: x(f.d.n), y1: y, y2: y, stroke: '#B9C1CE', 'stroke-width': 2}, s);
+      if (f.c.n) { const c = el('circle', {cx: x(f.c.n), cy: y, r: 6, fill: COL.cur}, s); tipped(c, `<b>${esc(f.name)}, today</b><br>${n0(f.c.n)} statements`); }
+      const d = el('rect', {x: x(f.d.n) - 6, y: y - 6, width: 12, height: 12, fill: COL.dr, transform: `rotate(45 ${x(f.d.n)} ${y})`}, s); tipped(d, `<b>${esc(f.name)}, the draft</b><br>${n0(f.d.n)} statements`);
+    });
+    if (!$('cc-size-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-size-key'; k.innerHTML = '<span><i class="cc-sw cur" style="border-radius:50%"></i>Today</span><span><i class="cc-sw dr" style="transform:rotate(45deg) scale(.85)"></i>The draft</span>'; host.after(k); }
+    const longer = IDX.families.filter((f) => f.c.n && f.d.n > f.c.n).length, both = IDX.families.filter((f) => f.c.n).length;
+    $('cc-size-h').textContent = longer === both ? `The draft has more statements than today’s curriculum in all ${words(both)} subjects the two share` : `The draft has more statements in ${words(longer)} of the ${words(both)} subjects the two share`;
+  }
+
+  /* ---------- method ---------- */
+  function drawMethod() {
+    if ($('cc-method').dataset.done) return;
+    const m = IDX.draft, b = IDX.bands;
+    $('cc-method').dataset.done = 1;
+    $('cc-method').innerHTML = `
+<p>This tool sets every statutory statement of the draft national curriculum for England beside its closest counterpart in the national curriculum schools follow now, and the other way round. It describes how the two texts differ; it does not judge either.</p>
+<h3>Sources</h3>
+<ul>
+<li><b>The draft:</b> ${esc(m.source)}, release ${esc(m.release)} (commit ${esc((m.commit || '').slice(0, 7))}, ${esc(m.commit_date)}), published by the Department for Education with Oak National Academy at <a href="${esc(m.site)}">nationalcurriculum.uk</a>; data from <a href="${esc(m.url)}">the published dataset</a>. It is a draft for consultation and not statutory; schools follow the current curriculum until the Department says otherwise.</li>
+<li><b>The current curriculum:</b> <a href="${esc(IDX.current.url)}">National curriculum in England: programmes of study</a> (gov.uk), the HTML version of each subject’s programme of study, last updated between 2013 and 2021. ${D ? D.sources.current.map((x) => `${esc(x.title)} (updated ${esc(x.updated)})`).join('; ') : ''}.</li>
+<li>Both contain public sector information licensed under the Open Government Licence v3.0. Statements are quoted as published; nothing here is an official document. Compared on ${esc(IDX.built)}.</li>
+</ul>
+<h3>What counts as a statement</h3>
+<p>One statutory bullet point. In the draft that is a content descriptor or one of the sub-content descriptors under it; in the current curriculum, a bullet of a programme of study or a bullet nested under it. Non-statutory notes, guidance and examples are left out of both, as are the purpose of study and attainment targets. Each subject’s aims are compared separately. In languages, the draft’s word lists and phonemes are counted but not matched, as the current curriculum has no lists to set them against. Draft content marked non-statutory is left out. Science is compared as one subject: the draft’s biology, chemistry and physics together against today’s science. English includes the draft’s drama, and design and technology its food and nutrition, which today sit inside English and design and technology.</p>
+<h3>How statements are matched</h3>
+<p>Every statement is compared with every statement of the other curriculum in the same subject, in two ways:</p>
+<ul>
+<li><b>Meaning</b>: how close the two sentences are in meaning, from 0 to 1, using a published open sentence model (${esc(IDX.model)}) run on this computer, with no text sent anywhere. A sub-statement is read both alone and after the words of the statement above it, and the higher score is kept.</li>
+<li><b>Wording</b>: how many important words the two share, from 0 to 1: the cosine similarity of their word stems and pairs of stems, each weighted by how rare it is in the subject (TF-IDF).</li>
+</ul>
+<p>A statement’s counterpart is the one with the highest combined score (0.7 × meaning + 0.3 × wording), preferring one in the same key stage when it is within 0.03 of the best. Each match is then placed in a band:</p>
+<table><tr><th>Band</th><th>Rule</th></tr>
+<tr><td><i class="cc-sw kept"></i> Carried over</td><td>wording ${b.keep_lex} or more, or meaning ${b.keep_sem} or more with wording ${b.keep_sem_lex} or more</td></tr>
+<tr><td><i class="cc-sw reworked"></i> Reworked</td><td>meaning ${b.rew_sem} or more, or meaning ${b.rew_sem2} or more with wording ${b.rew_lex2} or more, or wording ${b.rew_lex} or more</td></tr>
+<tr><td><i class="cc-sw related"></i> Related only</td><td>meaning ${b.rel_sem} or more, or wording ${b.rel_lex} or more: the same topic, not a counterpart</td></tr>
+<tr><td><i class="cc-sw new"></i> New / <i class="cc-sw gone"></i> Not in the draft</td><td>below that</td></tr></table>
+<p>The thresholds were set by reading samples of pairs at each level in English, computing, history, art and mathematics, so that “carried over” and “reworked” pairs are true counterparts and “related only” pairs share a topic but not content.</p>
+<h3>The measures</h3>
+<ul>
+<li><b>Shared content</b> (0 to 100): the share of the draft’s statements with a counterpart (carried over or reworked) today, and the share of today’s with one in the draft, combined as a harmonic mean, so a high score needs both. A key stage’s score counts statements taught in it.</li>
+<li><b>Timing</b>: for each draft statement with a counterpart, the key stage it sits in now against the key stage it sits in the draft.</li>
+<li><b>Builds on</b> (0 to 100): for each statement in a key stage, the meaning similarity of the closest statement in the key stage before, averaged. <b>Fresh</b>: the share of a key stage’s statements with no statement in any earlier key stage at a meaning of ${b.rew_sem2} or more. Both are computed within one curriculum, so the two curricula can be compared stage by stage.</li>
+<li><b>Words that rose and fell</b>: each word’s use in the draft against today’s, as a log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008), shown where the z-score is beyond 1.96 (1.645 for a single key stage, where there is less text).</li>
+</ul>
+<h3>What to bear in mind</h3>
+<ul>
+<li>The two texts are written differently. The draft breaks content into finer statements, so a broad statement of today’s curriculum can be spread across several narrower ones and look “not in the draft” when its content has been divided up. Read each against the draft as a whole.</li>
+<li>Similarity is measured on wording and meaning, by a model; a pair can be close in words and different in demand. Use the side-by-side view to read the statements themselves.</li>
+<li>Today’s current curriculum points to appendices for spelling and grammar (English) and to lists elsewhere; those appendices are not compared.</li>
+<li>Relationships, sex and health education has no programme of study in today’s national curriculum; it is taught under separate statutory guidance, which is not compared here.</li>
+<li>The draft may change after consultation. This comparison will be rebuilt when it does.</li>
+</ul>
+<h3>Reproduce it</h3>
+<p>The scripts are <code>scripts/fetch_curriculum.py</code>, <code>scripts/curriculum_parse.py</code> and <code>scripts/build_curriculum.py</code> in the site’s repository.</p>`;
+  }
+
+  /* ---------- start ---------- */
+  async function start() {
+    tabs();
+    try { IDX = await getJSON('/curriculum/data/index.json'); }
+    catch (e) { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; return; }
+    controls();
+    await load();
+    showTab(st.tab);
+  }
+  start();
+})();

@@ -1,0 +1,62 @@
+{
+ "english": {
+  "title": "National curriculum in England: English programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study",
+  "updated": "2014-07-16"
+ },
+ "mathematics": {
+  "title": "National curriculum in England: mathematics programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+  "updated": "2021-09-28"
+ },
+ "science": {
+  "title": "National curriculum in England: science programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+  "updated": "2015-05-06"
+ },
+ "history": {
+  "title": "National curriculum in England: history programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study",
+  "updated": "2013-09-11"
+ },
+ "geography": {
+  "title": "National curriculum in England: geography programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-geography-programmes-of-study/national-curriculum-in-england-geography-programmes-of-study",
+  "updated": "2013-09-11"
+ },
+ "computing": {
+  "title": "National curriculum in England: computing programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study",
+  "updated": "2013-09-11"
+ },
+ "languages": {
+  "title": "National curriculum in England: languages programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study",
+  "updated": "2013-09-11"
+ },
+ "music": {
+  "title": "National curriculum in England: music programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study",
+  "updated": "2021-03-26"
+ },
+ "art-and-design": {
+  "title": "National curriculum in England: art and design programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-art-and-design-programmes-of-study/national-curriculum-in-england-art-and-design-programmes-of-study",
+  "updated": "2013-09-11"
+ },
+ "design-and-technology": {
+  "title": "National curriculum in England: design and technology programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study",
+  "updated": "2013-09-11"
+ },
+ "physical-education": {
+  "title": "National curriculum in England: physical education programmes of study",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-physical-education-programmes-of-study/national-curriculum-in-england-physical-education-programmes-of-study",
+  "updated": "2013-09-11"
+ },
+ "citizenship": {
+  "title": "National curriculum in England: citizenship programmes of study for key stages 3 and 4",
+  "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-citizenship-programmes-of-study/national-curriculum-in-england-citizenship-programmes-of-study-for-key-stages-3-and-4",
+  "updated": "2013-09-11"
+ }
+}
