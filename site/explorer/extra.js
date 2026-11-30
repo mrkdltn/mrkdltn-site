@@ -134,7 +134,7 @@
     if (fb) { fb.hidden = nOther <= 10; fb.textContent = OE.tbl.all ? 'Show the first 10' : 'Show all ' + nOther; fb.setAttribute('aria-expanded', OE.tbl.all ? 'true' : 'false'); }
     document.getElementById('neighbours').classList.toggle('oe-nall', !!OE.tbl.all);
     rows.forEach((x) => { const tr = el('tr'); const self = x === r; if (self) tr.className = 'self'; else { if (++k > 10) tr.className = 'oe-x10'; tr.tabIndex = 0; tr.style.cursor = 'pointer'; tr.addEventListener('click', () => OE.choose(x.urn)); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') OE.choose(x.urn); }); }
-      const cells = [[x._rank, 'n'], [self ? x.name + '  (this school)' : x.name, ''], [x.la, ''], [x.region, ''], [OE.mfmt(x[mf], mf), 'n'], [o(x.dis_pct, f1), 'n'], [o(x.pa_index, fs), 'n'], [o(x.pupils, d3.format(',.0f')), 'n'], [o(gapOf(x), fs), 'n'], [self ? '—' : o(x._mi, d3.format('.0f')), 'n']];
+      const cells = [[x._rank, 'n'], [self ? x.name + '  (this school)' : x.name, ''], [x.la, ''], [x.region, ''], [OE.mfmt(x[mf], mf), 'n'], [o(x.dis_pct, f1), 'n'], [o(x.dis_a8, f1), 'n'], [o(x.pa_index, fs), 'n'], [o(x.pupils, d3.format(',.0f')), 'n'], [o(gapOf(x), fs), 'n'], [self ? '—' : o(x._mi, d3.format('.0f')), 'n']];
       cells.forEach(([t, c]) => tr.append(el('td', c, String(t))));
       const td = el('td'); const gv = x[T.area];
       if (GC[gv]) { const sp = el('span', 'oe-band', gv); sp.style.background = GC[gv]; sp.style.color = OE.gradeInk(gv); td.append(sp); }
