@@ -17,7 +17,7 @@
   const CONSULT = 'https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/';
   const PARTRX = {biology: /^Biology\b/i, chemistry: /^Chemistry\b/i, physics: /^Physics\b/i, 'food-and-nutrition': /nutrition/i};
   const P = new URLSearchParams(location.search);
-  const st = {s: P.get('s') || 'english', ks: P.get('ks') || 'KS3', tab: P.get('tab') || 'overview', part: P.get('p') || '',
+  const st = {s: P.get('s') || 'english', ks: P.get('ks') || 'KS3', y: P.get('y') || '', tab: P.get('tab') || 'overview', part: P.get('p') || '',
     show: {kept: true, reworked: true, related: true, new: true}, q: '', lim: 80, vm: 'n'};
   let IDX = null, D = null, byId = {};
   const cache = {};
@@ -36,8 +36,15 @@
   const width = (host) => Math.max(280, host.clientWidth || host.parentNode.clientWidth || 600);
   const subjName = () => D ? D.name : '';
   const subjIn = () => !D ? '' : /^(English|Relationships)/.test(D.name) ? D.name.replace('Relationships, sex and health education', 'relationships, sex and health education') : D.name.toLowerCase();
-  const ksLabel = () => st.ks === 'all' ? 'all key stages' : KSN[st.ks];
-  const where = () => st.ks === 'all' ? subjName() : `${subjName()} at ${ksLabel()}`;
+  const ksLabel = () => st.y ? 'year ' + st.y.slice(1) : st.ks === 'all' ? 'all key stages' : KSN[st.ks];
+  const atStage = () => (st.y ? 'in ' : 'at ') + ksLabel();
+  const stageNum = () => st.y ? 'Year ' + st.y.slice(1) : st.ks === 'all' ? 'All key stages' : KSNum[st.ks];
+  const where = () => st.ks === 'all' ? subjName() : `${subjName()} ${atStage()}`;
+  // years: English, mathematics and science set out primary content by year (or pairs of years) in both curricula
+  const YEARS = {KS1: ['Y1', 'Y2'], KS2: ['Y3', 'Y4', 'Y5', 'Y6']};
+  const hasYears = () => !!(D && D.d.concat(D.c).some((r) => r.y && r.y.length));
+  const yLab = (r) => r.y.length > 1 ? `Years ${r.y[0].slice(1)}–${r.y[r.y.length - 1].slice(1)}` : `Year ${r.y[0].slice(1)}`;
+  const yNum = (y) => +y.slice(1);
 
   function ksl(r) {
     if (r.y && r.y.length) {
@@ -49,7 +56,7 @@
     if (!m) return [r.ks];
     const out = []; for (let k = +m[1]; k <= +(m[2] || m[1]); k++) out.push('KS' + k); return out;
   }
-  const inKS = (r) => st.ks === 'all' || r._k.includes(st.ks);
+  const inKS = (r) => (st.ks === 'all' || r._k.includes(st.ks)) && (!st.y || !(r.y && r.y.length) || r.y.includes(st.y));
   // a part of a subject the draft splits (science: biology, chemistry, physics; English: drama; design and technology: food)
   const partD = (r) => !st.part || (r.sj || [D.draft_subjects[0]]).includes(st.part);
   function partC(r) {
@@ -109,7 +116,7 @@
   /* ---------- address ---------- */
   function stamp() {
     const q = new URLSearchParams();
-    q.set('s', st.s); q.set('ks', st.ks); if (st.part) q.set('p', st.part);
+    q.set('s', st.s); q.set('ks', st.ks); if (st.y) q.set('y', st.y); if (st.part) q.set('p', st.part);
     history.replaceState(null, '', location.pathname + '?' + q.toString());
   }
 
@@ -154,7 +161,7 @@
     [['all', 'All'], ['KS1', 'KS1'], ['KS2', 'KS2'], ['KS3', 'KS3'], ['KS4', 'KS4']].forEach(([k, l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
       b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
-      b.addEventListener('click', () => { st.ks = k; st.lim = 80; drill(null); segSync(); stamp(); draw(); changed(); });
+      b.addEventListener('click', () => { st.ks = k; st.y = ''; st.lim = 80; drill(null); segSync(); stamp(); draw(); changed(); });
       seg.appendChild(b);
     });
     BANDS.slice(0, 4).forEach(([k, l]) => {
@@ -195,6 +202,20 @@
       const k = b.dataset.k; b.disabled = k !== 'all' && !present.includes(k); b.setAttribute('aria-pressed', k === st.ks);
       b.title = b.disabled ? `${subjName()} has no ${KSN[k]} in either curriculum` : '';
     });
+    yrSync();
+  }
+  function yrSync() {
+    const host = $('cc-yr'), field = host.closest('.ax-field'), ys = hasYears() ? YEARS[st.ks] || [] : [];
+    field.hidden = !ys.length;
+    if (!ys.includes(st.y)) st.y = '';
+    host.innerHTML = '';
+    [''].concat(ys).forEach((y) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = y ? y.slice(1) : 'All';
+      b.setAttribute('aria-label', y ? 'Year ' + y.slice(1) : 'All years of ' + KSN[st.ks]);
+      b.setAttribute('aria-pressed', st.y === y);
+      b.addEventListener('click', () => { st.y = y; st.lim = 80; drill(null); yrSync(); stamp(); draw(); changed(); });
+      host.appendChild(b);
+    });
   }
 
   /* ---------- loading ---------- */
@@ -233,10 +254,10 @@
   function hero(F) {
     const share = F.d.length ? pc(F.dc.kept + F.dc.reworked, F.d.length) : 0;
     let h;
-    if (!F.hasCur) h = `${subjName()} has no programme of study in today’s national curriculum: all ${n0(F.d.length)} of the draft’s statements at ${ksLabel()} are new to it`;
+    if (!F.hasCur) h = `${subjName()} has no programme of study in today’s national curriculum: all ${n0(F.d.length)} of the draft’s statements ${atStage()} are new to it`;
     else if (!F.c.length) h = `${subjName()} has no ${ksLabel()} in today’s curriculum: the draft adds ${n0(F.d.length)} statements there`;
-    else if (!F.d.length) h = `The draft has no ${subjIn()} at ${ksLabel()}`;
-    else h = `${Math.round(share)}% of the draft’s ${st.part ? (partName() === 'English' ? 'English' : partName().toLowerCase()) : subjIn()} at ${ksLabel()} carries over or reworks today’s curriculum`;
+    else if (!F.d.length) h = `The draft has no ${subjIn()} ${atStage()}`;
+    else h = `${Math.round(share)}% of the draft’s ${st.part ? (partName() === 'English' ? 'English' : partName().toLowerCase()) : subjIn()} ${atStage()} carries over or reworks today’s curriculum`;
     $('cc-h1').textContent = h;
     // the draft's own page for this subject and stage: key stages 3 and 4 are ks3 and ks4; primary subjects set out
     // by year use year1, year3&4 and so on, the rest ks1 and ks2 (the pattern nationalcurriculum.uk uses)
@@ -245,7 +266,7 @@
     if (slug.startsWith('relationships')) path = st.ks === 'all' ? 'overview' : (st.ks === 'KS1' || st.ks === 'KS2') ? 'primary' : 'secondary';
     else if (st.ks === 'KS3' || st.ks === 'KS4') path = st.ks.toLowerCase();
     else if (st.ks !== 'all') {
-      const y = D.d.find((r) => (r.sj || [D.draft_subjects[0]]).includes(slug) && r._k.includes(st.ks) && r.y && r.y.length);
+      const y = D.d.find((r) => (r.sj || [D.draft_subjects[0]]).includes(slug) && r._k.includes(st.ks) && r.y && r.y.length && (!st.y || r.y.includes(st.y)));
       path = y ? 'year' + y.y.map((v) => v.slice(1)).join('&') : st.ks.toLowerCase();
     }
     const link = $('cc-draft-link');
@@ -257,7 +278,7 @@
   /* ---------- overview ---------- */
   function drawOverview(F) {
     const {d, c, dc, cc} = F;
-    $('cc-ov-kick').textContent = `${subjName()}${st.part ? ' · ' + partName() : ''} · ${st.ks === 'all' ? 'All key stages' : KSNum[st.ks]}`;
+    $('cc-ov-kick').textContent = `${subjName()}${st.part ? ' · ' + partName() : ''} · ${stageNum()}`;
     const ratio = F.cw ? F.dw / F.cw : null;
     $('cc-ov-h').textContent = !F.hasCur || !c.length ? `The draft sets out ${n0(d.length)} statements here, with nothing to compare in today’s curriculum`
       : ratio > 1.15 ? `The draft is longer: ${n0(F.dw)} words against ${n0(F.cw)} now, ${ratio.toFixed(1)} times as many`
@@ -270,7 +291,7 @@
       + k('New in the draft', pct(dc.new, d.length), `${n0(dc.new)} statements with no counterpart`)
       + (F.hasCur && c.length ? k('Not in the draft', pct(cc.gone, c.length), `${n0(cc.gone)} of today’s statements`) : '');
     $('cc-ov-read').innerHTML = !F.hasCur ? `Relationships, sex and health education is not part of the current national curriculum’s programmes of study; it is taught under separate statutory guidance, which this tool does not compare. The draft brings it into the national curriculum, so every statement here counts as new to it.`
-      : !c.length ? `Today’s curriculum has no ${subjIn()} at ${ksLabel()}, so everything the draft sets out there is new to the national curriculum.`
+      : !c.length ? `Today’s curriculum has no ${subjIn()} ${atStage()}, so everything the draft sets out there is new to the national curriculum.`
       : `Of the draft’s <b>${n0(d.length)}</b> statements, <b>${n0(dc.kept)}</b> carry over the current curriculum closely, <b>${n0(dc.reworked)}</b> rework it, <b>${n0(dc.related)}</b> share only a theme with something in it and <b>${n0(dc.new)}</b> are new. Of today’s <b>${n0(c.length)}</b> statements, <b>${n0(cc.kept + cc.reworked)}</b> have a counterpart in the draft and <b>${n0(cc.gone)}</b> have nothing close.`;
     takeaways(F);
     drawMix(F);
@@ -312,8 +333,8 @@
       const mv = moves().filter((m) => st.ks === 'all' || m.to === st.ks || m.from === st.ks);
       const later = mv.filter((m) => m.dir > 0), earlier = mv.filter((m) => m.dir < 0);
       if (later.length || earlier.length) {
-        const intoHere = st.ks === 'all' ? '' : ` In the draft’s ${ksLabel()}, ${n0(mv.filter((m) => m.to === st.ks && m.dir !== 0).length)} have their counterpart at another stage today; ${n0(mv.filter((m) => m.from === st.ks && m.dir !== 0).length)} of today’s ${ksLabel()} statements have theirs at another stage in the draft.`;
-        L.push(`<b>Timing.</b> Of the draft statements touching ${ksLabel()} that have a counterpart today, ${n0(later.length)} sit${later.length === 1 ? 's' : ''} at a later key stage than that counterpart and ${n0(earlier.length)} at an earlier one.${intoHere} Some of these are the draft returning to earlier content, not moving it.`);
+        const intoHere = st.ks === 'all' ? '' : ` In the draft’s ${KSN[st.ks]}, ${n0(mv.filter((m) => m.to === st.ks && m.dir !== 0).length)} have their counterpart at another stage today; ${n0(mv.filter((m) => m.from === st.ks && m.dir !== 0).length)} of today’s ${KSN[st.ks]} statements have theirs at another stage in the draft.`;
+        L.push(`<b>Timing.</b> Of the draft statements touching ${st.ks === 'all' ? 'any key stage' : KSN[st.ks]} that have a counterpart today, ${n0(later.length)} sit${later.length === 1 ? 's' : ''} at a later key stage than that counterpart and ${n0(earlier.length)} at an earlier one.${intoHere} Some of these are the draft returning to earlier content, not moving it.`);
       }
       const W = wordsFor();
       if ((W.rose || []).length || (W.fell || []).length) L.push(`<b>Vocabulary${W.all && st.ks !== 'all' ? ', across all key stages' : ''}.</b> ${W.rose.length ? `Used more in the draft: <i>${W.rose.slice(0, 6).map((x) => esc(x.w)).join(', ')}</i>.` : ''} ${W.fell.length ? `Used less: <i>${W.fell.slice(0, 6).map((x) => esc(x.w)).join(', ')}</i>.` : ''}`);
@@ -321,7 +342,7 @@
         const pd = (D.prog.d || []).find((x) => x.ks === st.ks), pcur = (D.prog.c || []).find((x) => x.ks === st.ks);
         if (pd && pcur && pd.build != null && pcur.build != null) {
           const gap = pd.build - pcur.build;
-          L.push(`<b>Progression.</b> ${cap(ksLabel())} in the draft ${Math.abs(gap) < 3 ? 'builds on the key stage before about as closely as now' : gap > 0 ? 'builds more closely on the key stage before than now' : 'builds less closely on the key stage before than now'} (${Math.round(pd.build)} against ${Math.round(pcur.build)} on a 0 to 100 scale); ${pd.fresh != null ? `${Math.round(pd.fresh)}% of its statements are fresh to the subject at this stage, against ${Math.round(pcur.fresh)}% now` : ''}.`);
+          L.push(`<b>Progression.</b> ${cap(KSN[st.ks])} in the draft ${Math.abs(gap) < 3 ? 'builds on the key stage before about as closely as now' : gap > 0 ? 'builds more closely on the key stage before than now' : 'builds less closely on the key stage before than now'} (${Math.round(pd.build)} against ${Math.round(pcur.build)} on a 0 to 100 scale); ${pd.fresh != null ? `${Math.round(pd.fresh)}% of its statements are fresh to the subject at this stage, against ${Math.round(pcur.fresh)}% now` : ''}.`);
         }
       }
     }
@@ -428,6 +449,7 @@
     if (q) rows = rows.filter((r) => r.t.toLowerCase().includes(q) || (r.m && byId[r.m] && byId[r.m].t.toLowerCase().includes(q)) || (r.st || '').toLowerCase().includes(q));
     const sjo = (r) => r.sj ? D.draft_subjects.indexOf(r.sj[0]) : 0;
     rows = orderRows(rows.map((r, i) => [r, i]).sort((a, b) => sjo(a[0]) - sjo(b[0]) || a[1] - b[1]).map((x) => x[0]));
+    st._side = rows;
     const shown = rows.slice(0, st.lim);
     $('cc-count').textContent = rows.length ? `${n0(rows.length)} statement${rows.length === 1 ? '' : 's'} of the draft${rows.length > shown.length ? `; showing the first ${n0(shown.length)}` : ''}` : 'No statement matches these choices.';
     let html = '', lastSt = null, lastSs = null;
@@ -463,7 +485,7 @@
   }
 
   /* ---------- progression ---------- */
-  function drawProgression() { drawVolume(); drawMatrix(); drawBuild(); }
+  function drawProgression() { drawVolume(); drawMatrix(); drawYears(); drawBuild(); }
 
   function drawVolume() {
     const host = $('cc-vol'), W = width(host), present = D.present, m = st.vm;
@@ -521,7 +543,52 @@
     const later = mv.filter((m) => m.dir > 0).length, earlier = mv.filter((m) => m.dir < 0).length, same = mv.length - later - earlier;
     $('cc-move-h').textContent = `${pct(same, mv.length)} of matched draft content sits at the same key stage as its counterpart today; ${n0(later)} statements sit later and ${n0(earlier)} earlier`;
     const focus = mv.filter((m) => m.dir !== 0 && (st.ks === 'all' || m.to === st.ks || m.from === st.ks)).sort((a, b) => Math.abs(b.dir) - Math.abs(a.dir) || b.r.s - a.r.s).slice(0, 6);
-    list.innerHTML = focus.length ? `<h3 class="cc-h3">Draft statements whose counterpart today sits at another key stage${st.ks === 'all' ? '' : ', into or out of ' + ksLabel()}</h3><p class="ax-sub">Some are content taught at a different age; some are the draft returning to something today’s curriculum leaves at an earlier stage, such as reading fluency at key stage 3.</p><ul class="cc-moves">${focus.map((m) => `<li><b>${m.from} today → ${m.to} in the draft</b>${esc(m.r.t)}</li>`).join('')}</ul>` : `<p class="cc-empty">No matched content moves into or out of ${ksLabel()}.</p>`;
+    list.innerHTML = focus.length ? `<h3 class="cc-h3">Draft statements whose counterpart today sits at another key stage${st.ks === 'all' ? '' : ', into or out of ' + KSN[st.ks]}</h3><p class="ax-sub">Some are content taught at a different age; some are the draft returning to something today’s curriculum leaves at an earlier stage, such as reading fluency at key stage 3.</p><ul class="cc-moves">${focus.map((m) => `<li><b>${m.from} today → ${m.to} in the draft</b>${esc(m.r.t)}</li>`).join('')}</ul>` : `<p class="cc-empty">No matched content moves into or out of ${KSN[st.ks]}.</p>`;
+  }
+  // primary years: each matched draft statement placed by its year (or pair of years) today and in the draft
+  function yearMoves() {
+    const out = [];
+    D.d.forEach((r) => {
+      if (!matchable(r) || !partD(r) || !(r.b === 'kept' || r.b === 'reworked') || !r.m || !(r.y && r.y.length)) return;
+      const o = byId[r.m]; if (!o || !(o.y && o.y.length)) return;
+      const dl = yNum(r.y[0]), dh = yNum(r.y[r.y.length - 1]), ol = yNum(o.y[0]), oh = yNum(o.y[o.y.length - 1]);
+      out.push({r, o, from: yLab(o), to: yLab(r), dir: dl > oh ? dl - oh : dh < ol ? dh - ol : 0});
+    });
+    return out;
+  }
+  function drawYears() {
+    const card = $('cc-years').closest('section');
+    card.hidden = !hasYears();
+    if (card.hidden) return;
+    const host = $('cc-years'), list = $('cc-year-list'), all = yearMoves();
+    if (!all.length) { host.innerHTML = '<p class="cc-empty">No matched primary content to place by year.</p>'; list.innerHTML = ''; $('cc-year-h').textContent = 'Nothing here is matched year to year'; return; }
+    const key = (l) => { const m = l.match(/\d+/g).map(Number); return m[0] * 10 + (m.length > 1 ? m[1] - m[0] : 0); };
+    const rowsL = [...new Set(all.map((m) => m.from))].sort((a, b) => key(a) - key(b)), colsL = [...new Set(all.map((m) => m.to))].sort((a, b) => key(a) - key(b));
+    const short = (l) => l.replace('Years ', 'Y').replace('Year ', 'Y');
+    const covers = (l) => { if (!st.y) return false; const m = l.match(/\d+/g).map(Number), y = yNum(st.y); return y >= m[0] && y <= (m[1] || m[0]); };
+    const N = {}; all.forEach((m) => { const k = m.from + '>' + m.to; N[k] = (N[k] || 0) + 1; });
+    const max = Math.max(...Object.values(N));
+    const W = width(host), L = 62, T = 34, cs = Math.max(34, Math.min(64, (W - L - 4) / colsL.length)), H = T + cs * rowsL.length + 8;
+    const s = svg(host, L + cs * colsL.length + 4, H);
+    text(s, L + cs * colsL.length / 2, 12, 'In the draft', {'text-anchor': 'middle', class: 'ink', 'font-weight': 600});
+    colsL.forEach((k, j) => text(s, L + cs * j + cs / 2, T - 6, short(k), {'text-anchor': 'middle', 'font-size': 12}));
+    rowsL.forEach((k, i) => text(s, L - 8, T + cs * i + cs / 2 + 4, short(k), {'text-anchor': 'end', 'font-size': 12}));
+    text(s, 10, T + cs * rowsL.length / 2, 'Today', {class: 'ink', 'font-weight': 600, 'text-anchor': 'middle', transform: `rotate(-90 10 ${T + cs * rowsL.length / 2})`});
+    rowsL.forEach((a, i) => colsL.forEach((b, j) => {
+      const v = N[a + '>' + b] || 0, t = v / max, same = all.find((m) => m.from === a && m.to === b), dir = same ? same.dir : null;
+      const fill = v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3';
+      const r = el('rect', {x: L + cs * j + 1, y: T + cs * i + 1, width: cs - 2, height: cs - 2, fill, stroke: v && dir === 0 ? '#C9A24B' : 'none', 'stroke-width': v && dir === 0 ? 2 : 0}, s);
+      if (st.y) r.setAttribute('opacity', covers(a) || covers(b) ? 1 : 0.4);
+      const where_ = dir === 0 ? 'the same year' : dir > 0 ? 'later in the draft' : 'earlier in the draft';
+      tipped(r, `<b>Today ${lc(a)}, the draft ${lc(b)}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}${v ? ', ' + where_ : ''}`, v ? () => drill('cc-years', `Draft ${lc(b)}, counterpart today ${lc(a)}`, all.filter((m) => m.from === a && m.to === b).map((m) => m.r)) : null);
+      if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${t > 0.35 ? '#fff' : '#0B1A2E'}`, 'font-size': cs < 44 ? 12 : 14});
+    }));
+    const mv = st.y ? all.filter((m) => covers(m.from) || covers(m.to)) : all;
+    const later = mv.filter((m) => m.dir > 0).length, earlier = mv.filter((m) => m.dir < 0).length, same = mv.length - later - earlier;
+    $('cc-year-h').textContent = !mv.length ? `No matched content touches ${ksLabel()}`
+      : `${pct(same, mv.length)} of matched ${st.y ? 'content touching ' + ksLabel() : 'primary content'} sits in the same year as its counterpart today; ${n0(later)} statement${later === 1 ? '' : 's'} sit${later === 1 ? 's' : ''} later and ${n0(earlier)} earlier`;
+    const focus = mv.filter((m) => m.dir !== 0).sort((a, b) => (b.r.b === 'kept') - (a.r.b === 'kept') || b.r.s - a.r.s).slice(0, 6);
+    list.innerHTML = focus.length ? `<h3 class="cc-h3">The closest matches that sit in a different year${st.y ? ', into or out of ' + ksLabel() : ''}</h3><ul class="cc-moves">${focus.map((m) => `<li><b>${esc(m.from)} today → ${esc(lc(m.to))} in the draft</b>${esc(m.r.t)}<span class="cc-meta">Today: ${esc(m.o.t)}</span></li>`).join('')}</ul>` : `<p class="cc-empty">Every matched statement here sits in the same year as its counterpart.</p>`;
   }
   function mix(a, b, t) {
     const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b);
@@ -699,6 +766,8 @@ ${checkHTML()}
 <ul>
 <li><b>Shared content</b> (0 to 100): the share of the draft’s statements with a counterpart (carried over or reworked) today, and the share of today’s with one in the draft, combined as a harmonic mean, so a high score needs both. A key stage’s score counts statements taught in it.</li>
 <li><b>Timing</b>: for each draft statement with a counterpart, the key stage it sits in now against the key stage it sits in the draft.</li>
+<li><b>Year by year</b> (primary English, mathematics and science, which both curricula set out by year or pair of years): the same, by year. A statement and its counterpart are in the same year when their years overlap, so a draft statement for years 3 and 4 is in the same year as today’s year 4. Choosing a year shows every statement set out for that year or a pair of years that includes it, with statements for a whole key stage alongside.</li>
+<li><b>Downloads</b>: the side-by-side statements, the statements not in the draft, any list opened from a chart and the all-subjects table can be saved as CSV, with each statement’s match, its counterpart and both similarity scores.</li>
 <li><b>Builds on</b> (0 to 100): for each statement in a key stage, the meaning similarity of the closest statement in the key stage before, averaged. <b>Fresh</b>: the share of a key stage’s statements with no statement in any earlier key stage at a meaning of ${b.rew_sem2} or more. Both are computed within one curriculum, so the two curricula can be compared stage by stage.</li>
 <li><b>Words that rose and fell</b>: each word’s use in the draft against today’s, as a log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008), shown where the z-score is beyond 1.96. A single key stage is judged against the whole subject’s use of each word; where that leaves fewer than four words, the subject’s list is shown instead.</li>
 </ul>
@@ -742,10 +811,11 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     let lim = 40;
     const render = () => {
       const shown = rows.slice(0, lim);
-      box.innerHTML = `<div class="cc-dhead"><p><b>${esc(title)}</b> · ${n0(rows.length)} statement${rows.length === 1 ? '' : 's'}</p><button type="button" class="cc-btn cc-close" aria-label="Close this list">Close</button></div>`
+      box.innerHTML = `<div class="cc-dhead"><p><b>${esc(title)}</b> · ${n0(rows.length)} statement${rows.length === 1 ? '' : 's'}</p><span>${rows.length ? '<button type="button" class="cc-btn cc-close cc-csv">Download CSV</button> ' : ''}<button type="button" class="cc-btn cc-close" aria-label="Close this list">Close</button></span></div>`
         + (rows.length ? `<ol class="cc-dl">${shown.map((r) => `<li><span class="cc-badge"><i class="cc-sw ${r.b || 'new'}"></i>${BL[r.b] || ''}${r._v === 'c' ? ' · today' : ' · draft'}</span><span class="cc-dl-t">${esc(r.t)}</span><span class="cc-meta">${esc(stageText(r))}${r.st && r.st !== '(general)' ? ' · ' + esc(r.st) : ''}</span>${counterpartLine(r)}</li>`).join('')}</ol>` : '<p class="cc-empty">No statements.</p>')
         + (rows.length > lim ? `<button type="button" class="cc-btn cc-dmore">Show all ${n0(rows.length)}</button>` : '');
-      box.querySelector('.cc-close').addEventListener('click', () => { box.remove(); host.focus && host.focus(); });
+      box.querySelector('.cc-close:not(.cc-csv)').addEventListener('click', () => { box.remove(); host.focus && host.focus(); });
+      const cv = box.querySelector('.cc-csv'); if (cv) cv.addEventListener('click', () => statementsCsv(rows, title));
       const more = box.querySelector('.cc-dmore'); if (more) more.addEventListener('click', () => { lim = rows.length; render(); });
     };
     render();
@@ -759,10 +829,35 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     document.querySelectorAll('#cc-main section.ax-card').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
-      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>';
-      t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : slide(sec, b); });
+      const csvOf = sec.querySelector('#cc-sbs') ? 'side' : sec.querySelector('#cc-gone') ? 'gone' : sec.querySelector('#cc-heat') ? 'all' : '';
+      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>' + (csvOf ? '<button type="button" class="cc-tbtn" data-a="csv">Download CSV</button>' : '');
+      t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : b.dataset.a === 'csv' ? cardCsv(csvOf) : slide(sec, b); });
       sec.prepend(t);
     });
+  }
+  /* ---------- CSV: statements with their match, or the all-subjects table; the file ends with its sources and address ---------- */
+  function saveCsv(name, rows) {
+    const q = (v) => { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    rows = rows.concat([[], ['Sources: Draft national curriculum in England (2028), DfE, published dataset; National curriculum in England: programmes of study (gov.uk). Open Government Licence v3.0. Matching by Curriculum Compare (method on the page).'], [location.href]]);
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+    a.href = url; a.download = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function statementsCsv(rows, what) {
+    const out = [['Curriculum', 'Statement', 'Stage', 'Strand', 'Match', 'Counterpart in the other curriculum', 'Counterpart stage', 'Meaning (0 to 1)', 'Wording (0 to 1)']];
+    rows.forEach((r) => {
+      const list = members(r), o = r.m ? byId[r.m] : null, close = r.b === 'kept' || r.b === 'reworked';
+      const cp = list ? list.map((x) => x.t).join(' | ') : o ? (close ? '' : 'Closest: ') + o.t : '';
+      out.push([r._v === 'd' ? 'Draft' : 'Today', r.t, stageText(r), r.st && r.st !== '(general)' ? r.st : '', (BL[r.b] || '') + (list ? ' (set)' : ''), cp, list ? [...new Set(list.map(stageText))].join(' | ') : o ? stageText(o) : '', r.s != null && o ? r.s.toFixed(2) : '', r.x != null && o ? r.x.toFixed(2) : '']);
+    });
+    saveCsv(['curriculum', subjName(), st.part ? partName() : '', ksLabel(), what].filter(Boolean).join(' '), out);
+  }
+  function cardCsv(which) {
+    if (which === 'side') return statementsCsv(st._side || [], 'draft statements');
+    if (which === 'gone') return statementsCsv(figures().c.filter((r) => r.b === 'gone'), 'not in the draft');
+    const out = [['Subject', 'KS1', 'KS2', 'KS3', 'KS4', 'All key stages', 'Statements in the draft', 'Statements today']];
+    IDX.families.forEach((f) => out.push([f.name].concat(KS.map((k) => f.ks[k] && f.ks[k].idx != null ? Math.round(f.ks[k].idx) : ''), [f.idx != null ? Math.round(f.idx) : '', f.d.n, f.c.n])));
+    saveCsv('curriculum shared content all subjects', out);
   }
   function printOne(sec) {
     document.body.classList.add('cc-print-one'); sec.classList.add('cc-print-target');
@@ -789,7 +884,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
       const txt = (t, a, b, o) => { o = o || {}; font(o.size || 24, o.w, o.fam); x.fillStyle = o.fill || C.ink; x.textBaseline = 'top'; x.textAlign = o.align || 'left'; x.fillText(t, a, b); };
       const wrap = (t, sz, w, fam, max) => { font(sz, w, fam); const out = []; let cur = ''; String(t).split(/\s+/).forEach((wd) => { const tr = cur ? cur + ' ' + wd : wd; if (x.measureText(tr).width <= max || !cur) cur = tr; else { out.push(cur); cur = wd; } }); if (cur) out.push(cur); return out; };
       x.fillStyle = C.ground; x.fillRect(0, 0, W, H);
-      const label = ['CURRICULUM COMPARE', subjName().toUpperCase(), st.part ? partName().toUpperCase() : '', st.ks === 'all' ? 'ALL KEY STAGES' : KSNum[st.ks].toUpperCase()].filter(Boolean).join('  ·  ');
+      const label = ['CURRICULUM COMPARE', subjName().toUpperCase(), st.part ? partName().toUpperCase() : '', stageNum().toUpperCase()].filter(Boolean).join('  ·  ');
       txt(label, M, 56, {size: 22, w: 600, fill: C.brass});
       txt('mrkdltn.com/curriculum', W - M, 56, {size: 22, fill: C.muted, align: 'right'});
       const h2 = (sec.querySelector('h2') || {}).textContent || '';
@@ -832,7 +927,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
       txt('Sources: Draft national curriculum in England (2028), DfE, release ' + IDX.draft.release + '; National curriculum in England: programmes of study (gov.uk). Contains public sector information licensed under the OGL v3.0.', M, H - 86, {size: 18, fill: C.muted});
       txt(`The draft is out for consultation until ${CLOSES}. Matching by Curriculum Compare: a reading of the texts, not a judgement.`, M, H - 58, {size: 18, fill: C.muted});
       const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
-      const name = ['curriculum', st.s, st.part, st.ks.toLowerCase(), sec.dataset.tab].filter(Boolean).join('-') + '.png';
+      const name = ['curriculum', st.s, st.part, st.ks.toLowerCase(), st.y.toLowerCase(), sec.dataset.tab].filter(Boolean).join('-') + '.png';
       const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     } catch (e) { alert('The slide could not be drawn in this browser.'); }
     btn.disabled = false; btn.textContent = old;
@@ -854,7 +949,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
   /* ---------- Draft or today? A statement is shown; say which curriculum it comes from ---------- */
   const game = {right: 0, n: 0, cur: null, seen: new Set(), key: ''};
   function drawPlay() {
-    const key = st.s + st.ks + st.part;
+    const key = st.s + st.ks + st.y + st.part;
     if (game.key !== key) { game.key = key; game.right = 0; game.n = 0; game.cur = null; game.seen.clear(); }
     const F = figures();
     // carried-over statements read almost the same in both, so they are left out of the game

@@ -208,3 +208,6 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 @media (max-width:560px){.cc-tcell{height:34px;font-size:12px;gap:3px}.cc-tgrid td:first-child{font-size:13px}}
 .cc-tsel{display:none}
 @media (max-width:560px){#cc-threads{display:none}.cc-tsel{display:block;width:100%;box-sizing:border-box}}
+
+/* year by year: the counterpart today on its own line */
+.cc-moves .cc-meta{display:block;margin-top:4px}
