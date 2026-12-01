@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Curriculum Compare data: the current national curriculum beside the 2028 draft.
+"""Build the Curriculum Explorer data: the current national curriculum beside the 2028 draft.
 
 Inputs (data/raw/curriculum/, written by scripts/fetch_curriculum.py):
   2014/<subject>.html, 2014/sources.json   current programmes of study (gov.uk)
@@ -623,7 +623,7 @@ def share_card(index):
     COL = {'kept': '#F5F1E8', 'reworked': '#A8B5C8', 'related': '#55627A', 'new': '#C9A24B'}
     im = Image.new('RGB', (W, H), GROUND)
     d = ImageDraw.Draw(im)
-    d.text((M, 52), 'CURRICULUM COMPARE', font=sans(22, 600), fill=BRASS)
+    d.text((M, 52), 'CURRICULUM EXPLORER', font=sans(22, 600), fill=BRASS)
     d.text((M, 88), 'The draft national curriculum,', font=disp(56), fill=INK)
     d.text((M, 152), 'statement by statement', font=disp(56), fill=INK)
     fams = [f for f in index if f['c']['n']]

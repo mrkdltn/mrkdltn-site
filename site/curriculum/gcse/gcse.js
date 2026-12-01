@@ -1,4 +1,4 @@
-/* Curriculum Compare · GCSE: the DfE's draft GCSE subject content (November 2026) set against the draft national
+/* Curriculum Explorer · GCSE: the DfE's draft GCSE subject content (November 2026) set against the draft national
    curriculum at key stages 3 and 4. Data: /curriculum/data/gcse/<doc>.json from scripts/curriculum_gcse.py.
    Address: ?g=<document>. Headings state findings worked out from the figures; none is a judgement. */
 (function () {
@@ -46,10 +46,10 @@
     document.documentElement.classList.add('cc-ready');
     const F = figures();
     $('cc-h1').textContent = `${pct(F.cp.length, F.g.length)} of the draft GCSE content in ${G.name.toLowerCase().replace('english', 'English')} has a counterpart in the draft national curriculum`;
-    document.title = `GCSE ${G.name} · Curriculum Compare · Mark Dalton`;
+    document.title = `GCSE ${G.name} · Curriculum Explorer · Mark Dalton`;
     $('cc-doc-link').href = G.source; $('cc-doc-link').textContent = `Read the GCSE ${G.name.toLowerCase().replace('english', 'English')} content (PDF) ↗`;
     overview(F); sections(F); ks4(F); side(); method();
-    tools(() => `Curriculum Compare  ·  GCSE ${G.name}`, ['Sources: GCSE subject content, DfE, November 2026 (consultation); Draft national curriculum in England (2028). OGL v3.0.', `Both are drafts, out for consultation until ${CLOSES}. Matching by Curriculum Compare: a reading of the texts, not a judgement.`], (sec) => `curriculum-gcse-${st.g}-${sec.dataset.tab}`);
+    tools(() => `Curriculum Explorer  ·  GCSE ${G.name}`, ['Sources: GCSE subject content, DfE, November 2026 (consultation); Draft national curriculum in England (2028). OGL v3.0.', `Both are drafts, out for consultation until ${CLOSES}. Matching by Curriculum Explorer: a reading of the texts, not a judgement.`], (sec) => `curriculum-gcse-${st.g}-${sec.dataset.tab}`);
   }
 
   function overview(F) {
@@ -120,7 +120,7 @@
 
   function method() {
     if ($('cc-method').dataset.done) return; $('cc-method').dataset.done = 1;
-    $('cc-method').innerHTML = `<p>The DfE published draft GCSE subject content for eight subjects with the national curriculum consultation (November 2026). Each GCSE statement is set beside its closest statement in the draft national curriculum at key stage 3 or 4, and each draft key stage 4 statement beside its closest GCSE statement, using the same measures as the rest of Curriculum Compare (meaning and wording; carried over, reworked, related only, new), with a stricter rule for “reworked” (meaning 0.80 or more, or meaning 0.62 or more with wording 0.20 or more, or wording 0.50 or more), because GCSE statements are often narrower than the curriculum statement they meet. Key stage 4 is preferred on a near tie.</p>
+    $('cc-method').innerHTML = `<p>The DfE published draft GCSE subject content for eight subjects with the national curriculum consultation (November 2026). Each GCSE statement is set beside its closest statement in the draft national curriculum at key stage 3 or 4, and each draft key stage 4 statement beside its closest GCSE statement, using the same measures as the rest of Curriculum Explorer (meaning and wording; carried over, reworked, related only, new), with a stricter rule for “reworked” (meaning 0.80 or more, or meaning 0.62 or more with wording 0.20 or more, or wording 0.50 or more), because GCSE statements are often narrower than the curriculum statement they meet. Key stage 4 is preferred on a near tie.</p>
 ${IDX.check ? `<h3>Checked by hand</h3><p>${esc(IDX.check.how)} A reviewer’s “same” or “covers the core” counts as a true counterpart. With the first rule the tool and the reviewer agreed on ${IDX.check.first.agree}% of pairs and its counterparts were confirmed ${IDX.check.first.precision}% of the time; the stricter rule for “reworked” was chosen on half the pairs and tested on the other half. As published: agreement ${IDX.check.agree}%; when the tool says a GCSE statement has a counterpart in the curriculum, the reviewer agreed ${IDX.check.precision}% of the time; of the counterparts the reviewer saw, the tool finds ${IDX.check.recall}%.</p>
 <table><tr><th>Band given by the tool</th><th>Pairs checked</th><th>Judged a true counterpart</th></tr>${['kept', 'reworked', 'related', 'new'].map((b) => { const c = IDX.check.bands[b]; return c ? `<tr><td>${BLG[b]}</td><td>${c.n}</td><td>${c.counterpart} (${Math.round(100 * c.counterpart / c.n)}%)</td></tr>` : ''; }).join('')}</table>
 <p>So read “new at GCSE” as an upper bound: about a quarter of the statements it calls new have a counterpart a teacher would recognise. Pairs and judgements: <code>data/raw/curriculum/gcse_check_pairs.json</code>.</p>` : ''}

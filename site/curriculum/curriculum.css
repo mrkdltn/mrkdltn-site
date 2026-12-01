@@ -1,4 +1,4 @@
-/* Curriculum Compare: builds on the Attendance Explorer's sheets, hero and tabs (attendance.css).
+/* Curriculum Explorer: builds on the Attendance Explorer's sheets, hero and tabs (attendance.css).
    Match colours describe a kind of match, never a judgement: ink for carried over, slate for reworked,
    pale slate for related only, brass for new in the draft, an open paper box for what the draft leaves out. */
 .cc{--kept:#0B1A2E;--rew:#55627A;--rel:#B9C1CE;--new:#C9A24B;--gone:#F1ECE0;--gone-line:#8A96A8;--cur:#8A96A8;--dr:#0B1A2E}

@@ -1,4 +1,4 @@
-/* Curriculum Compare: the draft national curriculum (2028) beside the current one.
+/* Curriculum Explorer: the draft national curriculum (2028) beside the current one.
    Data: /curriculum/data/index.json and /curriculum/data/<subject>.json, built by scripts/build_curriculum.py.
    The address holds the choice: ?s=<subject>&ks=<KS1..KS4|all>&tab=<tab>. Every heading states a finding,
    worked out from the figures on the page; none is a judgement of either curriculum. */
@@ -272,7 +272,7 @@
     const link = $('cc-draft-link');
     link.href = `https://nationalcurriculum.uk/subjects/${slug}/by-keystage/${path}`;
     link.textContent = `Read ${st.part ? partName().toLowerCase().replace('english', 'English') : subjIn()} in the draft ↗`;
-    document.title = `${subjName()}, ${ksLabel()} · Curriculum Compare · Mark Dalton`;
+    document.title = `${subjName()}, ${ksLabel()} · Curriculum Explorer · Mark Dalton`;
   }
 
   /* ---------- overview ---------- */
@@ -838,7 +838,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
   /* ---------- CSV: statements with their match, or the all-subjects table; the file ends with its sources and address ---------- */
   function saveCsv(name, rows) {
     const q = (v) => { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    rows = rows.concat([[], ['Sources: Draft national curriculum in England (2028), DfE, published dataset; National curriculum in England: programmes of study (gov.uk). Open Government Licence v3.0. Matching by Curriculum Compare (method on the page).'], [location.href]]);
+    rows = rows.concat([[], ['Sources: Draft national curriculum in England (2028), DfE, published dataset; National curriculum in England: programmes of study (gov.uk). Open Government Licence v3.0. Matching by Curriculum Explorer (method on the page).'], [location.href]]);
     const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'}));
     a.href = url; a.download = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.csv';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -884,7 +884,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
       const txt = (t, a, b, o) => { o = o || {}; font(o.size || 24, o.w, o.fam); x.fillStyle = o.fill || C.ink; x.textBaseline = 'top'; x.textAlign = o.align || 'left'; x.fillText(t, a, b); };
       const wrap = (t, sz, w, fam, max) => { font(sz, w, fam); const out = []; let cur = ''; String(t).split(/\s+/).forEach((wd) => { const tr = cur ? cur + ' ' + wd : wd; if (x.measureText(tr).width <= max || !cur) cur = tr; else { out.push(cur); cur = wd; } }); if (cur) out.push(cur); return out; };
       x.fillStyle = C.ground; x.fillRect(0, 0, W, H);
-      const label = ['CURRICULUM COMPARE', subjName().toUpperCase(), st.part ? partName().toUpperCase() : '', stageNum().toUpperCase()].filter(Boolean).join('  ·  ');
+      const label = ['CURRICULUM EXPLORER', subjName().toUpperCase(), st.part ? partName().toUpperCase() : '', stageNum().toUpperCase()].filter(Boolean).join('  ·  ');
       txt(label, M, 56, {size: 22, w: 600, fill: C.brass});
       txt('mrkdltn.com/curriculum', W - M, 56, {size: 22, fill: C.muted, align: 'right'});
       const h2 = (sec.querySelector('h2') || {}).textContent || '';
@@ -925,7 +925,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
         body.forEach((t) => { wrap(t, 24, 400, SANS, bw).forEach((l) => { if (yy <= by + bh - 30) txt(l, bx, yy, {size: 24, fill: C.text}); yy += 32; }); });
       }
       txt('Sources: Draft national curriculum in England (2028), DfE, release ' + IDX.draft.release + '; National curriculum in England: programmes of study (gov.uk). Contains public sector information licensed under the OGL v3.0.', M, H - 86, {size: 18, fill: C.muted});
-      txt(`The draft is out for consultation until ${CLOSES}. Matching by Curriculum Compare: a reading of the texts, not a judgement.`, M, H - 58, {size: 18, fill: C.muted});
+      txt(`The draft is out for consultation until ${CLOSES}. Matching by Curriculum Explorer: a reading of the texts, not a judgement.`, M, H - 58, {size: 18, fill: C.muted});
       const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
       const name = ['curriculum', st.s, st.part, st.ks.toLowerCase(), st.y.toLowerCase(), sec.dataset.tab].filter(Boolean).join('-') + '.png';
       const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);

@@ -1,4 +1,4 @@
-/* Curriculum Compare · Threads: themes that run through many subjects, in the draft and in today's curriculum.
+/* Curriculum Explorer · Threads: themes that run through many subjects, in the draft and in today's curriculum.
    Data: /curriculum/data/threads.json from scripts/curriculum_threads.py. Address: ?t=<thread>.
    A statement belongs to a thread when it uses one of the thread's published words. */
 (function () {
@@ -27,12 +27,12 @@
     document.documentElement.classList.add('cc-ready');
     const th = thread();
     $('cc-h1').textContent = th.sd > th.sc ? `${th.name} appears in ${words(th.sd)} subjects in the draft, against ${words(th.sc)} today` : `${th.name}: ${n0(th.td)} statements in the draft, ${n0(th.tc)} today`;
-    document.title = `${th.name} · Threads · Curriculum Compare · Mark Dalton`;
+    document.title = `${th.name} · Threads · Curriculum Explorer · Mark Dalton`;
     document.querySelectorAll('#cc-threads button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === st.t));
     const ts = document.querySelector('.cc-tsel'); if (ts) ts.value = st.t;
     history.replaceState(null, '', location.pathname + '?t=' + st.t);
     overview(); grid(); wordsUsed(); method();
-    tools(() => `Curriculum Compare  ·  Threads  ·  ${th.name}`, ['Sources: Draft national curriculum in England (2028), DfE; National curriculum in England: programmes of study (gov.uk). OGL v3.0.', `The draft is out for consultation until ${CLOSES}. A statement joins a thread by using one of its words: a reading of the texts, not a judgement.`], (sec) => `curriculum-threads-${st.t}-${sec.dataset.tab}`);
+    tools(() => `Curriculum Explorer  ·  Threads  ·  ${th.name}`, ['Sources: Draft national curriculum in England (2028), DfE; National curriculum in England: programmes of study (gov.uk). OGL v3.0.', `The draft is out for consultation until ${CLOSES}. A statement joins a thread by using one of its words: a reading of the texts, not a judgement.`], (sec) => `curriculum-threads-${st.t}-${sec.dataset.tab}`);
   }
 
   function overview() {

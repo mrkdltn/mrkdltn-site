@@ -1,4 +1,4 @@
-/* Curriculum Compare: pieces shared by the GCSE and Threads pages (the main page keeps its own copies).
+/* Curriculum Explorer: pieces shared by the GCSE and Threads pages (the main page keeps its own copies).
    window.CC: formatting, SVG helpers, tooltips, a list of statements that opens under a chart, and the
    Print and Save as slide tools on every card (1920 x 1080 PNG, as the Ofsted Explorer's slides). */
 (function () {

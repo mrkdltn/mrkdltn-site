@@ -1,4 +1,4 @@
-# Curriculum Compare: plan and method notes
+# Curriculum Explorer: plan and method notes
 
 Started 30 November 2026, the day the draft national curriculum was published. Branch `curriculum-compare`, preview only. The page is `noindex`, not in the sitemap and not linked from anywhere on the site.
 
@@ -93,10 +93,14 @@ Two more pages, with a menu across the three (Subjects · GCSE · Threads), the 
 
 ## Decisions for Mark
 
-1. Is the tool's name right ("Curriculum Compare"), and where should it live in the header, if anywhere? Until then it stays unlinked and `noindex`.
-2. The English reading in `notes.json` is a first draft written from the two texts: Mark to edit, approve or remove before anything is public. Readings for other subjects only on his say.
-3. Bands and the shared-content index: retuned after the hand check (above); accept, or ask for the group matching that would reduce over-counting of "new".
-4. Whether to add the appendices (English spelling and grammar; mathematics appendix 1) as a later step.
+Answered by Mark on 1 December:
+
+1. **Name**: Curriculum Explorer (renamed across the pages, scripts and share card; the address stays `/curriculum/`). Where it sits in the header, if anywhere, is still open; until then it stays unlinked and `noindex`.
+2. **English reading** in `notes.json`: not approved yet. It must be approved or removed before the tool goes public.
+3. **Matching rules**: accepted as they stand (bands, sets and the GCSE rule above).
+4. **Appendices**: yes, add English spelling and grammar and mathematics appendix 1, as a later step (not yet built).
+
+Still open: placement in the header, and the Go to publish.
 
 ## Next, if Mark wants them
 

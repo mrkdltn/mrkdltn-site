@@ -1,4 +1,4 @@
-"""Fetch the two national curricula the Curriculum Compare tool sets side by side.
+"""Fetch the two national curricula the Curriculum Explorer tool sets side by side.
 
 Run by hand (it needs rdflib: python -m pip install --user rdflib). Writes:
 
