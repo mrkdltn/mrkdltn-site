@@ -6432,5 +6432,3430 @@
     "reading"
    ]
   }
+ ],
+ "third_precision": [
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "that abuse, bullying and harassment can take place online and that this can impact wellbeing. How to seek support from trusted adults",
+   "why": "abuse",
+   "id": 1,
+   "judge": "Y",
+   "note": "online abuse and seeking support"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "music",
+   "statement": "improvise and compose; and extend and develop musical ideas by drawing on a range of musical structures, styles, genres and traditions",
+   "why": "traditions",
+   "id": 2,
+   "judge": "P",
+   "note": "musical traditions, culture incidental"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "mathematics",
+   "statement": "compare, order and represent amounts of money, including recognising when different combinations of coins and notes have the same value",
+   "why": "money",
+   "id": 3,
+   "judge": "Y",
+   "note": "money amounts directly"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "use dictionaries to check the spelling and meaning of words",
+   "why": "dictionaries",
+   "id": 4,
+   "judge": "Y",
+   "note": "word meanings via dictionaries"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "sequencing sentences to form short narratives",
+   "why": "sentences",
+   "id": 5,
+   "judge": "Y",
+   "note": "writing narratives"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "explore and analyse speech contexts, events and genres, understanding how vocabulary, language structures and features, and delivery approaches are used by a range of speakers in different contexts to achieve specific purposes, including to inform, persuade, reason and entertain",
+   "why": "vocabulary",
+   "id": 6,
+   "judge": "P",
+   "note": "analyses vocabulary in speech, among other features"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "geography",
+   "statement": "use different types of geographical information and vocabulary to ask and answer geographical questions about the places and features studied",
+   "why": "vocabulary",
+   "id": 7,
+   "judge": "Y",
+   "note": "geographical vocabulary named"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "citizenship",
+   "statement": "critically read and evaluate news and information about issues, analysing multiple perspectives, checking sources, verifying reliability and accuracy, distinguishing between misinformation, disinformation and malinformation, and recognising bias and the effects of algorithm patterns and distortions",
+   "why": "perspectives",
+   "id": 8,
+   "judge": "P",
+   "note": "multiple perspectives within media literacy"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "use selection in programs, including checking conditions",
+   "why": "programs",
+   "id": 9,
+   "judge": "P",
+   "note": "programming, not digital tools or media as such"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "mathematics",
+   "statement": "calculate with and convert between units of time and money, using decimal notation up to three decimal places where appropriate, to compare rates, income and costs in financial contexts, including hourly pay, weekly or monthly income, fuel costs and cost per mile, and to judge whether answers are reasonable",
+   "why": "money",
+   "id": 10,
+   "judge": "Y",
+   "note": "income, costs, pay"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "history",
+   "statement": "Britain’s invaders and settlers from the Iron Age to the 11th century. This should result in a coherent understanding of the different peoples that invaded and settled Britain from the Iron Age to the 11th century, and how they were shaped by cultural interaction and conflict, culminating in the formation of England. Teachers should incorporate local history where appropriate.",
+   "why": "cultural",
+   "id": 11,
+   "judge": "Y",
+   "note": "peoples and cultural interaction"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "science",
+   "statement": "make and record observations and measurements objectively, including when changes occur over time when variables cannot be controlled",
+   "why": "measurements",
+   "id": 12,
+   "judge": "Y",
+   "note": "observations and measurements"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "reading aloud texts that allow them to apply and consolidate their phonic knowledge, sounding out most unfamiliar words accurately, recognising alternative sounds for graphemes and self-correcting errors",
+   "why": "aloud",
+   "id": 13,
+   "judge": "P",
+   "note": "reading aloud, mainly phonics"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "mathematics",
+   "statement": "use all four operations to solve problems involving measure [for example, length, mass, volume, money] using decimal notation, including scaling",
+   "why": "money",
+   "id": 14,
+   "judge": "P",
+   "note": "money one example of measure"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "geography",
+   "statement": "use Geographical Information Systems (GIS) to view, analyse and interpret places and data",
+   "why": "data",
+   "id": 15,
+   "judge": "Y",
+   "note": "interpreting data with GIS"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "science",
+   "statement": "how chemists evaluate and balance different factors when designing industrial processes to improve yields and maximise sustainability",
+   "why": "industrial",
+   "id": 16,
+   "judge": "Y",
+   "note": "designing industrial processes"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "design-and-technology",
+   "statement": "know that food can spoil and decay due to the action of microorganisms, insects and other pests and can become unsafe to eat",
+   "why": "unsafe",
+   "id": 17,
+   "judge": "Y",
+   "note": "food safety"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "the serious risks of viewing online content that promotes self-harm, suicide or violence, including how to safely report this material and how to access support after viewing it",
+   "why": "risks",
+   "id": 18,
+   "judge": "Y",
+   "note": "harmful content and support"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "read aloud what they have written with appropriate intonation to make the meaning clear",
+   "why": "aloud",
+   "id": 19,
+   "judge": "P",
+   "note": "reading aloud, intonation"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "estimate results before calculating, use rounding and known facts to check reasonableness, and explain how estimation supports interpretation of the answer",
+   "why": "calculating",
+   "id": 20,
+   "judge": "P",
+   "note": "estimation in calculation, not data"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "science",
+   "statement": "energy changes in a system involving heating, doing work using forces, or doing work using an electric current: calculating the stored energies and energy changes involved",
+   "why": "calculating",
+   "id": 21,
+   "judge": "P",
+   "note": "calculation of energies, measurement minor"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "use and interpret place value when performing calculations including with decimals, and with very large or very small numbers",
+   "why": "calculations",
+   "id": 22,
+   "judge": "N",
+   "note": "place value, not data or measurement"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "languages",
+   "statement": "engage in conversations; ask and answer questions; express opinions and respond to those of others; seek clarification and help*",
+   "why": "conversations",
+   "id": 23,
+   "judge": "Y",
+   "note": "conversations and discussion"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "computing",
+   "statement": "evaluate the reliability and usefulness of data",
+   "why": "reliability",
+   "id": 24,
+   "judge": "Y",
+   "note": "reliability of data"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "re-read texts, improving their accuracy, automaticity and confidence in word reading",
+   "why": "read",
+   "id": 25,
+   "judge": "Y",
+   "note": "reading texts"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "design-and-technology",
+   "statement": "use ideation strategies to explore and extend possibilities by drawing on a widening range of sources beyond their everyday experience, beginning to recognise how ideas can be shaped in response to criteria or context",
+   "why": "range of sources",
+   "id": 26,
+   "judge": "N",
+   "note": "sources means idea stimuli, not evidence"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "english",
+   "statement": "drawing inferences such as inferring characters’ feelings, thoughts and motives from their actions, and justifying inferences with evidence",
+   "why": "inferences",
+   "id": 27,
+   "judge": "Y",
+   "note": "justifying inferences with evidence"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "checking that the text makes sense to them, discussing their understanding, and explaining the meaning of words in context",
+   "why": "meaning of words",
+   "id": 28,
+   "judge": "Y",
+   "note": "meaning of words in context"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "music",
+   "statement": "explore the cultural context of the music that they encounter, and recognise how it can be influenced by its social, historical and economic setting",
+   "why": "cultural",
+   "id": 29,
+   "judge": "Y",
+   "note": "cultural context of music"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "listening to and discussing a wide range of high-quality contemporary and classic poetry, stories and non-fiction at a level beyond that at which they can read independently. These should be engaging texts that include rich language and vocabulary",
+   "why": "listening",
+   "id": 30,
+   "judge": "Y",
+   "note": "listening and discussing"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "how to critically evaluate their online relationships and sources of information, including awareness of the risks associated with people they have never met. For example, that people sometimes behave differently online, including pretending to be someone else, or pretending to be a child, and that this can lead to dangerous situations. How to recognise harmful content or harmful contact, and how to report this",
+   "why": "risks",
+   "id": 31,
+   "judge": "Y",
+   "note": "online safety and harmful contact"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "computing",
+   "statement": "understand how changes in technology affect safety, including new ways to protect their online privacy and identity, and how to report a range of concerns",
+   "why": "safety",
+   "id": 32,
+   "judge": "Y",
+   "note": "online safety and reporting"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "geography",
+   "statement": "use different types of maps at different scales and in digital forms, and geographical data to locate and understand the features, places and countries studied, including: \nusing sketch maps, atlases, globes, digital mapping and Ordnance Survey maps;\nusing compass points, grid references, scale, distance, symbols and key;\nplanning and following routes",
+   "why": "digital",
+   "id": 33,
+   "judge": "P",
+   "note": "digital mapping one of several map forms"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "sequencing sentences to form a series of paragraphs",
+   "why": "sentences",
+   "id": 34,
+   "judge": "Y",
+   "note": "writing paragraphs"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "plan what they are going to write, with awareness that it is for an audience that is not present, by:",
+   "why": "write",
+   "id": 35,
+   "judge": "Y",
+   "note": "planning writing"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "the UK’s role, alongside that of the rest of Europe and the international community, in addressing citizenship issues",
+   "why": "citizenship",
+   "id": 36,
+   "judge": "P",
+   "note": "international role, governance loosely"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "publish or share what they have written by:",
+   "why": "written",
+   "id": 37,
+   "judge": "Y",
+   "note": "publishing writing"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "how and why laws and legal ages evolve to reflect a changing society, and where to find information about the law",
+   "why": "laws",
+   "id": 38,
+   "judge": "Y",
+   "note": "how laws evolve"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "english",
+   "statement": "making relevant and thoughtful contributions to sustained discussion, drawing on evidence when appropriate",
+   "why": "evidence",
+   "id": 39,
+   "judge": "P",
+   "note": "discussion drawing on evidence"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "science",
+   "statement": "recognise the impact of diet, exercise, drugs and lifestyle on the way their bodies function",
+   "why": "diet",
+   "id": 40,
+   "judge": "Y",
+   "note": "diet, exercise, drugs"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "english",
+   "statement": "critically analysing and evaluating a writer’s choice of vocabulary, form and grammatical and structural features in both fiction and non-fiction texts for effectiveness and impact",
+   "why": "critically",
+   "id": 41,
+   "judge": "P",
+   "note": "critical evaluation of texts, not sources"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "computing",
+   "statement": "understand how the global data economy has arisen in response to the value of data",
+   "why": "economy",
+   "id": 42,
+   "judge": "Y",
+   "note": "data economy"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "making relevant and thoughtful contributions to sustained discussion, drawing on evidence when appropriate",
+   "why": "discussion",
+   "id": 43,
+   "judge": "Y",
+   "note": "sustained discussion"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "discussing word meanings, linking new meanings to those already known",
+   "why": "discussing",
+   "id": 44,
+   "judge": "P",
+   "note": "discussing word meanings, oracy incidental"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "work cooperatively to undertake active citizenship, taking on a range of roles within a group, being ready to adapt to new situations that arise and critically evaluating the effectiveness of actions they and others take",
+   "why": "citizenship",
+   "id": 45,
+   "judge": "Y",
+   "note": "active citizenship"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "geography",
+   "statement": "use aerial photographs and plan perspectives to recognise landmarks and basic human and physical features; devise a simple map; and use and construct basic symbols in a key",
+   "why": "perspectives",
+   "id": 46,
+   "judge": "N",
+   "note": "plan perspective is a map view"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "citizenship",
+   "statement": "the different ways in which a citizen can contribute to the improvement of their community, to include the opportunity to participate actively in community volunteering, as well as other forms of responsible activity",
+   "why": "community",
+   "id": 47,
+   "judge": "P",
+   "note": "community contribution, identity not central"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "the environmental impact of obtaining renewable and non-renewable natural materials",
+   "why": "environmental",
+   "id": 48,
+   "judge": "Y",
+   "note": "environmental impact of materials"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "checking that the text makes sense to them as they read, and correcting inaccurate reading",
+   "why": "read",
+   "id": 49,
+   "judge": "Y",
+   "note": "checking reading accuracy"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "apply spelling rules and guidance, as listed in English appendix 1",
+   "why": "spelling",
+   "id": 50,
+   "judge": "Y",
+   "note": "spelling"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "evaluating the effectiveness of their spoken language",
+   "why": "spoken",
+   "id": 51,
+   "judge": "Y",
+   "note": "evaluating spoken language"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "planning or saying out loud what they are going to write about",
+   "why": "write",
+   "id": 52,
+   "judge": "Y",
+   "note": "planning writing"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "rshe",
+   "statement": "how to understand the information they find online, including from search engines, and know how information is selected and targeted",
+   "why": "online",
+   "id": 53,
+   "judge": "Y",
+   "note": "online information and search engines"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "how citizens in the UK have a voice and can shape decisions that affect them, including through local and national elections and other kinds of forums",
+   "why": "citizens",
+   "id": 54,
+   "judge": "Y",
+   "note": "elections and voice"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "use appropriate software and hardware, individually and in combination, to create, edit and save a range of digital artefacts for a defined purpose",
+   "why": "software",
+   "id": 55,
+   "judge": "Y",
+   "note": "software and digital artefacts"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "publish or share what they have written by:",
+   "why": "written",
+   "id": 56,
+   "judge": "Y",
+   "note": "publishing writing"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "geography",
+   "statement": "evidence for rising global temperatures and their spatial variations at the global scale",
+   "why": "evidence",
+   "id": 57,
+   "judge": "P",
+   "note": "evidence content, weighing not explicit"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "science",
+   "statement": "the range of evidence for evolution, and the development of the theory of evolution by natural selection",
+   "why": "evidence",
+   "id": 58,
+   "judge": "P",
+   "note": "evidence for evolution, weighing implicit"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "mathematics",
+   "statement": "identify ways to reduce error and bias by:",
+   "why": "bias",
+   "id": 59,
+   "judge": "Y",
+   "note": "reducing error and bias"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "citizenship",
+   "statement": "budgeting, saving and planning to buy things we need and want, making simple financial choices based on affordability and price, and using simple digital financial tools and products",
+   "why": "budgeting",
+   "id": 60,
+   "judge": "Y",
+   "note": "budgeting and financial choices"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "science",
+   "statement": "how recreational drug use and substance misuse can affect behaviour, physical and mental health, and life processes",
+   "why": "mental health",
+   "id": 61,
+   "judge": "Y",
+   "note": "drug use and health"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "analysing and evaluating a writer’s choice of vocabulary, form and grammatical and structural features in both fiction and non-fiction texts for effectiveness and impact",
+   "why": "non-fiction",
+   "id": 62,
+   "judge": "Y",
+   "note": "analysing writing"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "check that the text makes sense to them as they read, and correct inaccurate comprehension through being introduced to predicting, questioning, clarifying and summarising, including:",
+   "why": "read",
+   "id": 63,
+   "judge": "Y",
+   "note": "reading comprehension"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "evaluate unfamiliar digital artefacts for their trustworthiness, accuracy, potential bias, and fitness for purpose",
+   "why": "digital",
+   "id": 64,
+   "judge": "Y",
+   "note": "evaluating digital artefacts"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "about dental health and the benefits of good oral hygiene, including brushing teeth twice a day with fluoride toothpaste, cleaning between teeth, and regular check-ups at the dentist",
+   "why": "health",
+   "id": 65,
+   "judge": "Y",
+   "note": "dental health"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "use programs to control on-screen and physical outputs",
+   "why": "programs",
+   "id": 66,
+   "judge": "P",
+   "note": "programming outputs"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "proposing changes to grammar and vocabulary to improve consistency, including the accurate use of pronouns in sentences",
+   "why": "sentences",
+   "id": 67,
+   "judge": "Y",
+   "note": "improving writing"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "making strategic choices about vocabulary, language features and structures to help organise their thinking and reasoning, and express and refine their ideas",
+   "why": "vocabulary",
+   "id": 68,
+   "judge": "P",
+   "note": "vocabulary choices in talk"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "rshe",
+   "statement": "what sorts of boundaries are appropriate in friendships with peers and others (including online). This can include learning about boundaries in play and in negotiations about space, toys, books, resources etc.",
+   "why": "online",
+   "id": 69,
+   "judge": "P",
+   "note": "online mentioned incidentally"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "represent and interpret data using pictograms, tally charts, block diagrams, lists and tables to generate and answer questions about data, including ordering the categories in different ways for a purpose",
+   "why": "data",
+   "id": 70,
+   "judge": "Y",
+   "note": "data representation"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "english",
+   "statement": "studying the depth and power of literature, including our collective literary heritage, through the study of high-quality, challenging and varied texts. This should include texts that authentically reflect pupils’ lives and experiences, alongside texts that broaden their horizons and introduce them to perspectives beyond their own. The categories of literature pupils must study include: English literature, both pre-1960 and contemporary, covering prose, poetry and drama; Shakespeare (two plays); and seminal world literature",
+   "why": "heritage",
+   "id": 71,
+   "judge": "Y",
+   "note": "diverse literature and perspectives"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "how sustainable systems have a positive impact on organisms and human resource security",
+   "why": "sustainable",
+   "id": 72,
+   "judge": "Y",
+   "note": "sustainable systems"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "use digital tools and appropriate visualisations to communicate findings, making reasoned judgements based on patterns, relationships and outliers",
+   "why": "digital",
+   "id": 73,
+   "judge": "Y",
+   "note": "digital tools and visualisation"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "use cumulative frequency graphs to estimate the median, lower quartile and upper quartile, and know why these can only be estimates",
+   "why": "graphs",
+   "id": 74,
+   "judge": "Y",
+   "note": "cumulative frequency"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "science",
+   "statement": "review information and claims related to scientific issues, from a range of sources and formats, and decide how much confidence can be placed in them",
+   "why": "range of sources",
+   "id": 75,
+   "judge": "Y",
+   "note": "confidence in claims and sources"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "rshe",
+   "statement": "how to increase their personal safety in public spaces, including when socialising with friends, family, the wider community or strangers. Pupils should learn ways of seeking help when needed and how to report harmful behaviour. Pupils should understand that there are strategies they can use to increase their safety, and that this does not mean they will be blamed if they are victims of harmful behaviour. Pupils might reflect on the importance of trusting their instincts when something doesn’t feel right, and should understand that in some situations a person might appear trustworthy but have harmful intentions",
+   "why": "community",
+   "id": 76,
+   "judge": "N",
+   "note": "personal safety, not culture"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "history",
+   "statement": "how and why stories are absent and voices are silent in some interpretations",
+   "why": "interpretations",
+   "id": 77,
+   "judge": "Y",
+   "note": "absent voices in interpretations"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "design-and-technology",
+   "statement": "understand and apply the principles of nutrition and health",
+   "why": "nutrition",
+   "id": 78,
+   "judge": "Y",
+   "note": "nutrition and health"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "listening to, reading and discussing writing similar to that which they are planning to write, in order to understand and learn from its structure, vocabulary, grammar and language features",
+   "why": "vocabulary",
+   "id": 79,
+   "judge": "P",
+   "note": "vocabulary one of several features"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "rshe",
+   "statement": "the law about the age of consent, that they have a choice about whether to have sex, that many young people wait until they are older, and that people of all ages can enjoy intimate and romantic relationships without sex",
+   "why": "the law",
+   "id": 80,
+   "judge": "Y",
+   "note": "law on age of consent"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "amending the vocabulary, grammar and structure of the writing to improve its coherence and overall effectiveness",
+   "why": "vocabulary",
+   "id": 81,
+   "judge": "P",
+   "note": "vocabulary among grammar, structure"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "use measures of centre (median, mean), spread (inter-quartile range) and graphical representations to help justify whether potential outliers are valid data points",
+   "why": "graphical",
+   "id": 82,
+   "judge": "Y",
+   "note": "statistics and outliers"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "computing",
+   "statement": "understand how the design, use and disposal of digital technology can affect the environment",
+   "why": "the environment",
+   "id": 83,
+   "judge": "Y",
+   "note": "environmental impact of technology"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "measure lengths and heights, mass/weight, capacity and volume, and begin to use standard units (cm, g, ml) through practical activity using rulers, scales, thermometers and measuring vessels",
+   "why": "units",
+   "id": 84,
+   "judge": "Y",
+   "note": "measuring"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "how the rights of people with disabilities can be supported and barriers removed to improve equality, inclusion and participation and prevent discrimination in everyday situations",
+   "why": "rights",
+   "id": 85,
+   "judge": "Y",
+   "note": "disability rights and equality"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "listening and responding in a variety of different contexts, both formal and informal, and evaluating content, viewpoints, evidence and aspects of presentation",
+   "why": "listening",
+   "id": 86,
+   "judge": "Y",
+   "note": "listening and responding"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "understand how the design, use and disposal of digital technology can affect the environment",
+   "why": "digital",
+   "id": 87,
+   "judge": "Y",
+   "note": "digital technology"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "rshe",
+   "statement": "sexual consent and their capacity to give, withhold or remove consent at any time, even if initially given, as well as the considerations that people might take into account prior to sexual activity, such as the law, faith and family values. That kindness and care for others require more than just consent",
+   "why": "the law",
+   "id": 88,
+   "judge": "P",
+   "note": "law mentioned as one consideration"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "english",
+   "statement": "making inferences on the basis of what is being said and done",
+   "why": "inferences",
+   "id": 89,
+   "judge": "P",
+   "note": "inference, evidence implicit"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "mathematics",
+   "statement": "use and interpret conventional terms and notations to describe, sketch and draw: points, lines, vertices, edges, planes, parallel lines, perpendicular lines, right angles, polygons, regular polygons and other polygons with reflection and/or rotation symmetries",
+   "why": "conventional terms",
+   "id": 90,
+   "judge": "Y",
+   "note": "mathematical terms and notation"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "how some species have become extinct as a result of human activity and environmental change",
+   "why": "environmental",
+   "id": 91,
+   "judge": "Y",
+   "note": "extinction from human and environmental change"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "design and create digital artefacts that integrate text, images, graphs, charts and other assets for different purposes and contexts",
+   "why": "digital",
+   "id": 92,
+   "judge": "Y",
+   "note": "digital artefacts"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "proposing changes to grammar and vocabulary to improve consistency, including the accurate use of pronouns in sentences",
+   "why": "vocabulary",
+   "id": 93,
+   "judge": "P",
+   "note": "vocabulary within grammar revision"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "use and understand the grammatical terminology in English appendix 2 accurately and appropriately in discussing their writing and reading",
+   "why": "writing",
+   "id": 94,
+   "judge": "Y",
+   "note": "terminology for discussing writing"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "music",
+   "statement": "explore the cultural context of the music that they encounter, and recognise how it can be influenced by its social, historical and economic setting",
+   "why": "economic",
+   "id": 95,
+   "judge": "P",
+   "note": "economic setting mentioned incidentally"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "express themselves clearly and effectively using a range of vocabulary and language features by:",
+   "why": "vocabulary",
+   "id": 96,
+   "judge": "P",
+   "note": "range of vocabulary in speaking"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "languages",
+   "statement": "speak in sentences, using familiar vocabulary, phrases and basic language structures",
+   "why": "vocabulary",
+   "id": 97,
+   "judge": "Y",
+   "note": "familiar vocabulary in languages"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "rshe",
+   "statement": "the concept of Gillick competence. That the legal age of medical consent is 16. That before this, a child’s parents will have responsibility for consenting to medical treatment on their behalf unless they are Gillick competent to take this decision for themselves. Pupils should understand the circumstances in which someone over 16 may not be deemed to have capacity to make decisions about medical treatment",
+   "why": "legal",
+   "id": 98,
+   "judge": "Y",
+   "note": "legal age of medical consent"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "art-and-design",
+   "statement": "recognise features typical of a range of traditional, modern and contemporary movements, disciplines and approaches, and how these develop and differ",
+   "why": "traditional",
+   "id": 99,
+   "judge": "P",
+   "note": "art movements, culture loosely"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "the risks of illegal behaviours online, including drug and knife supply or the sale or purchasing of illicit drugs online",
+   "why": "risks",
+   "id": 100,
+   "judge": "Y",
+   "note": "illegal drugs and knives online"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "english",
+   "statement": "making evidence-based contributions to strengthen lines of reasoning; critiquing, synthesising and refining ideas",
+   "why": "evidence",
+   "id": 101,
+   "judge": "P",
+   "note": "evidence-based contributions in discussion"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "discuss and deliberate citizenship issues and problems, making evidence-based arguments to support their own and others’ viewpoints, agreeing to disagree respectfully, extending and challenging the views of others, recognising multiple perspectives and complexity, and being open to changing their mind",
+   "why": "citizenship",
+   "id": 102,
+   "judge": "P",
+   "note": "deliberation of citizenship issues"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "computing",
+   "statement": "create, reuse, revise and repurpose digital artefacts for a given audience, with attention to trustworthiness, design and usability",
+   "why": "trustworthiness",
+   "id": 103,
+   "judge": "P",
+   "note": "trustworthiness one attention point"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "the characteristics of a living organism are influenced by its genome and its interaction with the environment",
+   "why": "the environment",
+   "id": 104,
+   "judge": "N",
+   "note": "genetics, not sustainability"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "rshe",
+   "statement": "that ‘common-law marriage’ is a myth and cohabitants do not obtain marriage-like status or rights from living together or by having children",
+   "why": "rights",
+   "id": 105,
+   "judge": "Y",
+   "note": "legal rights of cohabitants"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "how human activity and changing climate are affecting how some animals reproduce and raise their young",
+   "why": "climate",
+   "id": 106,
+   "judge": "Y",
+   "note": "climate change effects on animals"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "science",
+   "statement": "field strength, ‘g’, measured in newtons per kilogram (N/kg) as the force per unit mass in a field; use the relationship: gravitational force = mass x gravitational field strength",
+   "why": "measured in",
+   "id": 107,
+   "judge": "P",
+   "note": "quantity and units, formula"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "science",
+   "statement": "the principles of industrial processes used to extract metals, including extraction of a non-ferrous metal, using the position of carbon in the reactivity series",
+   "why": "industrial",
+   "id": 108,
+   "judge": "P",
+   "note": "industrial processes, chemistry focus"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "moving a discussion forward, considering the contributions of previous speakers",
+   "why": "discussion",
+   "id": 109,
+   "judge": "Y",
+   "note": "discussion skills"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "design-and-technology",
+   "statement": "explore when and where ingredients are produced in the UK and globally and how climate, weather, seasons and other conditions affect this",
+   "why": "climate",
+   "id": 110,
+   "judge": "P",
+   "note": "climate as growing conditions"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "mathematics",
+   "statement": "use and interpret the standard conventions for labelling and referring to the sides and angles of polygons; draw diagrams from written or oral description",
+   "why": "oral",
+   "id": 111,
+   "judge": "P",
+   "note": "oral description incidental"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "rshe",
+   "statement": "that criminals can operate online scams, for example using fake websites or emails to extort money or valuable personal information. This information can be used to the detriment of the person or wider society. About risks of sextortion, how to identify online scams relating to sex, and how to seek support if they have been scammed or involved in sextortion",
+   "why": "money",
+   "id": 112,
+   "judge": "P",
+   "note": "scams about money, mainly safety"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "science",
+   "statement": "power, measured in watts (W), as a measure of the rate of transfer of energy and how to use the relationship: power = energy transferred ÷ time",
+   "why": "measured in",
+   "id": 113,
+   "judge": "P",
+   "note": "units and formula"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "how climate change can impact organisms and ecosystems, including those humans depend on for food, other resources and services that ecosystems provide",
+   "why": "climate",
+   "id": 114,
+   "judge": "Y",
+   "note": "climate change impacts"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "citizenship",
+   "statement": "critically evaluate how media, news and other forms of digital communication convey and influence complex narratives in response to current affairs, world events and public debates, and how digital technologies can be used to influence during key news events",
+   "why": "digital",
+   "id": 115,
+   "judge": "Y",
+   "note": "digital media and influence"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "english",
+   "statement": "exploring how the use of and attitudes to Standard English and other dialects reflect historical, political, social and geographical differences",
+   "why": "political",
+   "id": 116,
+   "judge": "N",
+   "note": "political differences incidental"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "use technology to store and create simple digital artefacts",
+   "why": "digital",
+   "id": 117,
+   "judge": "Y",
+   "note": "digital artefacts"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "that pornography presents some activities as normal which many people do not and will never engage in, some of which can be emotionally and/or physically harmful",
+   "why": "harmful",
+   "id": 118,
+   "judge": "Y",
+   "note": "harmful content, wellbeing"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "science",
+   "statement": "the content of a healthy human diet and why carbohydrates, lipids, proteins, vitamins, minerals, dietary fibre and water are needed",
+   "why": "healthy",
+   "id": 119,
+   "judge": "Y",
+   "note": "healthy diet"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "the operation of the UK’s political system and government, the constitutional roles of the executive, legislature and judiciary, and how Parliament, citizens, groups and committees can hold those in power to account, shape policy and scrutinise legislation",
+   "why": "political",
+   "id": 120,
+   "judge": "Y",
+   "note": "political system and government"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "compare different types of electoral and voting systems used in national, regional and local elections, and explore the impact of these systems on representation and the different ways they engage citizens in shaping decisions",
+   "why": "voting",
+   "id": 121,
+   "judge": "Y",
+   "note": "electoral systems"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "science",
+   "statement": "recognise that the petrochemical industry produces many of the products and materials we use in our everyday lives, from petroleum and natural gas, and there can be competing demands for this limited resource",
+   "why": "industry",
+   "id": 122,
+   "judge": "Y",
+   "note": "petrochemical industry"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "develop an appreciation and love of reading, and read increasingly challenging material independently through:",
+   "why": "reading",
+   "id": 123,
+   "judge": "Y",
+   "note": "reading"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "design-and-technology",
+   "statement": "discuss the strengths and weaknesses of existing products and the designs of others, listening to others’ views and sharing their own opinions",
+   "why": "discuss",
+   "id": 124,
+   "judge": "Y",
+   "note": "discussing and listening"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "interpret continuous data using line graphs, considering whether intermediate points are meaningful",
+   "why": "data",
+   "id": 125,
+   "judge": "Y",
+   "note": "line graphs"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "use different sources and research methods to identify citizenship issues that affect their school, community, or local environment, and plan informed democratic action to bring about positive influence or change",
+   "why": "citizenship",
+   "id": 126,
+   "judge": "Y",
+   "note": "democratic action"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "geography",
+   "statement": "understand and apply concepts such as place, scale, diversity, change, interconnection, earth systems and sustainability to organise knowledge and develop geographical understanding. Concepts should be studied and further developed through the places and features taught, rather than as separate elements",
+   "why": "sustainability",
+   "id": 127,
+   "judge": "P",
+   "note": "sustainability one of several concepts"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "geography",
+   "statement": "how people use land in different ways, including how different uses might be more or less sustainable",
+   "why": "sustainable",
+   "id": 128,
+   "judge": "Y",
+   "note": "sustainable land use"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "rshe",
+   "statement": "the facts and scientific evidence relating to vaccination and immunisation. The introduction of topics relating to vaccination and immunisation should be aligned with when vaccinations are offered to pupils",
+   "why": "evidence",
+   "id": 129,
+   "judge": "P",
+   "note": "evidence presented, not weighed"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "with support, constructing single-clause sentences orally, using the grammar of writing",
+   "why": "orally",
+   "id": 130,
+   "judge": "P",
+   "note": "oral sentences for writing"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "discussing words and phrases that capture the reader’s interest and imagination",
+   "why": "discussing",
+   "id": 131,
+   "judge": "P",
+   "note": "discussing words, oracy secondary"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "mathematics",
+   "statement": "use standard units of mass, length, time, money and other measures, including with decimal quantities",
+   "why": "money",
+   "id": 132,
+   "judge": "P",
+   "note": "money among units"
+  },
+  {
+   "thread": "democracy",
+   "thread_name": "Democracy, rights and the law",
+   "thread_desc": "How people govern themselves, rights and responsibilities, and the law.",
+   "subject": "citizenship",
+   "statement": "how groups make decisions, the role of decision-makers and how to take part in simple forms of decision-making, including voting",
+   "why": "voting",
+   "id": 133,
+   "judge": "Y",
+   "note": "decision-making and voting"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "the structure of DNA and how the genome interacts with the environment to influence phenotype",
+   "why": "the environment",
+   "id": 134,
+   "judge": "N",
+   "note": "genetics, not sustainability"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "citizenship",
+   "statement": "what money is, and how people earn, save and keep money safe",
+   "why": "money",
+   "id": 135,
+   "judge": "Y",
+   "note": "money, earning, saving"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "use standard and non-standard partitioning of whole numbers and decimal numbers with up to three decimal places to reason about magnitude, equivalence and calculation, and explain how digit position determines value across the decimal place",
+   "why": "calculation",
+   "id": 136,
+   "judge": "N",
+   "note": "number partitioning, not data"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts",
+   "why": "programs",
+   "id": 137,
+   "judge": "P",
+   "note": "programming"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "languages",
+   "statement": "use prior learning, intonation and context for working out the meaning of new words where most of the language is familiar",
+   "why": "new words",
+   "id": 138,
+   "judge": "Y",
+   "note": "working out word meanings"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "variation in spoken language, including:",
+   "why": "spoken",
+   "id": 139,
+   "judge": "Y",
+   "note": "spoken language variation"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "english",
+   "statement": "continuing to read, listen to and discuss an increasingly wide range of high-quality fiction, poetry and plays, as well as non-fiction and reference books or textbooks. These should be challenging and engaging texts that include rich language and vocabulary",
+   "why": "vocabulary",
+   "id": 140,
+   "judge": "P",
+   "note": "rich vocabulary in texts"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "the facts about which drugs are illegal, the risks of taking illegal drugs, including the increased risk of potent synthetic drugs being added to illegal drugs, the risks of illicit vapes containing drugs, illicit drugs and counterfeit medicines, and the potential health harms, including the link to poor mental health",
+   "why": "risks",
+   "id": 141,
+   "judge": "Y",
+   "note": "drugs and health"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "english",
+   "statement": "facilitating discussion so that different ideas and perspectives are heard, evaluated and developed to deepen shared understanding",
+   "why": "perspectives",
+   "id": 142,
+   "judge": "P",
+   "note": "perspectives in discussion"
+  },
+  {
+   "thread": "evidence",
+   "thread_name": "Evidence, sources and judgement",
+   "thread_desc": "Weighing evidence, sources, bias and reliability.",
+   "subject": "citizenship",
+   "statement": "critically read and evaluate news and information about issues, analysing multiple perspectives, checking sources, verifying reliability and accuracy, distinguishing between misinformation, disinformation and malinformation, and recognising bias and the effects of algorithm patterns and distortions",
+   "why": "critically",
+   "id": 143,
+   "judge": "Y",
+   "note": "sources, reliability, bias"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "mathematics",
+   "statement": "{construct and interpret diagrams for grouped discrete data and continuous data, ie, histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use}",
+   "why": "data",
+   "id": 144,
+   "judge": "Y",
+   "note": "histograms and cumulative frequency"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "identify the purpose of the key physical components of a computer system including input devices and output devices",
+   "why": "computer",
+   "id": 145,
+   "judge": "P",
+   "note": "computer hardware components"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "mathematics",
+   "statement": "calculate or estimate gradients of graphs and areas under graphs (including quadratic and other non-linear graphs), and interpret results in cases including distance–time graphs, velocity–time graphs and graphs in financial contexts",
+   "why": "financial",
+   "id": 146,
+   "judge": "P",
+   "note": "financial context one example"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "mathematics",
+   "statement": "find different combinations of coins that equal the same amounts of money",
+   "why": "money",
+   "id": 147,
+   "judge": "Y",
+   "note": "coins and money"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "rshe",
+   "statement": "that stable, caring relationships are at the heart of safe and happy families and are important for children’s security as they grow up",
+   "why": "families",
+   "id": 148,
+   "judge": "N",
+   "note": "family relationships, not culture"
+  },
+  {
+   "thread": "ai",
+   "thread_name": "AI and digital technology",
+   "thread_desc": "Artificial intelligence, digital tools, data online and digital media.",
+   "subject": "computing",
+   "statement": "develop programs with multiple variables which are updated in response to conditions and inputs, applying arithmetical operations and simple Boolean logic",
+   "why": "programs",
+   "id": 149,
+   "judge": "P",
+   "note": "programming"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "factual information about the prevalence and characteristics of more serious health conditions",
+   "why": "health",
+   "id": 150,
+   "judge": "Y",
+   "note": "health conditions"
+  },
+  {
+   "thread": "data",
+   "thread_name": "Data, graphs and measurement",
+   "thread_desc": "Collecting, presenting and interpreting data and measurements, in mathematics and beyond.",
+   "subject": "rshe",
+   "statement": "how information and data is generated, collected, shared and used online",
+   "why": "data",
+   "id": 151,
+   "judge": "Y",
+   "note": "data collected online"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "mathematics",
+   "statement": "use vocabulary to describe and compare times in different situations: quicker, slower, earlier and later",
+   "why": "vocabulary",
+   "id": 152,
+   "judge": "Y",
+   "note": "time vocabulary"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "design-and-technology",
+   "statement": "use research and exploration, such as the study of different cultures, to identify and understand user needs",
+   "why": "cultures",
+   "id": 153,
+   "judge": "P",
+   "note": "studying cultures for user needs"
+  },
+  {
+   "thread": "reading",
+   "thread_name": "Reading and writing in every subject",
+   "thread_desc": "Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).",
+   "subject": "english",
+   "statement": "predicting what might happen on the basis of what has been read so far",
+   "why": "read",
+   "id": 154,
+   "judge": "Y",
+   "note": "prediction while reading"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "english",
+   "statement": "increasing their familiarity with a wide range of literature, including myths, legends and traditional stories, modern fiction, fiction and poetry from our collective literary heritage, and books from other cultures and traditions",
+   "why": "traditional",
+   "id": 155,
+   "judge": "Y",
+   "note": "books from other cultures"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "geography",
+   "statement": "locate the world’s countries, using maps to focus on Europe (including the location of Russia) and North and South America, concentrating on their environmental regions, key physical and human characteristics, countries, and major cities",
+   "why": "environmental",
+   "id": 156,
+   "judge": "N",
+   "note": "environmental regions, not sustainability"
+  },
+  {
+   "thread": "oracy",
+   "thread_name": "Oracy and talk",
+   "thread_desc": "Speaking, listening and discussion as something taught.",
+   "subject": "english",
+   "statement": "increasing their familiarity with a wide range of books, fairy stories, myths and legends and retelling some of these orally",
+   "why": "orally",
+   "id": 157,
+   "judge": "P",
+   "note": "oral retelling"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "english",
+   "statement": "discussing different perspectives and interpretations and speculating and hypothesising",
+   "why": "perspectives",
+   "id": 158,
+   "judge": "P",
+   "note": "perspectives and interpretations"
+  },
+  {
+   "thread": "careers",
+   "thread_name": "Work, money and the economy",
+   "thread_desc": "Jobs, careers, industry, the economy and money.",
+   "subject": "computing",
+   "statement": "analyse how AI technology is transforming the workplace and the implications for future careers",
+   "why": "workplace",
+   "id": 159,
+   "judge": "Y",
+   "note": "AI and careers"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "recycling materials using chemistry and the use of alternative materials to reduce negative impacts on the environment",
+   "why": "the environment",
+   "id": 160,
+   "judge": "Y",
+   "note": "recycling and environment"
+  },
+  {
+   "thread": "vocab",
+   "thread_name": "Vocabulary and subject language",
+   "thread_desc": "Teaching the words and terms of a subject.",
+   "subject": "languages",
+   "statement": "develop and use a wide-ranging and deepening vocabulary that goes beyond their immediate needs and interests, allowing them to give and justify opinions and take part in discussion about wider issues",
+   "why": "vocabulary",
+   "id": 161,
+   "judge": "Y",
+   "note": "vocabulary development"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "geography",
+   "statement": "develop and apply their understanding of concepts such as place, scale, diversity, change, interconnection, earth systems and sustainability. Concepts should be studied through the places and features taught, rather than as separate elements",
+   "why": "sustainability",
+   "id": 162,
+   "judge": "P",
+   "note": "sustainability one of several concepts"
+  },
+  {
+   "thread": "health",
+   "thread_name": "Health and wellbeing",
+   "thread_desc": "Physical and mental health, safety, diet and keeping safe in relationships.",
+   "subject": "rshe",
+   "statement": "the risks relating to online gaming, video game monetisation, scams, fraud and other financial harms, and that gaming can become addictive",
+   "why": "risks",
+   "id": 163,
+   "judge": "Y",
+   "note": "gaming addiction and harms"
+  },
+  {
+   "thread": "climate",
+   "thread_name": "Sustainability and climate",
+   "thread_desc": "The environment, climate change and sustainable choices.",
+   "subject": "science",
+   "statement": "the production of carbon dioxide by human activity and the impact on climate",
+   "why": "climate",
+   "id": 164,
+   "judge": "Y",
+   "note": "CO2 and climate"
+  },
+  {
+   "thread": "identity",
+   "thread_name": "Culture, identity and diversity",
+   "thread_desc": "Cultures, communities, identities and different perspectives.",
+   "subject": "music",
+   "statement": "deepen their familiarity with an increasing range of acoustic (orchestral and non-orchestral), electric and digital instruments, discover how timbre can be changed using specific instrumental techniques, and understand how and why instruments can be grouped into families",
+   "why": "families",
+   "id": 165,
+   "judge": "N",
+   "note": "instruments, not culture"
+  }
+ ],
+ "third_recall": [
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "identify, represent and estimate numbers using different representations; round any number to the nearest 10, 100 or 1,000",
+   "th": [],
+   "id": 1,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "to entertain: reciting short poems and songs for others",
+   "th": [],
+   "id": 2,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "listening to and building on the contributions of others, asking questions to clarify and inform, and challenging courteously when necessary",
+   "th": [
+    "oracy"
+   ],
+   "id": 3,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "studying a range of high-quality non-fiction to develop an understanding of how writers use language to create meaning through the study of non-fiction, broadcast and print media, digital media and spoken language",
+   "th": [
+    "oracy",
+    "reading",
+    "ai"
+   ],
+   "id": 4,
+   "reviewer": [
+    "reading",
+    "ai"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "the potential impact of genomics on medicine",
+   "th": [],
+   "id": 5,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "separation techniques for mixtures of substances: filtration, crystallisation, chromatography, simple and fractional distillation",
+   "th": [],
+   "id": 6,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "apply their growing knowledge of root words, prefixes and suffixes (morphology and etymology), as listed in English appendix 1, both to read aloud and to understand the meaning of new words that they meet",
+   "th": [
+    "oracy",
+    "vocab",
+    "reading"
+   ],
+   "id": 7,
+   "reviewer": [
+    "vocab",
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "use estimation to check answers to calculations and determine, in the context of a problem, an appropriate degree of accuracy",
+   "th": [
+    "data"
+   ],
+   "id": 8,
+   "reviewer": []
+  },
+  {
+   "subject": "physical-education",
+   "v": "c",
+   "statement": "play competitive games, modified where appropriate [for example, badminton, basketball, cricket, football, hockey, netball, rounders and tennis], and apply basic principles suitable for attacking and defending",
+   "th": [],
+   "id": 9,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "taking out common factors",
+   "th": [],
+   "id": 10,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "{construct and interpret diagrams for grouped discrete data and continuous data, ie, histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use}",
+   "th": [
+    "data"
+   ],
+   "id": 11,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "citizenship",
+   "v": "c",
+   "statement": "the different ways in which a citizen can contribute to the improvement of their community, to include the opportunity to participate actively in community volunteering, as well as other forms of responsible activity",
+   "th": [
+    "democracy",
+    "identity"
+   ],
+   "id": 12,
+   "reviewer": [
+    "democracy"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "pressure measured by ratio of force over area – acting normal to any surface",
+   "th": [],
+   "id": 13,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "compare and contrast the organisms living in two distinctive ecosystems, including:",
+   "th": [],
+   "id": 14,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "chemical symbols and formulae for elements and compounds",
+   "th": [],
+   "id": 15,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "understand the texts they read and those read to them by:",
+   "th": [
+    "reading"
+   ],
+   "id": 16,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "given a number, identify 1 more and 1 less",
+   "th": [],
+   "id": 17,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "compare and order numbers from 0 up to 100; use <, > and = signs",
+   "th": [],
+   "id": 18,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "studying a range of authors, including at least 2 authors in depth each year",
+   "th": [
+    "reading"
+   ],
+   "id": 19,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "using conjunctions, adverbs or prepositions expressing time, place and cause to add detail to a main clause",
+   "th": [],
+   "id": 20,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "solve quadratic equations {including those that require rearrangement} algebraically by factorising, {by completing the square and by using the quadratic formula}; find approximate solutions using a graph",
+   "th": [
+    "data"
+   ],
+   "id": 21,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "recommending books that they have read to their peers, giving reasons for their choices",
+   "th": [
+    "reading"
+   ],
+   "id": 22,
+   "reviewer": [
+    "reading",
+    "oracy"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "plan, prepare and cook, with guidance, affordable, healthier and predominantly savoury dishes, progressing to recipes using heat",
+   "th": [
+    "health"
+   ],
+   "id": 23,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "divide a given quantity into 2 parts in a given part:part or part:whole ratio; express the division of a quantity into 2 parts as a ratio",
+   "th": [],
+   "id": 24,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "using Standard English confidently in a range of formal and informal contexts, including classroom discussion",
+   "th": [
+    "oracy"
+   ],
+   "id": 25,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "other multiples of 90°",
+   "th": [],
+   "id": 26,
+   "reviewer": []
+  },
+  {
+   "subject": "art-and-design",
+   "v": "d",
+   "statement": "make their own creative work and share their ideas, experiences and imagination by:",
+   "th": [],
+   "id": 27,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "d",
+   "statement": "adopt automated file management",
+   "th": [],
+   "id": 28,
+   "reviewer": [
+    "ai"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "identify, name, draw and label the basic parts of the human body and say which part of the body is associated with each sense",
+   "th": [],
+   "id": 29,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "d",
+   "statement": "adopt a range of ways to keep their devices and the content on them safe",
+   "th": [
+    "health"
+   ],
+   "id": 30,
+   "reviewer": [
+    "ai"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "understand how the sciences address societal challenges, including climate change, sustainability, health and resource security",
+   "th": [
+    "climate",
+    "health"
+   ],
+   "id": 31,
+   "reviewer": [
+    "climate",
+    "health"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "identify and describe patterns and relationships in numbers and operations",
+   "th": [],
+   "id": 32,
+   "reviewer": []
+  },
+  {
+   "subject": "music",
+   "v": "d",
+   "statement": "explore the cultural context of the music that they encounter, and recognise how it can be influenced by its social, historical and economic setting",
+   "th": [
+    "identity",
+    "careers"
+   ],
+   "id": 33,
+   "reviewer": [
+    "identity"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "use the symbols <, > and = to represent comparisons between numbers within 100",
+   "th": [],
+   "id": 34,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "c",
+   "statement": "design, write and debug programs that accomplish specific goals, including controlling or simulating physical systems; solve problems by decomposing them into smaller parts",
+   "th": [
+    "reading",
+    "ai"
+   ],
+   "id": 35,
+   "reviewer": [
+    "ai"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "how materials impact the natural and made world, including how they are used, reused, recycled or disposed of",
+   "th": [],
+   "id": 36,
+   "reviewer": [
+    "climate"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "the light year as a unit of astronomical distance",
+   "th": [],
+   "id": 37,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "organising and sequencing their ideas before they write, including writing down ideas and/or key words and new vocabulary",
+   "th": [
+    "vocab",
+    "reading"
+   ],
+   "id": 38,
+   "reviewer": [
+    "reading",
+    "vocab"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "construct and interpret inverse proportional relationships, and represent them:",
+   "th": [],
+   "id": 39,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "develop pleasure, motivation and positive attitudes towards reading by:",
+   "th": [
+    "reading"
+   ],
+   "id": 40,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "rshe",
+   "v": "d",
+   "statement": "the physical and psychological consequences of problem use of alcohol, including alcohol dependency",
+   "th": [],
+   "id": 41,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "history",
+   "v": "c",
+   "statement": "challenges for Britain, Europe and the wider world 1901 to the present day",
+   "th": [],
+   "id": 42,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "identify 2D shapes on the surface of 3D shapes",
+   "th": [],
+   "id": 43,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "identifying the audience for and purpose of the writing, selecting the appropriate form and using other similar writing as models for their own",
+   "th": [
+    "reading"
+   ],
+   "id": 44,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "history",
+   "v": "d",
+   "statement": "a selection of events or changes in periods beyond living memory that have had national or global impact",
+   "th": [],
+   "id": 45,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "{know and apply the sine rule, [Fraction:a/sinA] = [Fraction:b/sinB] = [Fraction:c/sinC] , and cosine rule, a2 = b2 + c2 - 2bc cos A, to find unknown lengths and angles}",
+   "th": [],
+   "id": 46,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "add and subtract numbers mentally with increasingly large numbers",
+   "th": [],
+   "id": 47,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, [Fraction:1/4] × [Fraction:1/2] = [Fraction:1/8]]",
+   "th": [],
+   "id": 48,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "use number lines to represent, compare and order fractions, including mixed numbers and improper fractions, using equivalence to place fractions with related denominators",
+   "th": [],
+   "id": 49,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "d",
+   "statement": "identify the functions of the hardware components of a network",
+   "th": [],
+   "id": 50,
+   "reviewer": [
+    "ai"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "changes of state of matter in terms of the relative strength of chemical bonds and intermolecular forces",
+   "th": [],
+   "id": 51,
+   "reviewer": []
+  },
+  {
+   "subject": "music",
+   "v": "d",
+   "statement": "improvise and memorise short rhythmic patterns, and join the patterns together to make longer rhythmic phrases",
+   "th": [],
+   "id": 52,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "analysing some of the differences between spoken and written language, including differences associated with formal and informal registers, and between Standard English and other varieties of English",
+   "th": [
+    "oracy",
+    "reading"
+   ],
+   "id": 53,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "recognise 2D and 3D shapes in different orientations",
+   "th": [],
+   "id": 54,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "quantity of charge flowing as the product of current and time",
+   "th": [],
+   "id": 55,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "identify and name a variety of common wild and garden plants, including deciduous and evergreen trees",
+   "th": [],
+   "id": 56,
+   "reviewer": []
+  },
+  {
+   "subject": "physical-education",
+   "v": "d",
+   "statement": "communicate respectfully and cooperate with others during small group activities",
+   "th": [],
+   "id": 57,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "art-and-design",
+   "v": "d",
+   "statement": "selecting and applying materials, tools, techniques and processes",
+   "th": [],
+   "id": 58,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "use linear and quadratic graphs to estimate values of y for given values of x and vice versa and to find approximate solutions of simultaneous linear equations",
+   "th": [
+    "data"
+   ],
+   "id": 59,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "know the number of minutes in an hour and hours in a day, and use vocabulary of a.m., p.m., morning, afternoon, night and day",
+   "th": [
+    "vocab"
+   ],
+   "id": 60,
+   "reviewer": [
+    "vocab",
+    "data"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "c",
+   "statement": "apply their understanding of how to strengthen, stiffen and reinforce more complex structures",
+   "th": [],
+   "id": 61,
+   "reviewer": []
+  },
+  {
+   "subject": "art-and-design",
+   "v": "d",
+   "statement": "making links between works, and connections to their own",
+   "th": [],
+   "id": 62,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "publish or share what they have written by:",
+   "th": [
+    "reading"
+   ],
+   "id": 63,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "responding to how vocabulary, language structures and features, and delivery approaches create meaning and influence the listener",
+   "th": [
+    "oracy",
+    "vocab"
+   ],
+   "id": 64,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "c",
+   "statement": "use research and exploration, such as the study of different cultures, to identify and understand user needs",
+   "th": [
+    "identity"
+   ],
+   "id": 65,
+   "reviewer": [
+    "identity"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "c",
+   "statement": "select from and use a wide range of materials and components, including construction materials, textiles and ingredients, according to their characteristics",
+   "th": [],
+   "id": 66,
+   "reviewer": []
+  },
+  {
+   "subject": "physical-education",
+   "v": "d",
+   "statement": "swimming in the deep end of a pool/controlled deep water environment",
+   "th": [],
+   "id": 67,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "use standard mathematical formulae and rearrange formulae to change the subject",
+   "th": [],
+   "id": 68,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "add and subtract fractions with the same denominator and with related denominators where one denominator is a multiple of the other, using equivalence and denominator relationships to reason about magnitude, including where the result is greater than 1",
+   "th": [],
+   "id": 69,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "expanded noun phrases to describe and specify [for example, the blue butterfly]",
+   "th": [],
+   "id": 70,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "using the vowel digraphs and trigraphs ai, oi, ay, oy, a–e, e–e, i–e, o–e, u–e, ar, ee, ea (/iː/), ea (/ɛ/), er (/ɜː/) (stressed sound), er (/ə/) (unstressed schwa sound), ir, ur, oo (/uː/), oo (/ʊ/), oa, oe, ou, ow (/aʊ/), ow (/əʊ/), ue, ew, ie (/aɪ/), ie (/iː/), igh, or, ore, aw, au, air, ear, ear (/ɛə/), are (/ɛə/)",
+   "th": [],
+   "id": 71,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "radioactive materials, half-life, irradiation, contamination and their associated hazardous effects, waste disposal",
+   "th": [],
+   "id": 72,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "use and interpret congruence and similarity, including relationships between corresponding lengths in similar figures",
+   "th": [],
+   "id": 73,
+   "reviewer": []
+  },
+  {
+   "subject": "geography",
+   "v": "d",
+   "statement": "use mapping, digital and data skills to locate, analyse and interpret the places and human and physical processes studied, and apply these skills, including:\nOrdnance Survey maps, different map projections, digital mapping and digital applications;\naerial photography, satellite imagery and earth observation;\ngeo-located data, spatial analysis and Geographical Information Systems (GIS)",
+   "th": [
+    "ai",
+    "data"
+   ],
+   "id": 74,
+   "reviewer": [
+    "ai",
+    "data"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "dispose of food waste and recycle food and drink packaging appropriately, with support",
+   "th": [],
+   "id": 75,
+   "reviewer": [
+    "climate"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "extend dividing multidigit numbers by integers to dividing integers by integers where the quotient is not an integer, interpreting the result appropriately in context (including as whole number remainders, fractions or decimals and by rounding)",
+   "th": [],
+   "id": 76,
+   "reviewer": []
+  },
+  {
+   "subject": "citizenship",
+   "v": "c",
+   "statement": "the different electoral systems used in and beyond the United Kingdom and actions citizens can take in democratic and electoral processes to influence decisions locally, nationally and beyond",
+   "th": [
+    "democracy"
+   ],
+   "id": 77,
+   "reviewer": [
+    "democracy"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "making inferences on the basis of what is being said and done",
+   "th": [
+    "evidence"
+   ],
+   "id": 78,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "rshe",
+   "v": "d",
+   "statement": "that the internet contains inappropriate and upsetting content, some of which is illegal, including unacceptable content that encourages misogyny, violence or use of weapons. Pupils should be taught where to go for advice and support about something they have seen online. Pupils should understand that online content can present a distorted picture of the world and normalise or glamorise behaviours which are unhealthy and wrong",
+   "th": [
+    "ai"
+   ],
+   "id": 79,
+   "reviewer": [
+    "ai",
+    "health",
+    "evidence"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "how shapes and their arrangements help a structure stand, stay stable and carry its own weight",
+   "th": [],
+   "id": 80,
+   "reviewer": []
+  },
+  {
+   "subject": "history",
+   "v": "d",
+   "statement": "the work of historians and archaeologists, including",
+   "th": [],
+   "id": 81,
+   "reviewer": [
+    "evidence"
+   ]
+  },
+  {
+   "subject": "languages",
+   "v": "d",
+   "statement": "maintain gender and number agreement (CONNECT)",
+   "th": [],
+   "id": 82,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "diffusion in terms of the particle model",
+   "th": [],
+   "id": 83,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "checking their understanding to make sure that what they have read makes sense",
+   "th": [
+    "reading"
+   ],
+   "id": 84,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "making simple additions and revisions",
+   "th": [],
+   "id": 85,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "apply partitioning of integers and decimal numbers to reason about equivalence, precision and calculation, explaining how place value structure supports generalisation",
+   "th": [
+    "data"
+   ],
+   "id": 86,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "represent and interpret data using tally charts, lists, tables, block diagrams, bar charts and pictograms with scales in 2s, 5s or 10s, to generate and answer questions, making comparisons, finding sums and differences, and comparing different representations of the same data",
+   "th": [
+    "data"
+   ],
+   "id": 87,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "explore and use classification keys to help group, identify and name a variety of living things in their local and wider environment",
+   "th": [],
+   "id": 88,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "represent chemical bonds using appropriate diagrams and models, including dot and cross diagrams for representing ionic and covalent bonds, and a simple diagram to show delocalised electrons and positive ions in a regular lattice for metallic bonding",
+   "th": [],
+   "id": 89,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "observe that some solid materials and gases are better thermal insulators and others are better thermal conductors",
+   "th": [],
+   "id": 90,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "use all four operations for calculations involving measure by using decimal notation including scaling, and interpret the results",
+   "th": [
+    "data"
+   ],
+   "id": 91,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "the relationship between the reactions of elements and the arrangement of electrons in their atoms and hence to their atomic number in the periodic table",
+   "th": [],
+   "id": 92,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "use indicator dyes and pH probes for estimating pH",
+   "th": [],
+   "id": 93,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "k for the /k/ sound",
+   "th": [],
+   "id": 94,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "write from memory simple sentences dictated by the teacher that include words and punctuation taught so far",
+   "th": [
+    "reading"
+   ],
+   "id": 95,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "becoming increasingly familiar with and retelling a wider range of stories, fairy stories and traditional tales",
+   "th": [
+    "identity"
+   ],
+   "id": 96,
+   "reviewer": [
+    "reading",
+    "oracy"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "recognise the impact of diet, exercise, drugs and lifestyle on the way their bodies function",
+   "th": [
+    "health"
+   ],
+   "id": 97,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "forming, shaping, coating and layering",
+   "th": [],
+   "id": 98,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "browse, select and discover texts",
+   "th": [
+    "reading"
+   ],
+   "id": 99,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "art-and-design",
+   "v": "d",
+   "statement": "using drawing and other techniques to visualise and deepen understanding of subjects and ideas",
+   "th": [],
+   "id": 100,
+   "reviewer": []
+  },
+  {
+   "subject": "physical-education",
+   "v": "d",
+   "statement": "develop, select and justify solutions to complex physical problems",
+   "th": [],
+   "id": 101,
+   "reviewer": []
+  },
+  {
+   "subject": "music",
+   "v": "d",
+   "statement": "develop their singing voice by:",
+   "th": [],
+   "id": 102,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "c",
+   "statement": "use search technologies effectively, appreciate how results are selected and ranked, and be discerning in evaluating digital content",
+   "th": [
+    "ai"
+   ],
+   "id": 103,
+   "reviewer": [
+    "ai",
+    "evidence"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "identify strengths and limitations of the approach used, raise further questions and consider trustworthiness and make predictions for new values",
+   "th": [
+    "evidence"
+   ],
+   "id": 104,
+   "reviewer": [
+    "evidence"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "with support, constructing sentences in the past and present tense",
+   "th": [
+    "reading"
+   ],
+   "id": 105,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "learning how to use both familiar and new punctuation correctly - see English appendix 2, including full stops, capital letters, exclamation marks, question marks, commas for lists and apostrophes for contracted forms and the possessive (singular)",
+   "th": [
+    "reading"
+   ],
+   "id": 106,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "use prime numbers, factors (divisors) and multiples to analyse the structure of integers including determining common factors, common multiples, highest common factor, lowest common multiple and representing integers as products of prime factors using index notation and the unique factorisation theorem",
+   "th": [],
+   "id": 107,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "satellites and how their features and location relate to their functions",
+   "th": [],
+   "id": 108,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "decompose parallelograms to recognise that a parallelogram and rectangle with the same length and perpendicular height have the same area",
+   "th": [],
+   "id": 109,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "know and use the formulae for the circumference of a circle (2π𝑟 = π𝑑) and area of a circle (π𝑟²) to calculate perimeters and areas of circles and composite 2D shapes",
+   "th": [
+    "data"
+   ],
+   "id": 110,
+   "reviewer": []
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "chopping, dicing and slicing",
+   "th": [],
+   "id": 111,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "understanding key factors that have affected language use over time",
+   "th": [],
+   "id": 112,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "new consonant spellings ph and wh",
+   "th": [],
+   "id": 113,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "use common factors to simplify fractions; use common multiples to express fractions in the same denomination",
+   "th": [],
+   "id": 114,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "convert between different units of metric measure: km, m, cm and mm; kg, g and mg; l and ml",
+   "th": [
+    "data"
+   ],
+   "id": 115,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "using a colon to introduce a list",
+   "th": [],
+   "id": 116,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "languages",
+   "v": "d",
+   "statement": "refer back to people and things using familiar pronouns (BUILD)",
+   "th": [],
+   "id": 117,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "use and understand the grammatical terminology in English appendix 2 accurately and appropriately in discussing their writing and reading",
+   "th": [
+    "oracy",
+    "vocab",
+    "reading"
+   ],
+   "id": 118,
+   "reviewer": [
+    "vocab",
+    "reading"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "identifying themes and conventions in a wide range of books",
+   "th": [
+    "reading"
+   ],
+   "id": 119,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "describe, interpret and compare observed distributions of a single variable through: appropriate graphical representation involving discrete, continuous and grouped data; and appropriate measures of central tendency (mean, mode, median) and spread (range, consideration of outliers)",
+   "th": [
+    "data"
+   ],
+   "id": 120,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "citizenship",
+   "v": "c",
+   "statement": "the legal system in the UK, different sources of law and how the law helps society deal with complex problems",
+   "th": [
+    "democracy"
+   ],
+   "id": 121,
+   "reviewer": [
+    "democracy"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "use insights about different users in making fair and inclusive judgements about proposed design ideas, explaining how design choices may include or exclude different users or have unintended consequences",
+   "th": [],
+   "id": 122,
+   "reviewer": [
+    "identity"
+   ]
+  },
+  {
+   "subject": "music",
+   "v": "d",
+   "statement": "learning essential hand shapes and playing techniques, for the purpose of realising musical ideas in sound",
+   "th": [],
+   "id": 123,
+   "reviewer": []
+  },
+  {
+   "subject": "geography",
+   "v": "d",
+   "statement": "how people in the UK are responding in different ways to changes to the UK’s climate, including the implications of these changes on people's lives, environmental risks, and how people adapt to and mitigate these changes",
+   "th": [
+    "climate",
+    "health"
+   ],
+   "id": 124,
+   "reviewer": [
+    "climate"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "deriving facts for 7 using commutativity, known facts, adjacent multiples and spatial representations",
+   "th": [],
+   "id": 125,
+   "reviewer": []
+  },
+  {
+   "subject": "rshe",
+   "v": "d",
+   "statement": "how to recognise risk and keep safe around roads, railways, including level crossings, and water, including the water safety code",
+   "th": [
+    "health"
+   ],
+   "id": 126,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "rshe",
+   "v": "d",
+   "statement": "how to recognise when a relationship is harmful or dangerous, including skills for recognising who to trust and who not to trust",
+   "th": [
+    "health"
+   ],
+   "id": 127,
+   "reviewer": [
+    "health"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "round any whole number to a required degree of accuracy",
+   "th": [],
+   "id": 128,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "d",
+   "statement": "compare datasets with the aid of digital tools and identify patterns and relationships, including trends and outliers",
+   "th": [
+    "ai",
+    "data"
+   ],
+   "id": 129,
+   "reviewer": [
+    "data",
+    "ai"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "solve one-step problems that involve addition and subtraction, using concrete objects and pictorial representations, and missing number problems such as 7 = ? − 9",
+   "th": [],
+   "id": 130,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "how groups of animals and plants may become extinct when their environment changes and they cannot survive or reproduce successfully",
+   "th": [],
+   "id": 131,
+   "reviewer": [
+    "climate"
+   ]
+  },
+  {
+   "subject": "music",
+   "v": "d",
+   "statement": "visually, through MIDI editing and parameter controls",
+   "th": [],
+   "id": 132,
+   "reviewer": [
+    "ai"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "use statistical methods to handle scientific data",
+   "th": [
+    "data"
+   ],
+   "id": 133,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "recognise mixed numbers and improper fractions and convert from one form to the other and write mathematical statements > 1 as a mixed number [for example, [Fraction:2/5]+[Fraction:4/5] = [Fraction:6/5] = 1 [Fraction:1/5] ]",
+   "th": [],
+   "id": 134,
+   "reviewer": []
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "d",
+   "statement": "suggest simple adaptations that make designs fair and suitable for different people",
+   "th": [],
+   "id": 135,
+   "reviewer": [
+    "identity"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "discussing and recording ideas",
+   "th": [
+    "oracy"
+   ],
+   "id": 136,
+   "reviewer": [
+    "oracy",
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "c",
+   "statement": "collecting like terms",
+   "th": [],
+   "id": 137,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "extend mental calculation with the four operations to include negative numbers, including fractions and decimals",
+   "th": [
+    "data"
+   ],
+   "id": 138,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "plan their writing by:",
+   "th": [
+    "reading"
+   ],
+   "id": 139,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced",
+   "th": [],
+   "id": 140,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "evaluating the effectiveness of their spoken language",
+   "th": [
+    "oracy"
+   ],
+   "id": 141,
+   "reviewer": [
+    "oracy"
+   ]
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "c",
+   "statement": "become competent in a range of cooking techniques [for example, selecting and preparing ingredients; using utensils and electrical equipment; applying heat in different ways; using awareness of taste, texture and smell to decide how to season dishes and combine ingredients; adapting and using their own recipes]",
+   "th": [],
+   "id": 142,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "sharing enjoyment and appreciation of texts with peers by making recommendations",
+   "th": [
+    "reading"
+   ],
+   "id": 143,
+   "reviewer": [
+    "reading",
+    "oracy"
+   ]
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "thinking of their ideas before they write",
+   "th": [
+    "reading"
+   ],
+   "id": 144,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "c",
+   "statement": "the main features of the solar system.",
+   "th": [],
+   "id": 145,
+   "reviewer": []
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "unbalanced forces causing a change in motion; moving objects on Earth tend to slow down because there are forces opposing their motion",
+   "th": [],
+   "id": 146,
+   "reviewer": []
+  },
+  {
+   "subject": "physical-education",
+   "v": "d",
+   "statement": "actively assist in the organisation of activities",
+   "th": [],
+   "id": 147,
+   "reviewer": []
+  },
+  {
+   "subject": "music",
+   "v": "d",
+   "statement": "stylistically, in keeping with a given style or genre",
+   "th": [],
+   "id": 148,
+   "reviewer": []
+  },
+  {
+   "subject": "design-and-technology",
+   "v": "c",
+   "statement": "understand how more advanced mechanical systems used in their products enable changes in movement and force",
+   "th": [],
+   "id": 149,
+   "reviewer": []
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "the possible range of values and the precision of results",
+   "th": [],
+   "id": 150,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "rshe",
+   "v": "d",
+   "statement": "the concept of Gillick competence. That the legal age of medical consent is 16. That before this, a child’s parents will have responsibility for consenting to medical treatment on their behalf unless they are Gillick competent to take this decision for themselves. Pupils should understand the circumstances in which someone over 16 may not be deemed to have capacity to make decisions about medical treatment",
+   "th": [
+    "democracy"
+   ],
+   "id": 151,
+   "reviewer": [
+    "democracy",
+    "health"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "construct and interpret direct proportional relationships using graphical and algebraic representations",
+   "th": [
+    "data"
+   ],
+   "id": 152,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "d",
+   "statement": "express themselves clearly and effectively using a range of vocabulary and language features by:",
+   "th": [
+    "vocab"
+   ],
+   "id": 153,
+   "reviewer": [
+    "vocab",
+    "oracy"
+   ]
+  },
+  {
+   "subject": "science",
+   "v": "d",
+   "statement": "observe that some materials change state when they are heated or cooled and these physical changes include melting and freezing",
+   "th": [],
+   "id": 154,
+   "reviewer": []
+  },
+  {
+   "subject": "computing",
+   "v": "d",
+   "statement": "recognise a range of tasks that AI technology can perform in everyday contexts",
+   "th": [
+    "ai"
+   ],
+   "id": 155,
+   "reviewer": [
+    "ai"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "work systematically to explore possible shapes or configurations that satisfy given conditions",
+   "th": [],
+   "id": 156,
+   "reviewer": []
+  },
+  {
+   "subject": "english",
+   "v": "c",
+   "statement": "indicate grammatical and other features by:",
+   "th": [],
+   "id": 157,
+   "reviewer": [
+    "reading"
+   ]
+  },
+  {
+   "subject": "mathematics",
+   "v": "d",
+   "statement": "collect, sort, count and record categorical data",
+   "th": [
+    "data"
+   ],
+   "id": 158,
+   "reviewer": [
+    "data"
+   ]
+  },
+  {
+   "subject": "rshe",
+   "v": "d",
+   "statement": "what to do and how to report when they are concerned about material that has been circulated, including personal information, images or videos, and how to manage issues online",
+   "th": [
+    "ai"
+   ],
+   "id": 159,
+   "reviewer": [
+    "ai",
+    "health"
+   ]
+  },
+  {
+   "subject": "physical-education",
+   "v": "c",
+   "statement": "evaluate their performances compared to previous ones and demonstrate improvement across a range of physical activities to achieve their personal best",
+   "th": [],
+   "id": 160,
+   "reviewer": []
+  }
  ]
 }

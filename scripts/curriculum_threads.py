@@ -13,37 +13,53 @@ import collections, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'site', 'curriculum', 'data')
 
-# Lists revised after a blind check on 1 December 2026 (false friends removed: Hooke's and the distributive
+# Lists revised after a blind check on 1 December 2026, and again after a second (fresh) check the same day (false friends removed: Hooke's and the distributive
 # law, written methods and reading numbers in mathematics, graphemes, security measures, biological diversity,
 # the reactivity of carbon, genes and environment; words added for what the reviewer found missing).
 THREADS = [
     ('oracy', 'Oracy and talk', 'Speaking, listening and discussion as something taught.',
-     ['oracy', 'spoken', 'speak*', 'talk*', 'discuss*', 'debat*', 'oral', 'orally', 'conversation*', 'presentation', 'presentations', 'listen*', 'aloud', 'intonation', 'to persuade']),
+     ['oracy', 'spoken', 'speak*', 'talk*', 'discuss*', 'debat*', 'oral', 'orally', 'conversation*', 'presentation', 'presentations', 'listen*', 'aloud', 'intonation', 'to persuade', 'delivery']),
     ('vocab', 'Vocabulary and subject language', 'Teaching the words and terms of a subject.',
-     ['vocabulary', 'terminology', 'subject-specific', 'technical terms', 'key terms', 'conventional terms', 'language of', 'mathematical language', 'scientific language']),
+     ['vocabulary', 'terminology', 'subject-specific', 'technical terms', 'key terms', 'conventional terms', 'language of', 'mathematical language', 'scientific language', 'nomenclature', 'new words', 'root words', 'dictionar*', 'meaning of words', 'meanings of words', 'technical language']),
     ('reading', 'Reading and writing in every subject', 'Reading and writing as part of learning a subject (outside mathematics, where “read” and “write” are about numbers).',
-     ['read', 'reading', 'reads', 'texts', 'write', 'writing', 'non-fiction', 'paragraph*']),
+     ['read', 'reading', 'reads', 'texts', 'write', 'writing', 'written', 'non-fiction', 'paragraph*', 'handwriting', 'author', 'authors', 'books', 'literature', 'quotation*', 'quoting', 'spelling', 'punctuation', 'sentence*']),
     ('ai', 'AI and digital technology', 'Artificial intelligence, digital tools, data online and digital media.',
      ['AI', 'artificial intelligence', 'digital*', 'online', 'internet', 'social media', 'computer', 'computers', 'computing', 'software', 'programs', 'programming', 'emerging technolog*']),
     ('data', 'Data, graphs and measurement', 'Collecting, presenting and interpreting data and measurements, in mathematics and beyond.',
-     ['data', 'dataset*', 'graph', 'graphs', 'graphical*', 'chart', 'charts', 'statistic*', 'calculat*', 'measurement*', 'measuring', 'quantitative']),
+     ['data', 'dataset*', 'graph', 'graphs', 'graphical*', 'chart', 'charts', 'statistic*', 'calculat*', 'measurement*', 'measuring', 'measured in', 'to measure', 'quantitative', 'scientific quantities', 'physical quantities', 'units', 'coordinates', 'clock', 'clocks', 'o’clock', "o'clock", 'patterns and trends', 'correlation']),
     ('climate', 'Sustainability and climate', 'The environment, climate change and sustainable choices.',
      ['sustainab*', 'climate', 'environmental', 'the environment', 'natural environment*', 'biodiversity', 'carbon emissions', 'carbon footprint', 'renewable', 'net zero', 'pollution', 'conservation']),
     ('democracy', 'Democracy, rights and the law', 'How people govern themselves, rights and responsibilities, and the law.',
-     ['democra*', 'rights', 'the law', 'laws', 'rule of law', 'legal', 'government*', 'parliament*', 'vote', 'voting', 'citizen*', 'justice', 'political']),
+     ['democra*', 'rights', 'the law', 'laws', 'rule of law', 'legal', 'government*', 'parliament*', 'vote', 'voting', 'citizen*', 'justice', 'political', 'right to']),
     ('health', 'Health and wellbeing', 'Physical and mental health, safety, diet and keeping safe in relationships.',
-     ['health*', 'wellbeing', 'well-being', 'mental health', 'mental wellbeing', 'safe', 'safely', 'safety', 'diet', 'nutrition', 'exercise', 'bullying', 'harassment', 'abuse', 'harmful', 'menstrua*']),
+     ['health*', 'wellbeing', 'well-being', 'mental health', 'mental wellbeing', 'safe', 'safely', 'safety', 'diet', 'nutrition', 'exercise', 'bullying', 'harassment', 'abuse', 'harmful', 'menstrua*', 'unsafe', 'risk', 'risks', 'loneliness', 'seek help', 'seeking help', 'seek support', 'seeking support']),
     ('identity', 'Culture, identity and diversity', 'Cultures, communities, identities and different perspectives.',
      ['cultur*', 'identit*', 'cultural diversity', 'diverse communities', 'diverse backgrounds', 'heritage', 'communit*', 'perspective*', 'tradition*', 'families']),
     ('evidence', 'Evidence, sources and judgement', 'Weighing evidence, sources, bias and reliability.',
-     ['evidence', 'primary source*', 'secondary source*', 'historical source*', 'sources of information', 'range of sources', 'bias', 'biased', 'misinformation', 'disinformation', 'reliab*', 'trustworth*', 'interpretation*']),
+     ['evidence', 'primary source*', 'secondary source*', 'historical source*', 'sources of information', 'range of sources', 'bias', 'biased', 'misinformation', 'disinformation', 'reliab*', 'trustworth*', 'interpretation*', 'correlation', 'causation', 'historical significance', 'interpreting observations', 'inferences', 'critically']),
     ('careers', 'Work, money and the economy', 'Jobs, careers, industry, the economy and money.',
-     ['career*', 'employ*', 'workplace', 'industr*', 'enterprise', 'economy', 'economic', 'financ*', 'money', 'business*']),
+     ['career*', 'employ*', 'workplace', 'industr*', 'enterprise', 'economy', 'economic', 'financ*', 'money', 'business*', 'bills', 'budget*', 'cost of living']),
 ]
 
 
 # a thread whose words mean something else in a subject: mathematics reads and writes numbers
 EXCLUDE = {'mathematics': ('reading',)}
+
+# phrases taken out of a statement before a thread's words are looked for: (subject or None, pattern).
+# Added after the second blind check of 1 December 2026 (families of fractions and of letters, biological
+# communities, identities of nuclei, laws of indices and of physics, conservation of mass and energy,
+# economic abuse, listening to music, interpretation of equations and calculations).
+NOT = {
+    'identity': [(None, r'families\s+of\b'), (None, r'[“"‘\']families[”"’\']'), (None, r'identities\s+of\s+nuclei'),
+                 ('science', r'\bcommunit[a-z]*'), ('physical-education', r'\bcommunity\b')],
+    'democracy': [(None, r'laws\s+of\s+(indices|physics|motion|reflection|refraction)')],
+    'climate': [(None, r'conservation\s*(of\s+(mass|energy|material|momentum|charge)|:)')],
+    'careers': [('rshe', r'\beconomic\b')],
+    'data': [('science', r'units?\s+of\s+(all\s+)?living')],
+    'health': [('mathematics', r'\brisks?\b'), ('citizenship', r'\brisks?\b')],
+    'oracy': [('music', r'\blisten[a-z]*')],
+    'evidence': [('mathematics', r'\binterpretation[a-z]*'), ('science', r'quantitative\s+interpretation')],
+}
 
 
 def rx(words):
@@ -76,8 +92,12 @@ def main():
                 for k, (pat, ai) in R.items():
                     if k in EXCLUDE.get(fam, ()):
                         continue
-                    m = pat.search(r['t'])
-                    a = ai and re.search(r'\bAI\b', r['t'])
+                    t = r['t']
+                    for subj, pn in NOT.get(k, ()):
+                        if subj in (None, fam):
+                            t = re.sub(pn, ' ', t, flags=re.I)
+                    m = pat.search(t)
+                    a = ai and re.search(r'\bAI\b', t)
                     if m or a:
                         hits.append(k)
                         why[k] = 'AI' if a else m.group(0).lower()

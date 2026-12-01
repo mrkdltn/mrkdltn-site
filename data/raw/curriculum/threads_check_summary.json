@@ -200,5 +200,144 @@
     }
    }
   }
+ },
+ "third": {
+  "date": "2026-12-01",
+  "how": "165 further member statements and 160 further random statements, none in either earlier sample, judged blind against the lists as published.",
+  "precision": {
+   "n": 165,
+   "yes": 102,
+   "partly": 52,
+   "no": 11,
+   "by": {
+    "health": {
+     "n": 15,
+     "yes": 15,
+     "partly": 0,
+     "no": 0
+    },
+    "identity": {
+     "n": 15,
+     "yes": 4,
+     "partly": 7,
+     "no": 4
+    },
+    "careers": {
+     "n": 15,
+     "yes": 9,
+     "partly": 6,
+     "no": 0
+    },
+    "vocab": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "reading": {
+     "n": 15,
+     "yes": 15,
+     "partly": 0,
+     "no": 0
+    },
+    "ai": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "data": {
+     "n": 15,
+     "yes": 9,
+     "partly": 4,
+     "no": 2
+    },
+    "oracy": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "evidence": {
+     "n": 15,
+     "yes": 6,
+     "partly": 8,
+     "no": 1
+    },
+    "democracy": {
+     "n": 15,
+     "yes": 11,
+     "partly": 3,
+     "no": 1
+    },
+    "climate": {
+     "n": 15,
+     "yes": 9,
+     "partly": 3,
+     "no": 3
+    }
+   }
+  },
+  "recall": {
+   "found": 61,
+   "missed": 39,
+   "by": {
+    "oracy": {
+     "found": 6,
+     "missed": 6,
+     "extra": 3
+    },
+    "ai": {
+     "found": 8,
+     "missed": 4,
+     "extra": 0
+    },
+    "reading": {
+     "found": 19,
+     "missed": 11,
+     "extra": 2
+    },
+    "health": {
+     "found": 5,
+     "missed": 6,
+     "extra": 2
+    },
+    "vocab": {
+     "found": 5,
+     "missed": 0,
+     "extra": 1
+    },
+    "data": {
+     "found": 9,
+     "missed": 4,
+     "extra": 7
+    },
+    "democracy": {
+     "found": 4,
+     "missed": 0,
+     "extra": 0
+    },
+    "identity": {
+     "found": 2,
+     "missed": 2,
+     "extra": 2
+    },
+    "climate": {
+     "found": 2,
+     "missed": 3,
+     "extra": 0
+    },
+    "careers": {
+     "found": 0,
+     "missed": 0,
+     "extra": 1
+    },
+    "evidence": {
+     "found": 1,
+     "missed": 3,
+     "extra": 1
+    }
+   }
+  }
  }
 }
