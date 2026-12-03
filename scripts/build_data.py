@@ -3,6 +3,7 @@
 
 Inputs (data/raw/):
   ks4_model_v3.csv   secondary schools: KS4 results, context, similar-schools model, report card grades
+  ks4_years.csv      optional: school-level KS4 results by year (scripts/fetch_ks4_years.py), for 2024/25 beside 2025/26
   ofsted_rc.csv      Ofsted report cards, all phases (monthly management information)
   reports_daily.csv  optional: report cards read from Ofsted's published reports since the last MI release
 Outputs (site/explorer/data/):
@@ -140,7 +141,124 @@ def enrich_em(ks4):
             r[m + '_cva'] = f'{100 / (1 + math.exp(-sum(a * x for a, x in zip(b, feats(r))))):.2f}' if v is not None else ''
 
 
-def write_model(ks4):
+def enrich_years(ks4, path):
+    """2024/25 beside 2025/26 (Batch 6, December 2026). From data/raw/ks4_years.csv (scripts/fetch_ks4_years.py):
+    each school's 2024/25 GCSE cohort (pupils_25) and English and maths 5+ (em5_25), from its own URN or, where it
+    has none for that year, its predecessor's, as a8_25 already is. Then, against the same 50 similar schools as
+    2025/26 (today's list), their 2024/25 spread on Attainment 8 (a8_ssd25) and their average and spread on em5
+    (em5_ss25, em5_ssd25). The Explorer reads 2024/25 with the same rules as 2025/26 from these. Returns a summary."""
+    if not os.path.exists(path):
+        for r in ks4:
+            for c in ('pupils_25', 'em5_25', 'a8_ssd25', 'em5_ss25', 'em5_ssd25'):
+                r[c] = ''
+        return None
+    yrs = {}
+    for y in load(path):
+        yrs[(y['year'], y['urn'])] = y
+    by = {r['urn']: r for r in ks4}
+    took_pred, mism = 0, []
+    for r in ks4:
+        y = yrs.get(('2025', r['urn']))
+        if (y is None or y['a8'] == '') and r.get('pred'):
+            p = yrs.get(('2025', r['pred'].split('.')[0]))
+            if p is not None and p['a8'] != '':
+                y = p; took_pred += 1
+        ok = y is not None and y['a8'] != '' and num(r.get('a8_25')) is not None
+        if ok and abs(float(y['a8']) - float(r['a8_25'])) > 0.051:
+            mism.append(r['urn'])
+        r['pupils_25'] = y['pupils'] if ok else ''
+        r['em5_25'] = y['em5'] if ok else ''
+    if mism:
+        raise SystemExit(f'ks4_years.csv and a8_25 disagree for {len(mism)} schools, e.g. {mism[:5]}: refetch or rebuild the model file')
+    sd = lambda v, m: (sum((x - m) ** 2 for x in v) / max(len(v) - 1, 1)) ** 0.5
+    for r in ks4:
+        nb = [by[u] for u in (r.get('nn') or '').split() if u in by]
+        a = [float(x['a8_25']) for x in nb if num(x.get('a8_25')) is not None]
+        e = [float(x['em5_25']) for x in nb if num(x.get('em5_25')) is not None]
+        r['a8_ssd25'] = f'{sd(a, sum(a) / len(a)):.2f}' if len(a) > 1 and num(r.get('ss_diff_25')) is not None else ''
+        if len(e) > 1 and num(r.get('em5_25')) is not None:
+            m = sum(e) / len(e); r['em5_ss25'], r['em5_ssd25'] = f'{m:.2f}', f'{sd(e, m):.2f}'
+        else:
+            r['em5_ss25'] = r['em5_ssd25'] = ''
+        # the 2024/25 average of the 50 must be the one the model file already holds (ss_mean_25)
+        if a and num(r.get('ss_mean_25')) is not None and abs(sum(a) / len(a) - float(r['ss_mean_25'])) > 0.01:
+            raise SystemExit(f'2024/25 average of the 50 differs from ss_mean_25 for {r["urn"]}')
+    return {'file': os.path.basename(path), 'versions': sorted({f"{int(k[0]) - 1}/{k[0][2:]} {v['version']}" for k, v in yrs.items()}),
+            'schools_2024_25': sum(1 for r in ks4 if r['pupils_25'] != ''), 'from_predecessor': took_pred}
+
+
+def band(g, h, sd):
+    """The similar-schools reading: Close to within the margin h, otherwise Above or Below, and Well above or Well
+    below where the gap is also larger than the spread (sd) of the 50."""
+    if abs(g) <= h:
+        return 'Close to'
+    return ('Well above' if g > sd else 'Above') if g > 0 else ('Well below' if -g > sd else 'Below')
+
+
+def calibrate(ks4):
+    """Similar-schools margins calibrated on how far gaps actually moved between 2024/25 and 2025/26 (Mark's decision,
+    3 December 2026). The one place the similar-schools readings are decided: every page reads the columns written here.
+
+    For each measure (a8, em5), across every school with a gap to the same 50 in both years, the squared change in the gap
+    is fitted by least squares as sigma^2 x (1/n1 + 1/n2) + tau^2 (n = each year's GCSE cohort). One year's gap then has
+    a standard error sqrt(sigma^2 / n + tau^2 / 2), and its margin is 1.96 times that. Writes, per school:
+      ss_band, ss_z, ss_h           Attainment 8, 2025/26 (ss_band and ss_z replace the model file's pupil-level ones)
+      a8_band25, a8_h25             Attainment 8, 2024/25 (five ways; ss_band_25 stays three-way for Ofsted's figure)
+      em5_band, em5_h, em5_band25, em5_h25   English and maths 5+, both years
+    Returns the fit, the calibration check and the before/after counts for model.json and build.json."""
+    f = lambda v: float(v) if num(v) is not None else None
+    def years(r, m):
+        if m == 'a8':
+            return ((f(r.get('ss_diff_25')), f(r.get('pupils_25')), f(r.get('a8_ssd25')), f(r.get('a8_25'))),
+                    (f(r.get('ss_diff')), f(r.get('pupils')), f(r.get('ss_sd')), f(r.get('a8'))))
+        e25, e26 = f(r.get('em5_25')), f(r.get('em5'))
+        return ((None if e25 is None or f(r.get('em5_ss25')) is None else e25 - f(r['em5_ss25']), f(r.get('pupils_25')), f(r.get('em5_ssd25')), e25),
+                (None if e26 is None or f(r.get('em5_ss')) is None else e26 - f(r['em5_ss']), f(r.get('pupils')), f(r.get('em5_ssd')), e26))
+    def old_se(m, n, sd, v):   # the pupil-level margins used until 3 December 2026, for the before/after counts
+        if m == 'a8':
+            return math.sqrt(14.2 ** 2 / n + sd * sd / 50)
+        p = min(99, max(1, v)); return math.sqrt(p * (100 - p) / n + sd * sd / 50)
+    out = {'basis': 'gap to the same 50 similar schools, 2024/25 final and 2025/26 provisional', 'fit': {}, 'changed': {}}
+    for m in ('a8', 'em5'):
+        X, Y, pairs = [], [], []
+        for r in ks4:
+            a, b = years(r, m)
+            if None not in a and None not in b and a[1] > 0 and b[1] > 0:
+                X.append(1 / a[1] + 1 / b[1]); Y.append((b[0] - a[0]) ** 2); pairs.append((a, b))
+        if len(pairs) < 500:
+            raise SystemExit(f'calibrate: only {len(pairs)} schools with both years for {m}; is data/raw/ks4_years.csv missing?')
+        mx, my = sum(X) / len(X), sum(Y) / len(Y)
+        s2 = max(0.0, sum((x - mx) * (y - my) for x, y in zip(X, Y)) / sum((x - mx) ** 2 for x in X)); t2 = max(0.0, my - s2 * mx)
+        se = lambda n: math.sqrt(s2 / n + t2 / 2)
+        beyond_old = sum(abs(b[0] - a[0]) > 1.96 * math.sqrt(old_se(m, a[1], a[2], a[3]) ** 2 + old_se(m, b[1], b[2], b[3]) ** 2) for a, b in pairs)
+        beyond_new = sum(abs(b[0] - a[0]) > 1.96 * math.sqrt(se(a[1]) ** 2 + se(b[1]) ** 2) for a, b in pairs)
+        sizes = {}
+        for lo, hi in ((0, 100), (100, 150), (150, 200), (200, 250), (250, 10 ** 6)):
+            g = [(a, b) for a, b in pairs if lo <= b[1] < hi]
+            if g:
+                sizes[f'{lo}-{hi if hi < 10 ** 6 else ""}'] = {'schools': len(g), 'beyond': round(sum(abs(b[0] - a[0]) > 1.96 * math.sqrt(se(a[1]) ** 2 + se(b[1]) ** 2) for a, b in g) / len(g), 3)}
+        out['fit'][m] = {'sigma': round(math.sqrt(s2), 3), 'tau': round(math.sqrt(t2), 3), 'schools': len(pairs),
+                         'beyond_old_margins': round(beyond_old / len(pairs), 4), 'beyond_new_margins': round(beyond_new / len(pairs), 4),
+                         'beyond_by_cohort': sizes, 'margin_at_180': round(1.96 * se(180), 2)}
+        for yi, (bc, hc) in enumerate(((m + '_band25', m + '_h25'), ('ss_band' if m == 'a8' else 'em5_band', 'ss_h' if m == 'a8' else 'em5_h'))):
+            moves = {}
+            for r in ks4:
+                g, n, sd, v = years(r, m)[yi]
+                if None in (g, n, sd, v) or n <= 0:
+                    r[bc] = r[hc] = ''
+                    if bc == 'ss_band':
+                        r['ss_z'] = ''
+                    continue
+                h = 1.96 * se(n); new = band(g, h, sd); old = band(g, 1.96 * old_se(m, n, sd, v), sd)
+                r[bc], r[hc] = new, f'{h:.3f}'
+                if bc == 'ss_band':
+                    r['ss_z'] = f'{g / se(n):.2f}'
+                moves[old + ' > ' + new] = moves.get(old + ' > ' + new, 0) + 1
+            out['changed'][('2024/25 ' if yi == 0 else '2025/26 ') + m] = dict(sorted(moves.items(), key=lambda kv: -kv[1]))
+    return out
+
+
+def write_model(ks4, cal=None):
     """model.json: what the Explorer needs to draw how the comparisons are built. The factor means and standard
     deviations used to standardise, the published similar-schools weights, and the two contextual models' coefficients
     (Attainment 8: least squares, reproduces cva_exp; EM 5+: fractional logit, reproduces em5_cva)."""
@@ -159,7 +277,7 @@ def write_model(ks4):
              'weights': {'pa_index': 0.46, 'dis_pct': 0.14, 'polar4': 0.11, 'sensup_pct': 0.09, 'nonmob_pct': 0.06,
                          'idaci_q': 0.06, 'ehc_pct': 0.04, 'eal_school': 0.03, 'nor': 0.02},
              'a8': {'form': 'linear', 'coef': b_a8, 'mean_y': sum(float(r['a8']) for r in a8) / len(a8)},
-             'em5': {'form': 'logit', 'coef': b_em}}
+             'em5': {'form': 'logit', 'coef': b_em}, 'margins': cal}
     with open(os.path.join(OUT, 'model.json'), 'w') as f:
         json.dump(model, f, separators=(',', ':'))
     return model
@@ -255,12 +373,14 @@ def main():
 
     # --- English and maths at grade 5+ and 4+: similar-schools averages and a contextual expectation ---
     enrich_em(ks4)
-    model = write_model(ks4)
+    years = enrich_years(ks4, os.path.join(RAW, 'ks4_years.csv'))
+    cal = calibrate(ks4)
+    model = write_model(ks4, cal)
 
     # --- ks4 ---
     cols = [c for c in ks4[0].keys() if c not in KS4_DROP]
     codes = {c: GRADES for c in cols if c in GRADE_COLS}
-    codes.update({c: BANDS for c in ('ss_band', 'ss_band_25') if c in cols})
+    codes.update({c: BANDS for c in ('ss_band', 'ss_band_25', 'a8_band25', 'em5_band', 'em5_band25') if c in cols})
     text = {'urn', 'name', 'la', 'region', 'mat', 'type', 'selective', 'pa_imputed', 'insp_date', 'nn',
             'postcode', 'pred', 'district', 'pcon'}
     numeric = [c for c in cols if c not in text and c not in codes]
@@ -321,7 +441,7 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     mi_path = os.path.join(RAW, 'ofsted_mi_latest.csv')
     ks2_paths = [os.path.join(RAW, 'ks2', n) for n in ('ks2_schools.csv', 'ks2_model.csv', 'ks2_national.csv')]
-    sources = {os.path.basename(p): sha(p) for p in (ks4_path, rc_path, daily_path, gias_path, mi_path, *ks2_paths) if os.path.exists(p)}
+    sources = {os.path.basename(p): sha(p) for p in (ks4_path, rc_path, daily_path, gias_path, mi_path, os.path.join(RAW, 'ks4_years.csv'), *ks2_paths) if os.path.exists(p)}
     # data version: build date plus a short fingerprint of the inputs, so two builds from the same inputs share it
     fp = hashlib.sha256(''.join(f'{k}{v}' for k, v in sorted(sources.items())).encode()).hexdigest()[:8]
     commit = os.environ.get('CF_PAGES_COMMIT_SHA', '')
@@ -343,6 +463,8 @@ def main():
         'downloads': downloads,
         'inspection_timing': timing,
         'ks2': ks2,
+        'ks4_years': years,
+        'similar_schools_margins': cal,
     }
     with open(os.path.join(OUT, 'build.json'), 'w') as f:
         json.dump(meta, f, indent=1)

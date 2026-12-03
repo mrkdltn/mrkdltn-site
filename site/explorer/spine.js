@@ -16,21 +16,23 @@
   // England distributions, once per load of the data
   let DIST = null, DSRC = null;
   const dist = (rows) => { if (DSRC === rows) return DIST; DSRC = rows; DIST = {};
-    ['a8', 'em5', 'em4', 'a8_25', 'p8_24'].forEach((k) => { const v = rows.map((r) => r[k]).filter(ok).map(Number).sort(d3.ascending);
-      let s = 0, n = 0; rows.forEach((r) => { if (ok(r[k]) && +r.pupils > 0) { s += +r[k] * +r.pupils; n += +r.pupils; } });
+    ['a8', 'em5', 'em4', 'a8_25', 'em5_25', 'p8_24'].forEach((k) => { const v = rows.map((r) => r[k]).filter(ok).map(Number).sort(d3.ascending); const pc = /_25$/.test(k) ? 'pupils_25' : 'pupils';
+      let s = 0, n = 0; rows.forEach((r) => { if (ok(r[k]) && +r[pc] > 0) { s += +r[k] * +r[pc]; n += +r[pc]; } });
       DIST[k] = {p05: q(v, 0.05), p25: q(v, 0.25), p75: q(v, 0.75), p95: q(v, 0.95), min: v[0], max: v[v.length - 1], wmean: n ? s / n : null}; });
     return DIST; };
 
-  // the rows: value, similar-schools average, England average (where it is the same year's cohort), reading
+  // the rows: value, similar-schools average, England average for the same year, reading. Each measure's 2024/25 row
+  // sits under its 2025/26 row, against the same 50 schools (Batch 6, December 2026)
   OE.spineRows = () => { const r = S(), k = dash.data('ks4'); if (!r || r.rc_only || k.status !== 'ok') return [];
     const D = dist(k.data), nb = N(), n = +r.pupils, out = [];
-    const band = (g, se, sd) => (Math.abs(g) <= 1.96 * se ? 'Close to' : g > 0 ? (g > sd ? 'Well above' : 'Above') : (-g > sd ? 'Well below' : 'Below'));
     if (ok(r.a8)) out.push({key: 'a8', lab: 'Attainment 8, 2025/26', unit: '', v: +r.a8, sim: ok(r.ss_mean) ? +r.ss_mean : null, eng: D.a8.wmean, reading: r.ss_band || '', d: D.a8, fmt: f1});
-    if (ok(r.em5)) { const sim = ok(r.em5_ss) ? +r.em5_ss : null, sd = +r.em5_ssd || 0, pp = Math.min(99, Math.max(1, +r.em5)), se = Math.sqrt(pp * (100 - pp) / Math.max(n, 1) + sd * sd / 50);
-      out.push({key: 'em5', lab: 'English and maths grade 5+, 2025/26', unit: '%', v: +r.em5, sim, eng: D.em5.wmean, reading: sim === null ? '' : band(+r.em5 - sim, se, sd), d: D.em5, fmt: (x) => f1(x) + '%'}); }
+    // last year beside this year (Batch 6): the same 50, read with the same rules, with England's 2024/25 average
+    { const y = OE.yearOf(r, 'a8', 'prev'); if (y) out.push({key: 'a8_25', lab: 'Attainment 8, 2024/25', unit: '', v: y.v, sim: y.ss === undefined ? null : y.ss, eng: D.a8_25.wmean, reading: y.sread || '', d: D.a8_25, fmt: f1}); }
+    if (ok(r.em5)) { const y = OE.yearOf(r, 'em5', 'cur');
+      out.push({key: 'em5', lab: 'English and maths grade 5+, 2025/26', unit: '%', v: +r.em5, sim: y && y.ss !== undefined ? y.ss : null, eng: D.em5.wmean, reading: (y && y.sread) || '', d: D.em5, fmt: (x) => f1(x) + '%'}); }
+    { const y = OE.yearOf(r, 'em5', 'prev'); if (y) out.push({key: 'em5_25', lab: 'English and maths grade 5+, 2024/25', unit: '%', v: y.v, sim: y.ss === undefined ? null : y.ss, eng: D.em5_25.wmean, reading: y.sread || '', d: D.em5_25, fmt: (x) => f1(x) + '%'}); }
     if (ok(r.em4)) { const v = nb.map((x) => x.em4).filter(ok).map(Number);
       out.push({key: 'em4', lab: 'English and maths grade 4+, 2025/26', unit: '%', v: +r.em4, sim: v.length ? mean(v) : null, eng: D.em4.wmean, reading: '', note: 'no reading', d: D.em4, fmt: (x) => f1(x) + '%'}); }
-    if (ok(r.a8_25)) out.push({key: 'a8_25', lab: 'Attainment 8, 2024/25', unit: '', v: +r.a8_25, sim: ok(r.ss_diff_25) ? +r.a8_25 - +r.ss_diff_25 : null, eng: null, reading: r.ss_band_25 || '', d: D.a8_25, fmt: f1});
     if (ok(r.p8_24)) out.push({key: 'p8_24', lab: 'Progress 8, 2023/24', unit: '', v: +r.p8_24, sim: null, eng: 0, reading: ((b) => (b === 'Not available' ? '' : b.replace(' average', '').replace(/^Average$/, 'Close to')))(OE.p8Band(+r.p8_24, +r.p8lo_24, +r.p8hi_24)), vsEngland: true, d: D.p8_24, fmt: d3.format('+.2f')});
     return out; };
 
