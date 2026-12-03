@@ -5,6 +5,7 @@ site/explorer/data/nn/
 site/explorer/data/it/
 site/explorer/data/ks2/
 site/explorer/data/build.json
+site/explorer/data/pages/
 site/explorer/data/csv/
 node_modules/
 __pycache__/

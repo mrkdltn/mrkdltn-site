@@ -11,7 +11,8 @@ description and must not carry a canonical. Run by build_data.py, so a missing t
 Standards 3 and 10: every page links the Atom feed from its head; the home page carries Person
 JSON-LD with sameAs to LinkedIn; every article carries Article JSON-LD with author, dates and image.
 feed.xml must parse as Atom with the full text of every article, and sitemap.xml must list every
-indexable page with a date.
+indexable page with a date. The Ofsted Explorer's school pages are not files: school_problems() checks the
+records and images the Pages Function serves them from.
 """
 import json
 import os
@@ -169,6 +170,56 @@ def site_problems(pages, articles):
     return probs
 
 
+def school_problems():
+    """The Ofsted Explorer's school pages, served by functions/explorer/school/[urn]/[[rest]].js from the shards
+    build_pages.py writes: every record needs a name and a real description, and every share image must be a
+    1200 x 630 PNG under 5 MB at the place its record names. Returns (problems, the schools' addresses)."""
+    import struct
+    pages_dir = os.path.join(SITE, 'explorer', 'data', 'pages')
+    fn = os.path.join(HERE, '..', 'functions', 'explorer', 'school', '[urn]', '[[rest]].js')
+    probs, urls = [], []
+    if not os.path.isdir(pages_dir):
+        return ['explorer/data/pages: no school page shards'], urls
+    sys.path.insert(0, HERE)
+    import build_pages
+    with open(fn, encoding='utf-8') as f:
+        m = re.search(r'const SHARDS = (\d+);', f.read())
+    if not m or int(m.group(1)) != build_pages.SHARDS:
+        probs.append(f'school pages: SHARDS in the Function ({m and m.group(1)}) differs from build_pages.py ({build_pages.SHARDS})')
+    for name in sorted(os.listdir(pages_dir)):
+        if not name.endswith('.json'):
+            continue
+        k = int(name[:-5])
+        with open(os.path.join(pages_dir, name), encoding='utf-8') as f:
+            recs = json.load(f)
+        bin_path = os.path.join(pages_dir, f'{k}.png.bin')
+        blob = open(bin_path, 'rb').read() if os.path.exists(bin_path) else b''
+        for urn, r in recs.items():
+            where = f'explorer/school/{urn}/'
+            urls.append('https://mrkdltn.com/' + where)
+            if int(urn) % build_pages.SHARDS != k:
+                probs.append(f'{where}: in shard {k}, not {int(urn) % build_pages.SHARDS}')
+            if not r.get('n'):
+                probs.append(f'{where}: no name')
+            if len(r.get('d', '').split()) < 8:
+                probs.append(f'{where}: description too short')
+            if 'i' in r:
+                off, n, _ = r['i']
+                png = blob[off:off + n]
+                if len(png) != n or png[:8] != b'\x89PNG\r\n\x1a\n' or png[12:16] != b'IHDR':
+                    probs.append(f'{where}card.png: not a whole PNG at {off}+{n} in {k}.png.bin')
+                elif struct.unpack('>II', png[16:24]) != (1200, 630):
+                    probs.append(f'{where}card.png: is {struct.unpack(">II", png[16:24])}, not 1200 x 630')
+                elif n >= 5 * 1024 * 1024:
+                    probs.append(f'{where}card.png: over 5 MB')
+                if not r.get('a'):
+                    probs.append(f'{where}: no image alt')
+    tpl = os.path.join(SITE, 'explorer', 'school', 'index.html')
+    if not os.path.exists(tpl) or '<meta name="robots" content="noindex">' not in head(tpl):
+        probs.append('explorer/school/index.html: the school pages\' template is missing or not noindex')
+    return probs, urls
+
+
 def main():
     sizes, failures, n, pages, articles = {}, [], 0, [], []
     for root, dirs, files in os.walk(SITE):
@@ -188,7 +239,9 @@ def main():
                         pages.append(url)
                     if not rel.startswith('explorer/school/') and '<meta property="og:type" content="article">' in head(p):
                         articles.append(url)
-    failures += site_problems(pages, articles)
+    probs, schools = school_problems()
+    failures += probs
+    failures += site_problems(pages + schools, articles)
     if failures:
         print(f'metadata check: {len(failures)} problems in {n} pages')
         for f in failures[:60]:
@@ -196,7 +249,7 @@ def main():
         if len(failures) > 60:
             print(f'  ... and {len(failures) - 60} more')
         return 1
-    print(f'metadata check: {n} pages, all tags present')
+    print(f'metadata check: {n} pages and {len(schools)} school pages served by the Function, all tags present')
     return 0
 
 
