@@ -10,7 +10,7 @@ Mark decided on 3 December 2026 that Verbatim (`/explorer/verbatim/`) should sta
 | Analysis 1: every eligible phrase's z-score, and the counts in the "Words by grade" lead | Analysis 7: words against data (the correlation, the cross-table, discordance and its reading) |
 | Analysis 2: the echo table by area, grade, phase, month and version (the charts) | Analysis 2's reading: the like-for-like test of change between December–February and July–October 2026 ("no clear change") |
 | Analysis 3: next-steps themes on the frozen v1 lexicon, with the 28 November validation warnings | The validation of both lexicons (precision, recall, the four warned themes) |
-| Analysis 5: phrase shares by month, and the months as shown | Analysis 6 (not published) |
+| Analysis 5: the months as shown. The phrase-by-month table is computed but not kept: it is not drawn on the page (Mark, 3 December 2026). The agreed copy of 28 November, cited in `results.md`, stays | Analysis 6 (not published) |
 | The corpus counts: report cards, sections, sentences, by phase, toolkit version, area and grade | The qualitative examples quoted from the findings ("highly", "typically", "however", "lack" and the rest) |
 
 The refresh never computes a reading. Analysis 2's bootstrap test of change is switched off in `refresh.py`, so no new convergence verdict exists anywhere. Any reading of the newer reports would be exploratory and is not shown without Mark.
@@ -72,7 +72,7 @@ The daily incremental runs therefore cost under a minute and do nothing.
 
 Package versions are pinned to those of the 28 November run.
 
-**Where it commits:**
+**Where it commits** (Mark, 3 December 2026: keep `verbatim-data`, no unattended commits to main for now):
 - the dispatch input if given, else the repository variable `VERBATIM_TARGET_BRANCH`, else `verbatim-data`;
 - a branch other than main is rebuilt each time as main plus one refresh commit and force-pushed. Cloudflare then builds `https://verbatim-data.mrkdltn-site.pages.dev/explorer/verbatim/` for Mark to check, and it reaches the live site only when merged with his Go;
 - main is refused unless `VERBATIM_ALLOW_MAIN=true` is also set. Both variables are Mark's to set.
@@ -96,7 +96,7 @@ It fails closed. Any hit not on the accepted list stops the workflow before the 
   - In the lower-case phrase table it counts for names of three words or more with a level or denomination word, because each phrase there is used in at least 10 reports and ordinary phrases such as "first steps" are also school names;
 - **head**: every head teacher's full name in GIAS, for every school in England.
 
-`scan_names_accepted.json` lists strings read in context and kept by design, each with the reason and date. Two are listed. "The Bridge" and "the Nest" are names of nurture provision used in 30 or more reports, and are not school names in these sentences. Both are already on the live page.
+`scan_names_accepted.json` lists strings read in context and kept by design, each with the reason and date. Two are listed. "The Bridge" and "the Nest" are names of nurture provision used in 30 or more reports, and are not school names in these sentences. Both are already on the live page, and Mark confirmed them on 3 December 2026.
 
 If the scan fails, read the hits on a trusted machine:
 
@@ -115,7 +115,7 @@ The local corpus (`../mrkdltn-data/report-language/parsed/`) is the corpus of 28
 
 - **Reproduction.** With `--cutoff 2026-11-28`, every refreshed table is byte for byte the agreed table:
   - `a1_summary.csv`, `a2_echo.csv`, `a3_themes.csv`, `a3_items.csv`, `a5_months.csv` and the three search files;
-  - the content of the two gzipped CSVs, whose agreed copies carry a gzip timestamp.
+  - the content of `a1_phrases.csv.gz`, whose agreed copy carries a gzip timestamp.
 
   The months and periods are those of 28 November. The drift check finds every quoted example still leaning as stated ("do not", made only of stop words, is counted through the phrases it begins, such as "do not always").
 - **Determinism.** A second run with another `PYTHONHASHSEED` gave identical files. The run takes under 4 minutes on four cores.
@@ -125,13 +125,12 @@ The local corpus (`../mrkdltn-data/report-language/parsed/`) is the corpus of 28
 
 ## Size
 
-Each refresh commits about 14 MB of gzipped tables:
+Each refresh commits about 11 MB of gzipped tables:
 - the phrase table, 7.5 MB;
 - `a1_phrases`, 3 MB;
-- `a5_phrase_months`, 3 MB;
 - the example sentences, 0.7 MB.
 
-At one refresh a month that is roughly 170 MB a year of history, against a repository of about 85 MB today. `a5_phrase_months` is not drawn on the page; dropping it from the refresh would save about 3 MB a month. That choice is Mark's.
+At one refresh a month that is roughly 135 MB a year of history, against a repository of about 85 MB today. `a5_phrase_months` (3 MB) was dropped from the refresh on Mark's decision of 3 December 2026, because the page does not draw it.
 
 ## Failures
 

@@ -6,7 +6,9 @@ What is refreshed, by the same code and the same rules as on 28 November 2026 (d
   analysis 2   toolkit echo by area, grade, phase, month and version (the table)   a2_echo.csv
   analysis 3   next-steps themes on the frozen v1 lexicon, with the 28 November     a3_themes.csv, a3_items.csv
                validation warnings
-  analysis 5   phrase shares by month, and the months as shown                     a5_phrase_months.csv.gz, a5_months.csv
+  analysis 5   the months as shown (the phrase-by-month table is not drawn on the    a5_months.csv
+               page and, by Mark's decision of 3 December 2026, is not kept; the
+               agreed copy of 28 November, cited in results.md, stays)
   search       the phrase-search tables and example sentences (build_search.py)    search/
   corpus       counts by phase, version, area and grade                             refresh.json
 What is NOT refreshed (it stays as agreed by Mark on 28 November 2026, in data/derived/report_language/): analysis 4
@@ -169,7 +171,7 @@ def run(corpus, out=OUT, cutoff=None, toolkit_dir=None, log=print):
     log('analysis 3 done')
     # analysis 5
     _, mrows, _ = A.analysis5(reports, eligible, ml=labels)
-    regzip(os.path.join(out, 'a5_phrase_months.csv.gz'))
+    os.remove(os.path.join(out, 'a5_phrase_months.csv.gz'))   # not drawn on the page; not kept (Mark, 3 Dec 2026)
     log('analysis 5 done')
     # the phrase search
     sreps = BS.load(corpus, period_of=pidx.__getitem__)
