@@ -18,3 +18,6 @@ site/explorer/explore/card.png
 site/explorer/data/grades_context.json
 site/attendance/index.html
 site/explorer/verbatim/data/
+site/explorer/week/index.html
+site/explorer/week/20*/
+site/explorer/week/feed.xml
