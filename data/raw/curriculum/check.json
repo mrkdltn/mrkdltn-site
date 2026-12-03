@@ -1,0 +1,45 @@
+{
+ "date": "2026-11-30",
+ "n": 230,
+ "agree": 77.0,
+ "precision": 90.5,
+ "recall": 68.8,
+ "bands": {
+  "gone/c": {
+   "n": 30,
+   "counterpart": 12
+  },
+  "kept/d": {
+   "n": 40,
+   "counterpart": 40
+  },
+  "new/d": {
+   "n": 40,
+   "counterpart": 10
+  },
+  "related/c": {
+   "n": 15,
+   "counterpart": 8
+  },
+  "related/d": {
+   "n": 40,
+   "counterpart": 13
+  },
+  "reworked/c": {
+   "n": 5,
+   "counterpart": 5
+  },
+  "reworked/d": {
+   "n": 60,
+   "counterpart": 50
+  }
+ },
+ "how": "230 pairs drawn at random across 12 subjects, stratified by band; each judged blind by one of two independent reviewers (Same, Reworked, Related topic only, Unrelated) without seeing the tool's band or scores.",
+ "sets": {
+  "n": 80,
+  "counterpart": 63,
+  "n_le3": 52,
+  "counterpart_le3": 42,
+  "how": "80 set or group matches drawn at random (50 draft statements, 30 of today's), judged blind by an independent reviewer: does the set, taken together, cover the statement's content?"
+ }
+}

@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects. Report Language was renamed Verbatim and moved on 29 November 2026; old links keep working.
+# The part after '#' never reaches the server, so a phrase link such as /explorer/language/#q=however arrives intact.
+/explorer/language /explorer/verbatim/ 301
+/explorer/language/ /explorer/verbatim/ 301
+/explorer/language/* /explorer/verbatim/:splat 301
