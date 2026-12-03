@@ -3,7 +3,9 @@ site/explorer/data/ks4.json
 site/explorer/data/rc.json
 site/explorer/data/nn/
 site/explorer/data/it/
+site/explorer/data/ks2/
 site/explorer/data/build.json
+site/explorer/data/pages/
 site/explorer/data/csv/
 node_modules/
 __pycache__/
@@ -19,3 +21,6 @@ site/explorer/data/grades_context.json
 site/attendance/index.html
 site/explorer/verbatim/data/
 site/explorer/data/noatt.json
+site/explorer/week/index.html
+site/explorer/week/20*/
+site/explorer/week/feed.xml

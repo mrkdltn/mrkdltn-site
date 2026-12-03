@@ -33,6 +33,7 @@ html.loaded .oe-loading{display:none}
 </style>
 <link rel="stylesheet" href="/explorer/explorer.css">
 <link rel="stylesheet" href="/explorer/opts.css">
+<link rel="stylesheet" href="/explorer/primary.css">
 <script src="/explorer/opts.js"></script>
 </head>
 <body class="explorer">
@@ -134,11 +135,11 @@ html.loaded .oe-loading{display:none}
       </div>
       <button class="oe-btn" id="oe-random" type="button" aria-label="Show me another school"><span class="oe-long">Show me another school</span><span class="oe-short" aria-hidden="true">Another</span></button>
     </div>
-    <p class="oe-alt oe-teaser">New: <a href="/explorer/verbatim/">search the words in 4,281 report cards</a></p>
+    <p class="oe-alt oe-teaser">New: <a href="/explorer/verbatim/">search the words in <!--vb:reports-->4,281<!--/vb:reports--> report cards</a></p>
     <p class="oe-hint">Opens on a school chosen at random. <span class="oe-fresh" hidden></span> <span class="oe-loading">Loading schools…</span></p>
   </div>
 </div>
-<nav class="oe-nav noprint" aria-label="Sections" data-carry="[data-draw=sname]"><div class="in"><a href="#school" class="on">Profile</a><a href="#areas" title="Areas in context">Areas</a><a href="#lenses" title="Four readings">Readings</a><a href="#strip" title="Its 50 similar schools">50 similar</a><a href="#neighbours" title="The 50 similar schools in a table">Table</a><a href="#map">Map</a><a href="#official" title="Your IDSR list">IDSR</a><a href="#oe-more" title="National picture">National</a><a href="#method">Method</a><a href="#feedback">Feedback</a></div></nav>
+<nav class="oe-nav noprint" aria-label="Sections" data-carry="[data-draw=sname]"><div class="in"><a href="#school" class="on">Profile</a><a href="#areas" title="Areas in context">Areas</a><a href="#ks2" title="Key stage 2 results">Results</a><a href="#lenses" title="Four readings">Readings</a><a href="#years" title="Two years side by side">Two years</a><a href="#strip" title="Its 50 similar schools">50 similar</a><a href="#neighbours" title="The 50 similar schools in a table">Table</a><a href="#map">Map</a><a href="#official" title="Your IDSR list">IDSR</a><a href="#oe-more" title="National picture">National</a><a href="#method">Method</a><a href="#feedback">Feedback</a></div></nav>
 <main class="oe-main"><div class="oe">
 <p class="print-only oe-printhead"><b>Ofsted Explorer</b> school profile · <span id="oe-printdate"></span></p>
 <section id="school" class="oe-card" data-source="school">
@@ -168,6 +169,10 @@ html.loaded .oe-loading{display:none}
   <p class="oe-vlink noprint">How report cards describe each grade in this area: <a id="oe-vlink" href="/explorer/verbatim/">Verbatim</a></p>
   <p class="oe-slidebtn noprint"><button type="button" class="oe-btn" id="oe-aslide">Download this area as a slide (PNG)</button><span>1920×1080, 16:9, ready for PowerPoint, Keynote or Google Slides</span></p>
 </section>
+<section id="ks2" class="oe-card" hidden>
+  <h2>Key stage 2 results <span class="i" tabindex="0" data-tip="Year 6 results in reading, writing and maths, read against England, 50 similar schools in an open replica of the DfE and Ofsted KS2 model, and last year. A contextual reading will follow the DfE's 2025/26 revised school-level data, due in December 2026. The readings are a reading of the data, not a judgement on the school.">i</span></h2>
+  <div data-draw="ks2" data-source="school"></div>
+</section>
 <section id="lenses" class="oe-card">
   <h2>One set of results, read four ways <span class="i" tabindex="0" data-tip="The same results look very different depending on what they are compared with. Hover over each row to see what that comparison controls for. For English and maths, the similar schools are the Attainment 8 replica's groups: a sensible approximation, not an official comparison.">i</span></h2>
   <div class="ar-mode oe-meas noprint" id="oe-meas" role="group" aria-label="Results measure"><span class="ml">Measure</span><button type="button" data-m="a8" aria-pressed="true">Attainment 8</button><button type="button" data-m="em5" aria-pressed="false">English and maths 5+</button></div>
@@ -176,6 +181,15 @@ html.loaded .oe-loading{display:none}
     <thead><tr><th data-field="lens">Lens</th><th data-field="comparator_label">Compared with</th><th class="n" data-field="school">School</th><th class="n" data-field="comparator">Comparator</th><th class="n" data-field="gap">Gap</th><th><span class="sr-only" id="oe-lscale">Gap on a scale of plus or minus 15 points</span></th><th data-field="reading">Reading</th></tr></thead>
     <tbody data-draw="lenses"></tbody>
   </table></div>
+</section>
+<section id="years" class="oe-card oe-two" data-source="school ks4">
+  <h2>Two years side by side <span class="i" tabindex="0" data-tip="Last year's final results beside this year's provisional ones, read the same way. The 50 similar schools are the same in both years, so what changes is the results, not the comparison.">i</span></h2>
+  <p class="sub" id="oe-twosub">Each year is read with the same rules as the four readings above, against the same 50 similar schools. 2025/26 is provisional; 2024/25 is final.</p>
+  <div class="oe-tw"><table id="oe-twot">
+    <thead><tr><th scope="col">Compared with</th><th scope="col">2024/25 final</th><th scope="col">2025/26 provisional</th></tr></thead>
+    <tbody data-draw="twoyear"></tbody>
+  </table></div>
+  <p class="oe-read" id="oe-twonote"></p>
 </section>
 <section id="strip" class="oe-card" data-source="school neigh">
   <h2>Where the school sits among its 50 similar schools <span class="i" tabindex="0" data-tip="Each dot is one similar school, coloured by its Achievement grade where it has a report card. The black bar is the group's average. The dark diamond is the selected school. Hover over a dot to see the school.">i</span></h2>
@@ -316,14 +330,26 @@ html.loaded .oe-loading{display:none}
     <table class="oe-mtable">
       <thead><tr><th>Comparator</th><th>How the reading is decided</th></tr></thead>
       <tbody>
-        <tr><td>National average</td><td>Above or below the national figure for 2025/26.</td></tr>
-        <tr><td>50 similar schools</td><td>Above or below only when the gap is larger than chance would explain: 1.96 standard errors, combining pupil-level spread (14.2 Attainment 8 points, from 2023/24 Progress 8 confidence intervals) with the spread within the group. &ldquo;Well above&rdquo; or &ldquo;well below&rdquo; also needs a gap larger than one standard deviation of the group. Otherwise &ldquo;close to&rdquo;.</td></tr>
+        <tr><td>National average</td><td>Above or below the pupil-weighted average of the state-funded mainstream secondaries, or close to national when the gap is within the margin for chance set out below.</td></tr>
+        <tr><td>50 similar schools</td><td>Above or below only when the gap is larger than its likely range allows: 1.96 standard errors, where the standard error is set from how far schools&rsquo; gaps to the same 50 actually moved between 2024/25 and 2025/26 (below). &ldquo;Well above&rdquo; or &ldquo;well below&rdquo; also needs a gap larger than one standard deviation of the group. Otherwise &ldquo;close to&rdquo;. Until 3 December 2026 the margin counted chance among pupils only (14.2 Attainment 8 points per pupil), which proved too narrow.</td></tr>
         <tr><td>Contextual model</td><td>In line within &plusmn;2 Attainment 8 points, or &plusmn;4 percentage points for English and maths, for a median-sized GCSE cohort of 180. The band scales with the square root of cohort size: wider for smaller cohorts, narrower for larger ones.</td></tr>
         <tr><td>Progress 8, 2023/24</td><td>The DfE&rsquo;s own published bands, which combine the score with its 95% confidence interval. The last published year, carried from a predecessor school where the URN changed; the DfE did not publish Progress 8 for 2024/25 or 2025/26.</td></tr>
       </tbody>
     </table>
-    <p><b>Likely ranges.</b> Each gap is shown with a likely range: the gap plus or minus a margin for chance. For the similar schools, the contextual model and Progress 8 it is the same margin the reading uses, so a range that crosses zero goes with &ldquo;close to&rdquo;, &ldquo;in line&rdquo; or &ldquo;average&rdquo;; the national reading is simply above or below. For the national average and the similar schools it is 1.96 standard errors, from the pupil-level spread of Attainment 8 (14.2 points, from 2023/24 Progress 8 confidence intervals) or, for English and maths, the binomial spread at the school&rsquo;s own percentage, with the spread within the group added for the similar schools. For the contextual model it is the cohort-scaled band above. For Progress 8 it is the DfE&rsquo;s published 95% confidence interval. The range describes chance variation from one year&rsquo;s pupils; it does not account for errors in the model or the data.</p>
-    <p><b>Last year.</b> For Attainment 8, the similar-schools row also gives the 2024/25 reading and gap: the school&rsquo;s 2024/25 final result against its 50 similar schools&rsquo; 2024/25 results. The other comparisons are not available for 2024/25, and English and maths 5+ is shown for 2025/26 only.</p>
+    <h3 class="oe-mh">Likely ranges</h3>
+    <p>Each gap is shown with a likely range: the gap plus or minus the margin its reading allows for chance, so a range that crosses zero always goes with &ldquo;close to&rdquo;, &ldquo;in line&rdquo; or &ldquo;average&rdquo;, and one that does not goes with above or below.</p>
+    <ul class="oe-msrc">
+      <li><b>Similar schools.</b> Set from how far gaps actually move from one year group to the next. Across every school with results in both years, the change in its gap to the same 50 between 2024/25 and 2025/26 is squared and fitted by least squares as a spread per pupil, divided by each year&rsquo;s cohort, plus a constant. One year&rsquo;s gap then has a standard error of &radic;(spread&sup2; &divide; pupils + constant &divide; 2), and the margin is 1.96 times that. <span id="oe-mfit">For Attainment 8 the fitted spread is about 26.6 points per pupil (the pupil-level figure used before was 14.2), which gives &plusmn;3.9 points for a cohort of 180; for English and maths 5+ it is about 60 percentage points per pupil, &plusmn;9.1 for 180.</span> The margin shrinks with the square root of the cohort, so a cohort of 45 has one twice as wide as a cohort of 180. Sources: DfE, Key stage 4 performance, 2024/25 final and 2025/26 provisional, school level.</li>
+      <li><b>National average.</b> Unchanged: 1.96 standard errors of chance among one year&rsquo;s pupils, the DfE&rsquo;s convention for Progress 8. For Attainment 8 the spread is 14.2 points per pupil, worked back from the DfE&rsquo;s published 2023/24 Progress 8 confidence intervals (a school&rsquo;s interval is &plusmn;1.96 &times; 1.42 &divide; &radic;pupils on the Progress 8 scale, a tenth of Attainment 8&rsquo;s); for English and maths it is the binomial spread at the school&rsquo;s own percentage. It is narrower than the similar-schools margin, so treat a national reading near its edge with care.</li>
+      <li><b>Contextual model.</b> Unchanged: the in-line band, &plusmn;2 Attainment 8 points or &plusmn;4 percentage points for a cohort of 180, scaled the same way. The calibration above is of gaps to the 50 and does not carry over to a separate model, so the band is left as it is. It is narrower than the similar-schools margin, especially for English and maths; treat it as a band, not a 95% range.</li>
+      <li><b>Progress 8.</b> The DfE&rsquo;s published 95% confidence interval.</li>
+    </ul>
+    <p>None of these margins covers errors in the models or the data.</p>
+    <h3 class="oe-mh">How far gaps move from one year to the next</h3>
+    <p id="oe-mmove">With the old pupil-level margins, 20% of the 3,275 schools with results in both years saw their Attainment 8 gap to the same 50 similar schools move between 2024/25 and 2025/26 by more than the two years&rsquo; margins together allowed, and 12% for English and maths 5+, where 5% would be expected. With the calibrated margins the figures are 4.0% and 5.6%, and they stay close to 5% for small and large cohorts alike.</p>
+    <p>A change between the two years counts as clear only when it is larger than the two years&rsquo; margins combined (the square root of the sum of their squares). The fitted spread includes any real change in schools, so the test is cautious: it may miss a real change but rarely claims one that is not there.</p>
+    <h3 class="oe-mh">Two years side by side</h3>
+    <p>2024/25 (final) and 2025/26 (provisional) are read with the same rules, each with its own cohort size, its own national average and the spread of the 50 in that year. The 50 similar schools are today&rsquo;s list, chosen on the 2025/26 model, in both years, so the comparison group does not change; the 2024/25 reading is therefore not the one the official model would have given that year. Where a school&rsquo;s URN changed, 2024/25 is its predecessor&rsquo;s result. The contextual model is fitted to 2025/26 only, because its intake figures describe this year&rsquo;s pupils. The DfE has not published Progress 8 since 2023/24, as the pupils had no key stage 2 tests in 2020 or 2021; nothing is put in its place. The written commentary names a direction across the two years only where both are clear of their likely ranges, and a change only where it passes the test above. The three-way 2024/25 reading used to set the replica beside Ofsted&rsquo;s own figure (Above, Close to, Below) keeps Ofsted&rsquo;s pupil-level test, so that the comparison with Ofsted stays like for like.</p>
     <p>Readings use their own colours, green above, grey close and rust below, and never Ofsted&rsquo;s grade colours, which are kept for inspection grades only.</p>
   </div>
 
@@ -377,7 +403,7 @@ html.loaded .oe-loading{display:none}
 
   <div class="oe-mpanel" role="tabpanel" id="mp-src" aria-labelledby="mt-src" hidden>
     <ul class="oe-msrc">
-      <li>DfE, Key stage 4 performance 2025/26 (provisional, 28 October 2026), institution level, with 2024/25 and 2023/24 final.</li>
+      <li>DfE, Key stage 4 performance 2025/26 (provisional, 28 October 2026), institution level, with 2024/25 and 2023/24 final. Cohort sizes and English and maths for 2024/25 from the data set &ldquo;Performance tables schools data&rdquo; (Explore Education Statistics API, version 2.0.2, 17 November 2026).</li>
       <li>DfE, Schools, pupils and their characteristics, January 2026.</li>
       <li>DfE, Special educational needs in England, January 2026.</li>
       <li>Ofsted, management information, latest inspections as at 31 October 2026, with report cards published since then read from Ofsted&rsquo;s reports site each morning<span class="oe-fresh-src"></span>.</li>
@@ -435,7 +461,7 @@ html.loaded .oe-loading{display:none}
     <p class="oe-fbact"><button type="submit" class="oe-btn primary">Send</button> <span id="oe-fb-status" role="status" aria-live="polite"></span></p>
   </form>
 </section>
-<p class="oe-note noprint oe-endnote">Read the analysis behind this tool: <a href="/writing/ofsted-report-cards/">I checked every Ofsted report card. Results alone don't explain the gap.</a><br>What&rsquo;s new: <a href="/explorer/updates/">the November 2026 update</a>, 17 November 2026.</p>
+<p class="oe-note noprint oe-endnote">Read the analysis behind this tool: <a href="/writing/ofsted-report-cards/">I checked every Ofsted report card. Results alone don't explain the gap.</a><br>What&rsquo;s new: <a href="/explorer/updates/">the November 2026 update</a>, 17 November 2026.<br>Each week: <a href="/explorer/week/">this week&rsquo;s report cards</a>, counted by phase and grade, with the list of schools.</p>
 <p class="print-only oe-note">These are replica figures built from public data, not the official IDSR groups. None of these measures is a judgement on a school. Method and sources: mrkdltn.com/explorer</p>
 </div></main>
 <footer class="site-foot noprint"><div class="wrap">
@@ -455,6 +481,7 @@ html.loaded .oe-loading{display:none}
 <script src="/explorer/exhibit.js"></script>
 <script src="/explorer/exhibits.js"></script>
 <script src="/explorer/timing.js"></script>
+<script src="/explorer/primary.js"></script>
 <script src="/explorer/start.js"></script>
 <script src="/assets/carry.js"></script>
 </body>

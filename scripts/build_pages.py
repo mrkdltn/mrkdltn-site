@@ -1,25 +1,43 @@
-"""Build a page and a share image for every secondary school in the Explorer.
+"""Build what the Ofsted Explorer's school pages are served from, and a share image for every school.
 
-  site/explorer/school/<URN>/index.html   the Explorer, opening on that school, with its own
-                                          title, description, canonical address and share image
-  site/explorer/school/<URN>/card.png     1200 x 630 share image
+/explorer/school/<URN>/ is served by a Pages Function (functions/explorer/school/[urn].js), not by a file per
+school: Cloudflare Pages allows 20,000 files on the free plan, and a page and an image per school would pass that
+once primary schools' results are added. The build writes
 
+  site/explorer/school/index.html        the one template: the Explorer, with the school's slots left empty
+                                          and marked noindex (the Function takes that out for a real school)
+  site/explorer/data/pages/<k>.json      per school, keyed by URN, in shard k = URN mod SHARDS: title,
+                                          description, image alt, and the name, details line and first finding
+                                          written into the page (prerender.py), so crawlers and readers see them
+                                          without JavaScript
+  site/explorer/data/pages/<k>.png.bin   the share images of that shard's schools, end to end; each school's
+                                          entry gives the offset and length of its own 1200 x 630 PNG, which the
+                                          Function serves at /explorer/school/<URN>/card.png
+
+So the number of files no longer grows with the number of schools. docs/school-pages-function.md explains it.
 Called from build_data.py once the rows are merged, so the pages always match the data.
-The images need Pillow; if it is missing the pages are still built and share the Explorer's image.
+The images need Pillow; if it is missing the pages still work and share the Explorer's image.
 
 The share image states published facts only (Ofsted's grades as published, Attainment 8 beside
 the similar-schools and England averages). It carries no verdict or commentary on the school.
 """
 import datetime
+import hashlib
 import html
+import json
 import os
 import re
+import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'site')
 EXPLORER = os.path.join(SITE, 'explorer')
 FONTS = os.path.join(HERE, 'fonts')
 ORIGIN = 'https://mrkdltn.com'
+# must match SHARDS in functions/explorer/school/[urn].js and [urn]/card.png.js (check_meta.py checks it)
+SHARDS = 256
+PAGES = os.path.join(EXPLORER, 'data', 'pages')
+EXPLORER_IMAGE = '/writing/ofsted-report-cards/img/explorer-card.png'
 
 AREAS = [('g_ach', 'Achievement'), ('g_ct', 'Curriculum and teaching'), ('g_ab', 'Attendance and behaviour'),
          ('g_pd', 'Personal development and wellbeing'), ('g_inc', 'Inclusion'), ('g_lg', 'Leadership and governance'),
@@ -47,6 +65,11 @@ PHASE_PLURAL = {'Primary': 'primary schools', 'Secondary': 'secondary schools', 
 
 def describe(r):
     where = r.get('la') or 'England'
+    if r.get('rc_only') and (r.get('ks2') or {}).get('r') is not None:   # a primary with key stage 2 results (build_ks2.py)
+        import build_ks2
+        also = ' and a contextual model' if build_ks2.KS2_CONTEXT else ''
+        return (f"{r['name']} ({where}): its Ofsted report card beside its key stage 2 results, read against "
+                f"England{', its' if also else ' and its'} 50 most similar schools{also}. Built from public data.")
     if r.get('rc_only'):
         return (f"{r['name']} ({where}): its Ofsted report card, each area set beside other "
                 f"{PHASE_PLURAL.get(r.get('phase'), 'schools')} in England and those with similarly deprived intakes. Built from public data.")
@@ -56,42 +79,57 @@ def describe(r):
 
 # ---------- page ----------
 
-def page(template, r, has_card):
-    name, urn = r['name'], r['urn']
-    title = f"{name} · Ofsted Explorer"
-    desc = describe(r)
-    url = f'{ORIGIN}/explorer/school/{urn}/'
-    img = f'{ORIGIN}/explorer/school/{urn}/card.png' if has_card else \
-        f'{ORIGIN}/writing/ofsted-report-cards/img/explorer-card.png'
-    e = lambda s: html.escape(s, quote=True)
+SLOTS = ['<p class="oe-school" data-draw="sname" role="heading" aria-level="2">—</p>',
+         '<p class="oe-meta" data-draw="smeta">—</p>',
+         '<div class="oe-story" data-draw="story" data-source="school neigh stats"></div>',
+         '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/">',
+         '<html lang="en-GB">', '<link rel="canonical" href="https://mrkdltn.com/explorer/">']
+
+
+def template_page(template):
+    """The one page every school is served from. The Function fills in the school's own title, description,
+    canonical, share tags, structured data, URN and pre-rendered text, and takes out the noindex. Served bare at
+    /explorer/school/ it is the Explorer under noindex, so it is never listed."""
     h = template
-    subs = [
-        (r'<title>.*?</title>', f'<title>{e(title)}</title>'),
-        (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">'),
-        (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">'),
-        (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(name)}">'),
-        (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{e(desc)}">'),
-        (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
-        (r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{img}">'),
-        (r'<meta property="og:image:width" content="[^"]*">',
-         f'<meta property="og:image:width" content="{1200 if has_card else 1600}">'),
-        (r'<meta property="og:image:height" content="[^"]*">',
-         f'<meta property="og:image:height" content="{630 if has_card else 900}">'),
-    ]
-    if has_card:
-        subs.append((r'<meta property="og:image:alt" content="[^"]*">',
-                     f'<meta property="og:image:alt" content="{e(("Ofsted report card for " if r.get("rc_only") else "Ofsted report card and Attainment 8 for ") + name)}">'))
-    for pat, rep in subs:
-        h, n = re.subn(pat, lambda m: rep, h, count=1)
-        if n != 1:
+    for slot in SLOTS:
+        if slot not in h:
+            raise SystemExit(f'school page template: no {slot!r}; update build_pages.py, prerender.py and the Function together')
+    for pat in (r'<title>.*?</title>', r'<meta name="description" content="[^"]*">', r'<meta property="og:title" content="[^"]*">',
+                r'<meta property="og:description" content="[^"]*">', r'<meta property="og:url" content="[^"]*">',
+                r'<meta property="og:image" content="[^"]*">', r'<meta property="og:image:width" content="[^"]*">',
+                r'<meta property="og:image:height" content="[^"]*">', r'<meta property="og:image:alt" content="[^"]*">'):
+        if not re.search(pat, h):
             raise SystemExit(f'school page template: no match for {pat}')
     # the home page's one-line teaser for Verbatim stays on the home page; the options row stays on every page
     h = re.sub(r'\n[ \t]*<p class="oe-alt oe-teaser">.*?</p>', '', h, count=1)
-    # the school is named in a meta tag that dash.js reads, so the page needs no inline script (CSP)
-    h = h.replace('<link rel="canonical"', f'<meta name="oe-urn" content="{e(urn)}">\n<link rel="canonical"', 1)
-    if 'name="oe-urn"' not in h:
-        raise SystemExit('school page template: no canonical link to put the school URN beside')
+    # the Function removes this for a school it knows; the bare template and unknown addresses stay out of search
+    h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1)  # one line: removing it leaves no gap
     return h
+
+
+def entry(r, row, med, has_card):
+    """One school's record in its shard. Short keys: the shards are read on every page view."""
+    import prerender
+    name = r['name']
+    e = {'n': name, 'd': describe(r)}
+    if has_card:
+        e['a'] = ('Ofsted report card and key stage 2 results for ' if r.get('ks2') else 'Ofsted report card for ' if r.get('rc_only') else 'Ofsted report card and Attainment 8 for ') + name
+    if row:
+        p = prerender.parts(row, med)
+        e['c'] = p['cls']
+        e['m'] = p['meta']
+        if p['verdict']:
+            e['v'] = p['verdict']
+        e['x'] = 1 if p['cmp'] else 0
+    src = row or r
+    for k, f in (('p', 'postcode'), ('t', 'town'), ('l', 'la')):
+        if src.get(f):
+            e[k] = src[f]
+    return e
+
+
+def shard(urn):
+    return int(urn) % SHARDS
 
 
 # ---------- share image ----------
@@ -159,6 +197,27 @@ def card(r, nat_mean, fonts):
         d.text((M, y + 70), 'the report card framework.', font=sans(24, 450), fill=INK)
 
     x = 720
+    k2 = r.get('ks2') or {}
+    if r.get('rc_only') and k2.get('r') is not None:
+        # key stage 2, right column: published figures only (the school, its 50 similar schools, England)
+        yy = top + 22
+        d.text((x, yy), 'Reading, writing and maths', font=sans(20, 600), fill=MUTED)
+        d.text((x, yy + 26), f"{k2['r']:g}%", font=disp(92), fill=INK)
+        rows = []
+        if k2.get('ss'):
+            rows.append(('50 similar schools', f"{k2['ss'][0]:.1f}%"))
+        if r.get('ks2_nat') is not None:
+            rows.append(('England', f"{r['ks2_nat']:g}%"))
+        ry = yy + 138
+        for lab, v in rows:
+            d.text((x, ry), lab, font=sans(21, 450), fill=MUTED)
+            d.text((x + 260, ry), v, font=sans(21, 650), fill=INK)
+            ry += 33
+        d.text((x, ry + 6), f"Expected standard, 2024/25, {k2['n']} pupils", font=sans(17, 450), fill=MUTED)
+        d.line([(M, H - 64), (W - M, H - 64)], fill=LINE, width=1)
+        d.text((M, H - 46), 'Built from public DfE and Ofsted data. A reading of the data, not a judgement on the school.',
+               font=sans(17, 450), fill=MUTED)
+        return im.quantize(colors=96, method=2, dither=0)
     if r.get('rc_only'):
         yy = top + 22
         d.text((x, yy), 'Phase', font=sans(20, 600), fill=MUTED)
@@ -229,12 +288,14 @@ _FONTS = None
 
 
 def _draw(job):
+    import io
     global _FONTS
-    r, nat_mean, path = job
+    r, nat_mean = job
     if _FONTS is None:
         _FONTS = load_fonts()
-    card(r, nat_mean, _FONTS).save(path, optimize=True)
-    return 1
+    b = io.BytesIO()
+    card(r, nat_mean, _FONTS).save(b, format='PNG', optimize=True)
+    return b.getvalue()
 
 
 def home_pick(template, pre):
@@ -269,14 +330,21 @@ def home_pick(template, pre):
 def main(rows, rc_rows=(), only=None):
     have = {r['urn'] for r in rows}
     extra = [dict(r, rc_only='yes') for r in rc_rows if r['urn'] not in have]
+    # primary schools' key stage 2 results (built by build_ks2.py before the pages): for the description and share card
+    import build_ks2
+    k2, k2nat = build_ks2.records(), build_ks2.national_rwm()
+    for r in extra:
+        if r['urn'] in k2 and 'r' in k2[r['urn']]:
+            r['ks2'], r['ks2_nat'] = k2[r['urn']], k2nat
     rows = list(rows) + sorted(extra, key=lambda r: int(r['urn']))
     with open(os.path.join(EXPLORER, 'index.html'), encoding='utf-8') as f:
         template = f.read()
     try:
-        fonts = load_fonts()
+        load_fonts()
+        fonts = True
     except Exception as ex:  # Pillow missing: pages still build
         print('school pages: no share images (', ex, ')')
-        fonts = None
+        fonts = False
     diffs = [(fnum(r.get('a8')), fnum(r.get('nat_diff'))) for r in rows if not r.get('rc_only')]
     nats = [a - n for a, n in diffs if a is not None and n is not None]
     nat_mean = round(sum(nats) / len(nats), 2) if nats else None
@@ -287,8 +355,6 @@ def main(rows, rc_rows=(), only=None):
     sampled = bool(sample and not only)  # a sample of school pages (the daily check) still builds every other page
     if sampled:
         only = {r['urn'] for r in rows[:sample]}
-    out = os.path.join(EXPLORER, 'school')
-    jobs, n_pages = [], 0
     # the name, details and first finding written into each page (prerender.py), from the data the browser loads
     import prerender
     try:
@@ -296,31 +362,68 @@ def main(rows, rc_rows=(), only=None):
     except FileNotFoundError:
         pre = None
         print('school pages: no built data yet, so no first finding in the pages')
-    for r in rows:
-        if only and r['urn'] not in only:
-            continue
-        d = os.path.join(out, r['urn']); os.makedirs(d, exist_ok=True)
-        if fonts:
-            jobs.append((r, nat_mean, os.path.join(d, 'card.png')))
-        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
-            h = page(template, r, bool(fonts))
-            row = pre.school(r['urn']) if pre else None
-            f.write(prerender.fill(h, row, pre.med) if row else h)
-        n_pages += 1
+
+    # the template, and nothing else, under /explorer/school/ (a folder per school from an older build is cleared)
+    out = os.path.join(EXPLORER, 'school')
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(template_page(template))
+
+    chosen = [r for r in rows if not only or r['urn'] in only]
+    shards = {}
+    for r in chosen:
+        row = pre.school(r['urn']) if pre else None
+        shards.setdefault(shard(r['urn']), {})[r['urn']] = (r, entry(r, row, pre.med if pre else 180, fonts))
+    if os.path.isdir(PAGES):
+        shutil.rmtree(PAGES)
+    os.makedirs(PAGES)
     n_img = 0
-    if jobs:
+    if fonts:
+        # images are written shard by shard as they are drawn, so they never all sit in memory at once
         from concurrent.futures import ProcessPoolExecutor
+        order = [(k, urn) for k in sorted(shards) for urn in sorted(shards[k], key=int)]
+        f, cur, pos = None, None, 0
         with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
-            n_img = sum(ex.map(_draw, jobs, chunksize=64))
+            for (k, urn), png in zip(order, ex.map(_draw, [(shards[k][u][0], nat_mean) for k, u in order], chunksize=64)):
+                if k != cur:
+                    if f:
+                        f.close()
+                    f, cur, pos = open(os.path.join(PAGES, f'{k}.png.bin'), 'wb'), k, 0
+                f.write(png)
+                shards[k][urn][1]['i'] = [pos, len(png), hashlib.sha256(png).hexdigest()[:12]]
+                pos += len(png)
+                n_img += 1
+        if f:
+            f.close()
+    size = 0
+    for k, recs in shards.items():
+        with open(os.path.join(PAGES, f'{k}.json'), 'w', encoding='utf-8') as f:
+            json.dump({u: e for u, (r, e) in sorted(recs.items(), key=lambda t: int(t[0]))}, f, ensure_ascii=False, separators=(',', ':'))
+            size += f.tell()
 
     if pre and not only and (os.environ.get('CF_PAGES') or os.environ.get('HOME_PICK')):
         home_pick(template, pre)
 
-    # sitemap.xml is written by site_meta.py from the pages that exist, with git dates
+    # sitemap.xml is written by site_meta.py from school_urns() and the pages that exist, with git dates
     if not only or sampled:
         import build_explore_pages
-        build_explore_pages.main([r for r in rows if not r.get('rc_only')], fonts)
-    print(f'school pages: {n_pages} pages ({len(extra)} without results), {n_img} share images, England A8 mean {nat_mean}')
+        build_explore_pages.main([r for r in rows if not r.get('rc_only')], load_fonts() if fonts else None)
+    big = max((os.path.getsize(os.path.join(PAGES, n)) for n in os.listdir(PAGES)), default=0)
+    print(f'school pages: {len(chosen)} schools ({len(extra)} without results) in {len(shards)} shards '
+          f'({size // 1024} KB of records), {n_img} share images, largest file {big // 1024} KB, England A8 mean {nat_mean}')
+
+
+def school_urns():
+    """Every URN the Function serves a page for, from the shards (site_meta.py lists them in the sitemap)."""
+    urns = []
+    if os.path.isdir(PAGES):
+        for n in os.listdir(PAGES):
+            if n.endswith('.json'):
+                with open(os.path.join(PAGES, n), encoding='utf-8') as f:
+                    urns += list(json.load(f))
+    return sorted(urns, key=int)
 
 
 if __name__ == '__main__':

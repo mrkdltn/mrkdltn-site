@@ -24,7 +24,7 @@
 
 After any change to `parse.py`. The parser version is the first 16 characters of the SHA-256 of `parse.py` itself, so any edit counts, even to a comment. Incremental mode compares it with `meta.json` and stops with "run the workflow with mode full" when they differ, or when the bucket has no `meta.json`. To run one: Actions, Report Language corpus, Run workflow, mode `full`.
 
-A full run also happens automatically on the 3rd of each month at 02:23 UTC (once merged to main). It keeps older reports level with the corpus-wide context, which drifts slightly as reports are added or revised.
+A full run also happens automatically on the 3rd of each month at 02:23 UTC (once merged to main). It keeps older reports level with the corpus-wide context, which drifts slightly as reports are added or revised. Once it has finished, `verbatim-refresh.yml` rebuilds Verbatim's descriptive figures from the new corpus (`verbatim-refresh.md`).
 
 ## Why daily parses match a full run
 

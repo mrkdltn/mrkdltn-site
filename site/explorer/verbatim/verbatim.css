@@ -121,3 +121,9 @@
   .rl table{font-size:13px}
 }
 @media print{.rl-form,.rl-try,.rl-ctl,.oe-xbar{display:none!important}.rl section{border:0;padding:12px 0}}
+
+/* what is refreshed each month and what is a dated finding */
+.rl-fresh{border-left:3px solid #C9A24B;padding:2px 0 2px 16px;margin:14px 0 14px;max-width:52em}
+.rl-hero .rl-fresh p{font-size:15px;line-height:1.55;color:#33405A;margin:0 0 6px}
+.rl-tag{font:600 12.5px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#7A5C14;margin:0 0 10px}
+.rl-tag.rl-fixed{color:#33405A}

@@ -123,7 +123,7 @@
         const sub = l.comparator === null || l.comparator === undefined ? 'Not available' : (p8 ? `Score ${sg(l.gap, 2)}` : `Comparator ${f1(l.comparator)}${u}  ·  gap ${sg(l.gap)}${u ? ' pts' : ''}`);
         text(x, sub, rx + 36, ly + 31, {size: 20, fill: C.muted});
         const bx = rx + 400, bw = 180, mid = bx + bw / 2; rect(x, bx, ly + 12, bw, 20, C.track);
-        if (l.gap !== null && l.gap !== undefined) { const g = p8 ? l.gap * 10 : l.gap, w = Math.min(bw / 2, Math.abs(g) / (l.scale || 15) * bw / 2); rect(x, g < 0 ? mid - w : mid, ly + 12, w, 20, g < 0 ? '#FF8341' : '#33903C'); }
+        if (l.gap !== null && l.gap !== undefined) { const g = p8 ? l.gap * 10 : l.gap, w = Math.min(bw / 2, Math.abs(g) / (l.scale || 15) * bw / 2); rect(x, g < 0 ? mid - w : mid, ly + 12, w, 20, g < 0 ? '#A3402B' : '#2F6F66'); }   /* reading colours, never grade colours */ 
         rect(x, mid - 1, ly + 6, 2, 32, C.ink);
         let rd = String(l.reading || '').replace(' with expectation', '').replace(' expectation', '').replace('Not significantly different', 'Not significant');
         const room = rx + rw - 30 - (bx + bw + 22); let fs2 = 20; while (fs2 > 15 && tw(x, rd, fs2, 600) > room) fs2--;
