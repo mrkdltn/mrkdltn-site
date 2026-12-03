@@ -64,7 +64,7 @@
     { const p = el('p', 'sub');
       p.textContent = 'Reading, writing and maths combined, the share of pupils meeting the expected standard, ' + M.year + ' (DfE, first published ' + longDate(rel.first_published) + ', updated ' + longDate(rel.published) + '). A positive gap means the school\'s figure is higher than the comparator; the bar shows it on a scale of ±30 points, and the thin line across it is the likely range of the gap (95%).';
       if (rec.n < 20) p.textContent += ' This year group is ' + rec.n + ' pupils, so each pupil is worth ' + f1(100 / rec.n) + ' percentage points and the figures can move a long way from one year to the next.';
-      p.textContent += ' Its contextual reading counts as in line within ±' + f1(thr) + ' points (±' + f1(band.base) + ' for a median-sized primary year group of ' + band.median_cohort + ').';
+      if (meta.ctx_on) p.textContent += ' Its contextual reading counts as in line within ±' + f1(thr) + ' points (±' + f1(band.base) + ' for a median-sized primary year group of ' + band.median_cohort + ').';
       box.append(p); }
 
     // headline tiles
@@ -80,7 +80,7 @@
     box.append(kp);
 
     // the four readings
-    box.append(el('h3', 'ks2-h', 'One set of results, read four ways'));
+    box.append(el('h3', 'ks2-h', 'One set of results, read ' + (['', 'one way', 'two ways', 'three ways', 'four ways'][(rec.R || []).length] || 'several ways')));
     const tw = el('div', 'oe-tw ks2-ltw'), tb = el('table', 'ks2-lenses'), th = el('thead'), body = el('tbody');
     const htr = el('tr'); ['Lens', 'Compared with', 'School', 'Comparator', 'Gap', '', 'Reading'].forEach((h, i) => { const t = el('th', i >= 2 && i <= 4 ? 'n' : '', h); if (i === 5) { t.append(el('span', 'sr-only', 'Gap on a scale of plus or minus 30 points')); } htr.append(t); });
     th.append(htr); tb.append(th, body); tw.append(tb); box.append(tw);
@@ -102,11 +102,18 @@
 
     // the prior-attainment caveat, next to the contextual reading
     { const p = el('p', 'ks2-caveat');
+      if (!meta.ctx_on) {
+        // the contextual reading is held back until the DfE's 2025/26 revised school-level data (Mark, 3 December 2026)
+        p.append(el('b', '', 'No contextual reading yet. '));
+        p.append(document.createTextNode('This Year 6 had no key stage 1 assessment: it was cancelled in 2020/21, when they were in Year 2. So there is no prior attainment for these pupils, and the DfE published no KS2 progress measures for 2023/24 or 2024/25. A reading against what schools with a similar intake achieve needs that prior attainment, so it will follow the DfE\'s 2025/26 revised school-level data, due in December 2026, which brings KS1 results for the year group itself and progress measures.' +
+          (rec.pu ? ' The DfE published these results under the school\'s previous URN, ' + rec.pu + '.' : '')));
+        box.append(p);
+      } else {
       p.append(el('b', '', 'Prior attainment is a stand-in. '));
       p.append(document.createTextNode('This Year 6 had no key stage 1 assessment: it was cancelled in 2020/21, when they were in Year 2. So there is no prior attainment for these pupils, and the DfE published no KS2 progress measures for 2023/24 or 2024/25. The similar schools and the contextual model use instead the school\'s KS1-based starting point for its 2022/23 Year 6 (the DfE\'s estimate from their KS1 results in 2018/19): a different, older year group. It describes the school\'s typical intake, not this year\'s pupils.' +
         (rec.ki ? ' For this school it is estimated from the other factors, because its 2022/23 figures are not published.' : '') +
         (rec.pu ? ' The DfE published these results under the school\'s previous URN, ' + rec.pu + '.' : '')));
-      box.append(p); }
+      box.append(p); } }
 
     // where it sits among the 50
     if (rec.nn && rec.nn.length && rec.ss) {
@@ -137,12 +144,12 @@
       const SRC = {ks1: 'Average scaled score minus progress score in reading and maths, 2022/23 Year 6 (KS1 in 2018/19). The DfE\'s official model uses KS1 for pupils now in Years 4 and 5, which is not public by school.',
         fsm: 'Pupils eligible for free school meals, whole school, January 2026 census: the public stand-in for FSM6.', sen: 'Whole school, January 2026.', stab: 'Share of the 2024/25 Year 6 who were not mobile: the public stand-in for pupil stability.',
         ehc: 'Whole school, January 2026.', eal: 'Pupils whose first language is not English, whole school, January 2026.', pupils: 'January 2026 census.'};
-      mod.factors.forEach((k, i) => { const v = rec.f[i]; const d = el('div', 'oe-k'); d.tabIndex = 0;
+      (mod.shown_factors || mod.factors).forEach((k, i) => { const v = rec.f[i]; const d = el('div', 'oe-k'); d.tabIndex = 0;
         d.setAttribute('data-tip', 'Weight ' + (mod.weights[k]).toFixed(2) + ' (published ' + mod.official_weights[k].toFixed(2) + '). ' + SRC[k]);
         d.append(el('span', '', mod.labels[k] + (k === 'ks1' && rec.ki ? ' (estimated)' : '')), el('b', '', v === null ? '—' : (k === 'pupils' ? d3.format(',')(Math.round(v)) : f1(v))));
         cx.append(d); });
       box.append(cx);
-      box.append(el('p', 'oe-note', 'Weights are the DfE and Ofsted KS2 model\'s, rescaled to add to 1 after leaving out POLAR4 (0.17) and pupil-based IDACI (0.07), which are not public by school. Ethnicity is never used.'));
+      box.append(el('p', 'oe-note', 'Weights are the DfE and Ofsted KS2 model\'s, rescaled to add to 1 after leaving out POLAR4 (0.17) and pupil-based IDACI (0.07), which are not public by school.' + (meta.ctx_on ? '' : ' The match also uses a KS1-based starting point (weight ' + mod.weights.ks1.toFixed(2) + '; see How these readings are made).') + ' Ethnicity is never used.'));
     }
 
     // the 50 similar schools, one by one (names fetched when opened)
@@ -169,9 +176,14 @@
       const c = M.counts || {}; const cnt = (k) => Object.entries(c[k] || {}).sort((a, b) => b[1] - a[1]).map(([b, n]) => b + ' ' + d3.format(',')(n)).join(', ');
       P('Results: DfE, Key stage 2 attainment, institution-level files for schools (performance and school information), ' + M.year + ' (first published ' + longDate(rel.first_published) + ', updated ' + longDate(rel.published) + '), with 2023/24 and 2022/23 from the same file. England: the same release, all state-funded schools. Context: January 2026 school census and SEN statistics (DfE, June 2026). The DfE\'s 2025/26 school-level results are due in its revised release in December 2026.');
       P('Similar schools: an open replica of the DfE and Ofsted similar-schools model for attainment (technical note, 16 July 2026, table 1: the KS2 model). Each factor is put on one scale (standard deviations across ' + d3.format(',')(mod.n) + ' state-funded mainstream schools with ' + M.year + ' results), weighted, and the 50 nearest schools form the group. POLAR4 and pupil-based IDACI are not public by school, so they are left out. The DfE says its own KS2 model explains about a third of the variation between primary schools; in the replica, the similar schools\' average explains about ' + Math.round(mod.ss_r2 * 100) + '% of the variation in RWM.');
+      if (M.ctx_on) {
       P('Prior attainment: the KS1-based starting point of the school\'s 2022/23 Year 6, the average of reading and maths scaled scores minus the KS1-to-KS2 progress scores the DfE published for them. It is published for ' + d3.format(',')(mod.ks1.published) + ' schools and estimated from the other factors for ' + d3.format(',')(mod.ks1.estimated) + '.');
       P('Contextual model: one fractional logit across the same schools and factors, so every expected value is between 0% and 100% (here ' + f1(M.ctx.min) + '% to ' + f1(M.ctx.max) + '%). It explains about ' + Math.round(M.ctx.pseudo_r2 * 100) + '% of the variation between schools. In line means within ±' + f1(band.base) + ' points for a median-sized year group of ' + band.median_cohort + ' pupils, one binomial standard error at England\'s ' + pct(M.national.r) + ' (the same rule gives about ±4 for secondary schools\' English and maths), scaled with the square root of year group size. Results within schools moved by about ' + f1(band.year_to_year_sd) + ' points a year for year groups of that size.');
-      P('Readings: national, close to within 1.96 binomial standard errors at the school\'s own percentage; similar schools and last year, close to within 1.96 standard errors combining that with the spread within the group, and well above or below only where the gap is also larger than one standard deviation of the group. Across England, against the similar schools: ' + cnt('50 similar schools') + '. Against the contextual model: ' + cnt('Contextual model') + '.');
+      } else {
+        P('Prior attainment in the match: the official model uses KS1 results for pupils now in Years 4 and 5, which are not published by school. The replica uses instead the KS1-based starting point of the school\'s 2022/23 Year 6 (their KS1 results were in 2018/19): the average of reading and maths scaled scores minus the KS1-to-KS2 progress scores the DfE published for them. It describes the school\'s typical intake from an older year group, not this year\'s pupils. It is published for ' + d3.format(',')(mod.ks1.published) + ' schools and estimated from the other factors for ' + d3.format(',')(mod.ks1.estimated) + '.');
+        P('Contextual model: not shown yet. This Year 6 had no KS1 assessment, so nothing published describes its own starting points, and a reading against an expected result would rest on an older year group\'s. The DfE\'s 2025/26 revised school-level data, due in December 2026, brings KS1 prior attainment for the year group itself and the return of KS1-to-KS2 progress measures. The contextual reading will follow that release, built on it.');
+      }
+      P('Readings: national, close to within 1.96 binomial standard errors at the school\'s own percentage; similar schools and last year, close to within 1.96 standard errors combining that with the spread within the group, and well above or below only where the gap is also larger than one standard deviation of the group. Across England, against the similar schools: ' + cnt('50 similar schools') + '.' + (M.ctx_on ? ' Against the contextual model: ' + cnt('Contextual model') + '.' : ''));
       P('Small numbers: the DfE\'s suppression is kept, no figure is shown for a year group under 10 pupils, and no pupil-group figure is shown. A gap is a reading of the data, not a judgement on the school, and none of this is a progress measure.');
       box.append(det); }
   }

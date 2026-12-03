@@ -66,8 +66,10 @@ PHASE_PLURAL = {'Primary': 'primary schools', 'Secondary': 'secondary schools', 
 def describe(r):
     where = r.get('la') or 'England'
     if r.get('rc_only') and (r.get('ks2') or {}).get('r') is not None:   # a primary with key stage 2 results (build_ks2.py)
+        import build_ks2
+        also = ' and a contextual model' if build_ks2.KS2_CONTEXT else ''
         return (f"{r['name']} ({where}): its Ofsted report card beside its key stage 2 results, read against "
-                f"England, its 50 most similar schools and a contextual model. Built from public data.")
+                f"England{', its' if also else ' and its'} 50 most similar schools{also}. Built from public data.")
     if r.get('rc_only'):
         return (f"{r['name']} ({where}): its Ofsted report card, each area set beside other "
                 f"{PHASE_PLURAL.get(r.get('phase'), 'schools')} in England and those with similarly deprived intakes. Built from public data.")

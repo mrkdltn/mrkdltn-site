@@ -106,3 +106,21 @@ Readings keep the Explorer's own scale (Well above `#1E544D`, Above `#2F6F66`, C
 - **Band.** Median year group 34 pupils; base ±8.3 points; observed year-to-year spread within schools of that size 9.3 points a year, which supports the base.
 - **Readings across 14,499 schools.** National: close to 9,723, above 2,962, below 1,814. Similar schools: close to 10,661, well above 1,841, above 228, below 61, well below 1,642. Contextual: in line 6,613, above 4,058, below 3,762. Last year: close to 10,538, well above 1,782, above 228, below 106, well below 1,579. With year groups this small, a gap large enough to clear chance is nearly always larger than one standard deviation of the group, so "above" without "well" is rare.
 - **Checks.** `scripts/test_ks2.mjs` reproduces every figure from the DfE's file, recomputes every group mean and decides all 57,598 readings again (0 failures). 20 primaries chosen at random were checked figure by figure (7 figures each) against the DfE's API, queried one school at a time: 20 of 20 match. The older performance-tables service cannot be reached from this workspace.
+
+## 11. Mark's decision of 3 December 2026: three readings now, the contextual reading later
+
+Primaries launch with three readings: England, the 50 similar schools (open replica) and last year. The contextual reading is held back until the DfE's 2025/26 revised KS2 school-level data is published (due December 2026), because that release brings KS1 prior attainment for the year group itself and the return of KS1-to-KS2 progress measures; a reading against an expected result built on an older year group's starting point would overstate what is known. Primaries then switch to the 2025/26 data. IDACI and POLAR4 stay out, as built. Primaries without a report card stay unpaged for now; their data is built and ready.
+
+- `KS2_CONTEXT = False` in `scripts/build_ks2.py` keeps the contextual expectation, its reading and the KS1 stand-in's value out of every record, `meta.json`, the page, the share card, the page description and the image alt text. `model_ks2.py` still fits the model, so setting the flag to True restores them unchanged (checked: the test passes in both positions).
+- The KS1 stand-in still carries its weight in the similar-schools match; the method on the page says so, because the group cannot be described honestly without it.
+- `scripts/test_ks2.mjs` fails if anything of the contextual model appears while the flag is off.
+
+## 12. Files
+
+| Path | What |
+| --- | --- |
+| `scripts/fetch_ks2.py` | Fetches the DfE's KS2 institution-level files (schools' performance and information, England) into `data/raw/ks2/`. By hand after each release |
+| `scripts/model_ks2.py` | The KS2 similar-schools replica and the contextual model (numpy, by hand; not part of the Cloudflare build). Writes `ks2_model.csv` and `ks2_model.json` |
+| `scripts/build_ks2.py` | Called from `build_data.py` on every build: `site/explorer/data/ks2/` shards (`<urn % 128>.json`), `meta.json`, `names.json`; `records()` feeds `build_pages.py` (description, share card) |
+| `scripts/test_ks2.mjs` | Reproduces every figure and decides every reading again |
+| `site/explorer/primary.js`, `primary.css` | The `#ks2` section on school pages |

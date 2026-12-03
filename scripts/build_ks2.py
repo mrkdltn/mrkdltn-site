@@ -29,6 +29,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, '..', 'data', 'raw', 'ks2')
 OUT = os.path.join(HERE, '..', 'site', 'explorer', 'data', 'ks2')
 SHARDS = 128
+# The contextual reading and the KS1 stand-in it rests on are held back (Mark, 3 December 2026) until the DfE's 2025/26
+# revised KS2 school-level data, with cohort-matched KS1 prior attainment and progress measures, is published. With this
+# False, no record, meta file or page carries the contextual expectation, its reading or the stand-in's value. The model
+# (model_ks2.py) still builds them, so switching this to True restores them unchanged.
+KS2_CONTEXT = False
 MAINSTREAM = {'CY', 'VA', 'VC', 'FD', 'AC', 'ACC', 'F'}
 
 
@@ -109,7 +114,7 @@ def main():
         if m:
             res_by_cur[m['urn']] = s
 
-    recs, names, counts, suppressed = {}, {}, {}, 0
+    recs, names, counts, suppressed, ks1_flags = {}, {}, {}, 0, []
     for s in S:
         if s['nftype'] not in MAINSTREAM:
             continue
@@ -146,6 +151,14 @@ def main():
                 nn.append([int(u), fnum(o.get('rwm')), fnum(o.get('rwm_24'))])
             rec['nn'] = nn
         rec['R'] = readings(rec, nat['r'], band)
+        if not KS2_CONTEXT:
+            rec['R'] = [x for x in rec['R'] if x[0] != 'Contextual model']
+            if 'f' in rec:
+                ks1_flags.append(rec.pop('ki'))
+                rec.pop('ce', None)
+                rec['f'] = [v for k, v in zip(model['factors'], rec['f']) if k != 'ks1']
+        else:
+            ks1_flags.append(rec.get('ki'))
         for row in rec['R']:
             counts.setdefault(row[0], {}).setdefault(row[5], 0)
             counts[row[0]][row[5]] += 1
@@ -173,11 +186,16 @@ def main():
         spread[k] = [round(pctile(v, q), 2) for q in (0.05, 0.25, 0.5, 0.75, 0.95)]
     meta = {'year': '2024/25 revised', 'last_year': '2023/24', 'release': release, 'national': nat,
             'model': {k: model[k] for k in ('factors', 'labels', 'weights', 'official_weights', 'stats', 'ks1', 'n', 'k', 'ss_r2')},
-            'ctx': model['ctx'], 'band': band, 'spread': spread, 'counts': counts,
+            'ctx': model['ctx'] if KS2_CONTEXT else None, 'band': band, 'spread': spread, 'counts': counts,
             'schools': {'with_results': len(full), 'suppressed_or_under_10': suppressed,
-                        'matched': sum(1 for r in full if r.get('nn')), 'ks1_published': sum(1 for r in full if r.get('ki') == 0),
-                        'ks1_estimated': sum(1 for r in full if r.get('ki') == 1)},
+                        'matched': sum(1 for r in full if r.get('nn')), 'ks1_published': ks1_flags.count(0),
+                        'ks1_estimated': ks1_flags.count(1)},
             'shards': SHARDS}
+    if not KS2_CONTEXT:   # pages see the factors the replica shows: the stand-in's value is not shown while the reading is held back
+        meta['model']['shown_factors'] = [k for k in model['factors'] if k != 'ks1']
+    else:
+        meta['model']['shown_factors'] = model['factors']
+    meta['ctx_on'] = KS2_CONTEXT
     with open(os.path.join(OUT, 'meta.json'), 'w') as f:
         json.dump(meta, f, separators=(',', ':'))
     print('ks2:', json.dumps(meta['schools']), json.dumps(counts))

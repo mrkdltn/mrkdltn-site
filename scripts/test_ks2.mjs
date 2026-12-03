@@ -17,6 +17,7 @@ const num = (v) => (v === '' || v === undefined || v === null || isNaN(+v) ? nul
 const r1 = (x) => { if (x === null) return null; const a = +Math.abs(x).toFixed(6); return (Math.sign(x) || 1) * Math.round(a * 10) / 10 + 0; };
 const fails = []; const fail = (u, m) => { if (fails.length < 20) fails.push(u + ': ' + m); fails.n = (fails.n || 0) + 1; };
 const close = (a, b, t = 0.051) => (a === null && b === null) || (a !== null && b !== null && Math.abs(a - b) <= t);
+if (!meta.ctx_on && (meta.ctx !== null || meta.counts['Contextual model'])) fail('meta', 'contextual model present while held back');
 const NAT = num(nat.find((r) => r.time_period === '202425' && r.subject === 'Reading, writing and maths' && r.indicator === 'expected_standard_pupil_percent').value);
 if (meta.national.r !== NAT) fail('England', 'RWM ' + meta.national.r + ' vs ' + NAT);
 let checked = 0, supp = 0, readingsChecked = 0;
@@ -32,7 +33,9 @@ for (const s of S) {
     if ((rec[k] ?? null) !== num(s[c])) fail(u, k + ' ' + rec[k] + ' vs DfE ' + s[c]);
   if (rec.n !== n) fail(u, 'cohort');
   if (m) {
-    if (rec.ce < 0 || rec.ce > 100 || !close(rec.ce, num(m.ctx_exp), 0.006)) fail(u, 'contextual expectation ' + rec.ce);
+    if (meta.ctx_on) { if (rec.ce < 0 || rec.ce > 100 || !close(rec.ce, num(m.ctx_exp), 0.006)) fail(u, 'contextual expectation ' + rec.ce); }
+    // held back (KS2_CONTEXT = False): no expectation, no stand-in value or flag, factors as shown
+    else if ('ce' in rec || 'ki' in rec || rec.f.length !== meta.model.shown_factors.length || meta.model.shown_factors.includes('ks1')) fail(u, 'contextual model or KS1 stand-in present while held back');
     const nn = m.nn.split(' '); if (rec.nn.length !== 50 || nn.length !== 50 || rec.nn.some((x, i) => String(x[0]) !== nn[i])) fail(u, 'similar schools list');
     if (nn.includes(u)) fail(u, 'its own neighbour');
     // the group's mean, recomputed from the DfE's figures for the 50
@@ -45,7 +48,7 @@ for (const s of S) {
   { const g = v - NAT, h = 1.96 * seb; want.push(['National average', NAT, r1(g), Math.abs(g) <= h ? 'Close to national' : g > 0 ? 'Above national' : 'Below national']); }
   const ssr = (mean, sd, val) => { const g = val - mean, h = 1.96 * Math.sqrt(seb * seb + sd * sd / 50); return [r1(g), Math.abs(g) < h ? 'Close to' : g > 0 ? (g > sd ? 'Well above' : 'Above') : (-g > sd ? 'Well below' : 'Below')]; };
   if (rec.ss) want.push(['50 similar schools', r1(rec.ss[0]), ...ssr(rec.ss[0], rec.ss[1], v)]);
-  if (rec.ce !== undefined && rec.ce !== null) { const g = v - rec.ce, t = band.base * Math.sqrt(band.median_cohort / n); want.push(['Contextual model', r1(rec.ce), r1(g), Math.abs(g) < t ? 'In line with expectation' : g > 0 ? 'Above expectation' : 'Below expectation']); }
+  if (meta.ctx_on && rec.ce !== undefined && rec.ce !== null) { const g = v - rec.ce, t = band.base * Math.sqrt(band.median_cohort / n); want.push(['Contextual model', r1(rec.ce), r1(g), Math.abs(g) < t ? 'In line with expectation' : g > 0 ? 'Above expectation' : 'Below expectation']); }
   if (rec.s24 && rec.r24 !== undefined && rec.s24[2] >= 10) want.push(['Last year, 2023/24', r1(rec.s24[0]), ...ssr(rec.s24[0], rec.s24[1], rec.r24)]);
   if (want.length !== rec.R.length) fail(u, 'number of readings');
   want.forEach((w, i) => { const g = rec.R[i] || []; readingsChecked++; if (g[0] !== w[0] || !close(g[1], w[1]) || !close(g[2], w[2]) || g[5] !== w[3]) fail(u, 'reading ' + w[0] + ': ' + JSON.stringify(g) + ' vs ' + JSON.stringify(w)); });
