@@ -350,8 +350,11 @@
     notes();
   }
 
+  const READINGS = false;
   async function notes() {
     const host = $('cc-notes'); host.innerHTML = ''; host.hidden = true;
+    /* hand-written readings are held back until Mark approves them (3 Dec 2026); drafts in data/raw/curriculum/notes_draft.json */
+    if (!READINGS) return;
     if (!cache.notes) cache.notes = getJSON('/curriculum/data/notes.json').catch(() => null);
     const N = await cache.notes;
     const n = N && N[st.s]; if (!n) return;
