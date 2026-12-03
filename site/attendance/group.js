@@ -203,7 +203,7 @@
 
   /* Constituencies on their real boundaries (pcon_geo.json: ONS July 2024, ultra generalised). England whole, and a
      closer view of the country around this constituency, because city seats are too small to see on the whole map. */
-  let cmap = 'hex', PCON = null, pconAsked = false;
+  let cmap = 'geo', PCON = null, pconAsked = false;
   function pconMap(el, rows) {
     $('gx-over-h').textContent = 'Every constituency in England'; $('gx-over-s').textContent = `Each constituency on its real boundary, coloured by ${vname()} in its ${PH[phase]} against England. ${vkey()}. Grey means no figure. Large rural seats take up more of the map than the pupils in them would; the hexagons give every seat the same space. Tap a constituency to name it.`;
     if (!PCON) { el.innerHTML = '<p class="ax-sub">Loading the boundaries…</p>'; if (!pconAsked) { pconAsked = true; d3.json('/attendance/data/pcon_geo.json').then((j) => { PCON = j; over(); }).catch(() => { cmap = 'hex'; over(); }); } return; }
