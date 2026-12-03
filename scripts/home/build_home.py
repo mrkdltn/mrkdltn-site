@@ -327,7 +327,8 @@ TOOLS = [
     ('/attendance/', 'New', 'Attendance Explorer', 'Absence for every state-funded school in England, and for every region, local authority, county, constituency and ward, read against England, the local authority and the schools most like it.',
      'From the DfE’s termly absence statistics and fortnightly attendance data.'),
     ('/explorer/verbatim/', 'New', 'Verbatim', 'How inspectors write report cards. Search any phrase and see how often it is used by grade, phase, area and month.',
-     '4,281 report cards published to 28 November 2026, every name removed.'),
+     # the figures between the markers are rewritten from the data by scripts/language/build_page.py on every build
+     '<!--vb:reports-->4,281<!--/vb:reports--> report cards published to <!--vb:cutoff-->28 November 2026<!--/vb:cutoff-->, every name removed.'),
 ]
 
 
@@ -335,7 +336,7 @@ def tool_cards():
     out = []
     for href, new, name, desc, note in TOOLS:
         tag = ' <span class="new">%s</span>' % new if new else ''
-        out.append('<a class="wcard tool" href="%s"><span class="b"><span class="when">Free tool%s</span><span class="t">%s</span><span class="d">%s</span><span class="n">%s</span></span></a>' % (href, tag, e(name), e(desc), e(note)))
+        out.append('<a class="wcard tool" href="%s"><span class="b"><span class="when">Free tool%s</span><span class="t">%s</span><span class="d">%s</span><span class="n">%s</span></span></a>' % (href, tag, e(name), e(desc), note if '<!--vb:' in note else e(note)))
     return '\n'.join(out)
 
 
