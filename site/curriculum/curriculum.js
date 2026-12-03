@@ -154,14 +154,19 @@
   /* ---------- controls ---------- */
   function controls() {
     const sel = $('cc-subj');
-    IDX.families.forEach((f) => { const o = document.createElement('option'); o.value = f.key; o.textContent = f.name; sel.appendChild(o); });
+    IDX.families.forEach((f) => {
+      const o = document.createElement('option'); o.value = f.key; const p = f.present || KS;
+      /* a subject without all four key stages says which it has, so a gap shows before it is chosen */
+      o.textContent = f.name + (p.length < 4 ? ` (${p.length > 1 ? 'KS' + p[0].slice(2) + '–' + p[p.length - 1].slice(2) : p[0]} only)` : '');
+      sel.appendChild(o);
+    });
     sel.value = st.s;
     sel.addEventListener('change', () => { st.s = sel.value; st.lim = 80; st.part = ''; drill(null); load().then(changed); });
     const seg = $('cc-ks');
     [['all', 'All'], ['KS1', 'KS1'], ['KS2', 'KS2'], ['KS3', 'KS3'], ['KS4', 'KS4']].forEach(([k, l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
       b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
-      b.addEventListener('click', () => { st.ks = k; st.y = ''; st.lim = 80; drill(null); segSync(); stamp(); draw(); changed(); });
+      b.addEventListener('click', () => { st.ks = k; st.y = ''; st.lim = 80; drill(null); segSync(); partsSync(); stamp(); draw(); changed(); });
       seg.appendChild(b);
     });
     BANDS.slice(0, 4).forEach(([k, l]) => {
@@ -188,8 +193,14 @@
     field.hidden = !parts.length;
     if (!parts.includes(st.part)) st.part = '';
     host.innerHTML = '';
+    /* a part of the draft with nothing at the chosen key stage (drama outside key stage 3) is marked, not hidden */
+    const at = (k) => st.ks === 'all' || D.d.some((r) => (r.sj || [D.draft_subjects[0]]).includes(k) && r._k.includes(st.ks));
+    if (st.part && !at(st.part)) st.part = '';
     [''].concat(parts).forEach((k) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = k ? (D.draft_names[k] || k) : 'All';
+      const b = document.createElement('button'); b.type = 'button'; const name = k ? (D.draft_names[k] || k) : 'All';
+      const none = k && !at(k);
+      b.innerHTML = esc(name) + (none ? '<small>none here</small>' : ''); b.disabled = !!none;
+      if (none) b.setAttribute('aria-label', `${name}: none at ${KSN[st.ks]} in the draft`);
       b.setAttribute('aria-pressed', st.part === k);
       b.addEventListener('click', () => { st.part = k; drill(null); partsSync(); stamp(); draw(); changed(); });
       host.appendChild(b);
@@ -198,15 +209,40 @@
   function segSync() {
     const present = D ? D.present : KS;
     if (st.ks !== 'all' && !present.includes(st.ks)) st.ks = present.includes('KS3') ? 'KS3' : present[0];
+    /* every gap is labelled on the button itself and said once in words under the selector */
+    const has = (v, k) => !!D && D[v].some((r) => r._k.includes(k));
+    const none = [], draftOnly = [], todayOnly = [];
     $('cc-ks').querySelectorAll('button').forEach((b) => {
-      const k = b.dataset.k; b.disabled = k !== 'all' && !present.includes(k); b.setAttribute('aria-pressed', k === st.ks);
-      b.title = b.disabled ? `${subjName()} has no ${KSN[k]} in either curriculum` : '';
+      const k = b.dataset.k; let tag = '', why = '';
+      if (k !== 'all') {
+        const d = has('d', k), c = has('c', k);
+        if (!present.includes(k) || (D && !d && !c)) { tag = 'none'; why = 'in neither curriculum'; none.push(k); }
+        else if (D && !c) { tag = 'draft only'; why = 'in the draft only'; draftOnly.push(k); }
+        else if (D && !d) { tag = 'today only'; why = 'not in the draft'; todayOnly.push(k); }
+      }
+      b.disabled = tag === 'none'; b.setAttribute('aria-pressed', k === st.ks);
+      b.innerHTML = esc(b.dataset.k === 'all' ? 'All' : k) + (tag ? `<small>${tag}</small>` : '');
+      b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k] + (why ? ', ' + why : ''));
+      b.title = why ? `${subjName()} at ${KSN[k]}: ${why}` : '';
     });
+    const list = (ks) => ks.map((k) => k.slice(2)).join(ks.length > 2 ? ', ' : ' or ').replace(/, (\d)$/, ' or $1');
+    const and = (ks) => list(ks).replace(' or ', ' and ');
+    const lines = [];
+    if (none.length) lines.push(`${subjName()} has no key stage ${list(none)} in either curriculum.`);
+    if (draftOnly.length) lines.push(draftOnly.length === 4
+      ? `${subjName()} is in the draft only: today’s national curriculum has no programme of study for it.`
+      : `Key stage${draftOnly.length > 1 ? 's' : ''} ${and(draftOnly)}: in the draft only, with no programme of study today.`);
+    if (todayOnly.length) lines.push(`Key stage${todayOnly.length > 1 ? 's' : ''} ${and(todayOnly)}: today only, not in the draft.`);
+    const note = $('cc-ks-note'); note.textContent = lines.join(' '); note.hidden = !lines.length;
     yrSync();
   }
   function yrSync() {
     const host = $('cc-yr'), field = host.closest('.ax-field'), ys = hasYears() ? YEARS[st.ks] || [] : [];
-    field.hidden = !ys.length;
+    /* at key stages 1 and 2, a subject with no year-by-year content says so where the Year buttons would be */
+    const noYears = !hasYears() && !!YEARS[st.ks];
+    $('cc-yr-note').hidden = !noYears;
+    field.hidden = !ys.length && !noYears; host.hidden = noYears;
+    if (noYears) { host.innerHTML = ''; st.y = ''; return; }
     if (!ys.includes(st.y)) st.y = '';
     host.innerHTML = '';
     [''].concat(ys).forEach((y) => {
