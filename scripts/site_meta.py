@@ -459,6 +459,10 @@ def write_sitemap():
         # or by their template if that changed later
         built = re.match(r'explorer/explore/[^/]+/', rel) is not None
         d = max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
+        if rel.startswith('explorer/week/'):           # built from the report cards (build_week.py), each dated in its head
+            with open(os.path.join(SITE, rel), encoding='utf-8') as f:
+                m = re.search(r'<meta name="dcterms.modified" content="([\d-]+)">', f.read(8000))
+            d = m.group(1) if m else school
         if rel == 'attendance/index.html':             # built from the school page (build_attendance.landing), so dated by it
             d = dates.get('site/attendance/school/index.html')
         if not d:

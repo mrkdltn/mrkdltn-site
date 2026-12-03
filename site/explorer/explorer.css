@@ -97,7 +97,7 @@ body.explorer .site-foot .wrap{border-top-color:#D9D4C8}
 
 /* every phase: schools without results show the report card view only */
 .oe-rconly #lenses,.oe-rconly #strip,.oe-rconly #neighbours,.oe-rconly #map,.oe-rconly .oe-kpis,.oe-rconly .oe-ks4h,.oe-rconly .oe-ctx,.oe-rconly #oe-print{display:none!important}
-.oe-rconly .oe-nav a[href="#lenses"],.oe-rconly .oe-nav a[href="#strip"],.oe-rconly .oe-nav a[href="#neighbours"],.oe-rconly .oe-nav a[href="#map"]{display:none}
+.oe-rconly .oe-nav a[href="#lenses"],.oe-rconly .oe-nav a[href="#strip"],.oe-rconly .oe-nav a[href="#neighbours"],.oe-rconly .oe-nav a[href="#map"],.oe-rconly .oe-nav a[href="#years"]{display:none}
 .oe-areas{display:grid;gap:0;margin:6px 0 4px}
 .oe-arleg{margin:14px 0 4px}
 .oe-arleg .mkl{display:inline-flex;align-items:center;gap:6px}

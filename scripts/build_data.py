@@ -482,6 +482,9 @@ def main():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'language'))
     import build_page as language_page
     language_page.main()
+    # This week's report cards (/explorer/week/): a page per week of publications and a feed, from the same report cards
+    import build_week
+    build_week.main(rc)
 
     # share cards for the main site, then fail the build if any page lacks its share tags
     import site_meta

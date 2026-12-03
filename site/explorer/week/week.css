@@ -1,0 +1,41 @@
+/* This week's report cards (/explorer/week/): built by scripts/build_week.py. Data on the white sheet; grade swatches in Ofsted's colours, unaltered. */
+.wk h2{font:400 clamp(26px,3vw,32px)/1.15 var(--display);margin:1.7em 0 .5em}
+.wk h3{font:600 17px/1.3 var(--sans);margin:0 0 .5em}
+.wk .wk-status{font:400 15.5px/1.5 var(--sans);color:var(--ink-muted);margin:0 0 .6em}
+.wk .wk-nav{font:400 15.5px/1.6 var(--sans);margin:.4em 0 0}
+.wk .wk-lead{font-size:17px}
+.wk .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wk-t{width:100%;border-collapse:collapse;font:400 15.5px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.wk-t th,.wk-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:baseline}
+.wk-t th:first-child{text-align:left;font-weight:400}
+.wk-t thead th{font-weight:600;font-size:14px;color:var(--ink-muted);border-bottom-color:var(--ink-muted)}
+.wk-t .wk-tot th,.wk-t .wk-tot td{font-weight:600;border-bottom:0}
+.wk-sw{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.wk-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:1.2em}
+.wk-area .wk-t td{width:4.6em}
+.wk-n{font:400 14px/1.4 var(--sans);color:var(--ink-muted);margin:.5em 0 0}
+.wk-list th,.wk-list td{text-align:left}
+.wk-list th a{font-weight:600}
+.wk-list td:nth-child(4){white-space:nowrap}
+.wk-copy{width:100%;box-sizing:border-box;font:400 15.5px/1.5 var(--sans);color:var(--ink);padding:12px 14px;border:1px solid var(--line-control);border-radius:2px;background:#fff;resize:vertical}
+.wk-act{font-family:var(--sans);margin-top:.6em}
+#wk-copy-status{font-size:15px;color:var(--ink-muted);margin-left:8px}
+.wk-weeks{list-style:none;padding:0;margin:0;columns:2;column-gap:32px;font:400 15.5px/1.4 var(--sans)}
+.wk-weeks li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid;margin:0}
+.wk-weeks li span{font-variant-numeric:tabular-nums;color:var(--ink-muted)}
+.wk-weeks a[aria-current]{font-weight:600}
+.wk .src{font:400 15.5px/1.55 var(--sans);color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin-top:2em}
+.wk .cta{margin:2em 0 0;font-family:var(--sans)}
+@media (max-width:700px){
+  .wk-areas{grid-template-columns:1fr}
+  .wk-weeks{columns:1}
+  .wk-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .wk-list,.wk-list tbody,.wk-list tr{display:block}
+  .wk-list tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .wk-list th,.wk-list td{display:inline;border:0;padding:0}
+  .wk-list th{display:block;margin-bottom:2px}
+  .wk-list td{font-size:14.5px;color:var(--ink-muted)}
+  .wk-list td:not(:last-child)::after{content:" · "}
+  .wk-phase th,.wk-phase td{padding:7px 4px}
+}
+@media print{.wk-copy,.wk-act,#share{display:none}}
