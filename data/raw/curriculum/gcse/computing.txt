@@ -1,0 +1,255 @@
+ 
+Computing 
+GCSE subject content 
+November 2026 
+
+2 
+ 
+Contents 
+Introduction 3 
+Subject aims and learning outcomes 3 
+Subject content 5 
+Scope of study 5 
+Core content 5 
+Core skills 7 
+Extended content 7 
+Extended skills 8 
+Practical work 8 
+Mathematical skills 8 
+Appendix: Clarifications 10 
+ 
+ 
+3 
+ 
+Introduction  
+1. This document sets out the subject aims and content coverage required for GCSEs in 
+computing. The GCSE subject content sets out the knowledge, understanding and 
+skills common to all GCSE specifications in a given subject. Together with the 
+assessment objectives, it provides the framework within which awarding organisations 
+create the detail of their specifications, so ensuring the possibilities of progression into 
+further academic and vocational study, training or employment.  
+2. For pre-16 students, GCSE computing forms part of the wider school offer alongside 
+the national curriculum. Through high-quality teaching and classroom practice, it 
+should contribute to the wider aims of the school curriculum. 
+Subject aims and learning outcomes  
+3. GCSE specifications in computing must build on the knowledge, understanding and 
+skills developed at key stage 3, complement the statutory key stage 4 curriculum 
+taken by all pupils (including those taking the computing GCSE) and enable students 
+to progress into further learning and/or employment.  
+4. Specifications should ensure that students are taught core knowledge, methods and 
+uses of computing in ways that develop their curiosity and creativity about how it is 
+applied to address opportunities and challenges, enabling them to become informed 
+digital users with the knowledge and skills to thrive in a digital world. This includes 
+understanding the role that digital technologies play in how we live, work and interact, 
+and the implications of computing on society, the economy and the environment. 
+5. GCSE specifications in computing should enable students to:  
+• understand and apply the fundamental principles and concepts of computer 
+science, including abstraction, decomposition, logic, algorithms and data 
+representation, to real-world problems 
+• analyse problems in computational terms through practical experience of 
+solving such problems, including designing, creating and debugging programs 
+and creating digital content 
+• understand the components that make up digital systems, and how they 
+communicate with one another and with other systems 
+• make confident, creative and effective use of digital technologies to solve 
+problems and develop digital solutions, using them safely and securely to 
+locate, analyse, create and share data, information and content for different 
+purposes 
+• make well-informed critical judgements about the implications of how digital 
+technologies are used and the impact they have on individuals and wider 
+society 
+4 
+ 
+• understand the basics of AI systems and the impact they have on people and 
+to wider society 
+• apply relevant mathematical knowledge and skills when programming, working 
+with data and reasoning about digital systems 
+5 
+ 
+Subject content 
+6. The subject content comprises the knowledge, understanding and skills required for 
+the qualification. It includes core content and skills that all students must study and 
+demonstrate, one area of extended content and associated skills, sustained practical 
+work and the application of relevant mathematical knowledge and skills.  
+7. Awarding organisations may increase the depth and breadth within the specified 
+topics in order to consolidate teaching of the subject. 
+Scope of study 
+8. GCSE specifications must require students to develop knowledge, understanding and 
+skills in the fundamentals of computing, including the core content and one extended 
+content option.  
+Core content 
+9. All students must study and be assessed on the following content. This content must 
+be accessible regardless of the optional route selected. 
+10. Programming knowledge forms part of the core content and is common to all 
+students. Extended content requires students to apply relevant programming 
+knowledge and skills to the creation of digital artefacts or data analysis but does not 
+introduce additional programming knowledge. 
+Programming, algorithms and systems 
+• how to develop algorithms to solve computational problems 
+• how to develop programs using a textual programming language, including:  
+• sequence, selection (including the use of Boolean logic) and count and 
+conditional controlled iteration 
+• input, processing and output 
+• decomposition using modularity and the use of subroutines, including 
+functions and procedures 
+• variables and data types, including integer, Boolean, real, character and 
+string 
+• data structures, including lists or arrays 
+• how to represent positive numbers in binary (up to and including 255) and that 
+everything within a computer is represented and stored in binary 
+• the major components of a computer system including the purpose and 
+functionality of hardware components 
+6 
+ 
+• that computer systems can be connected through networks, including: 
+• wired and wireless connectivity and the benefits and drawbacks of each 
+• common network threats and their prevention methods 
+Digital literacy, safety and responsible use 
+• the social, ethical and environmental impact of digital technology, including AI 
+systems, and how to make informed choices about their use and impact on 
+individuals and wider society 
+• the nature of online risks, threats and common forms of cyber-attack against 
+networks, systems and users, arising from technical weaknesses (for example, out 
+of date software, weak passwords) and user behaviour (for example, shouldering, 
+social engineering) 
+• methods for identifying, responding to and reducing cybersecurity risks, 
+including authentication, encryption, software maintenance and secure 
+behaviours 
+• the legal, ethical and practical implications of cybersecurity decisions for 
+individuals and organisations 
+• understanding that digital content and information can be manipulated or 
+fabricated and ways of checking authenticity 
+• the functionality of collaboration platforms [1] in supporting the creation and 
+sharing of digital content [2] 
+• how the properties, capabilities and limitations of digital formats and digital tools 
+influence the creation, processing, storage and communication of digital content 
+and information 
+Artificial Intelligence (AI) 
+• the basic principles on which AI systems are built, including the role of training 
+data, pattern recognition, testing and refinements, and model limitations 
+• the applications of AI principles in digital tools and systems 
+• the benefits, challenges and risks arising from AI tools and systems for individuals, 
+society and the environment 
+• issues arising from AI outputs, including fairness, accountability, transparency and 
+inaccuracy 
+• how AI tools can be used iteratively to support the development, testing and 
+refinement of code, and the importance of evaluating generated outputs critically 
+7 
+ 
+Core skills 
+11. GCSE specifications must require students to develop and demonstrate their skills 
+through creating digital solutions to problems, applying the knowledge and 
+understanding set out above. 
+Students must develop and demonstrate the ability to: 
+• analyse problems and represent them in computational terms 
+• apply programming knowledge to read, write, debug and improve code 
+• apply computing knowledge and skills to design, create, modify or evaluate digital 
+solutions to meet defined criteria, including fitness for purpose and user needs 
+• apply mathematical knowledge and understanding within computing contexts, 
+including arithmetic and algebraic reasoning [3] 
+• make informed and ethical decisions in digital contexts 
+Extended content 
+12. Core content establishes the common knowledge, understanding and skills required 
+of all students. Extended content requires students to apply and deepen this common 
+understanding within one specialist domain. Extended content must not introduce 
+additional fundamental computing principles beyond those in the core content. 
+ 
+• Digital Creativity applies these fundamental computing principles to the design, 
+creation and evaluation of digital media products 
+• Data Analysis applies these fundamental computing principles to the structuring, 
+processing and interpretation of data 
+Option 1: Digital Creativity 
+• properties and purposes of common media formats, including how encoding and 
+compression affect quality and use 
+• functional capabilities and constraints of digital authoring tools and their impact on 
+design decisions 
+• how to translate user needs into structured design specifications (for example, 
+wireframes, storyboards, UX requirements) 
+• how digital media products are developed, refined and adapted to meet user 
+needs and design requirements 
+• principles of interface design and how purpose, audience and context shape 
+design decisions 
+8 
+ 
+• methods for testing and evaluating digital products against user needs, usability 
+and accessibility criteria, including ethical and legal considerations in their creation 
+and use 
+Option 2: Data Analysis 
+• properties of common data formats and how structure affects processing, storage 
+and analysis 
+• functional capabilities and constraints of data processing tools and their impact on 
+analytical decisions 
+• how to apply quantitative and statistical techniques to support data exploration, 
+interpretation and decision-making 
+• how data is prepared, processed and refined to support analysis and decision-
+making 
+• principles of data representation and visualisation and how audience and context 
+affect interpretation 
+• methods for testing and evaluating analytical outputs, including validity, bias and 
+reliability, and ethical and legal considerations in the use and analysis of data 
+Extended skills 
+Students must develop the ability to: 
+• apply knowledge of the core content in a domain-specific context 
+• select and use appropriate digital tools and techniques for a defined purpose 
+• design and evaluate outputs in relation to audience, context and constraints 
+• identify and address issues affecting the quality and reliability of outputs 
+Practical work  
+13. Computing is a practical subject. Specifications must ensure that students undertake 
+sustained practical activities requiring them to apply knowledge and skills to solve 
+problems, develop and test digital solutions and evaluate their effectiveness. 
+Successful performance should be dependent on experience of practical application, 
+even where direct assessment of practical outcomes is not required. 
+Mathematical skills 
+14. GCSE specifications in computing must require students to develop and apply the 
+mathematical knowledge and skills appropriate to the content being studied. Core 
+content must require the application of arithmetic and algebraic reasoning to 
+programming, algorithms and AI. Specifications offering the Data Analysis option 
+9 
+ 
+must additionally require the application of statistical reasoning in the interpretation 
+and evaluation of data.  
+10 
+ 
+Appendix: Clarifications 
+1. ‘Collaboration platforms’ could be any piece of cloud-based software which allow 
+multiple users to collaborate on the same file. 
+2. A platform for sharing content could be instant messaging, email, collaboration and 
+communication software, online shared folders. 
+3. ‘Algebraic reasoning’ refers to understanding and expressing relationships between 
+variables, inputs and outputs within computational contexts. Knowledge of specific 
+formulae is not required unless specified by the awarding organisation. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+11 
+ 
+ 
+© Crown copyright 2026 
+This publication is licensed under the terms of the Open Government Licence v3.0, 
+except where otherwise stated. To view this licence, visit 
+nationalarchives.gov.uk/doc/open-government-licence/version/3.  
+ 
+Where we have identified any third-party copyright information, you will need to obtain 
+permission from the copyright holders concerned. 
+ 
+About this publication: 
+ 
+enquiries  www.gov.uk/contact-dfe   
+download  www.gov.uk/government/publications  
+Follow us on X: @educationgovuk 
+Connect with us on Facebook: facebook.com/educationgovuk   

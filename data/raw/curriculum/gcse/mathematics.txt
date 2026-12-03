@@ -1,0 +1,674 @@
+ 
+ 
+ 
+ 
+Mathematics 
+GCSE subject content  
+ 
+ 
+November 2026 
+
+2  
+      Contents 
+Introduction 3 
+Subject aims and learning outcomes 3 
+Subject content 4 
+Overall requirements of the subject content 4 
+Subject content - mathematical practices 5 
+Subject content - scope of study 6 
+Appendix: Mathematical formulae 16 
+Surface area and volume formulae 16 
+Pythagoras’ theorem 16 
+Perimeter, area, surface area and volume formulae 16 
+The quadratic formula 17 
+The cosine rule 17 
+Perimeter, surface area and volume formulae 17 
+Speed formula 18 
+Trigonometry formulae 18 
+The sine rule 19 
+Area of a triangle 19 
+ 
+3  
+Introduction 
+This document sets out the subject aims and content coverage required for GCSEs in 
+mathematics. The GCSE subject content sets out the knowledge, understanding and 
+skills common to all GCSE specifications in a given subject. Together with the 
+assessment objectives it provides the framework for awarding organisations to develop 
+their specifications. This supports progression to further academic and vocational study, 
+training or employment. 
+ 
+For pre-16 students, studying mathematics GCSE is part of the wider school offer, alongside 
+the national curriculum. Through effective teaching and classroom practice, it should contribute 
+to the wider aims of the whole school offer as set out in the national curriculum framework. 
+Subject aims and learning outcomes 
+In subjects such as mathematics, where topics are taught in progressively greater depth 
+over the course of key stage 3 and key stage 4, GCSE courses may reflect or build upon 
+subject content which is typically taught at key stage 3. There is no expectation that 
+teaching of such content must be repeated during the GCSE course where it has 
+already been taught effectively at an earlier stage. 
+GCSE specifications in mathematics should encourage students to develop 
+confidence in, and a positive attitude towards, mathematics and to recognise the 
+importance of mathematics in their own lives and to society. They should also provide 
+a strong mathematical foundation for students who go on to study mathematics at a 
+higher level post-16. 
+GCSE specifications in mathematics should enable all students to: 
+ 
+• develop secure knowledge, understanding and fluency in mathematical concepts, 
+methods and representations, recognising underlying mathematical structures and 
+making connections within and across areas of mathematics 
+• apply knowledge and the mathematical practices to pose and solve authentic, 
+stylised and abstract problems 
+• use appropriate mathematical language, notation and representations to explain 
+and justify reasoning, and construct and evaluate arguments and proofs that 
+establish why mathematical statements are true beyond specific examples. 
+ 
+Specifications should develop students’ awareness that mathematics can be used to 
+develop models of real situations and that these models may be more or less effective 
+depending on the assumptions that have been made and how the situation has been 
+simplified.  
+ 
+Specifications must ensure that students can recall, select and apply mathematical 
+4  
+formulae relevant to the tier of entry (see Appendix). 
+ 
+Subject content 
+Overall requirements of the subject content 
+GCSE specifications in mathematics must reflect the aims and learning outcomes 
+outlined above. They must include the knowledge, skills and understanding listed in 
+this document.  
+The subject content provides the framework for developing a coherent programme of 
+study at GCSE, through which students develop mathematical knowledge alongside 
+mathematical practices that underpin the study of mathematics.  
+GCSE mathematics specifications must require students to demonstrate and apply 
+mathematical thinking and understanding across the whole of the subject content. The 
+required knowledge, understanding and skills are set out in two main sections:  
+• mathematical practices and the statistical enquiry cycle 
+• scope of study 
+Mathematical practices are not separate from the scope of study: students develop 
+and use the former through their study of the latter. Students develop confidence and 
+competence with the scope of study when they can use it across the full range of 
+mathematical practices, and when they can apply it flexibly to identify patterns and 
+relationships, reason systematically, justify conclusions and solve problems in 
+authentic, stylised and abstract settings. 
+ 
+Specifications must provide opportunities for all students at all levels of attainment to 
+demonstrate the mathematical practices and the statistical enquiry cycle, as set out 
+below, through reasoning and solving problems. 
+ 
+This content sets out the full range of content for GCSE specifications in mathematics. 
+Awarding organisations may use flexibility to increase the depth, breadth or context of the 
+specified topics and practices, or to consolidate teaching of the subject content. 
+The expectation is that: 
+ 
+• all students will be assessed on and develop confidence and competence with the 
+content identified by ‘(all)’ 
+• all students will be assessed on the content identified by ‘(all+)’ and 
+underlined; more highly attaining students will develop confidence and competence with 
+all of this content 
+• only the more highly attaining students will be assessed on the content identified 
+5  
+by ‘(higher)’ and bold; the highest attaining students will develop confidence 
+and competence with this content 
+The distinction between ‘(all)’, ‘(all+)’ and ‘(higher)’ applies only to the scope of study 
+statements. It does not apply to the mathematical practices (which apply across all 
+attainment levels) or to the mathematical formulae in the appendix. 
+Subject content - mathematical practices 
+ 
+This section sets out the disciplinary practices that underpin mathematical study at GCSE. 
+Developing these practices is a core part of learning mathematics.  
+ 
+Specifications must provide opportunities for students to demonstrate mathematical practices 
+in authentic, stylised and abstract settings. Students should be able to apply, represent, 
+reason with and communicate mathematics. This should include recognising structure, making 
+connections, working systematically, and justifying their approaches. 
+ 
+GCSE specifications must enable all students at all levels of attainment to demonstrate these 
+mathematical practices, where appropriate, across all content areas, and where relevant in 
+combination. Any contextual information must be purposeful and concise, avoiding 
+unnecessary wording or detail. Specifications should illustrate how the expectations set out in 
+the scope of study must be demonstrated through the application of these mathematical 
+practices.  
+ 
+Specifications in GCSE mathematics must require students to: 
+ 
+1. Develop mathematical thinking 
+• form, test and refine conjectures, selecting examples purposefully and recognising the 
+difference between examples and mathematical generalisations 
+• use counter-examples appropriately to disprove a general statement 
+• use definitions accurately when forming or evaluating mathematical claims 
+• distinguish between exact and approximate results and interpret limits of accuracy 
+• make simplifying assumptions about a situation and judge how these affect the reliability 
+of proposed solutions 
+• evaluate whether a proposed solution is reasonable in relation to the context 
+ 
+2. Recognise and represent mathematical structure 
+• identify and use additive and multiplicative relationships and structures in contexts 
+• select, interpret and translate between representations, including numerical, written, 
+algebraic, graphical and diagrammatic forms 
+• identify variables and represent relationships algebraically and graphically 
+• identify patterns and express general relationships 
+• make connections across areas of mathematics by identifying shared structures 
+ 
+ 
+6  
+3. Apply systematic reasoning 
+ 
+• plan, test and refine strategies for solving problems 
+• organise information and cases logically to identify patterns and relationships and use 
+these to form generalisations  
+• work systematically and apply constraints to determine valid solutions 
+• use the statistical enquiry cycle (defined below) to plan and address statistical problems 
+ 
+4. Make mathematical justifications 
+ 
+• construct, refine, evaluate and communicate coherent mathematical arguments 
+• communicate and justify mathematical reasoning using mathematical language, 
+notation and representations 
+• explain how conclusions depend on the assumptions made and definitions used  
+ 
+Specifications in GCSE mathematics must require that students are familiar with and 
+demonstrate an understanding of the statistical enquiry cycle. The statistical enquiry cycle is 
+understood to mean a cyclical process consisting of five stages:  
+ 
+• planning, including generating a question to investigate statistically 
+• collecting data, including designing collection methods 
+• processing, analysing and presenting, including visualisations 
+• interpreting, including making and justifying inferences 
+• communicating and evaluating, including identifying improvements and refinements 
+ 
+Subject content - scope of study 
+GCSE specifications in mathematics must require students to: 
+Number and algebra: number structure and calculation 
+ 
+1. (all) order positive and negative integers, decimals and fractions; use and interpret 
+the symbols =, ≠, ≈, <, >, ≤, ≥  
+2. (all) convert between terminating decimals and their equivalent fractions, 
+recognising that they represent the same value in different forms; use the four 
+operations, including formal written methods, with integers, decimals and fractions 
+(proper and improper), and mixed numbers – all both positive and negative; use 
+and interpret place value when performing calculations, including with decimals 
+and with very large or very small numbers; (higher) convert between recurring 
+decimals and their corresponding fractions 
+3. (all) recognise and use relationships between operations, including inverse 
+operations and cancellation to simplify calculations and expressions; use and 
+7  
+interpret conventional notation for priority of operations, including brackets, 
+powers, roots and reciprocals and know the effect of re-ordering the operations of 
+multiplication and addition 
+4. (all) use prime numbers, factors (divisors) and multiples to analyse the structure 
+of integers, including determining common factors, common multiples, highest 
+common factor, lowest common multiple, and representing integers as products 
+of prime factors using index notation and the unique factorisation theorem 
+5. (all) use positive integer powers and associated real roots (square, cube), 
+recognise powers of 2, 3, 4, 5, 10; (higher) use higher powers and associated 
+real roots, estimate powers and roots of positive numbers 
+6. (all+) calculate with roots, and with integer powers and powers of -1 and -2 (higher) and 
+fractional powers 
+7. (all) calculate and express results exactly with fractions, (all+) multiples of  (higher) 
+and surds; simplify surd expressions involving squares and rationalise 
+denominators 
+8. (all) interpret, compare and calculate with standard form A x 10n, where 1 ≤ A < 
+10 and n is an integer 
+ 
+9. (all) use standard units of time and standard metric units of mass, length, area 
+and volume and standard compound measures, using decimal quantities 
+where appropriate 
+10. (all) estimate answers to calculations by rounding numbers to an 
+appropriate degree of accuracy; check calculations using approximation 
+and estimation, including answers obtained using technology, to evaluate 
+whether results are reasonable in context 
+11. (all) round numbers and measures to a specified number of decimal places or 
+significant figures; (all+) use inequality notation, 𝑎≤𝑥<𝑏, to specify and interpret 
+error intervals resulting from truncation or rounding 
+12. (all+) use and interpret limits of accuracy to reason about the possible range of values 
+and the precision of results (higher) including upper and lower bounds 
+8  
+Number and algebra: creating and manipulating expressions 
+ 
+1. (all) use and interpret algebraic notation, including: 
+• ab in place of a × b 
+• 3y in place of y + y + y and 3 × y 
+• an, a2 in place of a × a, a3 in place of a × a × a, a2b in place of a × a × b 
+• 
+𝑎
+𝑏 in place of a  b 
+• coefficients written as fractions 
+• brackets 
+2. (all) substitute numerical values into formulae and expressions, including 
+scientific formulae 
+3. (all) know and use the concepts and vocabulary of expressions, equations, 
+formulae, inequalities, terms, factors (all+) and identities 
+4. (all) simplify and manipulate algebraic expressions (excluding those involving surds and 
+algebraic fractions) to maintain equivalence by: 
+• collecting like terms 
+• multiplying a single term over a bracket 
+• taking out common factors  
+• simplifying and manipulating expressions involving sums, products and powers, 
+and the laws of indices 
+• (all+) expanding products of two binomials 
+• (higher) expanding products of more than two binomials 
+• (higher) factorising quadratic expressions of the form x2 + bx + c, 
+including the difference of two squares; factorising quadratic 
+expressions of the form ax 2 + bx + c 
+(higher) in all of the above bullets, simplify and manipulate algebraic 
+expressions including those involving surds and algebraic fractions.  
+5. (all) use mathematical formulae; rearrange formulae to change the subject 
+6. (all+) know the difference between an equation and an identity; argue 
+mathematically to show algebraic expressions are equivalent, and use algebra to 
+support arguments (higher) and construct and critique proofs about the 
+properties of integers 
+7. (all) where appropriate, interpret expressions as functions with inputs and 
+outputs; (all) interpret the reverse process as the ‘inverse function’ for linear 
+functions (higher) and non-linear functions; interpret the succession of two 
+functions as a ‘composite function’ 
+Number and algebra: graphs, functions and sequences 
+ 
+1. (all) plot, read and use coordinates in all four quadrants 
+9  
+2. (all) plot graphs of equations that correspond to straight-line graphs in the 
+coordinate plane; (all+) use the form y = mx + c to identify parallel lines; find the 
+equation of the line through two given points, or through one point with a given 
+gradient (higher) use the form 𝒚 =  𝒎𝒙 +  𝒄 to identify perpendicular lines  
+3. (all) identify and interpret gradients and intercepts of linear functions graphically 
+and algebraically 
+4. (all+) identify and interpret roots, intercepts, maximum or minimum points of 
+quadratic functions graphically; (higher) deduce roots algebraically and 
+maximum and minimum points by completing the square 
+5. (all) recognise,  sketch and interpret graphs of linear functions, quadratic 
+functions, exponential functions y = k x for positive values of k, (all+) cubic 
+functions, the reciprocal function 𝑦 = 
+1
+𝑥 with 𝑥 ≠ 0, (higher) and the 
+trigonometric functions (with arguments in degrees) y = sin x , y = cos x and 
+y = tan x for angles of any size 
+6. (higher) sketch graphs of translations, f(x + a) and f(x) + a, reflections, -f(x) and f(-x), 
+stretches, kf(x) and f(kx), and combinations of two of these transformations of a 
+given function f(x) 
+7. (all) plot and interpret graphs, exponential graphs and graphs of non-standard 
+functions in real contexts, to find approximate solutions to problems including 
+kinematic problems involving distance, speed and acceleration, (all+) plot, 
+interpret and find approximate solutions to problems using reciprocal graphs in 
+real contexts 
+8. (higher) calculate or estimate gradients of graphs and areas under graphs 
+(including quadratic and other non-linear graphs), and interpret results in cases 
+including distance-time graphs, velocity-time graphs and graphs in financial 
+contexts 
+9. (higher) recognise, use and interpret the equation of a circle with centre at the 
+origin 
+10. (all) generate terms of a sequence from either a term-to-term or a position-to-term rule 
+11. (all) recognise and use sequences of triangular, square and cube numbers, 
+arithmetic progressions, (all+) Fibonacci type sequences, quadratic 
+sequences, and geometric progressions (rn where n is an integer, and r is a 
+rational number > 0 (higher) or a surd) and other sequences 
+12. (all) deduce expressions to calculate the nth term of linear sequences (higher) and 
+quadratic sequences 
+Number and algebra: equations and inequalities 
+ 
+1. (all) solve linear equations in one unknown algebraically (excluding those with 
+the unknown on both sides of the equation); find approximate solutions using a 
+graph, (all+) form, solve and find approximate solutions graphically for linear 
+equations including those with the unknown on both sides of the equation 
+2. (all+) find approximate solutions to quadratic equations (excluding those that 
+require rearrangement) using a graph; (higher) solve quadratic equations 
+10  
+(including those that require rearrangement) algebraically by factorising, by 
+completing the square and by using the quadratic formula 
+3. (all) form two simultaneous equations in two variables (linear/linear or 
+linear/quadratic); solve two simultaneous equations in two variables 
+(linear/linear or linear/quadratic) approximately using a graph; (all+) 
+solve simultaneous equations expressed as 𝑎𝑥 +  𝑏𝑦 =  𝑐 and 𝑎𝑥 +
+ 𝑑𝑦 =  𝑒; and 𝑎𝑥 +  𝑏𝑦 =  𝑐 and 𝑑𝑥 −  𝑏𝑦 =  𝑒 algebraically; (higher) 
+solve two simultaneous equations in two variables (linear/linear or 
+linear/quadratic) algebraically 
+4. (all) model situations or procedures by translating them into algebraic 
+expressions or formulae; (all+) derive an equation, solve the equation and 
+interpret the solution (higher) derive equations and solve the equations and 
+interpret the solution 
+5. (all+) solve linear inequalities in one variable; represent the solution set on a 
+number line (higher) solve linear inequalities in two variables, and quadratic 
+inequalities in one variable; represent the solution set on a number line, using 
+set notation and on a graph 
+Number and algebra: ratio, proportion and rates of change 
+1. (all) use fractions to represent and interpret ratios between quantities 
+2. (all) use and interpret fractions and percentages as multiplicative operators to describe 
+and calculate proportional change in quantities 
+3. (all) use and convert between standard units of mass, length, area, volume/capacity 
+and time, other units (money, currency) and related compound units (speed, rates of 
+pay, unit prices) when representing and interpreting relationships in numerical 
+contexts (all+) and algebraic contexts 
+4. (all) represent enlargement and reduction with scale factors and interpret scale 
+diagrams and maps 
+5. (all) express one quantity as a fraction of another, to represent and compare 
+their relative size, where the fraction is less than 1 or greater than 1 
+6. (all) use and interpret ratio notation, to represent and compare multiplicative 
+relationships between quantities, including reduction to simplest form 
+7. (all) divide a quantity into two parts in a given part:part or part:whole ratio; 
+express the resulting relationship using ratio notation and use and interpret in 
+context (all+) divide a quantity into more than two parts in a given ratio; express 
+the resulting relationship using ratio notation and use and interpret in context 
+8. (all) represent multiplicative relationships between two quantities using a ratio or a 
+fraction to describe relative size and scaling 
+ 
+11  
+9. (all) relate ratios to fractions and represent proportional relationships algebraically as  
+y = kx  
+10. (all) interpret percentages and percentage changes as a fraction or a decimal, and 
+interpret these multiplicatively; express one quantity as a percentage of another; 
+compare two or more quantities using percentages; work with percentages greater 
+than 100%; use and interpret percentage change multiplicatively, including 
+percentage increase/decrease, including in financial contexts (simple interest on 
+debts and investments, and taxation) 
+11. (all) construct and interpret direct proportional relationships using graphical 
+representations (all+) and algebraic representations 
+12. (all) construct and interpret inverse proportional relationships, (all+) and 
+represent them algebraically (higher) and graphically  
+13. (all) use compound units of speed and acceleration to represent and 
+compare rates of change 
+14. (all) compare lengths, areas and volumes using ratio notation; and relate these 
+comparisons to scale factors, (all+) similarity, (higher) and trigonometric ratios 
+15. (all+) know that 𝑋 is inversely proportional to 𝑌 is equivalent to 𝑋 is proportional to 
+1
+𝑌 
+16. (all) recognise and interpret graphs that represent direct proportional 
+relationships; (all+) interpret the gradient of a straight line graph as a rate of 
+change; (higher) recognise and interpret graphs that represent inverse 
+proportional relationships 
+17. (higher) interpret the gradient at a point on a curve as the instantaneous rate of 
+change; apply the concepts of average and instantaneous rate of change 
+(gradients of chords and tangents) in numerical, algebraic and graphical contexts 
+18. (all) express contexts involving growth and decay as multiplicative change, 
+including the effect of compound interest in the context of taxation, debt, 
+savings, and inflation; (higher) interpret iterative processes that model 
+repeated percentage change, including compound growth and decay in 
+financial contexts such as borrowing, debt, investment and savings 
+Geometry and measures: properties and constructions 
+ 
+1. (all) use and interpret conventional terms and notations to describe, sketch and 
+draw: points, lines, vertices, edges, planes, parallel lines, perpendicular lines, right 
+angles, regular polygons and other polygons with reflection and/or rotation 
+symmetries; use and interpret the standard conventions for labelling and referring 
+to the sides and angles of polygons; draw diagrams from written description 
+2. (higher) use knowledge of perpendicular bisectors of a line segment, angle 
+bisectors and the shortest distance from a point to a line to reason and solve 
+geometric problems, including those involving loci; student use of compasses is 
+not required in the examination 
+12  
+3. (all) use and interpret the properties of angles at a point, angles at a point on a 
+straight line, vertically opposite angles, alternate and corresponding angles on 
+parallel lines; the sum of angles in a triangle, interior and exterior angles of 
+polygons 
+4. (all) use and interpret the properties and definitions of special types of 
+quadrilaterals: square, rectangle, parallelogram, trapezium, kite and rhombus; 
+and triangles and other plane figures using appropriate language 
+5. (all+) use and interpret the basic congruence criteria for triangles (SSS, SAS, ASA, AAS, 
+RHS) 
+6. (all+) use and interpret angle facts, triangle congruence, similarity, properties of 
+quadrilaterals, Pythagoras’ Theorem and that the base angles of an isosceles 
+triangle are equal to conjecture and derive results about angles and sides 
+(higher) and obtain proofs 
+7. (all) identify, describe, interpret and construct congruent and similar shapes, 
+including on coordinate axes, by considering these transformations: rotation, 
+reflection, translation and enlargement ((all+) including fractional scale factors 
+(higher) and negative scale factors) 
+8. (higher) identify, describe and interpret points or lines that are invariant 
+following a transformation or transformations 
+9. (higher) describe, use and interpret two combined transformations of a 2-D shape 
+on a coordinate grid 
+10. (all) identify, use and interpret circle definitions and properties: centre, radius, 
+chord, diameter, circumference, (all+) tangent, arc, sector and segment 
+11. (higher) use and prove the standard circle theorems concerning angles, radii, 
+tangents and chords, and use them to prove related results 
+12. (all) use and interpret the properties of faces, surfaces, edges and vertices of 
+cubes, cuboids, prisms, cylinders, pyramids, cones and spheres 
+13. (all) interpret plans and elevations of 3-D shapes (all+) and construct plans and 
+elevations of 3-D shapes 
+ 
+Geometry and measures: mensuration and calculation 
+ 
+1. (all) measure line segments and angles in geometric figures and use and 
+interpret them, including in the contexts of maps, scale drawings and use of 
+bearings 
+2. (all) know, use and interpret formulae to calculate: area of triangles, 
+parallelograms, trapezia; volume and surface area of cylinders, cuboids and 
+other right prisms 
+3. (all) know and use the formulae: circumference of a circle =  2π𝑟 = π𝑑, area 
+of a circle = π𝑟2; calculate: perimeters of 2-D shapes, including circles; areas 
+13  
+of circles and composite shapes; (higher) use given formulae for the 
+surface area and volume of spheres and cones, and the volume of 
+pyramids to calculate surface areas and volumes of 3-D shapes, 
+including composite solids 
+4. (all+) calculate and interpret arc lengths, angles and areas of sectors of circles 
+5. (all+) use and interpret congruence and similarity, and relationships 
+between lengths in similar figures, to make calculations (higher) use and 
+interpret relationships between areas and volumes in similar figures, 
+to make calculations and prove conjectures 
+6. (all+) know, use and interpret the formulae for Pythagoras’ theorem, 𝑎2 +
+𝑏2 = 𝑐2 ; use Pythagoras’ theorem to calculate lengths in right-angled 
+triangles in two-dimensional figures (higher) and three-dimensional 
+figures 
+7. (higher) know, use and interpret the trigonometric ratios, 𝐬𝐢𝐧𝜽 =
+𝐨𝐩𝐩𝐨𝐬𝐢𝐭𝐞
+𝐡𝐲𝐩𝐨𝐭𝐞𝐧𝐮𝐬𝐞 ,  𝐜𝐨𝐬𝜽 =
+𝐚𝐝𝐣𝐚𝐜𝐞𝐧𝐭
+𝐡𝐲𝐩𝐨𝐭𝐞𝐧𝐮𝐬𝐞 and 𝐭𝐚𝐧𝜽 =
+𝐨𝐩𝐩𝐨𝐬𝐢𝐭𝐞
+𝐚𝐝𝐣𝐚𝐜𝐞𝐧𝐭; use trigonometric 
+ratios to calculate lengths and angles in right-angled triangles and, 
+where possible, general triangles in two- and three-dimensional 
+figures 
+8. (higher) know, use and interpret the exact values of 𝐬𝐢𝐧𝜽 and 𝐜𝐨𝐬𝜽 for 
+𝜽 =  𝟎°, 𝟑𝟎°, 𝟒𝟓° , 𝟔𝟎° and 𝟗𝟎°; know, use and interpret the exact value 
+of 𝐭𝐚𝐧𝜽 for 𝜽 =  𝟎°, 𝟑𝟎°, 𝟒𝟓° and 𝟔𝟎°  
+9. (higher) know, use and interpret the sine rule (including the ambiguous case) 
+𝒂
+𝐬𝐢𝐧 𝑨 =
+𝒃
+𝐬𝐢𝐧 𝑩 =
+𝒄
+𝐬𝐢𝐧 𝑪  and cosine rule, 𝒂𝟐 = 𝒃𝟐 + 𝒄𝟐 − 𝟐𝒃𝒄 𝐜𝐨𝐬 𝑨, to find unknown 
+lengths and angles in two- and three-dimensional figures 
+10. (higher) know, use and interpret 𝐀𝐫𝐞𝐚 =
+𝟏
+𝟐 𝒂𝒃𝐬𝐢𝐧𝑪 to calculate the area, 
+sides or angles of any triangle  
+ 
+Geometry and measures: vectors 
+ 
+1. (all) use, interpret and describe translations as 2-D vectors 
+2. (all+) use and interpret addition and subtraction of vectors, and multiplication of 
+vectors by a scalar; use and interpret diagrammatic and column representations 
+of vectors 
+3. (higher) use the properties of parallel vectors and vectors between co-linear 
+points, to construct geometric arguments and proofs 
+ 
+Probability 
+1. (all) record, describe and analyse the frequency of outcomes of probability 
+experiments using tables and frequency trees 
+14  
+2. (all) use and interpret ideas of randomness, fairness and equally and 
+unequally likely events to calculate and interpret expected outcomes of 
+multiple future experiments 
+3. (all) relate relative expected frequencies to theoretical probability, using 
+appropriate language and the 0 - 1 probability scale 
+4. (all) use and interpret the property that the probabilities of an exhaustive set of 
+mutually exclusive events sum to one; 
+5. (all+) know that empirical unbiased samples tend towards theoretical probability 
+distributions, with increasing sample size 
+6. (all) enumerate sets and combinations of sets systematically, using tables, grids 
+and Venn diagrams; apply systematic listing strategies and justify the list is 
+complete; (all+) enumerate sets and combinations of sets systematically using 
+frequency tree diagrams; (higher) apply systematic listing strategies 
+including use of the product rule for counting 
+7. (all) construct theoretical sample spaces for single and combined events with 
+equally likely mutually exclusive outcomes and use to calculate and interpret 
+theoretical probabilities 
+8. (all) calculate the probability of non-exclusive and combined events using tables, 
+grids, Venn diagrams and frequency tree diagrams; (higher) use the language 
+of independent, dependent, and mutually exclusive events and calculate 
+their probabilities; use probability tree diagrams and other representations, 
+and know the underlying assumptions 
+9. (all) calculate and interpret conditional probabilities from expected frequencies through 
+representation with two-way tables, frequency tree diagrams and Venn diagrams; 
+(higher) calculate and interpret conditional probabilities, including using 
+probability tree diagrams 
+ 
+Statistics 
+1. (all) be familiar with and demonstrate an understanding of the five stages of the 
+statistical enquiry cycle (defined above) 
+2. (all) identify potential sources of error and bias when interpreting data, identify 
+ways to reduce error and bias, (higher) reason about the validity of data 
+3. (all+) infer properties of populations or distributions from a sample and interpret 
+the results, whilst knowing the limitations of sampling 
+4. (all) construct and interpret tables, charts and diagrams: frequency tables and 
+cumulative frequency tables for grouped and ungrouped data, bar charts, pie 
+charts and pictograms for categorical data, vertical line charts for ungrouped 
+discrete numerical data and know their appropriate use, (all+) construct and 
+interpret tables and line graphs for time series data and know their appropriate 
+use 
+5. (all) use cumulative frequency tables to estimate the median, lower quartile and 
+upper quartile using the midpoint of the relevant group for grouped data, and know 
+15  
+why these can only be estimates (higher) use cumulative frequency graphs to 
+estimate the median, lower quartile and upper quartile, and know why these 
+can only be estimates 
+6. (all) construct and interpret histograms with equal class intervals, (all+) diagrams for 
+grouped discrete data and continuous data; box-plots and know their appropriate use 
+(higher) construct and interpret histograms with unequal class intervals and 
+cumulative frequency graphs and know their appropriate use 
+7. (all) analyse and compare the distributions of data sets from univariate 
+empirical distributions to propose, comment upon and adapt hypotheses 
+through: 
+• (all) appropriate graphical representation involving discrete, continuous 
+and grouped data 
+• (all) appropriate measures of central tendency (median, mean, mode 
+and modal class) and spread (range, including consideration of 
+outliers, (all+) quartiles and inter-quartile range) 
+8. (all+) use measures of centre (median, mean), spread (inter-quartile range) and 
+graphical representations to compare data and identify potential outliers (higher) and 
+decide whether they are valid data points 
+9. (all) apply statistics to describe a population and interpret the results 
+10. (all) use and interpret scatter graphs of bivariate data; recognise correlation and 
+know that it does not indicate causation, and identify potential outliers; (all+) 
+draw estimated lines of best fit, using these to make and interpret predictions, 
+interpolate and extrapolate apparent trends whilst knowing the dangers of so 
+doing 
+16  
+Appendix: Mathematical formulae 
+Students must be able to recall, select and apply mathematical formulae.  
+1. Formulae that can be provided to all students, who should decide whether a formula 
+is needed, and must be given an opportunity to select the correct formula, and then 
+use it 
+Surface area and volume formulae 
+For a right prism with base area, 𝐴, base perimeter, 𝑝, and height, ℎ: 
+Volume of prism =  𝐴ℎ 
+For a cylinder of base radius, 𝑟, and height, ℎ: 
+Volume of cylinder =  𝜋𝑟2ℎ 
+Surface area of cylinder =  2𝜋𝑟2 + 2𝜋𝑟ℎ 
+Pythagoras’ theorem 
+In any right-angled triangle where 𝑎, 𝑏 and 𝑐 are the length of the sides and 𝑐 is the 
+hypotenuse: 
+𝑎2 + 𝑏2 = 𝑐2 
+ 
+2. Formulae that can be provided to higher tier students, who should decide whether a 
+formula is needed, and must be given an opportunity to select the correct formula, 
+and then use it 
+Perimeter, area, surface area and volume formulae 
+Where 𝑟 is the radius of the sphere or cone, 𝑙 is the slant height of a cone and ℎ is the 
+perpendicular height of a cone: 
+a 
+ 
+c 
+b 
+17  
+Curved surface area of a cone =  π𝑟𝑙 
+Surface area of a sphere =  4π𝑟2 
+Volume of a sphere =  
+4
+3 π𝑟3 
+Volume of a cone =  
+1
+3 π𝑟2ℎ 
+Where 𝐴 is the area of the base of a pyramid and ℎ is the perpendicular height of a 
+pyramid: 
+Volume of a pyramid =
+1
+3 𝐴ℎ 
+The quadratic formula 
+The solutions of 𝑎𝑥2 + 𝑏𝑥 + 𝑐 =  0 where 𝑎 ≠ 0 
+𝑥 = −𝑏 ± √𝑏2 − 4𝑎𝑐
+2𝑎  
+The cosine rule 
+In any triangle with vertices at 𝐴, 𝐵, 𝐶 where 𝑎, 𝑏 and 𝑐 are the length of the sides: 
+𝑎2 = 𝑏2 + 𝑐2 − 2𝑏𝑐 cos  𝐴 
+ 
+ 
+3. Formulae that all students must know and recall and will not be provided in the 
+examination 
+These formulae must not be provided to candidates.  
+Perimeter, surface area and volume formulae 
+If 𝑎 is the length of the base of a triangle and ℎ is its height: 
+
+18  
+Area of triangle = 
+1
+2 𝑎ℎ 
+If 𝑏 is the length of two parallel sides of a parallelogram and ℎ is their perpendicular 
+separation: 
+Area of parallelogram = 𝑏ℎ 
+If 𝑎 and 𝑏 are the lengths of the parallel sides of a trapezium and ℎ is their 
+perpendicular separation: 
+Area of trapezium =  
+1
+2 (𝑎 + 𝑏)ℎ 
+If 𝑟 is the radius of a circle and 𝑑 is the diameter: 
+Circumference of a circle =  2π𝑟 =  π𝑑 
+Area of a circle =  π𝑟2 
+If a cuboid has dimensions, 𝑎, 𝑏 and 𝑐:   
+Volume of cuboid = 𝑎𝑏𝑐 
+Surface area of cuboid = 2(𝑎𝑏 + 𝑏𝑐 + 𝑐𝑎) 
+For a right prism with base area, 𝐴, base perimeter, 𝑝, and height, ℎ: 
+Surface area of prism = 2𝐴 + 𝑝ℎ 
+ 
+Speed formula 
+speed = distance ÷ time 
+ 
+4. Formulae that higher tier students must know and recall and will not be provided in 
+the examination  
+Trigonometry formulae 
+In any right-angled triangle 𝐴𝐵𝐶 where 𝑎, 𝑏 and 𝑐 are the length of the sides and 𝑐 is the 
+hypotenuse: 
+sin 𝐴 = 𝑎
+𝑐 ,   cos 𝐴 = 𝑏
+𝑐 ,   tan 𝐴 = 𝑎
+𝑏 
+In any triangle with vertices 𝐴, 𝐵, 𝐶 where 𝑎, 𝑏 and 𝑐 are the length of the sides: 
+19  
+The sine rule 
+𝑎
+sin 𝐴 = 𝑏
+sin 𝐵 = 𝑐
+sin 𝐶 
+Area of a triangle 
+Area =  
+1
+2 𝑎𝑏sin𝐶 
+ 
+ 
+
+ 
+© Crown copyright 2026 
+This publication is licensed under the terms of the Open Government Licence v3.0, 
+except where otherwise stated. To view this licence, visit 
+nationalarchives.gov.uk/doc/open-government-licence/version/3.  
+ 
+Where we have identified any third-party copyright information, you will need to obtain 
+permission from the copyright holders concerned. 
+ 
+About this publication: 
+ 
+enquiries  www.gov.uk/contact-dfe   
+download  www.gov.uk/government/publications  
+Follow us on X: @educationgovuk 
+Connect with us on Facebook: facebook.com/educationgovuk   
+ 

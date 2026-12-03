@@ -1,0 +1,343 @@
+{
+ "date": "2026-12-01",
+ "first": {
+  "n": 165,
+  "yes": 106,
+  "partly": 44,
+  "no": 15,
+  "recall": 44.0
+ },
+ "revised": {
+  "precision": {
+   "n": 148,
+   "yes": 104,
+   "partly": 41,
+   "no": 3
+  },
+  "recall": {
+   "found": 45,
+   "missed": 13,
+   "by": {
+    "health": {
+     "found": 9,
+     "missed": 3
+    },
+    "careers": {
+     "found": 4,
+     "missed": 0
+    },
+    "reading": {
+     "found": 7,
+     "missed": 4
+    },
+    "oracy": {
+     "found": 7,
+     "missed": 3
+    },
+    "democracy": {
+     "found": 3,
+     "missed": 0
+    },
+    "ai": {
+     "found": 5,
+     "missed": 0
+    },
+    "vocab": {
+     "found": 3,
+     "missed": 0
+    },
+    "evidence": {
+     "found": 2,
+     "missed": 3
+    },
+    "climate": {
+     "found": 3,
+     "missed": 0
+    },
+    "identity": {
+     "found": 2,
+     "missed": 0
+    }
+   }
+  }
+ },
+ "how": "165 statements, 15 from each thread, judged blind for whether they are about the theme; and 120 statements drawn at random from both curricula, tagged blind with every theme they address.",
+ "fresh": {
+  "date": "2026-12-01",
+  "how": "165 further member statements, 15 from each thread, and 160 further random statements, none of them in the first sample, judged blind against the revised lists.",
+  "precision": {
+   "n": 165,
+   "yes": 108,
+   "partly": 44,
+   "no": 13,
+   "by": {
+    "careers": {
+     "n": 15,
+     "yes": 8,
+     "partly": 6,
+     "no": 1
+    },
+    "health": {
+     "n": 15,
+     "yes": 13,
+     "partly": 2,
+     "no": 0
+    },
+    "climate": {
+     "n": 15,
+     "yes": 8,
+     "partly": 5,
+     "no": 2
+    },
+    "ai": {
+     "n": 15,
+     "yes": 13,
+     "partly": 2,
+     "no": 0
+    },
+    "reading": {
+     "n": 15,
+     "yes": 15,
+     "partly": 0,
+     "no": 0
+    },
+    "vocab": {
+     "n": 15,
+     "yes": 11,
+     "partly": 4,
+     "no": 0
+    },
+    "identity": {
+     "n": 15,
+     "yes": 3,
+     "partly": 7,
+     "no": 5
+    },
+    "evidence": {
+     "n": 15,
+     "yes": 11,
+     "partly": 3,
+     "no": 1
+    },
+    "data": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "oracy": {
+     "n": 15,
+     "yes": 9,
+     "partly": 3,
+     "no": 3
+    },
+    "democracy": {
+     "n": 15,
+     "yes": 9,
+     "partly": 5,
+     "no": 1
+    }
+   }
+  },
+  "recall": {
+   "found": 58,
+   "missed": 39,
+   "by": {
+    "data": {
+     "found": 11,
+     "missed": 10,
+     "extra": 4
+    },
+    "careers": {
+     "found": 2,
+     "missed": 1,
+     "extra": 0
+    },
+    "ai": {
+     "found": 4,
+     "missed": 1,
+     "extra": 1
+    },
+    "reading": {
+     "found": 15,
+     "missed": 9,
+     "extra": 0
+    },
+    "vocab": {
+     "found": 5,
+     "missed": 4,
+     "extra": 0
+    },
+    "health": {
+     "found": 6,
+     "missed": 3,
+     "extra": 0
+    },
+    "democracy": {
+     "found": 2,
+     "missed": 2,
+     "extra": 0
+    },
+    "evidence": {
+     "found": 3,
+     "missed": 5,
+     "extra": 0
+    },
+    "oracy": {
+     "found": 8,
+     "missed": 3,
+     "extra": 3
+    },
+    "climate": {
+     "found": 1,
+     "missed": 1,
+     "extra": 1
+    },
+    "identity": {
+     "found": 1,
+     "missed": 0,
+     "extra": 0
+    }
+   }
+  }
+ },
+ "third": {
+  "date": "2026-12-01",
+  "how": "165 further member statements and 160 further random statements, none in either earlier sample, judged blind against the lists as published.",
+  "precision": {
+   "n": 165,
+   "yes": 102,
+   "partly": 52,
+   "no": 11,
+   "by": {
+    "health": {
+     "n": 15,
+     "yes": 15,
+     "partly": 0,
+     "no": 0
+    },
+    "identity": {
+     "n": 15,
+     "yes": 4,
+     "partly": 7,
+     "no": 4
+    },
+    "careers": {
+     "n": 15,
+     "yes": 9,
+     "partly": 6,
+     "no": 0
+    },
+    "vocab": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "reading": {
+     "n": 15,
+     "yes": 15,
+     "partly": 0,
+     "no": 0
+    },
+    "ai": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "data": {
+     "n": 15,
+     "yes": 9,
+     "partly": 4,
+     "no": 2
+    },
+    "oracy": {
+     "n": 15,
+     "yes": 8,
+     "partly": 7,
+     "no": 0
+    },
+    "evidence": {
+     "n": 15,
+     "yes": 6,
+     "partly": 8,
+     "no": 1
+    },
+    "democracy": {
+     "n": 15,
+     "yes": 11,
+     "partly": 3,
+     "no": 1
+    },
+    "climate": {
+     "n": 15,
+     "yes": 9,
+     "partly": 3,
+     "no": 3
+    }
+   }
+  },
+  "recall": {
+   "found": 61,
+   "missed": 39,
+   "by": {
+    "oracy": {
+     "found": 6,
+     "missed": 6,
+     "extra": 3
+    },
+    "ai": {
+     "found": 8,
+     "missed": 4,
+     "extra": 0
+    },
+    "reading": {
+     "found": 19,
+     "missed": 11,
+     "extra": 2
+    },
+    "health": {
+     "found": 5,
+     "missed": 6,
+     "extra": 2
+    },
+    "vocab": {
+     "found": 5,
+     "missed": 0,
+     "extra": 1
+    },
+    "data": {
+     "found": 9,
+     "missed": 4,
+     "extra": 7
+    },
+    "democracy": {
+     "found": 4,
+     "missed": 0,
+     "extra": 0
+    },
+    "identity": {
+     "found": 2,
+     "missed": 2,
+     "extra": 2
+    },
+    "climate": {
+     "found": 2,
+     "missed": 3,
+     "extra": 0
+    },
+    "careers": {
+     "found": 0,
+     "missed": 0,
+     "extra": 1
+    },
+    "evidence": {
+     "found": 1,
+     "missed": 3,
+     "extra": 1
+    }
+   }
+  }
+ }
+}
