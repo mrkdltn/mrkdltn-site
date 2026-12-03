@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-01",
+ "n": 120,
+ "agree": 71.7,
+ "precision": 87.0,
+ "recall": 63.5,
+ "bands": {
+  "new": {
+   "n": 30,
+   "counterpart": 8
+  },
+  "reworked": {
+   "n": 29,
+   "counterpart": 22
+  },
+  "related": {
+   "n": 36,
+   "counterpart": 19
+  },
+  "kept": {
+   "n": 25,
+   "counterpart": 25
+  }
+ },
+ "first": {
+  "agree": 68.3,
+  "precision": 80.0,
+  "recall": 64.9
+ },
+ "how": "120 GCSE statements and their closest curriculum statements, drawn at random across the eight documents and stratified by band, judged blind by an independent reviewer who saw only the two statements."
+}
