@@ -477,6 +477,12 @@ def schools():
                 d[k].append(c[i])
     for i, sh in enumerate(shards):
         json.dump(sh, open(os.path.join(out, f'{i}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    # Ofsted Explorer schools with no attendance page, so its Attendance button is not offered for them
+    if ofs:
+        gone = sorted(int(u) for u in ofs if u not in set(current))
+        os.makedirs('site/explorer/data', exist_ok=True)
+        json.dump(gone, open('site/explorer/data/noatt.json', 'w'), separators=(',', ':'))
+        print(f'attendance: {len(gone)} Ofsted Explorer secondary schools have no attendance page')
     json.dump({'n': len(current), 'las': las, 'data': index}, open(os.path.join(OUT, 'schools.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     for ph, d in dist.items():
         json.dump(d, open(os.path.join(OUT, f'dist_{ph}.json'), 'w'), separators=(',', ':'))
@@ -492,6 +498,9 @@ def schools():
         assert all(0 <= x <= 10000 for x in d['abs'] + d['pa'])
     groups_build(current, meta, rows, raw_history, shown, pool, periods, latest, bench, names)
     la_maps(current, meta, geo)
+    if os.path.exists(os.path.join(RAW, 'pcon_geo.json')):      # scripts/fetch_attendance_pcon.py: constituency outlines, served as fetched
+        import shutil
+        shutil.copyfile(os.path.join(RAW, 'pcon_geo.json'), os.path.join(OUT, 'pcon_geo.json'))
     patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names)
     prm_build()
 

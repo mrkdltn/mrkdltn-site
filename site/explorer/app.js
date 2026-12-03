@@ -205,7 +205,8 @@
   // the school's details, with the URN linked to its official DfE record and the inspection to its Ofsted page
   const OFSTED_TYPE = {Nursery: 20, Primary: 21, 'Alternative provision': 22, Secondary: 23, Special: 25};
   dash.draw('smeta', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); delete el.dataset.pre;
-    { const at = document.getElementById('oe-att'); if (at) { at.hidden = !!r.rc_only; at.href = '/attendance/school/' + r.urn + '/'; } }          /* the same school in the Attendance Explorer: secondary schools, which both tools cover */
+    { const at = document.getElementById('oe-att'); if (at) { const set = () => { at.hidden = !!r.rc_only || !OE.noAtt || OE.noAtt.has(+r.urn); at.href = '/attendance/school/' + r.urn + '/'; }; set();
+      if (!OE.noAtt && !OE.noAttAsked) { OE.noAttAsked = true; d3.json('/explorer/data/noatt.json').then((j) => { OE.noAtt = new Set(j); dash.draw('smeta'); }).catch(() => {}); } } }          /* the same school in the Attendance Explorer: secondary schools, which both tools cover */
     const date = r.insp_date ? d3.utcFormat('%-d %B %Y')(new Date(r.insp_date)) : '';
     const parts = r.rc_only
       ? [r.phase, r.town && r.town !== r.la && r.town !== 'London' ? r.town : '', r.la, r.region, r.postcode, r.mat ? r.mat : '']

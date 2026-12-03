@@ -183,6 +183,8 @@
     const among = (plural, own) => { const h = $('gx-over-h'), label = own || h.textContent, meR = rows.find((d) => d.r.id === id), others = rows.filter((d) => d.r.id !== id);
       finding(h, label, view === 'now' && meR && others.length ? `${cap(vname())} is higher here than in ${others.filter((d) => d.v < meR.v).length} of the other ${others.length} ${plural}` : null); };
     if (kind === 'y') { ordered(el, rows); among('ceremonial counties'); return; }
+    { const sw = $('gx-mapview'); sw.hidden = kind !== 'c'; sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === cmap))); }
+    if (kind === 'c' && cmap === 'geo') { pconMap(el, rows); among('constituencies'); return; }
     if (kind === 'c' || kind === 'a') { hexMap(el, rows); among(kind === 'c' ? 'constituencies' : 'local authorities'); return; }
     if (view === 'now') { funnel(el, M, rows); among(`trusts with at least three ${PH[phase]}`, 'Among trusts'); return; }
     $('gx-over-h').textContent = 'Among trusts'; $('gx-over-s').textContent = `Each dot is a trust with at least three ${PH[phase]}, placed by ${vname()}, for the schools it holds today. Tap a dot to name the trust.`;
@@ -197,6 +199,35 @@
     const me = rows.find((d) => d.r.id === id); if (me) tipOn(s.append('path').datum(me).attr('d', d3.symbol(d3.symbolDiamond, 150)()).attr('transform', `translate(${x(me.v)},60)`).attr('fill', INK).attr('stroke', '#fff'), html);
     key(el, [`<i style="background:${AXc.VERD};border-radius:50%;width:10px"></i>Fell, or rose less than England`, `<i style="background:${AXc.RUST};border-radius:50%;width:10px"></i>Rose more`, `<i style="background:${MUTED};width:2px;height:12px"></i>England ${PH[phase]}, ${fv(mid)}`].concat(me ? [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(G.name)}, ${fv(me.v)}`] : []));
     $('gx-over-r').innerHTML = me ? `Across the ${PH[phase]} it holds today, ${vname()} was <b>${fv(me.v)}</b>, against ${fv(mid)} across England. <b>${rows.filter((d) => d.v < me.v).length}</b> of the other ${rows.length - 1} trusts had a smaller rise or a larger fall.` : '';
+  }
+
+  /* Constituencies on their real boundaries (pcon_geo.json: ONS July 2024, ultra generalised). England whole, and a
+     closer view of the country around this constituency, because city seats are too small to see on the whole map. */
+  let cmap = 'hex', PCON = null, pconAsked = false;
+  function pconMap(el, rows) {
+    $('gx-over-h').textContent = 'Every constituency in England'; $('gx-over-s').textContent = `Each constituency on its real boundary, coloured by ${vname()} in its ${PH[phase]} against England. ${vkey()}. Grey means no figure. Large rural seats take up more of the map than the pupils in them would; the hexagons give every seat the same space. Tap a constituency to name it.`;
+    if (!PCON) { el.innerHTML = '<p class="ax-sub">Loading the boundaries…</p>'; if (!pconAsked) { pconAsked = true; d3.json('/attendance/data/pcon_geo.json').then((j) => { PCON = j; over(); }).catch(() => { cmap = 'hex'; over(); }); } return; }
+    el.innerHTML = ''; const by = new Map(rows.map((d) => [d.r.id, d])), vals = rows.map((d) => d.v).sort(d3.ascending), lo = d3.quantile(vals, 0.03), hi = d3.quantile(vals, 0.97);
+    const e = engVal(phase), mid = e == null ? d3.median(vals) : e, span = Math.max(hi - mid, mid - lo) || 50, names = new Map(ALL.map((r) => [r.id, r.name]));
+    const shapes = Object.entries(PCON.pcons).map(([c, g]) => ({c, g, d: by.get(c), n: names.get(c) || g.n})), mine = shapes.find((x) => x.c === id);
+    const draw1 = (W, box, label) => { const k = W / (box[2] - box[0]), H = Math.ceil((box[3] - box[1]) * k), holder = el.appendChild(document.createElement('div')), s = svg(holder, W, H, label);          /* its own holder: svg() empties what it is given */ s.style('max-width', W + 'px').style('margin', '0 auto 10px').style('overflow', 'hidden').attr('class', 'ax-map');
+      const path = (x) => x.g.p.map((r) => 'M' + d3.range(r.length / 2).map((i) => ((r[2 * i] - box[0]) * k).toFixed(1) + ',' + ((box[3] - r[2 * i + 1]) * k).toFixed(1)).join('L') + 'Z').join('');
+      const inBox = (x) => x.g.p.some((r) => { for (let i = 0; i < r.length; i += 2) if (r[i] >= box[0] && r[i] <= box[2] && r[i + 1] >= box[1] && r[i + 1] <= box[3]) return true; return false; });
+      const g = s.selectAll('path').data(shapes.filter(inBox).sort((a, b) => (a.c === id) - (b.c === id))).join('path').attr('d', path).attr('fill-rule', 'evenodd').attr('fill', (x) => AXc.div(x.d ? x.d.v : null, mid, span)).attr('stroke', (x) => (x.c === id ? INK : '#fff')).attr('stroke-width', (x) => (x.c === id ? 3.2 : 0.5)).attr('stroke-linejoin', 'round');
+      g.on('pointerenter pointermove', (ev, x) => showTip(ev, `<b>${esc(x.n)}</b><br>${!x.d ? 'No figure' : cap(vname()) + ': ' + fv(x.d.v)}`)).on('pointerleave', hideTip).on('click', (ev, x) => { ev.stopPropagation(); if (x.c === id) return; picked(el, x.n, !x.d ? 'no figure' : fv(x.d.v), glink('c', x.c)); });
+      return {s, k, H}; };
+    const W = Math.min(560, width(el));
+    if (mine) { const xs = mine.g.p.flatMap((r) => r.filter((v, i) => i % 2 === 0)), ys = mine.g.p.flatMap((r) => r.filter((v, i) => i % 2 === 1)), cx = (d3.min(xs) + d3.max(xs)) / 2, cy = (d3.min(ys) + d3.max(ys)) / 2, half = Math.max(125, (d3.max(xs) - d3.min(xs)) * 1.6, (d3.max(ys) - d3.min(ys)) * 1.6);
+      const t = document.createElement('p'); t.className = 'ax-maplab'; t.textContent = `Around ${G.name}, about ${Math.round(half * 2 * PCON.unit / 1000)} km across`; el.appendChild(t);
+      draw1(W, [cx - half, cy - half * 0.8, cx + half, cy + half * 0.8], 'Map of the constituencies around ' + G.name);
+      const t2 = document.createElement('p'); t2.className = 'ax-maplab'; t2.textContent = 'England'; el.appendChild(t2);
+      const all = draw1(Math.min(W, 440), [0, 0, PCON.w, PCON.h], 'Map of every constituency in England coloured by ' + vname());
+      all.s.append('circle').attr('cx', cx * all.k).attr('cy', (PCON.h - cy) * all.k).attr('r', Math.max(7, half * all.k)).attr('fill', 'none').attr('stroke', INK).attr('stroke-width', 1.5).attr('pointer-events', 'none'); }
+    else draw1(Math.min(W, 440), [0, 0, PCON.w, PCON.h], 'Map of every constituency in England coloured by ' + vname());
+    key(el, [AXc.legend(mid, span, 'England', view === 'now' ? null : (v) => sign(v) + ' points'), `<i style="background:${AXc.NONE}"></i>No figure`, `<i style="background:none;border:2px solid ${INK}"></i>${esc(G.name)}`, 'Boundaries: Office for National Statistics, OGL v3.0. Contains OS data © Crown copyright and database right 2024']);
+    const me = by.get(id), below = me ? rows.filter((d) => d.v < me.v).length : null;
+    $('gx-over-r').innerHTML = !me ? '' : view === 'now' ? `<b>${below}</b> of the other ${rows.length - 1} constituencies had a lower rate than ${esc(G.name)} and <b>${rows.length - below - 1}</b> a higher one.`
+      : `For ${esc(G.name)}, ${vname()} was <b>${fv(me.v)}</b>, against ${fv(mid)} across England. <b>${below}</b> of the other ${rows.length - 1} constituencies had a smaller rise or a larger fall.`;
   }
 
   function hexMap(el, rows) {
@@ -376,6 +407,8 @@
     key(el, [`<i style="background:${MUTED};border-radius:50%;width:10px"></i>Each of its ${PH[ph]}`, 'Boundaries: Office for National Statistics, OGL v3.0. Contains OS data © Crown copyright and database right 2026. Locations: DfE, Get Information about Schools']);
     $('gx-lamap-r').innerHTML = `<b>${P.length}</b> of its ${PH[ph]} are shown where they stand. The map shows where schools are; it does not rank them, and a school’s figure describes its pupils wherever they live.`;
   }
+
+  document.addEventListener('click', (e) => { const b = e.target.closest('#gx-mapview button'); if (b && b.dataset.v !== cmap) { cmap = b.dataset.v; over(); } });
 
   function draw() {
     document.querySelectorAll('#gx-phase button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === phase)));
