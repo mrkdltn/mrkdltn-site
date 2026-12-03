@@ -306,6 +306,10 @@ def main():
 
     timing = write_timing(RAW, OUT, datetime.date.today())
 
+    # primary schools' key stage 2 results (data/raw/ks2, built by hand with fetch_ks2.py and model_ks2.py): ks2/ shards
+    import build_ks2
+    ks2 = build_ks2.main()
+
     # grades and context (areas page): built weekly by scripts/analysis/grades_context.py, served as it stands
     gc = os.path.join(os.path.dirname(os.path.abspath(RAW)), 'derived', 'grades_context.json')
     if os.path.exists(gc):
@@ -316,7 +320,8 @@ def main():
     downloads = data_downloads.write(ks4, rc, rcols, model, OUT)
     now = datetime.datetime.now(datetime.timezone.utc)
     mi_path = os.path.join(RAW, 'ofsted_mi_latest.csv')
-    sources = {os.path.basename(p): sha(p) for p in (ks4_path, rc_path, daily_path, gias_path, mi_path) if os.path.exists(p)}
+    ks2_paths = [os.path.join(RAW, 'ks2', n) for n in ('ks2_schools.csv', 'ks2_model.csv', 'ks2_national.csv')]
+    sources = {os.path.basename(p): sha(p) for p in (ks4_path, rc_path, daily_path, gias_path, mi_path, *ks2_paths) if os.path.exists(p)}
     # data version: build date plus a short fingerprint of the inputs, so two builds from the same inputs share it
     fp = hashlib.sha256(''.join(f'{k}{v}' for k, v in sorted(sources.items())).encode()).hexdigest()[:8]
     commit = os.environ.get('CF_PAGES_COMMIT_SHA', '')
@@ -337,6 +342,7 @@ def main():
         'sources': sources,
         'downloads': downloads,
         'inspection_timing': timing,
+        'ks2': ks2,
     }
     with open(os.path.join(OUT, 'build.json'), 'w') as f:
         json.dump(meta, f, indent=1)

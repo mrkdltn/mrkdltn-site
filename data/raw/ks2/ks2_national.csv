@@ -1,0 +1,43 @@
+time_period,subject,indicator,value
+202223,Maths,average_scaled_score,104
+202223,Maths,expected_standard_pupil_percent,z
+202223,Maths,higher_standard_pupil_percent,z
+202223,Reading,average_scaled_score,105
+202223,Reading,expected_standard_pupil_percent,z
+202223,Reading,higher_standard_pupil_percent,z
+202223,"Reading, writing and maths",average_scaled_score,z
+202223,"Reading, writing and maths",expected_standard_pupil_percent,60
+202223,"Reading, writing and maths",higher_standard_pupil_percent,8
+202223,Writing,average_scaled_score,z
+202223,Writing,expected_standard_pupil_percent,z
+202223,Writing,higher_standard_pupil_percent,z
+202324,Maths,average_scaled_score,104
+202324,Maths,expected_standard_pupil_percent,z
+202324,Maths,higher_standard_pupil_percent,z
+202324,Reading,average_scaled_score,105
+202324,Reading,expected_standard_pupil_percent,z
+202324,Reading,higher_standard_pupil_percent,z
+202324,"Reading, writing and maths",average_scaled_score,z
+202324,"Reading, writing and maths",expected_standard_pupil_percent,61
+202324,"Reading, writing and maths",higher_standard_pupil_percent,8
+202324,Writing,average_scaled_score,z
+202324,Writing,expected_standard_pupil_percent,z
+202324,Writing,higher_standard_pupil_percent,z
+202425,"Grammar, punctuation and spelling",average_scaled_score,105
+202425,"Grammar, punctuation and spelling",expected_standard_pupil_percent,73
+202425,"Grammar, punctuation and spelling",higher_standard_pupil_percent,30
+202425,Maths,average_scaled_score,105
+202425,Maths,expected_standard_pupil_percent,74
+202425,Maths,higher_standard_pupil_percent,26
+202425,Reading,average_scaled_score,106
+202425,Reading,expected_standard_pupil_percent,75
+202425,Reading,higher_standard_pupil_percent,33
+202425,"Reading, writing and maths",average_scaled_score,z
+202425,"Reading, writing and maths",expected_standard_pupil_percent,62
+202425,"Reading, writing and maths",higher_standard_pupil_percent,8
+202425,Science,average_scaled_score,z
+202425,Science,expected_standard_pupil_percent,82
+202425,Science,higher_standard_pupil_percent,z
+202425,Writing,average_scaled_score,z
+202425,Writing,expected_standard_pupil_percent,72
+202425,Writing,higher_standard_pupil_percent,13

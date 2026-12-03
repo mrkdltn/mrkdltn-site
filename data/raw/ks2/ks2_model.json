@@ -1,0 +1,111 @@
+{
+ "method": "docs/analysis-plans/primary-results-plan.md",
+ "k": 50,
+ "n": 14433,
+ "excluded": {
+  "not mainstream": 824,
+  "no RWM figure": 527,
+  "cohort under 10": 558,
+  "no census context": 66
+ },
+ "factors": [
+  "ks1",
+  "fsm",
+  "sen",
+  "stab",
+  "ehc",
+  "eal",
+  "pupils"
+ ],
+ "labels": {
+  "ks1": "KS1-based starting point (2022/23 Year 6)",
+  "fsm": "Free school meals % (whole school)",
+  "sen": "SEN support %",
+  "stab": "Non-mobile % (Year 6)",
+  "ehc": "EHC plan %",
+  "eal": "EAL %",
+  "pupils": "Pupils on roll"
+ },
+ "official_weights": {
+  "ks1": 0.38,
+  "pupils": 0.02,
+  "stab": 0.06,
+  "fsm": 0.13,
+  "idaci": 0.07,
+  "polar4": 0.17,
+  "ehc": 0.04,
+  "sen": 0.09,
+  "eal": 0.04
+ },
+ "weights": {
+  "ks1": 0.5,
+  "fsm": 0.17105263157894737,
+  "sen": 0.11842105263157894,
+  "stab": 0.07894736842105263,
+  "ehc": 0.05263157894736842,
+  "eal": 0.05263157894736842,
+  "pupils": 0.02631578947368421
+ },
+ "stats": {
+  "ks1": {
+   "mean": 104.55511384819539,
+   "sd": 1.7080346998034777
+  },
+  "fsm": {
+   "mean": 25.12416683988081,
+   "sd": 15.82898552926527
+  },
+  "sen": {
+   "mean": 15.841280399085521,
+   "sd": 6.310754298242993
+  },
+  "stab": {
+   "mean": 92.17737130187764,
+   "sd": 7.107270846263839
+  },
+  "ehc": {
+   "mean": 4.202265641238842,
+   "sd": 3.0575233435290636
+  },
+  "eal": {
+   "mean": 20.076858587958167,
+   "sd": 21.41927455013128
+  },
+  "pupils": {
+   "mean": 301.3200997713573,
+   "sd": 194.38816351984903
+  }
+ },
+ "ks1": {
+  "published": 14153,
+  "estimated": 280,
+  "r2_estimate": 0.208
+ },
+ "stab_imputed": 53,
+ "carried_to_successor": 528,
+ "ctx": {
+  "form": "logit",
+  "on": "standardised factors",
+  "coef": [
+   0.5552805797875044,
+   0.11628564063886884,
+   -0.09925342485746713,
+   -0.07430321166683795,
+   0.06560052179378852,
+   -0.0750362101888851,
+   0.08943229711149984,
+   0.04053391796435635
+  ],
+  "pseudo_r2": 0.178,
+  "min": 13.82,
+  "max": 82.69,
+  "resid_sd": 13.56
+ },
+ "band": {
+  "national_rwm": 62.0,
+  "median_cohort": 34.0,
+  "base": 8.32,
+  "year_to_year_sd": 9.29
+ },
+ "ss_r2": 0.177
+}
