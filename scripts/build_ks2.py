@@ -23,6 +23,7 @@ nn [[urn, RWM, RWM 2023/24], ...]; R the four readings [label, comparator, gap, 
 suppressed the results (small year group) or the year group is under 10.
 """
 import csv, json, math, os
+from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, '..', 'data', 'raw', 'ks2')
@@ -40,7 +41,11 @@ def fnum(v):
 
 
 def rd1(x):
-    return None if x is None else round(x + 0.0, 1)
+    """One decimal place, halves away from zero (as the Explorer's headline figures round), after clearing float noise."""
+    if x is None:
+        return None
+    d = Decimal(repr(round(x, 6))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+    return float(d) + 0.0
 
 
 def pctile(v, q):

@@ -51,6 +51,7 @@ British English. Mark's voice: precise, evidence-led, warm, restrained. Lead wit
 | `scripts/check_attendance_ux.js` | Uses the attendance pages as a visitor would (search, compare, Back, each control, random examples) with the site served on port 8765. Run before any attendance preview goes to Mark |
 | `site/assets/carry.js` | The place's name in the sticky section bar once its heading scrolls away (both tools; see Open work) |
 | `scripts/test_loader.mjs` | Checks the built data reproduces the inputs |
+| `scripts/fetch_ks2.py`, `model_ks2.py`, `build_ks2.py`, `test_ks2.mjs`, `site/explorer/primary.js` | Primary schools' KS2 results (branch `primary-ks2`, preview only): fetch the DfE's institution-level files into `data/raw/ks2/`; the KS2 similar-schools replica and contextual model (numpy, by hand); `site/explorer/data/ks2/` shards on every build; the `#ks2` section on school pages. Method and decisions: `docs/analysis-plans/primary-results-plan.md` |
 | `site/curriculum/` | Curriculum Explorer (`index.html`, `curriculum.js`, `curriculum.css`; uses `attendance.css`): the draft national curriculum (2028) beside the current one. Data in `site/curriculum/data/` is committed, not built on Cloudflare. Hand-written readings are held back (`READINGS = false` in `curriculum.js`; the draft English reading is in `data/raw/curriculum/notes_draft.json`, not served). Live since 3 Dec, unlisted: `noindex`, out of the sitemap and the header |
 | `scripts/fetch_curriculum.py`, `curriculum_parse.py`, `build_curriculum.py` | By hand (`requirements-curriculum.txt`: rdflib, numpy, fastembed): fetch the draft dataset and the gov.uk programmes of study into `data/raw/curriculum/`, then match statements and write the tool's data. Method and decisions in `docs/curriculum-compare-plan.md` |
 
@@ -116,7 +117,7 @@ After a production push, check the live site, then add an entry to the What's ne
 
 - **Parked by Mark (18 Nov): community lens** (disadvantaged pupils by school White British share). Branch `wb-lens`, unmerged; cut from `887d197`, rebase before any merge. Analysis and plan are in the claude.ai Project. Do not merge or revive without Mark.
 - **Header motion** (looping motion behind the Explorer header): undecided; the style guide currently says motion never loops.
-- **Primary schools:** decisions pending on a KS1 2022/23 prior-attainment proxy, and on moving school pages to a Pages Function to stay under Cloudflare's 20,000-file limit (about 13,100 files per deploy now). Recon scripts on branch `primary-data`.
+- **Primary schools:** KS2 results built on branch `primary-ks2` (3 Dec; preview only); KS1 2022/23 is not published by school, so a KS1-based stand-in from the 2022/23 Year 6 is used pending Mark's decision (see the plan's section 9). Still pending: and on moving school pages to a Pages Function to stay under Cloudflare's 20,000-file limit (about 13,100 files per deploy now). Recon scripts on branch `primary-data`.
 - **Phone layout:** shorter page (fold the 50-schools table to 10 rows, collapse the national picture, sticky jump bar).
 - Batch 6 on the roadmap: uncertainty and trend (likely range around each gap, two years side by side, commentary round 2).
 - Feedback triage runs weekly (Mondays 18:34) as a separate scheduled task; email addresses older than 12 months are cleared. Never reply to feedback without Mark.
