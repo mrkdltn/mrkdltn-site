@@ -203,7 +203,7 @@
 
   /* Constituencies on their real boundaries (pcon_geo.json: ONS July 2024, ultra generalised). England whole, and a
      closer view of the country around this constituency, because city seats are too small to see on the whole map. */
-  let cmap = 'hex', PCON = null, pconAsked = false;
+  let cmap = 'geo', PCON = null, pconAsked = false;
   function pconMap(el, rows) {
     $('gx-over-h').textContent = 'Every constituency in England'; $('gx-over-s').textContent = `Each constituency on its real boundary, coloured by ${vname()} in its ${PH[phase]} against England. ${vkey()}. Grey means no figure. Large rural seats take up more of the map than the pupils in them would; the hexagons give every seat the same space. Tap a constituency to name it.`;
     if (!PCON) { el.innerHTML = '<p class="ax-sub">Loading the boundaries…</p>'; if (!pconAsked) { pconAsked = true; d3.json('/attendance/data/pcon_geo.json').then((j) => { PCON = j; over(); }).catch(() => { cmap = 'hex'; over(); }); } return; }
@@ -394,10 +394,11 @@
      is never coloured green or rust on an area page. */
   let LAMAP = null, lamapFor = null;
   function laMap() {
-    const card = $('gx-lamap-c'), el = $('gx-lamap'), M = MEAS[meas]; card.hidden = kind !== 'a' || meas === 'sev'; if (card.hidden) return;
-    if (lamapFor !== id) { lamapFor = id; LAMAP = null; d3.json(`/attendance/data/lamap/${id}.json`).then((j) => { if (lamapFor === id) { LAMAP = j; laMap(); } }).catch(() => { card.hidden = true; }); card.hidden = true; return; }
+    const card = $('gx-lamap-c'), el = $('gx-lamap'), M = MEAS[meas]; card.hidden = (kind !== 'a' && kind !== 'y') || meas === 'sev'; if (card.hidden) return;
+    if (lamapFor !== id) { lamapFor = id; LAMAP = null; d3.json(`/attendance/data/lamap/${kind === 'y' ? 'y_' : ''}${id}.json`).then((j) => { if (lamapFor === id) { LAMAP = j; laMap(); } }).catch(() => { card.hidden = true; }); card.hidden = true; return; }
     if (!LAMAP) { card.hidden = true; return; }
-    const ph = phase || (G.schools[0] && G.schools[0][2]), by = new Map(G.schools.map((s) => [s[0], s])), P = LAMAP.pts.map((p) => ({p, s: by.get(p[0])})).filter((d) => d.s && d.s[2] === ph && d.s[M.s] != null);
+    const list = kind === 'y' ? LAMAP.pts.map((p) => [p[0], p[3], p[4], '', p[5], p[6], p[7]]) : G.schools,          /* a county's record lists no schools, so its map file carries what a dot needs */
+      ph = phase || (list[0] && list[0][2]), by = new Map(list.map((s) => [s[0], s])), P = LAMAP.pts.map((p) => ({p, s: by.get(p[0])})).filter((d) => d.s && d.s[2] === ph && d.s[M.s] != null);
     card.hidden = P.length < 2; if (card.hidden || !el.offsetParent) return;
     el.innerHTML = ''; const W = Math.min(720, width(el)), k = W / LAMAP.w, H = Math.ceil(LAMAP.h * k), s = svg(el, W, H, 'Map of its schools'); s.style('max-width', '720px').style('margin', '0 auto').style('overflow', 'visible');
     s.append('path').attr('d', LAMAP.rings.map((r) => 'M' + d3.range(r.length / 2).map((i) => (r[2 * i] * k).toFixed(1) + ',' + ((LAMAP.h - r[2 * i + 1]) * k).toFixed(1)).join('L') + 'Z').join('')).attr('fill', '#F4F5F8').attr('stroke', '#C9D0DB').attr('stroke-width', 0.8).attr('fill-rule', 'evenodd');

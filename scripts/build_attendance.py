@@ -497,11 +497,11 @@ def schools():
     for d in dist.values():
         assert all(0 <= x <= 10000 for x in d['abs'] + d['pa'])
     groups_build(current, meta, rows, raw_history, shown, pool, periods, latest, bench, names)
-    la_maps(current, meta, geo)
+    la_maps(current, meta, geo, rows, latest)
     if os.path.exists(os.path.join(RAW, 'pcon_geo.json')):      # scripts/fetch_attendance_pcon.py: constituency outlines, served as fetched
         import shutil
         shutil.copyfile(os.path.join(RAW, 'pcon_geo.json'), os.path.join(OUT, 'pcon_geo.json'))
-    patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names)
+    patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names, grade, latest)
     prm_build()
 
 
@@ -758,7 +758,7 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
 
 
 # ---------------------------------------------------------------- patterns (the national picture)
-def la_maps(current, meta, geo):
+def la_maps(current, meta, geo, rows=None, latest=None):
     """A map for each local authority: the outlines of its wards and a point for each of its schools, on one grid
     (British National Grid, units of 50 m from the authority's south-west corner). Ward outlines: ONS, OGL v3.0.
     A district is given to the authority most of its schools belong to, so a stray ward code cannot pull in another."""
@@ -797,10 +797,37 @@ def la_maps(current, meta, geo):
                 if -20 <= x <= w + 20 and -20 <= y <= h + 20:      # a school whose location falls outside its authority is left off the map
                     pts.append([int(u), x, y])
         json.dump({'w': w, 'h': h, 'rings': rings, 'pts': pts}, open(os.path.join(out, la + '.json'), 'w'), separators=(',', ':'))
+    cpath = os.path.join(RAW, 'counties.csv')
+    if os.path.exists(cpath) and rows is not None:
+        slug = lambda t: ''.join(ch if ch.isalnum() else '-' for ch in t.lower()).strip('-')
+        cty = {}
+        for r in csv.DictReader(open(cpath, encoding='utf-8')):
+            cty.setdefault(slug(r['county']), []).append(r['la'])
+        for c, las in cty.items():
+            ds = [d for la in las for d in owner.get(la, [])]
+            if not ds:
+                continue
+            X0, Y0 = min(D[d]['x0'] for d in ds), min(D[d]['y0'] for d in ds)
+            U2 = 100 if len(ds) > 6 else 50
+            rings = []
+            for d in ds:
+                for w in D[d]['wards'].values():
+                    for r in w['p']:
+                        rings.append([round((v * U + (D[d]['x0'] - X0 if i % 2 == 0 else D[d]['y0'] - Y0)) / U2) for i, v in enumerate(r)])
+            w = max(v for r in rings for v in r[0::2]); h = max(v for r in rings for v in r[1::2])
+            pts = []
+            for u in current:
+                v = rows[u].get(latest)
+                if meta[u]['la'] in las and u in geo and v and v[0] is not None and v[0] >= MIN_ENROL and v[2] is not None:
+                    x, y = round((geo[u][0] * 100 - X0) / U2), round((geo[u][1] * 100 - Y0) / U2)
+                    if -20 <= x <= w + 20 and -20 <= y <= h + 20:
+                        pts.append([int(u), x, y, meta[u]['name'], meta[u]['phase'], v[0], v[2], v[4]])
+            json.dump({'w': w, 'h': h, 'rings': rings, 'pts': pts}, open(os.path.join(out, 'y_' + c + '.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+        print(f'attendance maps: {len(cty)} counties with a map of their schools')
     print(f'attendance maps: {len(owner)} local authorities with a map of their schools')
 
 
-def patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names):
+def patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench, names, grade=None, latest=None):
     hist = {u: raw_history(u)[0] for u in current}
     out = {'fy': fy, 'model': model, 'gradient': {}, 'ridges': {}, 'regions': {}}
     _pool = pool
@@ -838,6 +865,21 @@ def patterns_build(current, meta, rows, raw_history, pool, fy, ctx, model, bench
         out['regions'].setdefault(ph, {})[names.get(r, r)] = [pool([hist[u][p] for u in us if p in hist[u]]) for p in fy]
     for ph in 'PSX':
         out['regions'].setdefault(ph, {})['England'] = [bench['E'][ph].get(p) for p in fy]
+    # absence by Ofsted's grade for attendance and behaviour: groups of schools only, ten or more, never a school
+    out['grades'] = {}
+    if grade and latest:
+        def quart(v):
+            v = sorted(v); q = lambda p: v[int((len(v) - 1) * p)] + ((len(v) - 1) * p % 1) * (v[min(len(v) - 1, int((len(v) - 1) * p) + 1)] - v[int((len(v) - 1) * p)])
+            return [hund(q(0.25)), hund(q(0.5)), hund(q(0.75))]
+        for ph in 'PSX':
+            per = []
+            for g in range(5):
+                vs = [rows[u][latest] for u in current if meta[u]['phase'] == ph and u in grade and grade[u][0] == g and latest in rows[u]
+                      and rows[u][latest][0] is not None and rows[u][latest][0] >= MIN_ENROL and rows[u][latest][2] is not None and rows[u][latest][4] is not None]
+                per.append({'n': len(vs), 'abs': quart([v[2] for v in vs]), 'pa': quart([v[4] for v in vs])} if len(vs) >= 10 else {'n': len(vs)})
+            out['grades'][ph] = per
+        dates = [grade[u][1] for u in current if u in grade and grade[u][1]]
+        out['grades_to'] = max(dates) if dates else None
     json.dump(out, open(os.path.join(OUT, 'patterns.json'), 'w'), separators=(',', ':'))
     print(f"attendance patterns: {os.path.getsize(os.path.join(OUT, 'patterns.json')) // 1024} KB")
 
