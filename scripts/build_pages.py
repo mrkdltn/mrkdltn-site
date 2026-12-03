@@ -65,6 +65,9 @@ PHASE_PLURAL = {'Primary': 'primary schools', 'Secondary': 'secondary schools', 
 
 def describe(r):
     where = r.get('la') or 'England'
+    if r.get('rc_only') and (r.get('ks2') or {}).get('r') is not None:   # a primary with key stage 2 results (build_ks2.py)
+        return (f"{r['name']} ({where}): its Ofsted report card beside its key stage 2 results, read against "
+                f"England, its 50 most similar schools and a contextual model. Built from public data.")
     if r.get('rc_only'):
         return (f"{r['name']} ({where}): its Ofsted report card, each area set beside other "
                 f"{PHASE_PLURAL.get(r.get('phase'), 'schools')} in England and those with similarly deprived intakes. Built from public data.")
@@ -108,7 +111,7 @@ def entry(r, row, med, has_card):
     name = r['name']
     e = {'n': name, 'd': describe(r)}
     if has_card:
-        e['a'] = ('Ofsted report card for ' if r.get('rc_only') else 'Ofsted report card and Attainment 8 for ') + name
+        e['a'] = ('Ofsted report card and key stage 2 results for ' if r.get('ks2') else 'Ofsted report card for ' if r.get('rc_only') else 'Ofsted report card and Attainment 8 for ') + name
     if row:
         p = prerender.parts(row, med)
         e['c'] = p['cls']
@@ -192,6 +195,27 @@ def card(r, nat_mean, fonts):
         d.text((M, y + 70), 'the report card framework.', font=sans(24, 450), fill=INK)
 
     x = 720
+    k2 = r.get('ks2') or {}
+    if r.get('rc_only') and k2.get('r') is not None:
+        # key stage 2, right column: published figures only (the school, its 50 similar schools, England)
+        yy = top + 22
+        d.text((x, yy), 'Reading, writing and maths', font=sans(20, 600), fill=MUTED)
+        d.text((x, yy + 26), f"{k2['r']:g}%", font=disp(92), fill=INK)
+        rows = []
+        if k2.get('ss'):
+            rows.append(('50 similar schools', f"{k2['ss'][0]:.1f}%"))
+        if r.get('ks2_nat') is not None:
+            rows.append(('England', f"{r['ks2_nat']:g}%"))
+        ry = yy + 138
+        for lab, v in rows:
+            d.text((x, ry), lab, font=sans(21, 450), fill=MUTED)
+            d.text((x + 260, ry), v, font=sans(21, 650), fill=INK)
+            ry += 33
+        d.text((x, ry + 6), f"Expected standard, 2024/25, {k2['n']} pupils", font=sans(17, 450), fill=MUTED)
+        d.line([(M, H - 64), (W - M, H - 64)], fill=LINE, width=1)
+        d.text((M, H - 46), 'Built from public DfE and Ofsted data. A reading of the data, not a judgement on the school.',
+               font=sans(17, 450), fill=MUTED)
+        return im.quantize(colors=96, method=2, dither=0)
     if r.get('rc_only'):
         yy = top + 22
         d.text((x, yy), 'Phase', font=sans(20, 600), fill=MUTED)
@@ -304,6 +328,12 @@ def home_pick(template, pre):
 def main(rows, rc_rows=(), only=None):
     have = {r['urn'] for r in rows}
     extra = [dict(r, rc_only='yes') for r in rc_rows if r['urn'] not in have]
+    # primary schools' key stage 2 results (built by build_ks2.py before the pages): for the description and share card
+    import build_ks2
+    k2, k2nat = build_ks2.records(), build_ks2.national_rwm()
+    for r in extra:
+        if r['urn'] in k2 and 'r' in k2[r['urn']]:
+            r['ks2'], r['ks2_nat'] = k2[r['urn']], k2nat
     rows = list(rows) + sorted(extra, key=lambda r: int(r['urn']))
     with open(os.path.join(EXPLORER, 'index.html'), encoding='utf-8') as f:
         template = f.read()

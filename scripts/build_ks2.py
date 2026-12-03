@@ -184,5 +184,20 @@ def main():
     return meta['schools']
 
 
+def records(out=OUT):
+    """{urn: record} from the built shards, for build_pages.py (descriptions and share cards). Empty if not built."""
+    recs = {}
+    for k in range(SHARDS):
+        path = os.path.join(out, f'{k}.json')
+        if os.path.exists(path):
+            recs.update(json.load(open(path)))
+    return recs
+
+
+def national_rwm(out=OUT):
+    path = os.path.join(out, 'meta.json')
+    return json.load(open(path))['national']['r'] if os.path.exists(path) else None
+
+
 if __name__ == '__main__':
     main()
