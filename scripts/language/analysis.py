@@ -796,7 +796,7 @@ def below_expected(grades):
     return '2 or more' if n >= 2 else str(n)
 
 
-def analysis3(classify=None, warn=None):
+def analysis3(classify=None, warn=None, corpus=None):
     """The plan's figures: the share of reports carrying each theme (a report carries a theme if any of its items
     does), (a) by the report's lowest area grade and (b) by the number of areas below Expected standard (0, 1, 2 or
     more), for all phases and each phase, with Wilson 95% intervals; cells under 10 shown as '<10'."""
@@ -806,7 +806,7 @@ def analysis3(classify=None, warn=None):
     warn = warn or {}
     reps, no_items, item_n, item_other = [], 0, 0, 0
     item_counts = collections.Counter()
-    for u, rec in _raw_reports():
+    for u, rec in _raw_reports(corpus or CORPUS):
         its = [t for t in ((rec['sections'].get('next_steps') or {}).get('items') or []) if t and t.strip()]
         if not its:
             no_items += 1
@@ -1018,9 +1018,10 @@ def month_labels(counts):
     return lab
 
 
-def analysis5(reports, eligible):
+def analysis5(reports, eligible, ml=None):
+    """ml: month -> label, as month_labels gives; the monthly refresh (refresh.py) passes its own for later cut-offs."""
     counts = collections.Counter(r['month'] for r in reports)
-    ml = month_labels(counts)
+    ml = month_labels(counts) if ml is None else ml
     labels = {m: ml.get(m) for m in counts}
     phases = A1_RUNS['Primary and secondary']
     out = []
