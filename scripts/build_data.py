@@ -3,6 +3,7 @@
 
 Inputs (data/raw/):
   ks4_model_v3.csv   secondary schools: KS4 results, context, similar-schools model, report card grades
+  ks4_years.csv      optional: school-level KS4 results by year (scripts/fetch_ks4_years.py), for 2024/25 beside 2025/26
   ofsted_rc.csv      Ofsted report cards, all phases (monthly management information)
   reports_daily.csv  optional: report cards read from Ofsted's published reports since the last MI release
 Outputs (site/explorer/data/):
@@ -140,6 +141,52 @@ def enrich_em(ks4):
             r[m + '_cva'] = f'{100 / (1 + math.exp(-sum(a * x for a, x in zip(b, feats(r))))):.2f}' if v is not None else ''
 
 
+def enrich_years(ks4, path):
+    """2024/25 beside 2025/26 (Batch 6, December 2026). From data/raw/ks4_years.csv (scripts/fetch_ks4_years.py):
+    each school's 2024/25 GCSE cohort (pupils_25) and English and maths 5+ (em5_25), from its own URN or, where it
+    has none for that year, its predecessor's, as a8_25 already is. Then, against the same 50 similar schools as
+    2025/26 (today's list), their 2024/25 spread on Attainment 8 (a8_ssd25) and their average and spread on em5
+    (em5_ss25, em5_ssd25). The Explorer reads 2024/25 with the same rules as 2025/26 from these. Returns a summary."""
+    if not os.path.exists(path):
+        for r in ks4:
+            for c in ('pupils_25', 'em5_25', 'a8_ssd25', 'em5_ss25', 'em5_ssd25'):
+                r[c] = ''
+        return None
+    yrs = {}
+    for y in load(path):
+        yrs[(y['year'], y['urn'])] = y
+    by = {r['urn']: r for r in ks4}
+    took_pred, mism = 0, []
+    for r in ks4:
+        y = yrs.get(('2025', r['urn']))
+        if (y is None or y['a8'] == '') and r.get('pred'):
+            p = yrs.get(('2025', r['pred'].split('.')[0]))
+            if p is not None and p['a8'] != '':
+                y = p; took_pred += 1
+        ok = y is not None and y['a8'] != '' and num(r.get('a8_25')) is not None
+        if ok and abs(float(y['a8']) - float(r['a8_25'])) > 0.051:
+            mism.append(r['urn'])
+        r['pupils_25'] = y['pupils'] if ok else ''
+        r['em5_25'] = y['em5'] if ok else ''
+    if mism:
+        raise SystemExit(f'ks4_years.csv and a8_25 disagree for {len(mism)} schools, e.g. {mism[:5]}: refetch or rebuild the model file')
+    sd = lambda v, m: (sum((x - m) ** 2 for x in v) / max(len(v) - 1, 1)) ** 0.5
+    for r in ks4:
+        nb = [by[u] for u in (r.get('nn') or '').split() if u in by]
+        a = [float(x['a8_25']) for x in nb if num(x.get('a8_25')) is not None]
+        e = [float(x['em5_25']) for x in nb if num(x.get('em5_25')) is not None]
+        r['a8_ssd25'] = f'{sd(a, sum(a) / len(a)):.2f}' if len(a) > 1 and num(r.get('ss_diff_25')) is not None else ''
+        if len(e) > 1 and num(r.get('em5_25')) is not None:
+            m = sum(e) / len(e); r['em5_ss25'], r['em5_ssd25'] = f'{m:.2f}', f'{sd(e, m):.2f}'
+        else:
+            r['em5_ss25'] = r['em5_ssd25'] = ''
+        # the 2024/25 average of the 50 must be the one the model file already holds (ss_mean_25)
+        if a and num(r.get('ss_mean_25')) is not None and abs(sum(a) / len(a) - float(r['ss_mean_25'])) > 0.01:
+            raise SystemExit(f'2024/25 average of the 50 differs from ss_mean_25 for {r["urn"]}')
+    return {'file': os.path.basename(path), 'versions': sorted({f"{int(k[0]) - 1}/{k[0][2:]} {v['version']}" for k, v in yrs.items()}),
+            'schools_2024_25': sum(1 for r in ks4 if r['pupils_25'] != ''), 'from_predecessor': took_pred}
+
+
 def write_model(ks4):
     """model.json: what the Explorer needs to draw how the comparisons are built. The factor means and standard
     deviations used to standardise, the published similar-schools weights, and the two contextual models' coefficients
@@ -255,6 +302,7 @@ def main():
 
     # --- English and maths at grade 5+ and 4+: similar-schools averages and a contextual expectation ---
     enrich_em(ks4)
+    years = enrich_years(ks4, os.path.join(RAW, 'ks4_years.csv'))
     model = write_model(ks4)
 
     # --- ks4 ---
@@ -316,7 +364,7 @@ def main():
     downloads = data_downloads.write(ks4, rc, rcols, model, OUT)
     now = datetime.datetime.now(datetime.timezone.utc)
     mi_path = os.path.join(RAW, 'ofsted_mi_latest.csv')
-    sources = {os.path.basename(p): sha(p) for p in (ks4_path, rc_path, daily_path, gias_path, mi_path) if os.path.exists(p)}
+    sources = {os.path.basename(p): sha(p) for p in (ks4_path, rc_path, daily_path, gias_path, mi_path, os.path.join(RAW, 'ks4_years.csv')) if os.path.exists(p)}
     # data version: build date plus a short fingerprint of the inputs, so two builds from the same inputs share it
     fp = hashlib.sha256(''.join(f'{k}{v}' for k, v in sorted(sources.items())).encode()).hexdigest()[:8]
     commit = os.environ.get('CF_PAGES_COMMIT_SHA', '')
@@ -337,6 +385,7 @@ def main():
         'sources': sources,
         'downloads': downloads,
         'inspection_timing': timing,
+        'ks4_years': years,
     }
     with open(os.path.join(OUT, 'build.json'), 'w') as f:
         json.dump(meta, f, indent=1)

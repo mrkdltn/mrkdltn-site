@@ -68,11 +68,13 @@
       add('Intake', t); }
     // standing in the group
     if (nb.length) { const rank = 1 + nb.filter((x) => +x.a8 > +r.a8).length; const vals = nb.map((x) => +x.a8).sort(d3.ascending);
-      add('Among its 50', 'On Attainment 8 it ranks **' + ord(rank) + ' of ' + (nb.length + 1) + '**. Its similar schools range from ' + f1(vals[0]) + ' to ' + f1(vals[vals.length - 1]) + ', averaging ' + f1(+r.ss_mean) + '; the replica reads this school as **' + band.toLowerCase() + '** the group.'); }
-    // trend
-    if (ok(r.a8_24) && ok(r.a8_25)) { const d2 = +r.a8 - +r.a8_24; const seq = f1(+r.a8_24) + ', ' + f1(+r.a8_25) + ', ' + f1(+r.a8);
-      add('Three years', Math.abs(d2) < 1 ? 'Results have been **broadly stable**: ' + seq + ' from 2023/24 to 2025/26.' : 'Results have **' + (d2 > 0 ? 'risen' : 'fallen') + ' ' + f1(Math.abs(d2)) + ' points** in two years: ' + seq + ' from 2023/24 to 2025/26. This year’s figure is provisional.'); }
-    else if (ok(r.a8_25)) add('Last year', 'Attainment 8 was ' + f1(+r.a8_25) + ' in 2024/25 and is ' + f1(+r.a8) + ' this year (provisional).');
+      const cy = OE.yearOf(r, 'a8', 'cur'), lr = cy && cy.sh !== undefined ? OE.rng(cy.sg, cy.sh) : {}, z = OE.fz;
+      add('Among its 50', 'On Attainment 8 it ranks **' + ord(rank) + ' of ' + (nb.length + 1) + '**. Its similar schools range from ' + f1(vals[0]) + ' to ' + f1(vals[vals.length - 1]) + ', averaging ' + f1(+r.ss_mean) + '; the replica reads this school as **' + band.toLowerCase() + '** the group' + (lr.lo === undefined ? '.' : ', with a gap of ' + z(+r.ss_diff) + ' and a likely range of ' + z(lr.lo) + ' to ' + z(lr.hi) + '.')); }
+    // two years (Batch 6, December 2026): the published figures, then the gap to the same 50 in each year, its likely range,
+    // a direction only where both years are clear of their ranges, and a change only where it is larger than gaps moved by chance
+    if (ok(r.a8_25)) { const seq = ok(r.a8_24) ? 'Attainment 8 was ' + f1(+r.a8_24) + ' in 2023/24, ' + f1(+r.a8_25) + ' in 2024/25 and is ' + f1(+r.a8) + ' in 2025/26 (provisional). ' : 'Attainment 8 was ' + f1(+r.a8_25) + ' in 2024/25 and is ' + f1(+r.a8) + ' in 2025/26 (provisional). ';
+      add('Two years', seq + OE.twoNote(r, 'a8')); }
+    else add('Two years', 'No 2024/25 results are published for this school or a predecessor, so there is one year to read.');
     // disadvantaged pupils: no figures for groups under 10
     // (the build blanks both averages when either group is under 10, so neither can be worked out from the other)
     const nDis = ok(r.pupils) && ok(r.dis_pct) ? Math.round(+r.pupils * +r.dis_pct / 100) : NaN, nOth = ok(nDis) ? Math.round(+r.pupils * (100 - +r.dis_pct) / 100) : NaN;
@@ -86,7 +88,7 @@
     if (r.g_ach) { const areas = ['g_ach', 'g_ct', 'g_inc', 'g_ab', 'g_pd', 'g_lg', 'g_ey', 'g_p16'].filter((k) => r[k] && r[k] !== 'Not applicable'); const low = areas.filter((k) => BELOW.has(r[k])).length, high = areas.filter((k) => r[k] === 'Strong standard' || r[k] === 'Exceptional').length;
       const insp = nb.filter((x) => x.g_ach), nbLow = insp.filter((x) => BELOW.has(x.g_ach)).length;
       let t = 'Inspected in ' + d3.utcFormat('%B %Y')(new Date(r.insp_date)) + ': achievement was graded **' + r.g_ach + '**, with ' + (high === areas.length ? 'all ' + high + ' areas at Strong standard or above' : (low ? low + ' of ' + areas.length + ' areas below Expected standard' : 'no area below Expected standard') + (high ? ' and ' + high + ' at Strong standard or above' : '')) + '.';
-      if (r.ss_band_25) t += ' On the 2024/25 results inspectors had in front of them, the replica placed the school **' + String(r.ss_band_25).toLowerCase() + '** its similar schools.';
+      { const py = OE.yearOf(r, 'a8', 'prev'); if (py && py.sread) t += ' On the 2024/25 results inspectors had in front of them, the replica placed the school **' + py.sread.toLowerCase() + '** its similar schools.'; }
       if (insp.length >= 10) t += ' Of its ' + insp.length + ' similar schools inspected so far, ' + (nbLow ? nbLow : 'none') + ' ' + (nbLow === 1 ? 'was' : 'were') + ' graded below Expected standard for achievement.';
       add('Inspection', t); }
     else add('Inspection', 'Not yet inspected under the renewed framework, so there is no report card to set beside these results.');

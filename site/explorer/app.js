@@ -65,6 +65,45 @@
   // likely range around a gap (22 November 2026): the gap plus or minus the same half-width each reading already uses
   OE.PSD = 14.2; // pupil-level spread of Attainment 8, from 2023/24 Progress 8 confidence intervals
   OE.rng = (g, h) => (isNaN(g) || isNaN(h) ? {} : {lo: +(g - h).toFixed(1) || 0, hi: +(g + h).toFixed(1) || 0});
+  // two years side by side (Batch 6, December 2026): 2024/25 final beside 2025/26 provisional, both read with the same
+  // rules and against the same 50 similar schools (today's list). Columns from scripts/fetch_ks4_years.py via build_data.py.
+  OE.YR = {cur: '2025/26 provisional', prev: '2024/25 final'};
+  OE.COL = {a8: {cur: 'a8', prev: 'a8_25', ssPrev: null, sdPrev: 'a8_ssd25'}, em5: {cur: 'em5', prev: 'em5_25', ssPrev: 'em5_ss25', sdPrev: 'em5_ssd25'}};
+  OE.ssBand = (g, se, sd) => (Math.abs(g) < 1.96 * se ? 'Close to' : g > 0 ? (g > sd ? 'Well above' : 'Above') : (-g > sd ? 'Well below' : 'Below'));
+  // pupil-level standard error of one school's result: 14.2 points for Attainment 8, binomial for a percentage
+  OE.pse = (m, v, n) => { n = Math.max(+n || 1, 1); if (m === 'a8') return OE.PSD / Math.sqrt(n); const p = Math.min(99, Math.max(1, +v)); return Math.sqrt(p * (100 - p) / n); };
+  const okv = OE.okv = (x) => x !== null && x !== undefined && x !== '' && !isNaN(+x);
+  // pupil-weighted national average for a year, over the secondaries in the data
+  OE.natYear = (m, yr) => { const k = dash.data('ks4'); if (k.status !== 'ok') return null; OE._ny = OE._ny && OE._ny.d === k.data ? OE._ny : {d: k.data};
+    const key = m + yr; if (key in OE._ny) return OE._ny[key]; const vc = yr === 'prev' ? OE.COL[m].prev : m, pc = yr === 'prev' ? 'pupils_25' : 'pupils';
+    let s = 0, n = 0; k.data.forEach((r) => { if (okv(r[vc]) && +r[pc] > 0) { s += +r[vc] * +r[pc]; n += +r[pc]; } }); return (OE._ny[key] = n ? s / n : null); };
+  // one year's figures for a school: value, cohort, gaps to national and to the 50 with their margins and readings
+  OE.yearOf = (r, m, yr) => { const C = OE.COL[m], prev = yr === 'prev', v = prev ? r[C.prev] : r[m], n = prev ? r.pupils_25 : r.pupils;
+    if (!okv(v) || !(+n > 0)) return null; const o = {v: +v, n: +n, nat: OE.natYear(m, yr)};
+    o.ng = !prev && m === 'a8' && okv(r.nat_diff) ? +r.nat_diff : (o.nat === null ? null : o.v - o.nat); o.nh = 1.96 * OE.pse(m, v, n);
+    const ss = prev ? (m === 'a8' ? (okv(r.ss_diff_25) ? +v - +r.ss_diff_25 : null) : (okv(r[C.ssPrev]) ? +r[C.ssPrev] : null)) : (m === 'a8' ? (okv(r.ss_mean) ? +r.ss_mean : null) : (okv(r.em5_ss) ? +r.em5_ss : null));
+    const sd = prev ? +r[C.sdPrev] : (m === 'a8' ? +r.ss_sd : +r.em5_ssd);
+    if (ss !== null && !isNaN(sd)) { o.ss = ss; o.sg = prev || m !== 'a8' ? o.v - ss : +r.ss_diff; o.sd = sd; o.se = Math.sqrt(OE.pse(m, v, n) ** 2 + sd * sd / 50);
+      o.sh = 1.96 * o.se; o.sread = !prev && m === 'a8' && r.ss_band ? r.ss_band : OE.ssBand(o.sg, o.se, sd); }
+    return o; };
+  // how far gaps to the same 50 actually moved between the two years, across every school with both: the change in a
+  // school's gap squared, fitted as sigma^2 x (1/n1 + 1/n2) + tau^2 (least squares). A change is called clear only when it
+  // is larger than 1.96 x sqrt(sigma^2 x (1/n1 + 1/n2) + tau^2) for its own two cohorts. Also counts how many schools'
+  // gaps moved by more than the readings' own margins allow (1.96 x the combined standard error), where 5% would be expected.
+  OE.move = (m) => { const k = dash.data('ks4'); if (k.status !== 'ok') return null; OE._mv = OE._mv && OE._mv.d === k.data ? OE._mv : {d: k.data}; if (OE._mv[m]) return OE._mv[m];
+    const X = [], Y = []; let beyond = 0;
+    k.data.forEach((r) => { const a = OE.yearOf(r, m, 'prev'), b = OE.yearOf(r, m, 'cur'); if (!a || !b || a.sg === undefined || b.sg === undefined) return;
+      const d = b.sg - a.sg; X.push(1 / a.n + 1 / b.n); Y.push(d * d); if (Math.abs(d) > 1.96 * Math.sqrt(a.se * a.se + b.se * b.se)) beyond++; });
+    if (X.length < 100) return null; const mx = d3.mean(X), my = d3.mean(Y); let sxy = 0, sxx = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sxx += (x - mx) ** 2; });
+    const s2 = Math.max(0, sxy / sxx), t2 = Math.max(0, my - s2 * mx), h = (x) => 1.96 * Math.sqrt(s2 * x + t2);
+    const clear = Y.filter((y, i) => Math.sqrt(y) > h(X[i])).length;
+    return (OE._mv[m] = {n: X.length, sigma: Math.sqrt(s2), tau: Math.sqrt(t2), beyond: beyond / X.length, clear: clear / X.length, h: (n1, n2) => h(1 / n1 + 1 / n2)}); };
+  // both years for one school and measure, and the change in the gap to the 50 with its margin
+  OE.twoYears = (r, m) => { const a = OE.yearOf(r, m, 'prev'), b = OE.yearOf(r, m, 'cur'), mv = OE.move(m); const out = {prev: a, cur: b, change: null};
+    if (a && b && a.sg !== undefined && b.sg !== undefined && mv) { const d = b.sg - a.sg, h = mv.h(a.n, b.n); out.change = {d, h, clear: Math.abs(d) > h}; }
+    return out; };
+  OE.fz = (x) => (Math.abs(x) < 0.05 ? '0.0' : fs(x));   // a signed figure that never prints as -0.0
+  OE.dir = (reading) => (/above/i.test(reading || '') ? 1 : /below/i.test(reading || '') ? -1 : 0);
   OE.meas = () => { const m = String(dash.params().meas || 'a8'); return OE.MEAS[m] ? m : 'a8'; };
   OE.mfmt = (v, m) => (v === null || v === undefined || v === '' || isNaN(v) ? '—' : (+v).toFixed(1) + (OE.MEAS[m || OE.meas()].unit));
   OE.pickRandom = (rows) => { const pool = rows.filter((r) => r.g_ach && r.a8 !== null && r.a8 !== ''); const src = pool.length ? pool : rows; return src[Math.floor(Math.random() * src.length)]; };
@@ -109,7 +148,6 @@
       const out = [
         {lens: 'Published attainment', comparator_label: 'National average', school: rd(a8), comparator: national, gap: rd(gN), reading: natRead(gN, hN), ...OE.rng(gN, hN)},
         {lens: 'Similar schools (open replica)', comparator_label: 'Average of 50 similar schools', school: rd(a8), comparator: rd(+r.ss_mean), gap: rd(+r.ss_diff), reading: r.ss_band,
-          prev: r.ss_band_25 && r.ss_diff_25 !== '' && r.ss_diff_25 !== null && !isNaN(+r.ss_diff_25) ? {year: '2024/25', reading: r.ss_band_25, gap: rd(+r.ss_diff_25)} : null,
           ...OE.rng(+r.ss_diff, 1.96 * Math.sqrt(OE.PSD * OE.PSD / Math.max(+r.pupils, 1) + (+r.ss_sd || 0) * (+r.ss_sd || 0) / 50))}
       ];
       const o = official && official[0];
@@ -270,7 +308,7 @@
     const m = OE.meas(), M = OE.MEAS[m]; const ls = document.getElementById('oe-lsub');
     if (ls) ls.textContent = m === 'a8' ? 'Attainment 8, 2025/26 provisional. A positive gap means the school\'s score is higher than the comparator. The bar shows the gap on a scale of ±15 points.'
       : 'Share of the GCSE year group achieving grade 5 or above in both English and maths, 2025/26 provisional. Gaps are in percentage points; the bar shows them on a scale of ±30. Progress 8 has no English and maths equivalent, so it is left out.';
-    if (ls) ls.textContent += ' The thin line across each bar is the likely range of the gap: one year\'s results depend partly on which pupils sat them, so the gap could reasonably sit anywhere along it (95%). Where the line crosses the centre, the gap is within chance.';
+    if (ls) ls.textContent += ' The thin line across each bar is the likely range of the gap: the margin each reading allows for chance among one year\'s pupils (95%; for the contextual model, its in-line band). Where the line crosses the centre, the reading is close to, in line or average. Results move more than this from one year to the next: the two years are set side by side below.';
     { const sr = (dash.data('school').data || [])[0]; if (ls && sr && +sr.pupils > 0) ls.textContent += ' This school\'s GCSE cohort is ' + d3.format(',')(Math.round(+sr.pupils)) + ' pupils, so its contextual reading counts as in line within ±' + OE.ctxThr(sr, m).toFixed(1) + (m === 'a8' ? ' points' : ' percentage points') + ' (±' + M.thr + ' for a median-sized cohort of ' + OE.medCohort() + ').'; }
     document.querySelectorAll('#oe-meas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
     const lsc = document.getElementById('oe-lscale'); if (lsc) lsc.textContent = 'Gap on a scale of plus or minus ' + M.scale + ' points';
@@ -282,7 +320,6 @@
       const LBL = ['Compared with', 'School', 'Comparator', 'Gap'];
       [r.comparator_label, fmt(r.school), fmt(r.comparator), r.gap === null ? '—' : (isP8 ? d3.format('+.2f')(r.gap) : fs(r.gap) + (pct ? ' pts' : ''))].forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; td.setAttribute('data-label', LBL[i]); if (i >= 1) td.className = 'n'; tr.append(td); });
       const hasR = r.gap !== null && r.lo !== undefined && r.lo !== null && r.hi !== undefined && r.hi !== null;
-      const gfmt = (v) => (isP8 ? d3.format('+.2f')(v) : fs(v)) + (pct && !isP8 ? ' pts' : '');
       if (hasR) { const sm = document.createElement('small'); sm.className = 'oe-rng'; const z = (v, s) => (v === 0 ? (isP8 ? '0.00' : '0.0') + s : (isP8 ? d3.format('+.2f')(v) : fs(v)) + s);
         sm.textContent = 'likely ' + z(r.lo, '') + ' to ' + z(r.hi, pct && !isP8 ? ' pts' : ''); tr.lastChild.append(sm); }
       const tdb = document.createElement('td'); const bar = document.createElement('div'); bar.className = 'oe-gapbar'; const fill = document.createElement('i'); const mid = document.createElement('u'); bar.append(fill, mid); tdb.append(bar); tr.append(tdb);
@@ -294,9 +331,54 @@
       if (animate) { fill.style.left = '50%'; fill.style.width = '0%'; } else fin();
       const td = document.createElement('td'); const sp = document.createElement('span'); sp.className = 'oe-band'; sp.textContent = r.reading;
       sp.style.background = BANDC[r.reading] || BANDC[String(r.reading).replace(/ (average|national)$/, '')] || (/well above/i.test(r.reading) ? '#1E544D' : /above/i.test(r.reading) ? '#2F6F66' : /well below/i.test(r.reading) ? '#7A2617' : /below/i.test(r.reading) ? '#A3402B' : '#55627A'); td.append(sp);
-      if (r.prev) { const pv = document.createElement('small'); pv.className = 'oe-prev'; pv.textContent = r.prev.year + ': ' + r.prev.reading + ', ' + gfmt(r.prev.gap); td.append(pv); }
       tr.append(td); tb.append(tr);
       if (animate) requestAnimationFrame(() => requestAnimationFrame(fin)); }); });
+
+  // two years side by side (Batch 6, December 2026)
+  OE.twoNote = (r, m) => { const T = OE.twoYears(r, m), a = T.prev, b = T.cur, u = m === 'a8' ? ' points' : ' percentage points', pt = m === 'a8' ? '' : ' pts';
+    if (!b) return ''; if (!a) return 'No 2024/25 results are published for this school or a predecessor, so there is one year to read.';
+    if (a.sg === undefined || b.sg === undefined || !T.change) return '';
+    const z = OE.fz, R = (g, h) => { const q = OE.rng(g, h); return z(q.lo) + ' to ' + z(q.hi); };
+    let t = 'Against the same 50 similar schools the gap was **' + z(a.sg) + pt + '** in 2024/25 (likely range ' + R(a.sg, a.sh) + ') and is **' + z(b.sg) + pt + '** in 2025/26 (likely range ' + R(b.sg, b.sh) + '). ';
+    const da = OE.dir(a.sread), db = OE.dir(b.sread);
+    if (da && da === db) t += 'Both years are ' + (da > 0 ? 'above' : 'below') + ' the group by more than chance among pupils would explain. ';
+    else if (!da && !db) t += 'Both years are within their likely ranges, so neither sets the school apart from the group. ';
+    else if (da && db) t += 'The two years point in opposite directions. ';
+    else t += 'Only ' + (da ? '2024/25' : '2025/26') + ' is clear of its likely range, so the two years do not agree on where the school stands against the group. ';
+    const c = T.change;
+    t += c.clear ? 'Against the group, results ' + (c.d > 0 ? 'rose' : 'fell') + ' by **' + f1(Math.abs(c.d)) + u + '**, more than gaps moved between these two years by chance for cohorts of this size (±' + f1(c.h) + ').'
+      : 'The change, ' + z(c.d) + pt + ', is within the ±' + f1(c.h) + ' that gaps moved between these two years for cohorts of this size, so no change is claimed.';
+    return t; };
+  OE.rich = (p, text) => { p.replaceChildren(); String(text).split('**').forEach((t, i) => { if (!t) return; if (i % 2) { const b = document.createElement('b'); b.textContent = t; p.append(b); } else p.append(t); }); return p; };
+  dash.draw('twoyear', (tb) => { tb.replaceChildren(); const r = S(); const wrap = document.getElementById('years'); if (!r || r.rc_only) { if (wrap) wrap.hidden = true; return; }
+    const m = OE.meas(), M = OE.MEAS[m], T = OE.twoYears(r, m), pct = m !== 'a8'; if (wrap) wrap.hidden = !T.cur;
+    if (!T.cur) return;
+    const sub = document.getElementById('oe-twosub'); if (sub) sub.textContent = M.label + '. Each year is read with the same rules as the four readings above, against the same 50 similar schools: today\'s list, chosen on the 2025/26 model, with their results in each year. 2025/26 is provisional; 2024/25 is final.';
+    const gf = (v) => (v === null || v === undefined || isNaN(v) ? '—' : OE.fz(v) + (pct ? ' pts' : ''));
+    const vf = (v) => f1(v) + M.unit;
+    const rng = (g, h) => { const R = OE.rng(g, h); const z = OE.fz; return R.lo === undefined ? '' : 'likely ' + z(R.lo) + ' to ' + z(R.hi); };
+    const pill = (reading) => { const sp = document.createElement('span'); sp.className = 'oe-band'; sp.textContent = reading;
+      sp.style.background = OE.BANDC[reading] || OE.BANDC[String(reading).replace(/ (average|national)$/, '')] || (/well above/i.test(reading) ? '#1E544D' : /above/i.test(reading) ? '#2F6F66' : /well below/i.test(reading) ? '#7A2617' : /below/i.test(reading) ? '#A3402B' : '#55627A'); return sp; };
+    const cell = (main, reading, lines, lab) => { const td = document.createElement('td'); td.setAttribute('data-label', lab);
+      const b = document.createElement('b'); b.textContent = main; td.append(b); if (reading) { td.append(' '); td.append(pill(reading)); }
+      (lines || []).filter(Boolean).forEach((l) => { const sm = document.createElement('small'); sm.textContent = l; td.append(sm); }); return td; };
+    const none = (t, lab) => { const td = document.createElement('td'); td.className = 'oe-none'; td.setAttribute('data-label', lab); td.textContent = t; return td; };
+    const L = ['2024/25 final', '2025/26 provisional'];
+    const row = (label, tip, cells) => { const tr = document.createElement('tr'); const th = document.createElement('th'); th.scope = 'row'; th.textContent = label + ' ';
+      if (tip) { const ic = document.createElement('span'); ic.className = 'i'; ic.textContent = 'i'; ic.tabIndex = 0; ic.setAttribute('data-tip', tip); th.append(ic); }
+      tr.append(th, ...cells); tb.append(tr); };
+    const ys = [T.prev, T.cur];
+    row('This school', 'The school\'s own result and the size of its GCSE year group. Where the URN changed, 2024/25 is the predecessor school\'s.', ys.map((y, i) => (y ? cell(vf(y.v), '', [d3.format(',')(Math.round(y.n)) + ' pupils'], L[i]) : none('Not published', L[i]))));
+    row('National average', 'Gap to the pupil-weighted average of the state-funded mainstream secondaries in each year\'s data. Close to national when the likely range crosses zero.', ys.map((y, i) => (y && y.ng !== null ? cell(gf(y.ng), Math.abs(y.ng) <= y.nh ? 'Close to national' : y.ng > 0 ? 'Above national' : 'Below national', ['national ' + vf(y.nat), rng(y.ng, y.nh)], L[i]) : none('—', L[i]))));
+    row('The same 50 similar schools', 'Gap to the average of the same 50 schools in each year. The reading follows the rules above, with each year\'s own cohort size and the spread of the 50 in that year.', ys.map((y, i) => (y && y.sg !== undefined ? cell(gf(y.sg), y.sread, ['their average ' + vf(y.ss), rng(y.sg, y.sh)], L[i]) : none('—', L[i]))));
+    { const ctx = m === 'a8' ? (OE.okv(r.cva_res) ? +r.cva_res : null) : (OE.okv(r.em5_cva) && OE.okv(r.em5) ? +r.em5 - +r.em5_cva : null), ct = OE.ctxThr(r, m);
+      row('Contextual model', 'Fitted to 2025/26 only. Its intake figures (disadvantage, SEN, mobility and the rest) describe this year\'s pupils, so it is not used to read 2024/25.',
+        [none('Not fitted for this year', L[0]), ctx === null ? none('—', L[1]) : cell(gf(ctx), Math.abs(ctx) < ct ? 'In line with expectation' : ctx > 0 ? 'Above expectation' : 'Below expectation', [rng(ctx, ct)], L[1])]); }
+    if (m === 'a8') row('Progress 8', 'The DfE has not published Progress 8 since 2023/24, because the pupils had no key stage 2 tests in 2020 or 2021. Nothing is put in its place; the 2023/24 figure is in the four readings above.', [none('Not published', L[0]), none('Not published', L[1])]);
+    const note = document.getElementById('oe-twonote'); if (note) OE.rich(note, OE.twoNote(r, m));
+    // the method's figures, from the same fit (Method, Readings)
+    { const mm = document.getElementById('oe-mmove'), A = OE.move('a8'), E = OE.move('em5'); const P = (x) => Math.round(100 * x) + '%';
+      if (mm && A && E && !mm.dataset.done) { mm.dataset.done = '1'; OE.rich(mm, 'Results move more than the pupil-level margins suggest. Between 2024/25 and 2025/26, **' + P(A.beyond) + '** of the ' + d3.format(',')(A.n) + ' schools with both years saw their Attainment 8 gap to the same 50 similar schools change by more than the two years\' margins together allow, and **' + P(E.beyond) + '** for English and maths 5+, where 5% would be expected. In both measures the movement grows as cohorts shrink, roughly in proportion to one over the square root of the cohort, and the excess is much the same for small and large schools, so it is chance between year groups rather than something peculiar to small schools. The fit below gives a spread of ' + f1(A.sigma) + ' Attainment 8 points per pupil (against 14.2 in the margins above) and ' + f1(E.sigma) + ' percentage points for English and maths 5+.'); } } });
 
   dash.draw('strip', {mount: (el) => { el.replaceChildren(); const tip = document.createElement('div'); tip.className = 'oe-tip'; tip.hidden = true; el.append(tip); return {tip}; },
     update: (el, m) => { const r = S(), n = dash.data('neigh'); el.querySelectorAll('svg').forEach((s) => s.remove()); if (!r || n.status !== 'ok' || !n.data.length) return;
