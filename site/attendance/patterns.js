@@ -114,6 +114,28 @@
   const the = (n) => (/^(North|South|East|West) /.test(n) ? 'the ' + n : n), list = (ns) => (ns.length > 1 ? ns.slice(0, -1).map(the).join(', ') + ' and ' + the(ns[ns.length - 1]) : the(ns[0]));
   const signed = (t) => (t > 0 ? '+' : t < 0 ? '−' : '') + pts(t);
   let rview = 'now';
+  // absence by Ofsted's attendance and behaviour grade: groups of ten or more schools, never a school. Grade colours unaltered.
+  const OG = [['Exceptional', '#0176E0'], ['Strong standard', '#33903C'], ['Expected standard', '#5CD168'], ['Needs attention', '#FF8341'], ['Urgent improvement', '#CE1E02']];
+  function grades() {
+    const card = $('px-gr-c'), el = $('px-gr'), G = (P.grades || {})[phase], k = meas === 'pa' ? 'pa' : 'abs', rows = G ? G.map((g, i) => ({g, i})).filter((d) => d.g[k]) : [];
+    card.hidden = rows.length < 2 || meas === 'sev'; if (card.hidden) return; el.innerHTML = '';
+    const W = width(el), narrow = W < 560, lab = narrow ? 0 : 210, rh = narrow ? 54 : 38, m = {l: lab + 8, r: 16, t: 6, b: 28}, H = m.t + rows.length * rh + m.b, s = svg(el, W, H, MN[k] + ' by Ofsted grade for attendance and behaviour');
+    const x = d3.scaleLinear([d3.min(rows, (d) => d.g[k][0]) * 0.85, d3.max(rows, (d) => d.g[k][2]) * 1.05], [m.l, W - m.r]).nice(5), e = (B.bench.E[phase] || {})[B.latest], ev = e ? e[MI[k]] : null;
+    x.ticks(narrow ? 4 : 7).forEach((t) => { s.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', GRID); s.append('text').attr('x', x(t)).attr('y', H - 8).attr('text-anchor', 'middle').text((t / 100) + '%'); });
+    if (ev != null && ev > x.domain()[0] && ev < x.domain()[1]) s.append('line').attr('x1', x(ev)).attr('x2', x(ev)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', MUTED).attr('stroke-dasharray', '3 3');
+    rows.forEach((d, j) => { const y = m.t + j * rh + (narrow ? 34 : rh / 2), q = d.g[k];
+      s.append('rect').attr('x', narrow ? m.l : lab - 196).attr('y', narrow ? y - 26 : y - 6).attr('width', 12).attr('height', 12).attr('fill', OG[d.i][1]);
+      s.append('text').attr('x', (narrow ? m.l : lab - 196) + 18).attr('y', narrow ? y - 16 : y + 4).attr('class', 'strong').text(OG[d.i][0] + (narrow ? ' · ' + d.g.n.toLocaleString('en-GB') + ' schools' : ''));
+      tipOn(s.append('rect').datum(d).attr('x', x(q[0])).attr('width', Math.max(2, x(q[2]) - x(q[0]))).attr('y', y - 7).attr('height', 14).attr('fill', SOFT), (z) => `<b>${OG[z.i][0]}</b><br>${z.g.n.toLocaleString('en-GB')} ${PH[phase]}<br>Middle school: ${pc(z.g[k][1])}<br>Middle half: ${pc(z.g[k][0])} to ${pc(z.g[k][2])}`);
+      s.append('line').attr('x1', x(q[1])).attr('x2', x(q[1])).attr('y1', y - 11).attr('y2', y + 11).attr('stroke', INK).attr('stroke-width', 3);
+      s.append('text').attr('x', x(q[2]) + 8).attr('y', y + 4).text(pc(q[1]) + (narrow ? '' : ' · ' + d.g.n.toLocaleString('en-GB') + ' schools')); });
+    key(el, [`<i style="background:${INK};width:3px;height:14px"></i>The middle school`, `<i style="background:${SOFT}"></i>The middle half of schools`].concat(ev != null ? [`<i class="ln" style="border-color:${MUTED};border-top-style:dashed"></i>England’s ${PH[phase]} taken together, ${pc(ev)}`] : []));
+    const a = rows[0], b = rows[rows.length - 1], n = d3.sum(rows, (d) => d.g.n), to = P.grades_to ? new Date(P.grades_to + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+    $('px-gr-h').textContent = a.g[k][1] < b.g[k][1] ? `The middle school’s ${MN[k]} rises with each lower grade` : 'Absence by Ofsted grade';
+    if (!rows.every((d, j) => j === 0 || d.g[k][1] > rows[j - 1].g[k][1])) $('px-gr-h').textContent = 'Absence by Ofsted grade';
+    $('px-gr-r').innerHTML = `Among the <b>${n.toLocaleString('en-GB')}</b> ${PH[phase]} drawn here, from inspections${to ? ' up to ' + to : ''}, the middle school graded ${a.i === 0 ? 'Exceptional' : OG[a.i][0]} for attendance and behaviour had ${MN[k]} of <b>${pc(a.g[k][1])}</b> in the autumn and spring terms ${ay(B.latest)}, and the middle school graded ${OG[b.i][0]} <b>${pc(b.g[k][1])}</b>.` + (rows.some((d, j) => j > 0 && rows[j - 1].g[k][2] > d.g[k][0]) ? ' The middle halves of some neighbouring grades overlap, so a grade does not fix a school’s absence.' : ' No grade’s middle half overlaps the next, though a quarter of schools in each lie beyond either end of its bar.');
+  }
+
   function regions() {
     const el = $('px-reg'), R = P.regions[phase], i = MI[meas], last = P.fy[P.fy.length - 1], base = '2018'; el.innerHTML = '';
     const val = (n, p) => { const k = P.fy.indexOf(p), v = k < 0 ? null : R[n][k]; return v ? v[i] : null; };
@@ -222,7 +244,7 @@
     document.querySelectorAll('#px-meas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === meas)));
     const q = new URLSearchParams(); if (phase !== 'S') q.set('phase', phase); if (meas !== 'abs') q.set('m', meas); if (xf !== 'fsm') q.set('x', xf); if (rview !== 'now') q.set('rv', rview);
     history.replaceState(null, '', location.pathname + location.search + (q.toString() ? '#' + q : ''));
-    gradient(); spread(); regions(); severe(); model(); calendar();
+    gradient(); grades(); spread(); regions(); severe(); model(); calendar();
     const t = ++token; getDist(phase).then((D) => { if (t === token) scatter(D); });
   }
 

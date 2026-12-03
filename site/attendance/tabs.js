@@ -8,7 +8,7 @@
   if (!host || !main || q.get('brief') || !main.querySelector('section[data-nav]')) return;
   const M = ['method', 'Method', ['Method', 'Feedback']], path = location.pathname;
   const TABS = /\/attendance\/(school\/|index\.html$|$)/.test(path) ? [['overview', 'Overview', ['Summary', 'Three ways', 'Kinds of absence']], ['similar', 'Similar schools', ['Among similar', 'What if', 'Similar table', 'Similar map', 'Moved', 'Results']], ['compare', 'Compare', ['Position', 'Side by side', 'Nearby']], ['time', 'Over time', ['Year by year', 'Rank', 'Since 2018/19']], M]
-    : /\/attendance\/patterns\//.test(path) ? [['overview', 'Disadvantage', ['Free school meals', 'Circumstances']], ['time', 'Over time', ['Distribution', 'Severe absence', 'Day by day']], ['regions', 'Regions', ['Regions', 'Enforcement']], M]
+    : /\/attendance\/patterns\//.test(path) ? [['overview', 'Disadvantage', ['Free school meals', 'Ofsted grade', 'Circumstances']], ['time', 'Over time', ['Distribution', 'Severe absence', 'Day by day']], ['regions', 'Regions', ['Regions', 'Enforcement']], M]
     : /\/attendance\/areas\//.test(path) ? [['overview', 'This year', ['Summary', 'Day by day']], ['weeks', 'Week by week', ['Week by week', 'Weekdays']], ['reasons', 'Reasons', ['Reasons']], ['areas', 'Other areas', ['Map', 'Against last year']], M]
     : [['overview', 'Overview', ['Summary', 'Side by side', 'Year by year', 'Compared']], ['pupils', 'Pupils', ['Pupil groups']], ['schools', 'Schools', ['School by school', 'School map', 'The schools']], ['enforcement', 'Enforcement', ['Enforcement']], M];
   const slug = (n) => 'sec-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), tabOf = (nav) => (TABS.find((t) => t[2].includes(nav)) || TABS[0])[0];
@@ -33,7 +33,7 @@
     const bar = main.querySelector('.ax-controls'); if (bar) bar.classList.toggle('ax-tab-off', T.current === 'method' || T.current === 'enforcement');
     const off = (id, cond) => { const f = typeof id === 'string' ? document.getElementById(id) : id; if (f) f.classList.toggle('ax-tab-off', !!cond); };
     off('gx-pg-f', T.current === 'schools'); off('gx-view-f', T.current === 'schools');          // the schools list does not follow the pupil group or the change view
-    off('gx-meas-f', T.current === 'schools' && q.get('k') === 'y');          // a county's Schools tab lists its local authorities
+    off('gx-meas-f', false);          /* a county's Schools tab now has a map of its schools, which follows the measure */          // a county's Schools tab lists its local authorities
     const pm = document.getElementById('px-meas-l'); off(pm && pm.closest('.ax-field'), T.current === 'time');          // Patterns, Over time: those charts are of overall and severe absence whatever is chosen
     off('ax-places', T.current !== 'overview');          // saved places sit at the top of the first tab only
     const foot = document.getElementById('ax-places-foot'); if (foot) foot.classList.toggle('ax-tab-off', T.current !== 'overview');
