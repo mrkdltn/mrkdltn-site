@@ -4,7 +4,7 @@
 const SH = {t: 16, c: 16, w: 64, y: 1, a: 8};
 const KIND = {t: 'the schools of this trust', c: 'schools in this parliamentary constituency', w: 'primary schools in this ward', y: 'schools in this ceremonial county', a: 'schools in this local authority'};
 
-export async function onRequestGet({env, request}) {
+async function get({env, request}) {
   const page = await env.ASSETS.fetch(new URL('/attendance/group/', request.url));
   const u = new URL(request.url), k = u.searchParams.get('k') || '', id = u.searchParams.get('id') || '';
   if (k === 't') return Response.redirect(new URL('/attendance/', request.url).toString(), 302);          // trust pages are not published
@@ -28,4 +28,13 @@ export async function onRequestGet({env, request}) {
     .on('meta[property="og:url"]', set(url))
     .on('link[rel="canonical"]', {element(e) { e.setAttribute('href', url); }})
     .transform(page);
+}
+
+// HEAD is answered as GET is (same status and headers, no body): link checkers and some crawlers ask with HEAD,
+// which used to fall through to the static 404. Other methods go on to the static site as before.
+export async function onRequest(ctx) {
+  const m = ctx.request.method;
+  if (m !== 'GET' && m !== 'HEAD') return ctx.next();
+  const r = await get(ctx);
+  return m === 'HEAD' ? new Response(null, {status: r.status, statusText: r.statusText, headers: r.headers}) : r;
 }

@@ -198,24 +198,30 @@ def verdict(r, med):
     return f'<div class="oe-verdict"><h3>{esc(head)}</h3><p>{rich(body)}</p></div>'
 
 
+def parts(r, med):
+    """What fill() writes into a school page, as separate pieces: the Pages Function that serves school pages
+    (functions/explorer/school/[urn].js) writes the same pieces into the same places, from build_pages.py's shards."""
+    cls = ['oe-prd'] + (['oe-rconly'] if r.get('rc_only') else []) + (['oe-nonsec'] if (r.get('phase') or 'Secondary') != 'Secondary' else []) + ([] if r.get('rc_only') else ['oe-pre'])
+    return {'meta': meta(r), 'verdict': verdict(r, med), 'cmp': not r.get('rc_only'), 'cls': ' '.join(cls)}
+
+
 def fill(h, r, med):
-    """Write the name, details and headline into a school page built from the Explorer template."""
+    """Write the name, details and headline into a page built from the Explorer template (the front page's chosen school)."""
     name = esc(r['name'])
+    p = parts(r, med)
     a = '<p class="oe-school" data-draw="sname" role="heading" aria-level="2">—</p><p class="oe-meta" data-draw="smeta">—</p>'
     b = '<div class="oe-story" data-draw="story" data-source="school neigh stats"></div>'
     if a not in h or b not in h:
         raise SystemExit('school page template: the school head or story block has changed; update scripts/prerender.py')
     urn = r['urn']
     h = h.replace(a, f'<p class="oe-school" data-draw="sname" role="heading" aria-level="2" data-pre="{urn}">{name}</p>'
-                     f'<p class="oe-meta" data-draw="smeta" data-pre="{urn}">{meta(r)}</p>', 1)
-    v = verdict(r, med)
+                     f'<p class="oe-meta" data-draw="smeta" data-pre="{urn}">{p["meta"]}</p>', 1)
+    v = p['verdict']
     if v:
         h = h.replace(b, f'<div class="oe-story" data-draw="story" data-source="school neigh stats" data-pre="{urn}">{v}</div>', 1)
     # the buttons show from the start (oe-prd), with Compare set as the script will set it, so nothing moves when it runs
     c = '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/">'
     if c in h:
-        h = h.replace(c, '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/" hidden>' if r.get('rc_only') else f'<a class="oe-btn" id="oe-cmp" href="/explorer/compare/#u={urn}">', 1)
-    cls = ['oe-prd'] + (['oe-rconly'] if r.get('rc_only') else []) + (['oe-nonsec'] if (r.get('phase') or 'Secondary') != 'Secondary' else []) + ([] if r.get('rc_only') else ['oe-pre'])
-    if cls:
-        h = h.replace('<html lang="en-GB">', f'<html lang="en-GB" class="{" ".join(cls)}">', 1)
+        h = h.replace(c, f'<a class="oe-btn" id="oe-cmp" href="/explorer/compare/#u={urn}">' if p['cmp'] else '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/" hidden>', 1)
+    h = h.replace('<html lang="en-GB">', f'<html lang="en-GB" class="{p["cls"]}">', 1)
     return h

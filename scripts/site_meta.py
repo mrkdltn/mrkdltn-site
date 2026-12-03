@@ -13,8 +13,8 @@ midnight band. Never WebP: LinkedIn will not show it. The Explorer keeps its own
 (no generated imagery on data pages, CLAUDE.md rule 7), but gets the same full set of tags.
 
 The Atom feed (/feed.xml) carries the full text of every article. The sitemap lists the pages that
-exist in site/, each dated by the last git commit that changed it; school pages take the date of the
-data and template they are built from.
+exist in site/, each dated by the last git commit that changed it, and every Ofsted Explorer school page
+(served by a Pages Function, so not a file); school pages take the date of the data and template they are built from.
 """
 import html
 import json
@@ -92,7 +92,8 @@ PERSON_ID = ORIGIN + '/#person'
 FEED_TITLE = 'Mark Dalton: writing'
 FEED_LINK = f'<link rel="alternate" type="application/atom+xml" title="{FEED_TITLE}" href="/feed.xml">'
 # what the school pages are built from: their sitemap date is the latest change to any of these
-SCHOOL_SOURCES = ['data/raw', 'site/explorer/index.html', 'scripts/build_pages.py', 'scripts/prerender.py']
+SCHOOL_SOURCES = ['data/raw', 'site/explorer/index.html', 'scripts/build_pages.py', 'scripts/prerender.py',
+                  'functions/explorer/school']
 
 
 def e(s):
@@ -449,23 +450,25 @@ def write_sitemap():
         if 'index.html' not in files:
             continue
         rel = os.path.relpath(os.path.join(root, 'index.html'), SITE).replace(os.sep, '/')
-        is_school = rel.startswith('explorer/school/')
         if rel == 'attendance/school/index.html':      # the same page as the tool's front door, /attendance/, which is listed
             continue
-        if not is_school:
-            with open(os.path.join(SITE, rel), encoding='utf-8') as f:
-                if re.search(r'<meta name="robots" content="[^"]*noindex', f.read(8000)):
-                    continue
+        with open(os.path.join(SITE, rel), encoding='utf-8') as f:   # explorer/school/index.html, the school pages' template, is noindex
+            if re.search(r'<meta name="robots" content="[^"]*noindex', f.read(8000)):
+                continue
         # Explore a measure's per-view pages are built from the data too (build_explore_pages.py): dated like the schools,
         # or by their template if that changed later
         built = re.match(r'explorer/explore/[^/]+/', rel) is not None
-        d = school if is_school else max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
+        d = max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
         if rel == 'attendance/index.html':             # built from the school page (build_attendance.landing), so dated by it
             d = dates.get('site/attendance/school/index.html')
         if not d:
             undated.append(rel)
-        n_school += is_school
         urls.append((ORIGIN + url_path(rel), d))
+    # the Ofsted Explorer's school pages are served by a Pages Function, one for each school in the shards (build_pages.py)
+    import build_pages
+    for urn in build_pages.school_urns():
+        urls.append((f'{ORIGIN}/explorer/school/{urn}/', school))
+        n_school += 1
     with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, d in urls:

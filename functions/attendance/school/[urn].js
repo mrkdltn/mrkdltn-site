@@ -3,7 +3,7 @@
 const SHARDS = 64;
 const PHASE = {P: 'primary', S: 'secondary', X: 'special'};
 
-export async function onRequestGet({params, env, request}) {
+async function get({params, env, request}) {
   const urn = String(params.urn || '');
   const page = await env.ASSETS.fetch(new URL('/attendance/school/', request.url));
   if (!/^\d{5,7}$/.test(urn)) return page;
@@ -25,4 +25,13 @@ export async function onRequestGet({params, env, request}) {
     .on('meta[property="og:url"]', set(url))
     .on('link[rel="canonical"]', {element(e) { e.setAttribute('href', url); }})
     .transform(page);
+}
+
+// HEAD is answered as GET is (same status and headers, no body): link checkers and some crawlers ask with HEAD,
+// which used to fall through to the static 404. Other methods go on to the static site as before.
+export async function onRequest(ctx) {
+  const m = ctx.request.method;
+  if (m !== 'GET' && m !== 'HEAD') return ctx.next();
+  const r = await get(ctx);
+  return m === 'HEAD' ? new Response(null, {status: r.status, statusText: r.statusText, headers: r.headers}) : r;
 }
