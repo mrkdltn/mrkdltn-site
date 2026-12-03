@@ -211,3 +211,10 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 
 /* year by year: the counterpart today on its own line */
 .cc-moves .cc-meta{display:block;margin-top:4px}
+/* gaps marked on the selectors: a small second line on the button, and one sentence under the field */
+.cc-seg button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.cc-seg button small{display:block;font-size:11px;font-weight:400;letter-spacing:.01em;color:#55627A;margin-top:1px;white-space:nowrap}
+.cc-seg button[aria-pressed=true] small{color:#0B1A2E}
+.cc-seg button:disabled small{color:#9AA4B4}
+.cc-gapnote{margin:6px 0 0;font-size:13px;line-height:1.4;color:#C9D2DF;max-width:46ch}
+@media (max-width:420px){.cc-seg button small{font-size:10px}}
