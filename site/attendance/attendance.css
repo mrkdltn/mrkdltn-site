@@ -397,3 +397,28 @@ th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
 #gx-mapview{margin:6px 0 10px}
 #gx-mapview{display:inline-flex}
 @media (max-width:480px){#gx-mapview{display:flex}}
+
+/* One header for every tool (3 Dec): the Ofsted Explorer's is the pattern (explorer.css, opts.css).
+   Midnight site bar, boxed page menu, the same space above the title and the same title size,
+   for the Attendance and Curriculum Explorers alike (curriculum.css no longer overrides it). */
+body:has(.ax-hero) .site-head{background:#0B1A2E;--ink:#F5F1E8;--ink-muted:#A8B5C8;--brass-text:#C9A24B;--focus:#C9A24B;color:#F5F1E8}
+body:has(.ax-hero) .site-head .wrap{border-bottom:1px solid #2B3C55}
+body:has(.ax-hero) .site-head a{color:#F5F1E8}
+body:has(.ax-hero) .site-head a:hover{color:#C9A24B}
+.ax-hero .ax-hero-in{padding-top:0;padding-bottom:40px}
+.ax-hero .ax-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:14px 0 16px;border:0}
+.ax-hero .ax-nav a{display:inline-flex;align-items:center;font:400 14px/1.2 var(--sans);color:#D9DEE8;text-decoration:none;border:1px solid #55627A;border-radius:2px;padding:8px 12px;min-height:22px;white-space:nowrap}
+.ax-hero .ax-nav a:hover{border-color:#F5F1E8;color:#F5F1E8}
+.ax-hero .ax-nav a[aria-current="page"]{background:#F5F1E8;color:#0B1A2E;border-color:#F5F1E8;font-weight:600}
+.ax-hero .ax-nav a:focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
+.ax-hero .ax-top{margin-top:56px}
+.ax-hero .ax-top h1{font-size:clamp(40px,5.2vw,64px);line-height:1.06;margin:12px 0 10px;max-width:none}
+@media (max-width:640px){
+  .ax-hero .ax-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;padding:11px 0 13px}
+  .ax-hero .ax-nav::-webkit-scrollbar{display:none}
+  .ax-hero .ax-nav a{flex:0 0 auto;padding:8px 9px;min-height:22px}
+  .ax-hero .ax-hero-in{padding-bottom:16px}
+  .ax-hero .ax-top{margin-top:14px}
+  .ax-hero .ax-top .ax-label{display:none}
+  .ax-hero .ax-top h1{font-size:28px;margin:0 0 8px}
+}
