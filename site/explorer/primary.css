@@ -38,3 +38,4 @@
   #ks2 table.ks2-nntab td:nth-child(2),#ks2 table.ks2-nntab th:nth-child(2){display:none}
 }
 @media print{#ks2 details.ks2-method{display:block}#ks2 tr{break-inside:avoid}}
+@media(max-width:640px){.ks2-lenses small.oe-rng{white-space:normal}}   /* the likely range wraps in its cell on phones, so it keeps the card's inset */

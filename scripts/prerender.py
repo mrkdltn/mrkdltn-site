@@ -148,7 +148,8 @@ def verdict(r, med):
     if r.get('rc_only'):
         ph = PHL.get(r.get('phase'), 'schools')
         why = ('No 2025/26 GCSE results are published for this school, so this profile shows its report card on its own.' if r.get('phase') == 'Secondary'
-               else 'The Explorer reads results for secondary schools only so far, so this profile shows the report card on its own.')
+               else 'Key stage 2 results, where the DfE publishes them, are read in their own section.' if r.get('phase') == 'Primary'
+               else 'The Explorer reads results for secondary and primary schools only so far, so this profile shows the report card on its own.')
         body = why + ' Below, each graded area is set beside other ' + ph + ' in England' + (' and those whose pupils come from similarly deprived areas' if r.get('idaci_q') else '') + '.'
         return f'<div class="oe-verdict"><h3>The report card, beside comparable schools.</h3><p>{rich(body)}</p></div>'
     if not ok(r.get('a8')):

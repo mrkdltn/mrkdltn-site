@@ -30,7 +30,7 @@
     const put = (lead) => { if (keep && keep.outerHTML === lead.outerHTML) return; if (keep) keep.remove(); box.prepend(lead); };
     if (r && r.rc_only) { const ph = (OE.PHL && OE.PHL[r.phase]) || 'schools'; const lead = el('div', 'oe-verdict');
       lead.append(el('h3', '', 'The report card, beside comparable schools.'));
-      const why = r.phase === 'Secondary' ? 'No 2025/26 GCSE results are published for this school, so this profile shows its report card on its own.' : 'The Explorer reads results for secondary schools only so far, so this profile shows the report card on its own.';
+      const why = r.phase === 'Secondary' ? 'No 2025/26 GCSE results are published for this school, so this profile shows its report card on its own.' : r.phase === 'Primary' ? 'Key stage 2 results, where the DfE publishes them, are read in their own section.' : 'The Explorer reads results for secondary and primary schools only so far, so this profile shows the report card on its own.';
       lead.append(rich(el('p'), why + ' Below, each graded area is set beside other ' + ph + ' in England' + (r.idaci_q ? ' and those whose pupils come from similarly deprived areas' : '') + '.'));
       put(lead); return; }
     if (!r || !st || !ok(r.a8)) return;
