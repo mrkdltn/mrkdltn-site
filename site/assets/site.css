@@ -134,3 +134,9 @@ body.explorer .oe-hero #pick .oe-btn{display:inline-flex;align-items:center;just
 @media (prefers-reduced-motion:reduce){.carrying .carry{animation:none}}
 @media (max-width:600px){.carry small{font-size:12px}.carry,.oe-nav .carry{max-width:54vw;margin-right:10px;padding-right:12px}.carry.has-f .carry-p{display:none}.carry.has-f .carry-p::after{content:none}}
 @media print{.carry{display:none!important}}
+
+/* Curriculum Explorer in the header (4 Dec 2026): four tools do not fit beside the name on a phone, so below 480 px the name sits on its own line and the links share the line below it */
+@media (max-width:480px){.site-head .wrap{flex-wrap:wrap;row-gap:2px}.site-head .wrap .brand{flex:0 0 100%}header.site-head .wrap .nav{width:100%;justify-content:space-between;gap:0 8px;overflow-x:auto;scrollbar-width:none}}
+/* with four tools the short labels start at 1020 px, and About and LinkedIn leave the header below 800 px (both stay on the page and in the footer) */
+@media (max-width:1020px){.nav .nav-long{display:none}}
+@media (max-width:800px){.nav a[href$="#about"],.site-head .nav .nav-li{display:none}}
