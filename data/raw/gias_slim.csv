@@ -9471,7 +9471,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 133774,Merton,London,,Mitcham,CR4 1YG,Closed,2002-09-01,2026-10-31,Result of Closure,102680,152686
 133778,Hampshire,South East,,Gosport,PO13 0SG,Open,2002-04-08,,New Provision,,
 133779,Newcastle upon Tyne,North East,,Newcastle upon Tyne,NE15 8HW,Open,2002-09-01,,New Provision,122379,
-133925,Bolton,North West,,Bolton,BL4 7BL,Open,2002-09-01,,Result of Closure,105143 105184,
+133925,Bolton,North West,,Bolton,BL4 7BQ,Open,2002-09-01,,Result of Closure,105143 105184,
 133926,Bolton,North West,,Bolton,BL5 3QA,Open,2002-09-01,,Result of Amalgamation,105181 105210,
 133929,Bury,North West,,Bury,BL9 5EE,Open,2003-09-01,,Result of Amalgamation,105319 105320,152888
 133930,Cambridgeshire,East of England,,Cambridge,CB4 2BD,Open,2004-09-01,,Result of Amalgamation,110655 110656,
@@ -15303,7 +15303,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 143050,Suffolk,East of England,ST EDMUNDSBURY AND IPSWICH DIOCESAN MULTI-ACADEMY TRUST,Halesworth,IP19 9HZ,Open,2016-08-01,,New Provision,124722,
 143051,Solihull,West Midlands,CENTRAL SCHOOLS TRUST,Solihull,B92 9LX,Open,2016-08-01,,New Provision,104055,
 143052,Sheffield,Yorkshire and the Humber,FIVE RIVERS MULTI ACADEMY TRUST,Sheffield,S3 9AN,Open,2016-08-01,,New Provision,133325,
-143053,Norfolk,East of England,SYNERGY MULTI ACADEMY TRUST,Norwich,NR10 4JP,Open,2016-08-01,,New Provision,120845,145299
+143053,Norfolk,East of England,SYNERGY MULTI ACADEMY TRUST,Norwich,NR10 4JP,Open,2016-08-01,,New Provision,120845 145299,
 143054,Rotherham,Yorkshire and the Humber,WICKERSLEY PARTNERSHIP TRUST,Sheffield,S26 2AX,Open,2016-08-01,,Academy Converter,106925,
 143055,Rotherham,Yorkshire and the Humber,WICKERSLEY PARTNERSHIP TRUST,Sheffield,S26 2BL,Open,2016-08-01,,Academy Converter,106888,
 143056,Suffolk,East of England,THE TILIAN PARTNERSHIP,Bury St Edmunds,IP31 1AD,Open,2016-08-01,,Academy Converter,124687,
@@ -20385,7 +20385,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 150207,Derbyshire,East Midlands,DERBY DIOCESAN ACADEMY TRUST,Ashbourne,DE6 5BJ,Open,2023-12-01,,New Provision,112846,
 150208,Dorset,South West,THE FIRST FEDERATION TRUST,Bridport,DT6 6LR,Open,2023-09-01,,New Provision,113662,
 150210,Liverpool,North West,,Liverpool,L19 9AR,Open,2023-09-01,,Result of Amalgamation,104543 104544,
-150212,North Yorkshire,Yorkshire and the Humber,,Ripon,HG4 3HT,Closed,2024-01-01,2026-08-31,Academy Converter,121578,
+150212,North Yorkshire,Yorkshire and the Humber,,Ripon,HG4 3HT,"Open, but proposed to close",2024-01-01,2027-08-31,Academy Converter,121578,
 150213,North Yorkshire,Yorkshire and the Humber,LEEDS DIOCESAN LEARNING TRUST,Skipton,BD23 2AP,Open,2024-01-01,,Academy Converter,121590,
 150215,Rotherham,Yorkshire and the Humber,JAMES MONTGOMERY ACADEMY TRUST,ROTHERHAM,S66 3QW,Open,2025-02-01,,Academy Converter,106861,
 150216,Dorset,South West,PICKWICK ACADEMY TRUST,Gillingham,SP8 5QD,Open,2024-02-01,,Academy Converter,113801,
@@ -20926,7 +20926,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 150991,"Bournemouth, Christchurch and Poole",South West,TWYNHAM LEARNING,Christchurch,BH23 2AE,Open,2024-09-01,,Academy Converter,113734,
 150992,Dorset,South West,HAMWIC EDUCATION TRUST,Wimborne,BH21 7LX,Open,2024-11-01,,Academy Converter,113802,
 150999,Barnet,London,BELLEVUE PLACE EDUCATION TRUST,London,NW7 2BU,Open,2024-09-01,,Academy Converter,101275,
-151001,Devon,South West,,Seaton,EX12 3DA,Closed,2024-09-01,2026-08-31,Academy Converter,113348,
+151001,Devon,South West,,Seaton,EX12 3DA,Open,2024-09-01,,Academy Converter,113348,
 151002,Devon,South West,LINK ACADEMY TRUST,Honiton,EX14 3NF,Open,2024-09-01,,Academy Converter,113349,
 151003,Devon,South West,LINK ACADEMY TRUST,Colyton,EX24 6EQ,Open,2024-09-01,,Academy Converter,113432,
 151004,Devon,South West,LINK ACADEMY TRUST,Exeter,EX5 1PP,Open,2024-09-01,,Academy Converter,113441,
