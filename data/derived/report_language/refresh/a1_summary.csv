@@ -1,0 +1,97 @@
+run,area,comparison,sections_higher,sections_lower,status,eligible_phrases,lean_higher,lean_lower,shown_1_96_to_3_29,kept_prior_250,kept_prior_4000
+Primary and secondary,Inclusion,Exceptional v Strong standard,61,1322,run,390,17,0,57,17,16
+Primary and secondary,Inclusion,Strong standard v Expected standard,1322,2367,run,6756,317,179,1184,496,493
+Primary and secondary,Inclusion,Expected standard v Needs attention,2367,373,run,2181,94,356,481,450,439
+Primary and secondary,Inclusion,Needs attention v Urgent improvement,373,34,run,148,0,4,6,4,3
+Primary and secondary,Curriculum and teaching,Exceptional v Strong standard,32,639,run,130,2,0,10,2,0
+Primary and secondary,Curriculum and teaching,Strong standard v Expected standard,639,2634,run,3881,365,122,880,487,479
+Primary and secondary,Curriculum and teaching,Expected standard v Needs attention,2634,796,run,4563,221,620,1112,841,826
+Primary and secondary,Curriculum and teaching,Needs attention v Urgent improvement,796,56,run,295,0,43,51,43,38
+Primary and secondary,Achievement,Exceptional v Strong standard,53,637,run,234,21,1,33,22,17
+Primary and secondary,Achievement,Strong standard v Expected standard,637,2290,run,2612,327,108,548,435,432
+Primary and secondary,Achievement,Expected standard v Needs attention,2290,1097,run,3831,340,499,740,839,837
+Primary and secondary,Achievement,Needs attention v Urgent improvement,1097,80,run,396,2,58,61,60,57
+Primary and secondary,Attendance and behaviour,Exceptional v Strong standard,49,1150,run,238,14,0,41,14,13
+Primary and secondary,Attendance and behaviour,Strong standard v Expected standard,1150,2308,run,6205,334,184,1110,518,515
+Primary and secondary,Attendance and behaviour,Expected standard v Needs attention,2308,610,run,3477,94,350,701,444,438
+Primary and secondary,Attendance and behaviour,Needs attention v Urgent improvement,610,40,run,166,0,12,13,12,11
+Primary and secondary,Personal development and wellbeing,Exceptional v Strong standard,76,1528,run,602,44,5,93,49,42
+Primary and secondary,Personal development and wellbeing,Strong standard v Expected standard,1528,2373,run,10762,419,234,1702,653,651
+Primary and secondary,Personal development and wellbeing,Expected standard v Needs attention,2373,176,run,1402,11,187,226,198,197
+Primary and secondary,Personal development and wellbeing,Needs attention v Urgent improvement,176,<10,not run: fewer than 30 sections in a grade,,,,,,
+Primary and secondary,Early years,Exceptional v Strong standard,22,835,not run: fewer than 30 sections in a grade,,,,,,
+Primary and secondary,Early years,Strong standard v Expected standard,835,1891,run,4795,212,104,849,316,312
+Primary and secondary,Early years,Expected standard v Needs attention,1891,285,run,1739,44,258,350,302,295
+Primary and secondary,Early years,Needs attention v Urgent improvement,285,26,not run: fewer than 30 sections in a grade,,,,,,
+Primary and secondary,Post-16 provision,Exceptional v Strong standard,23,114,not run: fewer than 30 sections in a grade,,,,,,
+Primary and secondary,Post-16 provision,Strong standard v Expected standard,114,278,run,640,12,5,62,17,15
+Primary and secondary,Post-16 provision,Expected standard v Needs attention,278,48,run,213,0,21,18,21,17
+Primary and secondary,Post-16 provision,Needs attention v Urgent improvement,48,<10,not run: fewer than 30 sections in a grade,,,,,,
+Primary and secondary,Leadership and governance,Exceptional v Strong standard,58,864,run,351,16,0,42,16,14
+Primary and secondary,Leadership and governance,Strong standard v Expected standard,864,2666,run,5987,420,227,1370,647,645
+Primary and secondary,Leadership and governance,Expected standard v Needs attention,2666,496,run,3234,179,561,741,740,730
+Primary and secondary,Leadership and governance,Needs attention v Urgent improvement,496,73,run,446,1,60,66,61,53
+Primary,Inclusion,Exceptional v Strong standard,26,1043,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Inclusion,Strong standard v Expected standard,1043,1892,run,5456,236,120,943,356,352
+Primary,Inclusion,Expected standard v Needs attention,1892,270,run,1592,63,261,323,324,315
+Primary,Inclusion,Needs attention v Urgent improvement,270,27,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Curriculum and teaching,Exceptional v Strong standard,11,469,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Curriculum and teaching,Strong standard v Expected standard,469,2123,run,2961,258,77,687,335,329
+Primary,Curriculum and teaching,Expected standard v Needs attention,2123,608,run,3588,154,498,916,652,647
+Primary,Curriculum and teaching,Needs attention v Urgent improvement,608,47,run,238,0,28,38,28,23
+Primary,Achievement,Exceptional v Strong standard,23,465,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Achievement,Strong standard v Expected standard,465,1885,run,1970,232,57,416,289,284
+Primary,Achievement,Expected standard v Needs attention,1885,830,run,3051,268,431,586,699,696
+Primary,Achievement,Needs attention v Urgent improvement,830,55,run,285,0,46,41,46,41
+Primary,Attendance and behaviour,Exceptional v Strong standard,14,912,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Attendance and behaviour,Strong standard v Expected standard,912,1879,run,5081,239,132,926,371,366
+Primary,Attendance and behaviour,Expected standard v Needs attention,1879,433,run,2605,54,255,504,309,303
+Primary,Attendance and behaviour,Needs attention v Urgent improvement,433,20,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Personal development and wellbeing,Exceptional v Strong standard,30,1236,run,157,4,0,14,4,4
+Primary,Personal development and wellbeing,Strong standard v Expected standard,1236,1871,run,8919,353,177,1351,530,524
+Primary,Personal development and wellbeing,Expected standard v Needs attention,1871,118,run,900,6,107,122,113,109
+Primary,Personal development and wellbeing,Needs attention v Urgent improvement,118,<10,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Early years,Exceptional v Strong standard,21,817,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Early years,Strong standard v Expected standard,817,1878,run,4723,214,105,825,319,316
+Primary,Early years,Expected standard v Needs attention,1878,284,run,1733,43,260,350,303,298
+Primary,Early years,Needs attention v Urgent improvement,284,26,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Post-16 provision,Exceptional v Strong standard,0,0,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Post-16 provision,Strong standard v Expected standard,0,0,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Post-16 provision,Expected standard v Needs attention,0,0,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Post-16 provision,Needs attention v Urgent improvement,0,0,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Leadership and governance,Exceptional v Strong standard,21,647,not run: fewer than 30 sections in a grade,,,,,,
+Primary,Leadership and governance,Strong standard v Expected standard,647,2154,run,4612,339,136,1080,475,470
+Primary,Leadership and governance,Expected standard v Needs attention,2154,382,run,2534,120,438,588,558,550
+Primary,Leadership and governance,Needs attention v Urgent improvement,382,54,run,331,0,35,50,35,30
+Secondary,Inclusion,Exceptional v Strong standard,35,279,run,157,4,0,7,4,4
+Secondary,Inclusion,Strong standard v Expected standard,279,475,run,1594,26,10,216,36,36
+Secondary,Inclusion,Expected standard v Needs attention,475,103,run,607,0,38,96,38,37
+Secondary,Inclusion,Needs attention v Urgent improvement,103,<10,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Curriculum and teaching,Exceptional v Strong standard,21,170,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Curriculum and teaching,Strong standard v Expected standard,170,511,run,1016,35,8,170,43,43
+Secondary,Curriculum and teaching,Expected standard v Needs attention,511,188,run,1094,10,84,210,94,87
+Secondary,Curriculum and teaching,Needs attention v Urgent improvement,188,<10,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Achievement,Exceptional v Strong standard,30,172,run,115,3,0,11,3,1
+Secondary,Achievement,Strong standard v Expected standard,172,405,run,706,31,9,124,40,40
+Secondary,Achievement,Expected standard v Needs attention,405,267,run,953,43,70,188,113,109
+Secondary,Achievement,Needs attention v Urgent improvement,267,25,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Attendance and behaviour,Exceptional v Strong standard,35,238,run,158,6,0,16,6,5
+Secondary,Attendance and behaviour,Strong standard v Expected standard,238,429,run,1360,29,11,179,40,39
+Secondary,Attendance and behaviour,Expected standard v Needs attention,429,177,run,1001,5,42,140,47,47
+Secondary,Attendance and behaviour,Needs attention v Urgent improvement,177,20,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Personal development and wellbeing,Exceptional v Strong standard,46,292,run,335,5,0,29,5,5
+Secondary,Personal development and wellbeing,Strong standard v Expected standard,292,502,run,2444,38,10,236,48,46
+Secondary,Personal development and wellbeing,Expected standard v Needs attention,502,58,run,427,0,17,46,17,13
+Secondary,Personal development and wellbeing,Needs attention v Urgent improvement,58,<10,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Early years,Exceptional v Strong standard,<10,18,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Early years,Strong standard v Expected standard,18,13,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Early years,Expected standard v Needs attention,13,<10,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Early years,Needs attention v Urgent improvement,<10,0,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Post-16 provision,Exceptional v Strong standard,23,114,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Post-16 provision,Strong standard v Expected standard,114,278,run,640,12,5,62,17,15
+Secondary,Post-16 provision,Expected standard v Needs attention,278,48,run,213,0,21,18,21,17
+Secondary,Post-16 provision,Needs attention v Urgent improvement,48,<10,not run: fewer than 30 sections in a grade,,,,,,
+Secondary,Leadership and governance,Exceptional v Strong standard,37,217,run,177,7,0,14,7,6
+Secondary,Leadership and governance,Strong standard v Expected standard,217,512,run,1486,27,6,219,33,31
+Secondary,Leadership and governance,Expected standard v Needs attention,512,114,run,777,1,57,144,58,50
+Secondary,Leadership and governance,Needs attention v Urgent improvement,114,19,not run: fewer than 30 sections in a grade,,,,,,

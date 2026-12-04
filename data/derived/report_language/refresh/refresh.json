@@ -1,0 +1,324 @@
+{
+ "cutoff": "2026-12-03",
+ "first_inspection": "2025-11-10",
+ "last_complete_month": "2026-11",
+ "corpus": {
+  "parser_version": "f4665c83a1a93d46",
+  "last_run_at": "2026-12-03T09:03:45+00:00",
+  "last_mode": "full",
+  "full_run_at": "2026-12-03T09:03:45+00:00"
+ },
+ "reports": 4438,
+ "sections": 30280,
+ "sentences": 473614,
+ "by_phase": {
+  "Primary": 3258,
+  "Secondary": 899,
+  "Special": 171,
+  "Nursery": 62,
+  "Alternative provision": 48
+ },
+ "by_version": {
+  "v1.1": 3235,
+  "v2.0": 1203
+ },
+ "by_month": {
+  "2025-11": 124,
+  "2025-12": 88,
+  "2026-01": 456,
+  "2026-02": 333,
+  "2026-03": 402,
+  "2026-04": 383,
+  "2026-05": 386,
+  "2026-06": 734,
+  "2026-07": 329,
+  "2026-09": 689,
+  "2026-10": 438,
+  "2026-11": 76
+ },
+ "grades_by_area": {
+  "Inclusion": [
+   "84",
+   "1464",
+   "2464",
+   "385",
+   "41"
+  ],
+  "Curriculum and teaching": [
+   "39",
+   "718",
+   "2786",
+   "832",
+   "63"
+  ],
+  "Achievement": [
+   "62",
+   "724",
+   "2442",
+   "1121",
+   "89"
+  ],
+  "Attendance and behaviour": [
+   "61",
+   "1297",
+   "2401",
+   "629",
+   "50"
+  ],
+  "Personal development and wellbeing": [
+   "95",
+   "1678",
+   "2472",
+   "184",
+   "<10"
+  ],
+  "Early years": [
+   "22",
+   "864",
+   "1908",
+   "288",
+   "27"
+  ],
+  "Post-16 provision": [
+   "25",
+   "154",
+   "312",
+   "50",
+   "<10"
+  ],
+  "Leadership and governance": [
+   "72",
+   "971",
+   "2793",
+   "520",
+   "82"
+  ]
+ },
+ "a1": {
+  "comparisons": 32,
+  "run": 27,
+  "eligible": 65674,
+  "lean": 7704,
+  "kept_prior_250": 7704,
+  "kept_prior_4000": 7585,
+  "eligible_phrases_pooled": {
+   "Inclusion": 7016,
+   "Curriculum and teaching": 5828,
+   "Achievement": 4498,
+   "Attendance and behaviour": 6748,
+   "Personal development and wellbeing": 10846,
+   "Early years": 5011,
+   "Post-16 provision": 663,
+   "Leadership and governance": 6694
+  }
+ },
+ "a3": {
+  "reports_with_items": 4411,
+  "reports_without_items": 27,
+  "items": 10465,
+  "items_other": 366,
+  "items_other_share": 0.034973721930243666,
+  "by_phase": {
+   "Primary": 3249,
+   "Secondary": 887,
+   "Nursery": 58,
+   "Special": 169,
+   "Alternative provision": 48
+  },
+  "items_per_report_by_lowest_grade": {
+   "Strong standard": 1.14,
+   "Expected standard": 2.0,
+   "Needs attention": 3.08,
+   "Urgent improvement": 5.9
+  },
+  "themes_per_report_by_lowest_grade": {
+   "Strong standard": 1.71,
+   "Expected standard": 3.57,
+   "Needs attention": 5.28,
+   "Urgent improvement": 8.44
+  }
+ },
+ "a5_months": [
+  {
+   "month": "2025-11",
+   "reports_all_phases": "124",
+   "reports_primary_secondary": "114",
+   "note": "shown on its own: the first weeks of the framework",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2025-12+2026-01",
+   "reports_all_phases": "544",
+   "reports_primary_secondary": "517",
+   "note": "merged: a month with fewer than 100 reports joins the next",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-02",
+   "reports_all_phases": "333",
+   "reports_primary_secondary": "319",
+   "note": "",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-03",
+   "reports_all_phases": "402",
+   "reports_primary_secondary": "381",
+   "note": "",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-04",
+   "reports_all_phases": "383",
+   "reports_primary_secondary": "354",
+   "note": "",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-05",
+   "reports_all_phases": "386",
+   "reports_primary_secondary": "350",
+   "note": "",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-06",
+   "reports_all_phases": "734",
+   "reports_primary_secondary": "668",
+   "note": "",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-07",
+   "reports_all_phases": "329",
+   "reports_primary_secondary": "305",
+   "note": "",
+   "toolkit": "v1.1"
+  },
+  {
+   "month": "2026-09",
+   "reports_all_phases": "689",
+   "reports_primary_secondary": "663",
+   "note": "",
+   "toolkit": "v2.0"
+  },
+  {
+   "month": "2026-10+2026-11",
+   "reports_all_phases": "514",
+   "reports_primary_secondary": "486",
+   "note": "merged: a month with fewer than 100 reports joins the next",
+   "toolkit": "v2.0"
+  }
+ ],
+ "periods": [
+  "2025-11",
+  "2025-12+2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-09",
+  "2026-10+2026-11"
+ ],
+ "search": {
+  "pool_sections": 2000,
+  "sentences": 27723,
+  "phrases_with_snippets": 87857,
+  "phrases_with_10": 10466,
+  "eligible_sections": 32036,
+  "phrases": 119349
+ },
+ "fixed": {
+  "date": "2026-11-28",
+  "reports": 4281,
+  "sections": 29216
+ },
+ "drift": [
+  {
+   "phrase": "highly",
+   "towards": "the higher grade",
+   "cells_28_nov": 13,
+   "cells_now": 13,
+   "holds": true
+  },
+  {
+   "phrase": "very well",
+   "towards": "the higher grade",
+   "cells_28_nov": 8,
+   "cells_now": 8,
+   "holds": true
+  },
+  {
+   "phrase": "exemplary",
+   "towards": "the higher grade",
+   "cells_28_nov": 2,
+   "cells_now": 2,
+   "holds": true
+  },
+  {
+   "phrase": "typically",
+   "towards": "Expected standard",
+   "cells_28_nov": 10,
+   "cells_now": 11,
+   "holds": true
+  },
+  {
+   "phrase": "appropriate",
+   "towards": "Expected standard",
+   "cells_28_nov": 7,
+   "cells_now": 7,
+   "holds": true
+  },
+  {
+   "phrase": "in line with",
+   "towards": "Expected standard",
+   "cells_28_nov": 5,
+   "cells_now": 5,
+   "holds": true
+  },
+  {
+   "phrase": "however",
+   "towards": "Needs attention",
+   "cells_28_nov": 8,
+   "cells_now": 8,
+   "holds": true
+  },
+  {
+   "phrase": "enough",
+   "towards": "Needs attention",
+   "cells_28_nov": 7,
+   "cells_now": 7,
+   "holds": true
+  },
+  {
+   "phrase": "do not",
+   "towards": "Needs attention",
+   "cells_28_nov": 6,
+   "cells_now": 7,
+   "holds": true
+  },
+  {
+   "phrase": "lack",
+   "towards": "Urgent improvement",
+   "cells_28_nov": 3,
+   "cells_now": 3,
+   "holds": true
+  },
+  {
+   "phrase": "low",
+   "towards": "Urgent improvement",
+   "cells_28_nov": 2,
+   "cells_now": 3,
+   "holds": true
+  },
+  {
+   "phrase": "capacity",
+   "towards": "Urgent improvement",
+   "cells_28_nov": 1,
+   "cells_now": 1,
+   "holds": true
+  }
+ ]
+}

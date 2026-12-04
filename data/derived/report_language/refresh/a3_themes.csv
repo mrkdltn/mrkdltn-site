@@ -1,0 +1,865 @@
+grouping,phase,level,theme,theme_label,reports,carrying,share,lo,hi,warning
+all reports,All phases,All,curriculum_design,Curriculum design and sequencing,4411,1047,0.2374,0.2250,0.2501,precision below 0.8
+all reports,All phases,All,teaching_quality,Quality and consistency of teaching,4411,2381,0.5398,0.5251,0.5545,
+all reports,All phases,All,assessment,"Assessment, checking understanding and closing gaps",4411,1992,0.4516,0.4370,0.4663,
+all reports,All phases,All,foundational,"Reading, writing, language and number foundations",4411,2154,0.4883,0.4736,0.5031,
+all reports,All phases,All,send,SEND and adaptation,4411,1889,0.4282,0.4137,0.4429,
+all reports,All phases,All,disadvantage,Disadvantaged pupils and the pupil premium,4411,1007,0.2283,0.2161,0.2409,
+all reports,All phases,All,attendance,Attendance and punctuality,4411,1510,0.3423,0.3285,0.3565,
+all reports,All phases,All,behaviour,Behaviour and attitudes,4411,433,0.0982,0.0897,0.1073,
+all reports,All phases,All,personal_development,"Personal development, wider curriculum and preparation for life",4411,924,0.2095,0.1977,0.2217,precision below 0.8
+all reports,All phases,All,early_years,Early years,4411,876,0.1986,0.1871,0.2106,
+all reports,All phases,All,post16,Sixth form and post-16,4411,150,0.0340,0.0290,0.0398,precision below 0.8
+all reports,All phases,All,leadership,"Leadership oversight, evaluation and governance",4411,1417,0.3212,0.3076,0.3352,
+all reports,All phases,All,staff_development,"Staff expertise, training and workload",4411,792,0.1796,0.1685,0.1912,
+all reports,All phases,All,parents_partnerships,"Parents, families and partnerships",4411,332,0.0753,0.0678,0.0834,
+all reports,All phases,All,outcomes,Published outcomes and attainment,4411,1052,0.2385,0.2261,0.2513,precision below 0.8
+all reports,All phases,All,other,Other (no theme),4411,68,0.0154,0.0122,0.0195,
+lowest area grade,All phases,Exceptional,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+lowest area grade,All phases,Exceptional,teaching_quality,Quality and consistency of teaching,0,,,,,
+lowest area grade,All phases,Exceptional,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+lowest area grade,All phases,Exceptional,foundational,"Reading, writing, language and number foundations",0,,,,,
+lowest area grade,All phases,Exceptional,send,SEND and adaptation,0,,,,,
+lowest area grade,All phases,Exceptional,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+lowest area grade,All phases,Exceptional,attendance,Attendance and punctuality,0,,,,,
+lowest area grade,All phases,Exceptional,behaviour,Behaviour and attitudes,0,,,,,
+lowest area grade,All phases,Exceptional,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+lowest area grade,All phases,Exceptional,early_years,Early years,0,,,,,
+lowest area grade,All phases,Exceptional,post16,Sixth form and post-16,0,,,,,precision below 0.8
+lowest area grade,All phases,Exceptional,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+lowest area grade,All phases,Exceptional,staff_development,"Staff expertise, training and workload",0,,,,,
+lowest area grade,All phases,Exceptional,parents_partnerships,"Parents, families and partnerships",0,,,,,
+lowest area grade,All phases,Exceptional,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+lowest area grade,All phases,Exceptional,other,Other (no theme),0,,,,,
+lowest area grade,All phases,Strong standard,curriculum_design,Curriculum design and sequencing,442,28,0.0633,0.0442,0.0900,precision below 0.8
+lowest area grade,All phases,Strong standard,teaching_quality,Quality and consistency of teaching,442,87,0.1968,0.1624,0.2364,
+lowest area grade,All phases,Strong standard,assessment,"Assessment, checking understanding and closing gaps",442,25,0.0566,0.0386,0.0822,
+lowest area grade,All phases,Strong standard,foundational,"Reading, writing, language and number foundations",442,61,0.1380,0.1090,0.1733,
+lowest area grade,All phases,Strong standard,send,SEND and adaptation,442,138,0.3122,0.2708,0.3569,
+lowest area grade,All phases,Strong standard,disadvantage,Disadvantaged pupils and the pupil premium,442,95,0.2149,0.1792,0.2556,
+lowest area grade,All phases,Strong standard,attendance,Attendance and punctuality,442,64,0.1448,0.1150,0.1807,
+lowest area grade,All phases,Strong standard,behaviour,Behaviour and attitudes,442,10,0.0226,0.0123,0.0411,
+lowest area grade,All phases,Strong standard,personal_development,"Personal development, wider curriculum and preparation for life",442,55,0.1244,0.0969,0.1585,precision below 0.8
+lowest area grade,All phases,Strong standard,early_years,Early years,442,10,0.0226,0.0123,0.0411,
+lowest area grade,All phases,Strong standard,post16,Sixth form and post-16,442,11,0.0249,0.0140,0.0440,precision below 0.8
+lowest area grade,All phases,Strong standard,leadership,"Leadership oversight, evaluation and governance",442,65,0.1471,0.1171,0.1831,
+lowest area grade,All phases,Strong standard,staff_development,"Staff expertise, training and workload",442,17,0.0385,0.0241,0.0607,
+lowest area grade,All phases,Strong standard,parents_partnerships,"Parents, families and partnerships",442,19,0.0430,0.0277,0.0662,
+lowest area grade,All phases,Strong standard,outcomes,Published outcomes and attainment,442,70,0.1584,0.1273,0.1953,precision below 0.8
+lowest area grade,All phases,Strong standard,other,Other (no theme),442,52,0.1176,0.0909,0.1510,
+lowest area grade,All phases,Expected standard,curriculum_design,Curriculum design and sequencing,2424,510,0.2104,0.1946,0.2271,precision below 0.8
+lowest area grade,All phases,Expected standard,teaching_quality,Quality and consistency of teaching,2424,1296,0.5347,0.5148,0.5544,
+lowest area grade,All phases,Expected standard,assessment,"Assessment, checking understanding and closing gaps",2424,966,0.3985,0.3792,0.4182,
+lowest area grade,All phases,Expected standard,foundational,"Reading, writing, language and number foundations",2424,1109,0.4575,0.4378,0.4774,
+lowest area grade,All phases,Expected standard,send,SEND and adaptation,2424,881,0.3634,0.3445,0.3828,
+lowest area grade,All phases,Expected standard,disadvantage,Disadvantaged pupils and the pupil premium,2424,441,0.1819,0.1671,0.1978,
+lowest area grade,All phases,Expected standard,attendance,Attendance and punctuality,2424,668,0.2756,0.2582,0.2937,
+lowest area grade,All phases,Expected standard,behaviour,Behaviour and attitudes,2424,153,0.0631,0.0541,0.0735,
+lowest area grade,All phases,Expected standard,personal_development,"Personal development, wider curriculum and preparation for life",2424,493,0.2034,0.1878,0.2199,precision below 0.8
+lowest area grade,All phases,Expected standard,early_years,Early years,2424,467,0.1927,0.1774,0.2088,
+lowest area grade,All phases,Expected standard,post16,Sixth form and post-16,2424,78,0.0322,0.0259,0.0400,precision below 0.8
+lowest area grade,All phases,Expected standard,leadership,"Leadership oversight, evaluation and governance",2424,633,0.2611,0.2440,0.2790,
+lowest area grade,All phases,Expected standard,staff_development,"Staff expertise, training and workload",2424,354,0.1460,0.1325,0.1607,
+lowest area grade,All phases,Expected standard,parents_partnerships,"Parents, families and partnerships",2424,154,0.0635,0.0545,0.0739,
+lowest area grade,All phases,Expected standard,outcomes,Published outcomes and attainment,2424,440,0.1815,0.1667,0.1974,precision below 0.8
+lowest area grade,All phases,Expected standard,other,Other (no theme),2424,15,0.0062,0.0038,0.0102,
+lowest area grade,All phases,Needs attention,curriculum_design,Curriculum design and sequencing,1419,450,0.3171,0.2934,0.3418,precision below 0.8
+lowest area grade,All phases,Needs attention,teaching_quality,Quality and consistency of teaching,1419,896,0.6314,0.6060,0.6561,
+lowest area grade,All phases,Needs attention,assessment,"Assessment, checking understanding and closing gaps",1419,903,0.6364,0.6110,0.6610,
+lowest area grade,All phases,Needs attention,foundational,"Reading, writing, language and number foundations",1419,891,0.6279,0.6024,0.6527,
+lowest area grade,All phases,Needs attention,send,SEND and adaptation,1419,754,0.5314,0.5053,0.5572,
+lowest area grade,All phases,Needs attention,disadvantage,Disadvantaged pupils and the pupil premium,1419,395,0.2784,0.2557,0.3023,
+lowest area grade,All phases,Needs attention,attendance,Attendance and punctuality,1419,692,0.4877,0.4617,0.5137,
+lowest area grade,All phases,Needs attention,behaviour,Behaviour and attitudes,1419,209,0.1473,0.1298,0.1667,
+lowest area grade,All phases,Needs attention,personal_development,"Personal development, wider curriculum and preparation for life",1419,296,0.2086,0.1883,0.2305,precision below 0.8
+lowest area grade,All phases,Needs attention,early_years,Early years,1419,341,0.2403,0.2188,0.2632,
+lowest area grade,All phases,Needs attention,post16,Sixth form and post-16,1419,56,0.0395,0.0305,0.0509,precision below 0.8
+lowest area grade,All phases,Needs attention,leadership,"Leadership oversight, evaluation and governance",1419,618,0.4355,0.4099,0.4615,
+lowest area grade,All phases,Needs attention,staff_development,"Staff expertise, training and workload",1419,348,0.2452,0.2236,0.2683,
+lowest area grade,All phases,Needs attention,parents_partnerships,"Parents, families and partnerships",1419,151,0.1064,0.0914,0.1235,
+lowest area grade,All phases,Needs attention,outcomes,Published outcomes and attainment,1419,495,0.3488,0.3245,0.3740,precision below 0.8
+lowest area grade,All phases,Needs attention,other,Other (no theme),1419,<10,,,,
+lowest area grade,All phases,Urgent improvement,curriculum_design,Curriculum design and sequencing,126,59,0.4683,0.3834,0.5550,precision below 0.8
+lowest area grade,All phases,Urgent improvement,teaching_quality,Quality and consistency of teaching,126,102,0.8095,0.7322,0.8685,
+lowest area grade,All phases,Urgent improvement,assessment,"Assessment, checking understanding and closing gaps",126,98,0.7778,0.6976,0.8415,
+lowest area grade,All phases,Urgent improvement,foundational,"Reading, writing, language and number foundations",126,93,0.7381,0.6551,0.8070,
+lowest area grade,All phases,Urgent improvement,send,SEND and adaptation,126,116,0.9206,0.8601,0.9563,
+lowest area grade,All phases,Urgent improvement,disadvantage,Disadvantaged pupils and the pupil premium,126,76,0.6032,0.5159,0.6843,
+lowest area grade,All phases,Urgent improvement,attendance,Attendance and punctuality,126,86,0.6825,0.5969,0.7574,
+lowest area grade,All phases,Urgent improvement,behaviour,Behaviour and attitudes,126,61,0.4841,0.3986,0.5706,
+lowest area grade,All phases,Urgent improvement,personal_development,"Personal development, wider curriculum and preparation for life",126,80,0.6349,0.5480,0.7138,precision below 0.8
+lowest area grade,All phases,Urgent improvement,early_years,Early years,126,58,0.4603,0.3758,0.5472,
+lowest area grade,All phases,Urgent improvement,post16,Sixth form and post-16,126,<10,,,,precision below 0.8
+lowest area grade,All phases,Urgent improvement,leadership,"Leadership oversight, evaluation and governance",126,101,0.8016,0.7235,0.8618,
+lowest area grade,All phases,Urgent improvement,staff_development,"Staff expertise, training and workload",126,73,0.5794,0.4921,0.6620,
+lowest area grade,All phases,Urgent improvement,parents_partnerships,"Parents, families and partnerships",126,<10,,,,
+lowest area grade,All phases,Urgent improvement,outcomes,Published outcomes and attainment,126,47,0.3730,0.2935,0.4600,precision below 0.8
+lowest area grade,All phases,Urgent improvement,other,Other (no theme),126,0,0.0000,0.0000,0.0296,
+all reports,Primary,All,curriculum_design,Curriculum design and sequencing,3249,854,0.2629,0.2480,0.2783,precision below 0.8
+all reports,Primary,All,teaching_quality,Quality and consistency of teaching,3249,1808,0.5565,0.5393,0.5735,
+all reports,Primary,All,assessment,"Assessment, checking understanding and closing gaps",3249,1466,0.4512,0.4342,0.4684,
+all reports,Primary,All,foundational,"Reading, writing, language and number foundations",3249,1856,0.5713,0.5542,0.5882,
+all reports,Primary,All,send,SEND and adaptation,3249,1309,0.4029,0.3862,0.4199,
+all reports,Primary,All,disadvantage,Disadvantaged pupils and the pupil premium,3249,704,0.2167,0.2029,0.2312,
+all reports,Primary,All,attendance,Attendance and punctuality,3249,1030,0.3170,0.3012,0.3332,
+all reports,Primary,All,behaviour,Behaviour and attitudes,3249,275,0.0846,0.0756,0.0947,
+all reports,Primary,All,personal_development,"Personal development, wider curriculum and preparation for life",3249,610,0.1878,0.1747,0.2015,precision below 0.8
+all reports,Primary,All,early_years,Early years,3249,843,0.2595,0.2447,0.2748,
+all reports,Primary,All,post16,Sixth form and post-16,3249,0,0.0000,0.0000,0.0012,precision below 0.8
+all reports,Primary,All,leadership,"Leadership oversight, evaluation and governance",3249,1043,0.3210,0.3052,0.3373,
+all reports,Primary,All,staff_development,"Staff expertise, training and workload",3249,592,0.1822,0.1693,0.1959,
+all reports,Primary,All,parents_partnerships,"Parents, families and partnerships",3249,257,0.0791,0.0703,0.0889,
+all reports,Primary,All,outcomes,Published outcomes and attainment,3249,716,0.2204,0.2065,0.2350,precision below 0.8
+all reports,Primary,All,other,Other (no theme),3249,42,0.0129,0.0096,0.0174,
+lowest area grade,Primary,Exceptional,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+lowest area grade,Primary,Exceptional,teaching_quality,Quality and consistency of teaching,0,,,,,
+lowest area grade,Primary,Exceptional,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+lowest area grade,Primary,Exceptional,foundational,"Reading, writing, language and number foundations",0,,,,,
+lowest area grade,Primary,Exceptional,send,SEND and adaptation,0,,,,,
+lowest area grade,Primary,Exceptional,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+lowest area grade,Primary,Exceptional,attendance,Attendance and punctuality,0,,,,,
+lowest area grade,Primary,Exceptional,behaviour,Behaviour and attitudes,0,,,,,
+lowest area grade,Primary,Exceptional,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+lowest area grade,Primary,Exceptional,early_years,Early years,0,,,,,
+lowest area grade,Primary,Exceptional,post16,Sixth form and post-16,0,,,,,precision below 0.8
+lowest area grade,Primary,Exceptional,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+lowest area grade,Primary,Exceptional,staff_development,"Staff expertise, training and workload",0,,,,,
+lowest area grade,Primary,Exceptional,parents_partnerships,"Parents, families and partnerships",0,,,,,
+lowest area grade,Primary,Exceptional,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+lowest area grade,Primary,Exceptional,other,Other (no theme),0,,,,,
+lowest area grade,Primary,Strong standard,curriculum_design,Curriculum design and sequencing,269,15,0.0558,0.0341,0.0900,precision below 0.8
+lowest area grade,Primary,Strong standard,teaching_quality,Quality and consistency of teaching,269,50,0.1859,0.1439,0.2367,
+lowest area grade,Primary,Strong standard,assessment,"Assessment, checking understanding and closing gaps",269,15,0.0558,0.0341,0.0900,
+lowest area grade,Primary,Strong standard,foundational,"Reading, writing, language and number foundations",269,52,0.1933,0.1506,0.2447,
+lowest area grade,Primary,Strong standard,send,SEND and adaptation,269,85,0.3160,0.2634,0.3738,
+lowest area grade,Primary,Strong standard,disadvantage,Disadvantaged pupils and the pupil premium,269,63,0.2342,0.1876,0.2883,
+lowest area grade,Primary,Strong standard,attendance,Attendance and punctuality,269,37,0.1375,0.1015,0.1838,
+lowest area grade,Primary,Strong standard,behaviour,Behaviour and attitudes,269,<10,,,,
+lowest area grade,Primary,Strong standard,personal_development,"Personal development, wider curriculum and preparation for life",269,28,0.1041,0.0730,0.1463,precision below 0.8
+lowest area grade,Primary,Strong standard,early_years,Early years,269,<10,,,,
+lowest area grade,Primary,Strong standard,post16,Sixth form and post-16,269,0,0.0000,0.0000,0.0141,precision below 0.8
+lowest area grade,Primary,Strong standard,leadership,"Leadership oversight, evaluation and governance",269,41,0.1524,0.1144,0.2002,
+lowest area grade,Primary,Strong standard,staff_development,"Staff expertise, training and workload",269,10,0.0372,0.0203,0.0671,
+lowest area grade,Primary,Strong standard,parents_partnerships,"Parents, families and partnerships",269,15,0.0558,0.0341,0.0900,
+lowest area grade,Primary,Strong standard,outcomes,Published outcomes and attainment,269,46,0.1710,0.1307,0.2206,precision below 0.8
+lowest area grade,Primary,Strong standard,other,Other (no theme),269,30,0.1115,0.0792,0.1547,
+lowest area grade,Primary,Expected standard,curriculum_design,Curriculum design and sequencing,1863,429,0.2303,0.2117,0.2499,precision below 0.8
+lowest area grade,Primary,Expected standard,teaching_quality,Quality and consistency of teaching,1863,1013,0.5437,0.5211,0.5663,
+lowest area grade,Primary,Expected standard,assessment,"Assessment, checking understanding and closing gaps",1863,736,0.3951,0.3731,0.4175,
+lowest area grade,Primary,Expected standard,foundational,"Reading, writing, language and number foundations",1863,980,0.5260,0.5033,0.5486,
+lowest area grade,Primary,Expected standard,send,SEND and adaptation,1863,636,0.3414,0.3202,0.3632,
+lowest area grade,Primary,Expected standard,disadvantage,Disadvantaged pupils and the pupil premium,1863,315,0.1691,0.1527,0.1868,
+lowest area grade,Primary,Expected standard,attendance,Attendance and punctuality,1863,483,0.2593,0.2399,0.2796,
+lowest area grade,Primary,Expected standard,behaviour,Behaviour and attitudes,1863,108,0.0580,0.0482,0.0695,
+lowest area grade,Primary,Expected standard,personal_development,"Personal development, wider curriculum and preparation for life",1863,352,0.1889,0.1718,0.2074,precision below 0.8
+lowest area grade,Primary,Expected standard,early_years,Early years,1863,446,0.2394,0.2206,0.2593,
+lowest area grade,Primary,Expected standard,post16,Sixth form and post-16,1863,0,0.0000,0.0000,0.0021,precision below 0.8
+lowest area grade,Primary,Expected standard,leadership,"Leadership oversight, evaluation and governance",1863,475,0.2550,0.2357,0.2752,
+lowest area grade,Primary,Expected standard,staff_development,"Staff expertise, training and workload",1863,265,0.1422,0.1271,0.1588,
+lowest area grade,Primary,Expected standard,parents_partnerships,"Parents, families and partnerships",1863,129,0.0692,0.0586,0.0817,
+lowest area grade,Primary,Expected standard,outcomes,Published outcomes and attainment,1863,307,0.1648,0.1486,0.1823,precision below 0.8
+lowest area grade,Primary,Expected standard,other,Other (no theme),1863,11,0.0059,0.0033,0.0105,
+lowest area grade,Primary,Needs attention,curriculum_design,Curriculum design and sequencing,1038,367,0.3536,0.3251,0.3831,precision below 0.8
+lowest area grade,Primary,Needs attention,teaching_quality,Quality and consistency of teaching,1038,677,0.6522,0.6227,0.6806,
+lowest area grade,Primary,Needs attention,assessment,"Assessment, checking understanding and closing gaps",1038,650,0.6262,0.5964,0.6551,
+lowest area grade,Primary,Needs attention,foundational,"Reading, writing, language and number foundations",1038,756,0.7283,0.7005,0.7545,
+lowest area grade,Primary,Needs attention,send,SEND and adaptation,1038,516,0.4971,0.4668,0.5275,
+lowest area grade,Primary,Needs attention,disadvantage,Disadvantaged pupils and the pupil premium,1038,277,0.2669,0.2408,0.2946,
+lowest area grade,Primary,Needs attention,attendance,Attendance and punctuality,1038,463,0.4461,0.4161,0.4764,
+lowest area grade,Primary,Needs attention,behaviour,Behaviour and attitudes,1038,132,0.1272,0.1083,0.1488,
+lowest area grade,Primary,Needs attention,personal_development,"Personal development, wider curriculum and preparation for life",1038,187,0.1802,0.1580,0.2047,precision below 0.8
+lowest area grade,Primary,Needs attention,early_years,Early years,1038,333,0.3208,0.2931,0.3498,
+lowest area grade,Primary,Needs attention,post16,Sixth form and post-16,1038,0,0.0000,0.0000,0.0037,precision below 0.8
+lowest area grade,Primary,Needs attention,leadership,"Leadership oversight, evaluation and governance",1038,461,0.4441,0.4142,0.4745,
+lowest area grade,Primary,Needs attention,staff_development,"Staff expertise, training and workload",1038,265,0.2553,0.2297,0.2827,
+lowest area grade,Primary,Needs attention,parents_partnerships,"Parents, families and partnerships",1038,108,0.1040,0.0869,0.1241,
+lowest area grade,Primary,Needs attention,outcomes,Published outcomes and attainment,1038,339,0.3266,0.2987,0.3557,precision below 0.8
+lowest area grade,Primary,Needs attention,other,Other (no theme),1038,<10,,,,
+lowest area grade,Primary,Urgent improvement,curriculum_design,Curriculum design and sequencing,79,43,0.5443,0.4350,0.6495,precision below 0.8
+lowest area grade,Primary,Urgent improvement,teaching_quality,Quality and consistency of teaching,79,68,0.8608,0.7676,0.9204,
+lowest area grade,Primary,Urgent improvement,assessment,"Assessment, checking understanding and closing gaps",79,65,0.8228,0.7242,0.8914,
+lowest area grade,Primary,Urgent improvement,foundational,"Reading, writing, language and number foundations",79,68,0.8608,0.7676,0.9204,
+lowest area grade,Primary,Urgent improvement,send,SEND and adaptation,79,72,0.9114,0.8282,0.9564,
+lowest area grade,Primary,Urgent improvement,disadvantage,Disadvantaged pupils and the pupil premium,79,49,0.6203,0.5100,0.7193,
+lowest area grade,Primary,Urgent improvement,attendance,Attendance and punctuality,79,47,0.5949,0.4847,0.6963,
+lowest area grade,Primary,Urgent improvement,behaviour,Behaviour and attitudes,79,32,0.4051,0.3037,0.5153,
+lowest area grade,Primary,Urgent improvement,personal_development,"Personal development, wider curriculum and preparation for life",79,43,0.5443,0.4350,0.6495,precision below 0.8
+lowest area grade,Primary,Urgent improvement,early_years,Early years,79,56,0.7089,0.6009,0.7975,
+lowest area grade,Primary,Urgent improvement,post16,Sixth form and post-16,79,0,0.0000,0.0000,0.0464,precision below 0.8
+lowest area grade,Primary,Urgent improvement,leadership,"Leadership oversight, evaluation and governance",79,66,0.8354,0.7385,0.9012,
+lowest area grade,Primary,Urgent improvement,staff_development,"Staff expertise, training and workload",79,52,0.6582,0.5485,0.7533,
+lowest area grade,Primary,Urgent improvement,parents_partnerships,"Parents, families and partnerships",79,<10,,,,
+lowest area grade,Primary,Urgent improvement,outcomes,Published outcomes and attainment,79,24,0.3038,0.2134,0.4123,precision below 0.8
+lowest area grade,Primary,Urgent improvement,other,Other (no theme),79,0,0.0000,0.0000,0.0464,
+all reports,Secondary,All,curriculum_design,Curriculum design and sequencing,887,125,0.1409,0.1196,0.1654,precision below 0.8
+all reports,Secondary,All,teaching_quality,Quality and consistency of teaching,887,445,0.5017,0.4689,0.5345,
+all reports,Secondary,All,assessment,"Assessment, checking understanding and closing gaps",887,430,0.4848,0.4520,0.5177,
+all reports,Secondary,All,foundational,"Reading, writing, language and number foundations",887,226,0.2548,0.2272,0.2845,
+all reports,Secondary,All,send,SEND and adaptation,887,492,0.5547,0.5218,0.5871,
+all reports,Secondary,All,disadvantage,Disadvantaged pupils and the pupil premium,887,271,0.3055,0.2761,0.3366,
+all reports,Secondary,All,attendance,Attendance and punctuality,887,421,0.4746,0.4420,0.5075,
+all reports,Secondary,All,behaviour,Behaviour and attitudes,887,123,0.1387,0.1175,0.1630,
+all reports,Secondary,All,personal_development,"Personal development, wider curriculum and preparation for life",887,268,0.3021,0.2728,0.3332,precision below 0.8
+all reports,Secondary,All,early_years,Early years,887,<10,,,,
+all reports,Secondary,All,post16,Sixth form and post-16,887,137,0.1545,0.1322,0.1797,precision below 0.8
+all reports,Secondary,All,leadership,"Leadership oversight, evaluation and governance",887,276,0.3112,0.2816,0.3424,
+all reports,Secondary,All,staff_development,"Staff expertise, training and workload",887,136,0.1533,0.1311,0.1785,
+all reports,Secondary,All,parents_partnerships,"Parents, families and partnerships",887,52,0.0586,0.0450,0.0761,
+all reports,Secondary,All,outcomes,Published outcomes and attainment,887,298,0.3360,0.3056,0.3677,precision below 0.8
+all reports,Secondary,All,other,Other (no theme),887,11,0.0124,0.0069,0.0221,
+lowest area grade,Secondary,Exceptional,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+lowest area grade,Secondary,Exceptional,teaching_quality,Quality and consistency of teaching,0,,,,,
+lowest area grade,Secondary,Exceptional,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+lowest area grade,Secondary,Exceptional,foundational,"Reading, writing, language and number foundations",0,,,,,
+lowest area grade,Secondary,Exceptional,send,SEND and adaptation,0,,,,,
+lowest area grade,Secondary,Exceptional,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+lowest area grade,Secondary,Exceptional,attendance,Attendance and punctuality,0,,,,,
+lowest area grade,Secondary,Exceptional,behaviour,Behaviour and attitudes,0,,,,,
+lowest area grade,Secondary,Exceptional,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+lowest area grade,Secondary,Exceptional,early_years,Early years,0,,,,,
+lowest area grade,Secondary,Exceptional,post16,Sixth form and post-16,0,,,,,precision below 0.8
+lowest area grade,Secondary,Exceptional,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+lowest area grade,Secondary,Exceptional,staff_development,"Staff expertise, training and workload",0,,,,,
+lowest area grade,Secondary,Exceptional,parents_partnerships,"Parents, families and partnerships",0,,,,,
+lowest area grade,Secondary,Exceptional,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+lowest area grade,Secondary,Exceptional,other,Other (no theme),0,,,,,
+lowest area grade,Secondary,Strong standard,curriculum_design,Curriculum design and sequencing,100,<10,,,,precision below 0.8
+lowest area grade,Secondary,Strong standard,teaching_quality,Quality and consistency of teaching,100,22,0.2200,0.1500,0.3107,
+lowest area grade,Secondary,Strong standard,assessment,"Assessment, checking understanding and closing gaps",100,<10,,,,
+lowest area grade,Secondary,Strong standard,foundational,"Reading, writing, language and number foundations",100,<10,,,,
+lowest area grade,Secondary,Strong standard,send,SEND and adaptation,100,42,0.4200,0.3280,0.5179,
+lowest area grade,Secondary,Strong standard,disadvantage,Disadvantaged pupils and the pupil premium,100,23,0.2300,0.1584,0.3215,
+lowest area grade,Secondary,Strong standard,attendance,Attendance and punctuality,100,22,0.2200,0.1500,0.3107,
+lowest area grade,Secondary,Strong standard,behaviour,Behaviour and attitudes,100,<10,,,,
+lowest area grade,Secondary,Strong standard,personal_development,"Personal development, wider curriculum and preparation for life",100,21,0.2100,0.1417,0.2998,precision below 0.8
+lowest area grade,Secondary,Strong standard,early_years,Early years,100,0,0.0000,0.0000,0.0370,
+lowest area grade,Secondary,Strong standard,post16,Sixth form and post-16,100,<10,,,,precision below 0.8
+lowest area grade,Secondary,Strong standard,leadership,"Leadership oversight, evaluation and governance",100,13,0.1300,0.0776,0.2098,
+lowest area grade,Secondary,Strong standard,staff_development,"Staff expertise, training and workload",100,<10,,,,
+lowest area grade,Secondary,Strong standard,parents_partnerships,"Parents, families and partnerships",100,0,0.0000,0.0000,0.0370,
+lowest area grade,Secondary,Strong standard,outcomes,Published outcomes and attainment,100,11,0.1100,0.0625,0.1863,precision below 0.8
+lowest area grade,Secondary,Strong standard,other,Other (no theme),100,11,0.1100,0.0625,0.1863,
+lowest area grade,Secondary,Expected standard,curriculum_design,Curriculum design and sequencing,413,45,0.1090,0.0824,0.1427,precision below 0.8
+lowest area grade,Secondary,Expected standard,teaching_quality,Quality and consistency of teaching,413,208,0.5036,0.4556,0.5516,
+lowest area grade,Secondary,Expected standard,assessment,"Assessment, checking understanding and closing gaps",413,171,0.4140,0.3675,0.4621,
+lowest area grade,Secondary,Expected standard,foundational,"Reading, writing, language and number foundations",413,81,0.1961,0.1607,0.2371,
+lowest area grade,Secondary,Expected standard,send,SEND and adaptation,413,202,0.4891,0.4412,0.5372,
+lowest area grade,Secondary,Expected standard,disadvantage,Disadvantaged pupils and the pupil premium,413,109,0.2639,0.2237,0.3085,
+lowest area grade,Secondary,Expected standard,attendance,Attendance and punctuality,413,153,0.3705,0.3253,0.4180,
+lowest area grade,Secondary,Expected standard,behaviour,Behaviour and attitudes,413,33,0.0799,0.0575,0.1101,
+lowest area grade,Secondary,Expected standard,personal_development,"Personal development, wider curriculum and preparation for life",413,118,0.2857,0.2443,0.3311,precision below 0.8
+lowest area grade,Secondary,Expected standard,early_years,Early years,413,<10,,,,
+lowest area grade,Secondary,Expected standard,post16,Sixth form and post-16,413,74,0.1792,0.1452,0.2191,precision below 0.8
+lowest area grade,Secondary,Expected standard,leadership,"Leadership oversight, evaluation and governance",413,105,0.2542,0.2146,0.2984,
+lowest area grade,Secondary,Expected standard,staff_development,"Staff expertise, training and workload",413,52,0.1259,0.0973,0.1614,
+lowest area grade,Secondary,Expected standard,parents_partnerships,"Parents, families and partnerships",413,12,0.0291,0.0167,0.0501,
+lowest area grade,Secondary,Expected standard,outcomes,Published outcomes and attainment,413,118,0.2857,0.2443,0.3311,precision below 0.8
+lowest area grade,Secondary,Expected standard,other,Other (no theme),413,0,0.0000,0.0000,0.0092,
+lowest area grade,Secondary,Needs attention,curriculum_design,Curriculum design and sequencing,338,68,0.2012,0.1619,0.2472,precision below 0.8
+lowest area grade,Secondary,Needs attention,teaching_quality,Quality and consistency of teaching,338,189,0.5592,0.5059,0.6111,
+lowest area grade,Secondary,Needs attention,assessment,"Assessment, checking understanding and closing gaps",338,228,0.6746,0.6229,0.7223,
+lowest area grade,Secondary,Needs attention,foundational,"Reading, writing, language and number foundations",338,120,0.3550,0.3059,0.4074,
+lowest area grade,Secondary,Needs attention,send,SEND and adaptation,338,215,0.6361,0.5835,0.6856,
+lowest area grade,Secondary,Needs attention,disadvantage,Disadvantaged pupils and the pupil premium,338,116,0.3432,0.2946,0.3953,
+lowest area grade,Secondary,Needs attention,attendance,Attendance and punctuality,338,216,0.6391,0.5866,0.6884,
+lowest area grade,Secondary,Needs attention,behaviour,Behaviour and attitudes,338,66,0.1953,0.1565,0.2409,
+lowest area grade,Secondary,Needs attention,personal_development,"Personal development, wider curriculum and preparation for life",338,103,0.3047,0.2581,0.3558,precision below 0.8
+lowest area grade,Secondary,Needs attention,early_years,Early years,338,<10,,,,
+lowest area grade,Secondary,Needs attention,post16,Sixth form and post-16,338,53,0.1568,0.1219,0.1994,precision below 0.8
+lowest area grade,Secondary,Needs attention,leadership,"Leadership oversight, evaluation and governance",338,133,0.3935,0.3429,0.4465,
+lowest area grade,Secondary,Needs attention,staff_development,"Staff expertise, training and workload",338,68,0.2012,0.1619,0.2472,
+lowest area grade,Secondary,Needs attention,parents_partnerships,"Parents, families and partnerships",338,38,0.1124,0.0830,0.1506,
+lowest area grade,Secondary,Needs attention,outcomes,Published outcomes and attainment,338,151,0.4467,0.3946,0.5000,precision below 0.8
+lowest area grade,Secondary,Needs attention,other,Other (no theme),338,0,0.0000,0.0000,0.0112,
+lowest area grade,Secondary,Urgent improvement,curriculum_design,Curriculum design and sequencing,36,11,0.3056,0.1800,0.4686,precision below 0.8
+lowest area grade,Secondary,Urgent improvement,teaching_quality,Quality and consistency of teaching,36,26,0.7222,0.5601,0.8415,
+lowest area grade,Secondary,Urgent improvement,assessment,"Assessment, checking understanding and closing gaps",36,26,0.7222,0.5601,0.8415,
+lowest area grade,Secondary,Urgent improvement,foundational,"Reading, writing, language and number foundations",36,19,0.5278,0.3701,0.6801,
+lowest area grade,Secondary,Urgent improvement,send,SEND and adaptation,36,33,0.9167,0.7817,0.9713,
+lowest area grade,Secondary,Urgent improvement,disadvantage,Disadvantaged pupils and the pupil premium,36,23,0.6389,0.4758,0.7752,
+lowest area grade,Secondary,Urgent improvement,attendance,Attendance and punctuality,36,30,0.8333,0.6811,0.9213,
+lowest area grade,Secondary,Urgent improvement,behaviour,Behaviour and attitudes,36,20,0.5556,0.3958,0.7046,
+lowest area grade,Secondary,Urgent improvement,personal_development,"Personal development, wider curriculum and preparation for life",36,26,0.7222,0.5601,0.8415,precision below 0.8
+lowest area grade,Secondary,Urgent improvement,early_years,Early years,36,0,0.0000,0.0000,0.0964,
+lowest area grade,Secondary,Urgent improvement,post16,Sixth form and post-16,36,<10,,,,precision below 0.8
+lowest area grade,Secondary,Urgent improvement,leadership,"Leadership oversight, evaluation and governance",36,25,0.6944,0.5314,0.8200,
+lowest area grade,Secondary,Urgent improvement,staff_development,"Staff expertise, training and workload",36,14,0.3889,0.2478,0.5514,
+lowest area grade,Secondary,Urgent improvement,parents_partnerships,"Parents, families and partnerships",36,<10,,,,
+lowest area grade,Secondary,Urgent improvement,outcomes,Published outcomes and attainment,36,18,0.5000,0.3447,0.6553,precision below 0.8
+lowest area grade,Secondary,Urgent improvement,other,Other (no theme),36,0,0.0000,0.0000,0.0964,
+all reports,Special,All,curriculum_design,Curriculum design and sequencing,169,44,0.2604,0.2000,0.3313,precision below 0.8
+all reports,Special,All,teaching_quality,Quality and consistency of teaching,169,84,0.4970,0.4226,0.5716,
+all reports,Special,All,assessment,"Assessment, checking understanding and closing gaps",169,71,0.4201,0.3483,0.4955,
+all reports,Special,All,foundational,"Reading, writing, language and number foundations",169,42,0.2485,0.1894,0.3188,
+all reports,Special,All,send,SEND and adaptation,169,55,0.3254,0.2594,0.3993,
+all reports,Special,All,disadvantage,Disadvantaged pupils and the pupil premium,169,16,0.0947,0.0591,0.1482,
+all reports,Special,All,attendance,Attendance and punctuality,169,28,0.1657,0.1172,0.2290,
+all reports,Special,All,behaviour,Behaviour and attitudes,169,19,0.1124,0.0732,0.1689,
+all reports,Special,All,personal_development,"Personal development, wider curriculum and preparation for life",169,29,0.1716,0.1222,0.2356,precision below 0.8
+all reports,Special,All,early_years,Early years,169,<10,,,,
+all reports,Special,All,post16,Sixth form and post-16,169,13,0.0769,0.0455,0.1271,precision below 0.8
+all reports,Special,All,leadership,"Leadership oversight, evaluation and governance",169,66,0.3905,0.3202,0.4657,
+all reports,Special,All,staff_development,"Staff expertise, training and workload",169,42,0.2485,0.1894,0.3188,
+all reports,Special,All,parents_partnerships,"Parents, families and partnerships",169,16,0.0947,0.0591,0.1482,
+all reports,Special,All,outcomes,Published outcomes and attainment,169,30,0.1775,0.1273,0.2421,precision below 0.8
+all reports,Special,All,other,Other (no theme),169,<10,,,,
+lowest area grade,Special,Exceptional,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+lowest area grade,Special,Exceptional,teaching_quality,Quality and consistency of teaching,0,,,,,
+lowest area grade,Special,Exceptional,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+lowest area grade,Special,Exceptional,foundational,"Reading, writing, language and number foundations",0,,,,,
+lowest area grade,Special,Exceptional,send,SEND and adaptation,0,,,,,
+lowest area grade,Special,Exceptional,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+lowest area grade,Special,Exceptional,attendance,Attendance and punctuality,0,,,,,
+lowest area grade,Special,Exceptional,behaviour,Behaviour and attitudes,0,,,,,
+lowest area grade,Special,Exceptional,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+lowest area grade,Special,Exceptional,early_years,Early years,0,,,,,
+lowest area grade,Special,Exceptional,post16,Sixth form and post-16,0,,,,,precision below 0.8
+lowest area grade,Special,Exceptional,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+lowest area grade,Special,Exceptional,staff_development,"Staff expertise, training and workload",0,,,,,
+lowest area grade,Special,Exceptional,parents_partnerships,"Parents, families and partnerships",0,,,,,
+lowest area grade,Special,Exceptional,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+lowest area grade,Special,Exceptional,other,Other (no theme),0,,,,,
+lowest area grade,Special,Strong standard,curriculum_design,Curriculum design and sequencing,43,<10,,,,precision below 0.8
+lowest area grade,Special,Strong standard,teaching_quality,Quality and consistency of teaching,43,<10,,,,
+lowest area grade,Special,Strong standard,assessment,"Assessment, checking understanding and closing gaps",43,<10,,,,
+lowest area grade,Special,Strong standard,foundational,"Reading, writing, language and number foundations",43,<10,,,,
+lowest area grade,Special,Strong standard,send,SEND and adaptation,43,<10,,,,
+lowest area grade,Special,Strong standard,disadvantage,Disadvantaged pupils and the pupil premium,43,<10,,,,
+lowest area grade,Special,Strong standard,attendance,Attendance and punctuality,43,<10,,,,
+lowest area grade,Special,Strong standard,behaviour,Behaviour and attitudes,43,<10,,,,
+lowest area grade,Special,Strong standard,personal_development,"Personal development, wider curriculum and preparation for life",43,<10,,,,precision below 0.8
+lowest area grade,Special,Strong standard,early_years,Early years,43,0,0.0000,0.0000,0.0820,
+lowest area grade,Special,Strong standard,post16,Sixth form and post-16,43,<10,,,,precision below 0.8
+lowest area grade,Special,Strong standard,leadership,"Leadership oversight, evaluation and governance",43,<10,,,,
+lowest area grade,Special,Strong standard,staff_development,"Staff expertise, training and workload",43,<10,,,,
+lowest area grade,Special,Strong standard,parents_partnerships,"Parents, families and partnerships",43,<10,,,,
+lowest area grade,Special,Strong standard,outcomes,Published outcomes and attainment,43,<10,,,,precision below 0.8
+lowest area grade,Special,Strong standard,other,Other (no theme),43,<10,,,,
+lowest area grade,Special,Expected standard,curriculum_design,Curriculum design and sequencing,89,23,0.2584,0.1788,0.3580,precision below 0.8
+lowest area grade,Special,Expected standard,teaching_quality,Quality and consistency of teaching,89,49,0.5506,0.4473,0.6497,
+lowest area grade,Special,Expected standard,assessment,"Assessment, checking understanding and closing gaps",89,41,0.4607,0.3609,0.5637,
+lowest area grade,Special,Expected standard,foundational,"Reading, writing, language and number foundations",89,26,0.2921,0.2078,0.3936,
+lowest area grade,Special,Expected standard,send,SEND and adaptation,89,25,0.2809,0.1981,0.3818,
+lowest area grade,Special,Expected standard,disadvantage,Disadvantaged pupils and the pupil premium,89,10,0.1124,0.0622,0.1946,
+lowest area grade,Special,Expected standard,attendance,Attendance and punctuality,89,14,0.1573,0.0961,0.2469,
+lowest area grade,Special,Expected standard,behaviour,Behaviour and attitudes,89,<10,,,,
+lowest area grade,Special,Expected standard,personal_development,"Personal development, wider curriculum and preparation for life",89,16,0.1798,0.1138,0.2723,precision below 0.8
+lowest area grade,Special,Expected standard,early_years,Early years,89,<10,,,,
+lowest area grade,Special,Expected standard,post16,Sixth form and post-16,89,<10,,,,precision below 0.8
+lowest area grade,Special,Expected standard,leadership,"Leadership oversight, evaluation and governance",89,34,0.3820,0.2879,0.4859,
+lowest area grade,Special,Expected standard,staff_development,"Staff expertise, training and workload",89,24,0.2697,0.1884,0.3700,
+lowest area grade,Special,Expected standard,parents_partnerships,"Parents, families and partnerships",89,<10,,,,
+lowest area grade,Special,Expected standard,outcomes,Published outcomes and attainment,89,13,0.1461,0.0874,0.2340,precision below 0.8
+lowest area grade,Special,Expected standard,other,Other (no theme),89,<10,,,,
+lowest area grade,Special,Needs attention,curriculum_design,Curriculum design and sequencing,32,10,0.3125,0.1795,0.4857,precision below 0.8
+lowest area grade,Special,Needs attention,teaching_quality,Quality and consistency of teaching,32,24,0.7500,0.5789,0.8675,
+lowest area grade,Special,Needs attention,assessment,"Assessment, checking understanding and closing gaps",32,22,0.6875,0.5143,0.8205,
+lowest area grade,Special,Needs attention,foundational,"Reading, writing, language and number foundations",32,11,0.3438,0.2041,0.5169,
+lowest area grade,Special,Needs attention,send,SEND and adaptation,32,17,0.5312,0.3645,0.6913,
+lowest area grade,Special,Needs attention,disadvantage,Disadvantaged pupils and the pupil premium,32,<10,,,,
+lowest area grade,Special,Needs attention,attendance,Attendance and punctuality,32,<10,,,,
+lowest area grade,Special,Needs attention,behaviour,Behaviour and attitudes,32,<10,,,,
+lowest area grade,Special,Needs attention,personal_development,"Personal development, wider curriculum and preparation for life",32,<10,,,,precision below 0.8
+lowest area grade,Special,Needs attention,early_years,Early years,32,<10,,,,
+lowest area grade,Special,Needs attention,post16,Sixth form and post-16,32,<10,,,,precision below 0.8
+lowest area grade,Special,Needs attention,leadership,"Leadership oversight, evaluation and governance",32,20,0.6250,0.4525,0.7707,
+lowest area grade,Special,Needs attention,staff_development,"Staff expertise, training and workload",32,11,0.3438,0.2041,0.5169,
+lowest area grade,Special,Needs attention,parents_partnerships,"Parents, families and partnerships",32,<10,,,,
+lowest area grade,Special,Needs attention,outcomes,Published outcomes and attainment,32,<10,,,,precision below 0.8
+lowest area grade,Special,Needs attention,other,Other (no theme),32,0,0.0000,0.0000,0.1072,
+lowest area grade,Special,Urgent improvement,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+lowest area grade,Special,Urgent improvement,teaching_quality,Quality and consistency of teaching,<10,,,,,
+lowest area grade,Special,Urgent improvement,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+lowest area grade,Special,Urgent improvement,foundational,"Reading, writing, language and number foundations",<10,,,,,
+lowest area grade,Special,Urgent improvement,send,SEND and adaptation,<10,,,,,
+lowest area grade,Special,Urgent improvement,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+lowest area grade,Special,Urgent improvement,attendance,Attendance and punctuality,<10,,,,,
+lowest area grade,Special,Urgent improvement,behaviour,Behaviour and attitudes,<10,,,,,
+lowest area grade,Special,Urgent improvement,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+lowest area grade,Special,Urgent improvement,early_years,Early years,<10,,,,,
+lowest area grade,Special,Urgent improvement,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+lowest area grade,Special,Urgent improvement,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+lowest area grade,Special,Urgent improvement,staff_development,"Staff expertise, training and workload",<10,,,,,
+lowest area grade,Special,Urgent improvement,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+lowest area grade,Special,Urgent improvement,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+lowest area grade,Special,Urgent improvement,other,Other (no theme),<10,,,,,
+all reports,Nursery,All,curriculum_design,Curriculum design and sequencing,58,12,0.2069,0.1225,0.3277,precision below 0.8
+all reports,Nursery,All,teaching_quality,Quality and consistency of teaching,58,24,0.4138,0.2963,0.5420,
+all reports,Nursery,All,assessment,"Assessment, checking understanding and closing gaps",58,14,0.2414,0.1496,0.3653,
+all reports,Nursery,All,foundational,"Reading, writing, language and number foundations",58,15,0.2586,0.1635,0.3838,
+all reports,Nursery,All,send,SEND and adaptation,58,14,0.2414,0.1496,0.3653,
+all reports,Nursery,All,disadvantage,Disadvantaged pupils and the pupil premium,58,10,0.1724,0.0964,0.2891,
+all reports,Nursery,All,attendance,Attendance and punctuality,58,16,0.2759,0.1775,0.4020,
+all reports,Nursery,All,behaviour,Behaviour and attitudes,58,<10,,,,
+all reports,Nursery,All,personal_development,"Personal development, wider curriculum and preparation for life",58,<10,,,,precision below 0.8
+all reports,Nursery,All,early_years,Early years,58,21,0.3621,0.2505,0.4907,
+all reports,Nursery,All,post16,Sixth form and post-16,58,0,0.0000,0.0000,0.0621,precision below 0.8
+all reports,Nursery,All,leadership,"Leadership oversight, evaluation and governance",58,19,0.3276,0.2208,0.4558,
+all reports,Nursery,All,staff_development,"Staff expertise, training and workload",58,12,0.2069,0.1225,0.3277,
+all reports,Nursery,All,parents_partnerships,"Parents, families and partnerships",58,<10,,,,
+all reports,Nursery,All,outcomes,Published outcomes and attainment,58,<10,,,,precision below 0.8
+all reports,Nursery,All,other,Other (no theme),58,<10,,,,
+lowest area grade,Nursery,Exceptional,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+lowest area grade,Nursery,Exceptional,teaching_quality,Quality and consistency of teaching,0,,,,,
+lowest area grade,Nursery,Exceptional,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+lowest area grade,Nursery,Exceptional,foundational,"Reading, writing, language and number foundations",0,,,,,
+lowest area grade,Nursery,Exceptional,send,SEND and adaptation,0,,,,,
+lowest area grade,Nursery,Exceptional,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+lowest area grade,Nursery,Exceptional,attendance,Attendance and punctuality,0,,,,,
+lowest area grade,Nursery,Exceptional,behaviour,Behaviour and attitudes,0,,,,,
+lowest area grade,Nursery,Exceptional,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+lowest area grade,Nursery,Exceptional,early_years,Early years,0,,,,,
+lowest area grade,Nursery,Exceptional,post16,Sixth form and post-16,0,,,,,precision below 0.8
+lowest area grade,Nursery,Exceptional,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+lowest area grade,Nursery,Exceptional,staff_development,"Staff expertise, training and workload",0,,,,,
+lowest area grade,Nursery,Exceptional,parents_partnerships,"Parents, families and partnerships",0,,,,,
+lowest area grade,Nursery,Exceptional,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+lowest area grade,Nursery,Exceptional,other,Other (no theme),0,,,,,
+lowest area grade,Nursery,Strong standard,curriculum_design,Curriculum design and sequencing,18,<10,,,,precision below 0.8
+lowest area grade,Nursery,Strong standard,teaching_quality,Quality and consistency of teaching,18,<10,,,,
+lowest area grade,Nursery,Strong standard,assessment,"Assessment, checking understanding and closing gaps",18,<10,,,,
+lowest area grade,Nursery,Strong standard,foundational,"Reading, writing, language and number foundations",18,0,0.0000,0.0000,0.1759,
+lowest area grade,Nursery,Strong standard,send,SEND and adaptation,18,<10,,,,
+lowest area grade,Nursery,Strong standard,disadvantage,Disadvantaged pupils and the pupil premium,18,<10,,,,
+lowest area grade,Nursery,Strong standard,attendance,Attendance and punctuality,18,<10,,,,
+lowest area grade,Nursery,Strong standard,behaviour,Behaviour and attitudes,18,<10,,,,
+lowest area grade,Nursery,Strong standard,personal_development,"Personal development, wider curriculum and preparation for life",18,<10,,,,precision below 0.8
+lowest area grade,Nursery,Strong standard,early_years,Early years,18,<10,,,,
+lowest area grade,Nursery,Strong standard,post16,Sixth form and post-16,18,0,0.0000,0.0000,0.1759,precision below 0.8
+lowest area grade,Nursery,Strong standard,leadership,"Leadership oversight, evaluation and governance",18,<10,,,,
+lowest area grade,Nursery,Strong standard,staff_development,"Staff expertise, training and workload",18,<10,,,,
+lowest area grade,Nursery,Strong standard,parents_partnerships,"Parents, families and partnerships",18,<10,,,,
+lowest area grade,Nursery,Strong standard,outcomes,Published outcomes and attainment,18,<10,,,,precision below 0.8
+lowest area grade,Nursery,Strong standard,other,Other (no theme),18,<10,,,,
+lowest area grade,Nursery,Expected standard,curriculum_design,Curriculum design and sequencing,31,<10,,,,precision below 0.8
+lowest area grade,Nursery,Expected standard,teaching_quality,Quality and consistency of teaching,31,15,0.4839,0.3197,0.6516,
+lowest area grade,Nursery,Expected standard,assessment,"Assessment, checking understanding and closing gaps",31,10,0.3226,0.1857,0.4986,
+lowest area grade,Nursery,Expected standard,foundational,"Reading, writing, language and number foundations",31,11,0.3548,0.2112,0.5305,
+lowest area grade,Nursery,Expected standard,send,SEND and adaptation,31,<10,,,,
+lowest area grade,Nursery,Expected standard,disadvantage,Disadvantaged pupils and the pupil premium,31,<10,,,,
+lowest area grade,Nursery,Expected standard,attendance,Attendance and punctuality,31,<10,,,,
+lowest area grade,Nursery,Expected standard,behaviour,Behaviour and attitudes,31,<10,,,,
+lowest area grade,Nursery,Expected standard,personal_development,"Personal development, wider curriculum and preparation for life",31,<10,,,,precision below 0.8
+lowest area grade,Nursery,Expected standard,early_years,Early years,31,14,0.4516,0.2916,0.6223,
+lowest area grade,Nursery,Expected standard,post16,Sixth form and post-16,31,0,0.0000,0.0000,0.1103,precision below 0.8
+lowest area grade,Nursery,Expected standard,leadership,"Leadership oversight, evaluation and governance",31,11,0.3548,0.2112,0.5305,
+lowest area grade,Nursery,Expected standard,staff_development,"Staff expertise, training and workload",31,<10,,,,
+lowest area grade,Nursery,Expected standard,parents_partnerships,"Parents, families and partnerships",31,<10,,,,
+lowest area grade,Nursery,Expected standard,outcomes,Published outcomes and attainment,31,0,0.0000,0.0000,0.1103,precision below 0.8
+lowest area grade,Nursery,Expected standard,other,Other (no theme),31,0,0.0000,0.0000,0.1103,
+lowest area grade,Nursery,Needs attention,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+lowest area grade,Nursery,Needs attention,teaching_quality,Quality and consistency of teaching,<10,,,,,
+lowest area grade,Nursery,Needs attention,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+lowest area grade,Nursery,Needs attention,foundational,"Reading, writing, language and number foundations",<10,,,,,
+lowest area grade,Nursery,Needs attention,send,SEND and adaptation,<10,,,,,
+lowest area grade,Nursery,Needs attention,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+lowest area grade,Nursery,Needs attention,attendance,Attendance and punctuality,<10,,,,,
+lowest area grade,Nursery,Needs attention,behaviour,Behaviour and attitudes,<10,,,,,
+lowest area grade,Nursery,Needs attention,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+lowest area grade,Nursery,Needs attention,early_years,Early years,<10,,,,,
+lowest area grade,Nursery,Needs attention,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+lowest area grade,Nursery,Needs attention,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+lowest area grade,Nursery,Needs attention,staff_development,"Staff expertise, training and workload",<10,,,,,
+lowest area grade,Nursery,Needs attention,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+lowest area grade,Nursery,Needs attention,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+lowest area grade,Nursery,Needs attention,other,Other (no theme),<10,,,,,
+lowest area grade,Nursery,Urgent improvement,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+lowest area grade,Nursery,Urgent improvement,teaching_quality,Quality and consistency of teaching,<10,,,,,
+lowest area grade,Nursery,Urgent improvement,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+lowest area grade,Nursery,Urgent improvement,foundational,"Reading, writing, language and number foundations",<10,,,,,
+lowest area grade,Nursery,Urgent improvement,send,SEND and adaptation,<10,,,,,
+lowest area grade,Nursery,Urgent improvement,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+lowest area grade,Nursery,Urgent improvement,attendance,Attendance and punctuality,<10,,,,,
+lowest area grade,Nursery,Urgent improvement,behaviour,Behaviour and attitudes,<10,,,,,
+lowest area grade,Nursery,Urgent improvement,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+lowest area grade,Nursery,Urgent improvement,early_years,Early years,<10,,,,,
+lowest area grade,Nursery,Urgent improvement,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+lowest area grade,Nursery,Urgent improvement,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+lowest area grade,Nursery,Urgent improvement,staff_development,"Staff expertise, training and workload",<10,,,,,
+lowest area grade,Nursery,Urgent improvement,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+lowest area grade,Nursery,Urgent improvement,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+lowest area grade,Nursery,Urgent improvement,other,Other (no theme),<10,,,,,
+all reports,Alternative provision,All,curriculum_design,Curriculum design and sequencing,48,12,0.2500,0.1492,0.3878,precision below 0.8
+all reports,Alternative provision,All,teaching_quality,Quality and consistency of teaching,48,20,0.4167,0.2885,0.5572,
+all reports,Alternative provision,All,assessment,"Assessment, checking understanding and closing gaps",48,11,0.2292,0.1331,0.3654,
+all reports,Alternative provision,All,foundational,"Reading, writing, language and number foundations",48,15,0.3125,0.1995,0.4533,
+all reports,Alternative provision,All,send,SEND and adaptation,48,19,0.3958,0.2702,0.5369,
+all reports,Alternative provision,All,disadvantage,Disadvantaged pupils and the pupil premium,48,<10,,,,
+all reports,Alternative provision,All,attendance,Attendance and punctuality,48,15,0.3125,0.1995,0.4533,
+all reports,Alternative provision,All,behaviour,Behaviour and attitudes,48,<10,,,,
+all reports,Alternative provision,All,personal_development,"Personal development, wider curriculum and preparation for life",48,12,0.2500,0.1492,0.3878,precision below 0.8
+all reports,Alternative provision,All,early_years,Early years,48,0,0.0000,0.0000,0.0741,
+all reports,Alternative provision,All,post16,Sixth form and post-16,48,0,0.0000,0.0000,0.0741,precision below 0.8
+all reports,Alternative provision,All,leadership,"Leadership oversight, evaluation and governance",48,13,0.2708,0.1657,0.4100,
+all reports,Alternative provision,All,staff_development,"Staff expertise, training and workload",48,10,0.2083,0.1173,0.3426,
+all reports,Alternative provision,All,parents_partnerships,"Parents, families and partnerships",48,<10,,,,
+all reports,Alternative provision,All,outcomes,Published outcomes and attainment,48,<10,,,,precision below 0.8
+all reports,Alternative provision,All,other,Other (no theme),48,<10,,,,
+lowest area grade,Alternative provision,Exceptional,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+lowest area grade,Alternative provision,Exceptional,teaching_quality,Quality and consistency of teaching,0,,,,,
+lowest area grade,Alternative provision,Exceptional,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+lowest area grade,Alternative provision,Exceptional,foundational,"Reading, writing, language and number foundations",0,,,,,
+lowest area grade,Alternative provision,Exceptional,send,SEND and adaptation,0,,,,,
+lowest area grade,Alternative provision,Exceptional,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+lowest area grade,Alternative provision,Exceptional,attendance,Attendance and punctuality,0,,,,,
+lowest area grade,Alternative provision,Exceptional,behaviour,Behaviour and attitudes,0,,,,,
+lowest area grade,Alternative provision,Exceptional,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+lowest area grade,Alternative provision,Exceptional,early_years,Early years,0,,,,,
+lowest area grade,Alternative provision,Exceptional,post16,Sixth form and post-16,0,,,,,precision below 0.8
+lowest area grade,Alternative provision,Exceptional,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+lowest area grade,Alternative provision,Exceptional,staff_development,"Staff expertise, training and workload",0,,,,,
+lowest area grade,Alternative provision,Exceptional,parents_partnerships,"Parents, families and partnerships",0,,,,,
+lowest area grade,Alternative provision,Exceptional,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+lowest area grade,Alternative provision,Exceptional,other,Other (no theme),0,,,,,
+lowest area grade,Alternative provision,Strong standard,curriculum_design,Curriculum design and sequencing,12,<10,,,,precision below 0.8
+lowest area grade,Alternative provision,Strong standard,teaching_quality,Quality and consistency of teaching,12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,assessment,"Assessment, checking understanding and closing gaps",12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,foundational,"Reading, writing, language and number foundations",12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,send,SEND and adaptation,12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,disadvantage,Disadvantaged pupils and the pupil premium,12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,attendance,Attendance and punctuality,12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,behaviour,Behaviour and attitudes,12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,personal_development,"Personal development, wider curriculum and preparation for life",12,<10,,,,precision below 0.8
+lowest area grade,Alternative provision,Strong standard,early_years,Early years,12,0,0.0000,0.0000,0.2425,
+lowest area grade,Alternative provision,Strong standard,post16,Sixth form and post-16,12,0,0.0000,0.0000,0.2425,precision below 0.8
+lowest area grade,Alternative provision,Strong standard,leadership,"Leadership oversight, evaluation and governance",12,<10,,,,
+lowest area grade,Alternative provision,Strong standard,staff_development,"Staff expertise, training and workload",12,0,0.0000,0.0000,0.2425,
+lowest area grade,Alternative provision,Strong standard,parents_partnerships,"Parents, families and partnerships",12,0,0.0000,0.0000,0.2425,
+lowest area grade,Alternative provision,Strong standard,outcomes,Published outcomes and attainment,12,<10,,,,precision below 0.8
+lowest area grade,Alternative provision,Strong standard,other,Other (no theme),12,<10,,,,
+lowest area grade,Alternative provision,Expected standard,curriculum_design,Curriculum design and sequencing,28,<10,,,,precision below 0.8
+lowest area grade,Alternative provision,Expected standard,teaching_quality,Quality and consistency of teaching,28,11,0.3929,0.2357,0.5759,
+lowest area grade,Alternative provision,Expected standard,assessment,"Assessment, checking understanding and closing gaps",28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,foundational,"Reading, writing, language and number foundations",28,11,0.3929,0.2357,0.5759,
+lowest area grade,Alternative provision,Expected standard,send,SEND and adaptation,28,11,0.3929,0.2357,0.5759,
+lowest area grade,Alternative provision,Expected standard,disadvantage,Disadvantaged pupils and the pupil premium,28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,attendance,Attendance and punctuality,28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,behaviour,Behaviour and attitudes,28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,personal_development,"Personal development, wider curriculum and preparation for life",28,<10,,,,precision below 0.8
+lowest area grade,Alternative provision,Expected standard,early_years,Early years,28,0,0.0000,0.0000,0.1206,
+lowest area grade,Alternative provision,Expected standard,post16,Sixth form and post-16,28,0,0.0000,0.0000,0.1206,precision below 0.8
+lowest area grade,Alternative provision,Expected standard,leadership,"Leadership oversight, evaluation and governance",28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,staff_development,"Staff expertise, training and workload",28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,parents_partnerships,"Parents, families and partnerships",28,<10,,,,
+lowest area grade,Alternative provision,Expected standard,outcomes,Published outcomes and attainment,28,<10,,,,precision below 0.8
+lowest area grade,Alternative provision,Expected standard,other,Other (no theme),28,<10,,,,
+lowest area grade,Alternative provision,Needs attention,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Needs attention,teaching_quality,Quality and consistency of teaching,<10,,,,,
+lowest area grade,Alternative provision,Needs attention,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+lowest area grade,Alternative provision,Needs attention,foundational,"Reading, writing, language and number foundations",<10,,,,,
+lowest area grade,Alternative provision,Needs attention,send,SEND and adaptation,<10,,,,,
+lowest area grade,Alternative provision,Needs attention,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+lowest area grade,Alternative provision,Needs attention,attendance,Attendance and punctuality,<10,,,,,
+lowest area grade,Alternative provision,Needs attention,behaviour,Behaviour and attitudes,<10,,,,,
+lowest area grade,Alternative provision,Needs attention,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Needs attention,early_years,Early years,<10,,,,,
+lowest area grade,Alternative provision,Needs attention,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Needs attention,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+lowest area grade,Alternative provision,Needs attention,staff_development,"Staff expertise, training and workload",<10,,,,,
+lowest area grade,Alternative provision,Needs attention,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+lowest area grade,Alternative provision,Needs attention,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Needs attention,other,Other (no theme),<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Urgent improvement,teaching_quality,Quality and consistency of teaching,<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,foundational,"Reading, writing, language and number foundations",<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,send,SEND and adaptation,<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,attendance,Attendance and punctuality,<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,behaviour,Behaviour and attitudes,<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Urgent improvement,early_years,Early years,<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Urgent improvement,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,staff_development,"Staff expertise, training and workload",<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+lowest area grade,Alternative provision,Urgent improvement,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+lowest area grade,Alternative provision,Urgent improvement,other,Other (no theme),<10,,,,,
+areas below Expected standard,All phases,0,curriculum_design,Curriculum design and sequencing,2866,538,0.1877,0.1738,0.2024,precision below 0.8
+areas below Expected standard,All phases,0,teaching_quality,Quality and consistency of teaching,2866,1383,0.4826,0.4643,0.5009,
+areas below Expected standard,All phases,0,assessment,"Assessment, checking understanding and closing gaps",2866,991,0.3458,0.3286,0.3634,
+areas below Expected standard,All phases,0,foundational,"Reading, writing, language and number foundations",2866,1170,0.4082,0.3904,0.4263,
+areas below Expected standard,All phases,0,send,SEND and adaptation,2866,1019,0.3555,0.3382,0.3733,
+areas below Expected standard,All phases,0,disadvantage,Disadvantaged pupils and the pupil premium,2866,536,0.1870,0.1732,0.2017,
+areas below Expected standard,All phases,0,attendance,Attendance and punctuality,2866,732,0.2554,0.2398,0.2717,
+areas below Expected standard,All phases,0,behaviour,Behaviour and attitudes,2866,163,0.0569,0.0490,0.0660,
+areas below Expected standard,All phases,0,personal_development,"Personal development, wider curriculum and preparation for life",2866,548,0.1912,0.1772,0.2060,precision below 0.8
+areas below Expected standard,All phases,0,early_years,Early years,2866,477,0.1664,0.1532,0.1805,
+areas below Expected standard,All phases,0,post16,Sixth form and post-16,2866,89,0.0311,0.0253,0.0381,precision below 0.8
+areas below Expected standard,All phases,0,leadership,"Leadership oversight, evaluation and governance",2866,698,0.2435,0.2282,0.2596,
+areas below Expected standard,All phases,0,staff_development,"Staff expertise, training and workload",2866,371,0.1294,0.1177,0.1422,
+areas below Expected standard,All phases,0,parents_partnerships,"Parents, families and partnerships",2866,173,0.0604,0.0522,0.0697,
+areas below Expected standard,All phases,0,outcomes,Published outcomes and attainment,2866,510,0.1779,0.1644,0.1924,precision below 0.8
+areas below Expected standard,All phases,0,other,Other (no theme),2866,67,0.0234,0.0185,0.0296,
+areas below Expected standard,All phases,1,curriculum_design,Curriculum design and sequencing,499,96,0.1924,0.1602,0.2293,precision below 0.8
+areas below Expected standard,All phases,1,teaching_quality,Quality and consistency of teaching,499,272,0.5451,0.5012,0.5883,
+areas below Expected standard,All phases,1,assessment,"Assessment, checking understanding and closing gaps",499,264,0.5291,0.4852,0.5725,
+areas below Expected standard,All phases,1,foundational,"Reading, writing, language and number foundations",499,286,0.5731,0.5294,0.6158,
+areas below Expected standard,All phases,1,send,SEND and adaptation,499,187,0.3747,0.3334,0.4180,
+areas below Expected standard,All phases,1,disadvantage,Disadvantaged pupils and the pupil premium,499,105,0.2104,0.1769,0.2483,
+areas below Expected standard,All phases,1,attendance,Attendance and punctuality,499,221,0.4429,0.3999,0.4867,
+areas below Expected standard,All phases,1,behaviour,Behaviour and attitudes,499,43,0.0862,0.0646,0.1141,
+areas below Expected standard,All phases,1,personal_development,"Personal development, wider curriculum and preparation for life",499,84,0.1683,0.1381,0.2037,precision below 0.8
+areas below Expected standard,All phases,1,early_years,Early years,499,93,0.1864,0.1546,0.2229,
+areas below Expected standard,All phases,1,post16,Sixth form and post-16,499,19,0.0381,0.0245,0.0587,precision below 0.8
+areas below Expected standard,All phases,1,leadership,"Leadership oversight, evaluation and governance",499,153,0.3066,0.2678,0.3484,
+areas below Expected standard,All phases,1,staff_development,"Staff expertise, training and workload",499,83,0.1663,0.1362,0.2015,
+areas below Expected standard,All phases,1,parents_partnerships,"Parents, families and partnerships",499,44,0.0882,0.0663,0.1163,
+areas below Expected standard,All phases,1,outcomes,Published outcomes and attainment,499,182,0.3647,0.3237,0.4078,precision below 0.8
+areas below Expected standard,All phases,1,other,Other (no theme),499,<10,,,,
+areas below Expected standard,All phases,2 or more,curriculum_design,Curriculum design and sequencing,1046,413,0.3948,0.3657,0.4248,precision below 0.8
+areas below Expected standard,All phases,2 or more,teaching_quality,Quality and consistency of teaching,1046,726,0.6941,0.6655,0.7212,
+areas below Expected standard,All phases,2 or more,assessment,"Assessment, checking understanding and closing gaps",1046,737,0.7046,0.6762,0.7314,
+areas below Expected standard,All phases,2 or more,foundational,"Reading, writing, language and number foundations",1046,698,0.6673,0.6382,0.6952,
+areas below Expected standard,All phases,2 or more,send,SEND and adaptation,1046,683,0.6530,0.6236,0.6812,
+areas below Expected standard,All phases,2 or more,disadvantage,Disadvantaged pupils and the pupil premium,1046,366,0.3499,0.3216,0.3793,
+areas below Expected standard,All phases,2 or more,attendance,Attendance and punctuality,1046,557,0.5325,0.5022,0.5626,
+areas below Expected standard,All phases,2 or more,behaviour,Behaviour and attitudes,1046,227,0.2170,0.1931,0.2430,
+areas below Expected standard,All phases,2 or more,personal_development,"Personal development, wider curriculum and preparation for life",1046,292,0.2792,0.2528,0.3071,precision below 0.8
+areas below Expected standard,All phases,2 or more,early_years,Early years,1046,306,0.2925,0.2658,0.3208,
+areas below Expected standard,All phases,2 or more,post16,Sixth form and post-16,1046,42,0.0402,0.0298,0.0538,precision below 0.8
+areas below Expected standard,All phases,2 or more,leadership,"Leadership oversight, evaluation and governance",1046,566,0.5411,0.5108,0.5711,
+areas below Expected standard,All phases,2 or more,staff_development,"Staff expertise, training and workload",1046,338,0.3231,0.2955,0.3521,
+areas below Expected standard,All phases,2 or more,parents_partnerships,"Parents, families and partnerships",1046,115,0.1099,0.0924,0.1303,
+areas below Expected standard,All phases,2 or more,outcomes,Published outcomes and attainment,1046,360,0.3442,0.3160,0.3735,precision below 0.8
+areas below Expected standard,All phases,2 or more,other,Other (no theme),1046,0,0.0000,0.0000,0.0037,
+areas below Expected standard,Primary,0,curriculum_design,Curriculum design and sequencing,2132,444,0.2083,0.1916,0.2260,precision below 0.8
+areas below Expected standard,Primary,0,teaching_quality,Quality and consistency of teaching,2132,1063,0.4986,0.4774,0.5198,
+areas below Expected standard,Primary,0,assessment,"Assessment, checking understanding and closing gaps",2132,751,0.3523,0.3323,0.3728,
+areas below Expected standard,Primary,0,foundational,"Reading, writing, language and number foundations",2132,1032,0.4841,0.4629,0.5053,
+areas below Expected standard,Primary,0,send,SEND and adaptation,2132,721,0.3382,0.3184,0.3585,
+areas below Expected standard,Primary,0,disadvantage,Disadvantaged pupils and the pupil premium,2132,378,0.1773,0.1617,0.1941,
+areas below Expected standard,Primary,0,attendance,Attendance and punctuality,2132,520,0.2439,0.2261,0.2626,
+areas below Expected standard,Primary,0,behaviour,Behaviour and attitudes,2132,111,0.0521,0.0434,0.0623,
+areas below Expected standard,Primary,0,personal_development,"Personal development, wider curriculum and preparation for life",2132,380,0.1782,0.1626,0.1951,precision below 0.8
+areas below Expected standard,Primary,0,early_years,Early years,2132,454,0.2129,0.1961,0.2308,
+areas below Expected standard,Primary,0,post16,Sixth form and post-16,2132,0,0.0000,0.0000,0.0018,precision below 0.8
+areas below Expected standard,Primary,0,leadership,"Leadership oversight, evaluation and governance",2132,516,0.2420,0.2243,0.2607,
+areas below Expected standard,Primary,0,staff_development,"Staff expertise, training and workload",2132,275,0.1290,0.1154,0.1439,
+areas below Expected standard,Primary,0,parents_partnerships,"Parents, families and partnerships",2132,144,0.0675,0.0576,0.0790,
+areas below Expected standard,Primary,0,outcomes,Published outcomes and attainment,2132,353,0.1656,0.1504,0.1819,precision below 0.8
+areas below Expected standard,Primary,0,other,Other (no theme),2132,41,0.0192,0.0142,0.0260,
+areas below Expected standard,Primary,1,curriculum_design,Curriculum design and sequencing,357,72,0.2017,0.1633,0.2464,precision below 0.8
+areas below Expected standard,Primary,1,teaching_quality,Quality and consistency of teaching,357,195,0.5462,0.4944,0.5971,
+areas below Expected standard,Primary,1,assessment,"Assessment, checking understanding and closing gaps",357,188,0.5266,0.4748,0.5778,
+areas below Expected standard,Primary,1,foundational,"Reading, writing, language and number foundations",357,250,0.7003,0.6508,0.7455,
+areas below Expected standard,Primary,1,send,SEND and adaptation,357,120,0.3361,0.2891,0.3867,
+areas below Expected standard,Primary,1,disadvantage,Disadvantaged pupils and the pupil premium,357,65,0.1821,0.1455,0.2254,
+areas below Expected standard,Primary,1,attendance,Attendance and punctuality,357,148,0.4146,0.3646,0.4663,
+areas below Expected standard,Primary,1,behaviour,Behaviour and attitudes,357,22,0.0616,0.0410,0.0915,
+areas below Expected standard,Primary,1,personal_development,"Personal development, wider curriculum and preparation for life",357,52,0.1457,0.1128,0.1860,precision below 0.8
+areas below Expected standard,Primary,1,early_years,Early years,357,88,0.2465,0.2046,0.2937,
+areas below Expected standard,Primary,1,post16,Sixth form and post-16,357,0,0.0000,0.0000,0.0106,precision below 0.8
+areas below Expected standard,Primary,1,leadership,"Leadership oversight, evaluation and governance",357,112,0.3137,0.2678,0.3636,
+areas below Expected standard,Primary,1,staff_development,"Staff expertise, training and workload",357,62,0.1737,0.1379,0.2164,
+areas below Expected standard,Primary,1,parents_partnerships,"Parents, families and partnerships",357,35,0.0980,0.0713,0.1333,
+areas below Expected standard,Primary,1,outcomes,Published outcomes and attainment,357,123,0.3445,0.2971,0.3953,precision below 0.8
+areas below Expected standard,Primary,1,other,Other (no theme),357,<10,,,,
+areas below Expected standard,Primary,2 or more,curriculum_design,Curriculum design and sequencing,760,338,0.4447,0.4098,0.4803,precision below 0.8
+areas below Expected standard,Primary,2 or more,teaching_quality,Quality and consistency of teaching,760,550,0.7237,0.6908,0.7543,
+areas below Expected standard,Primary,2 or more,assessment,"Assessment, checking understanding and closing gaps",760,527,0.6934,0.6597,0.7252,
+areas below Expected standard,Primary,2 or more,foundational,"Reading, writing, language and number foundations",760,574,0.7553,0.7235,0.7845,
+areas below Expected standard,Primary,2 or more,send,SEND and adaptation,760,468,0.6158,0.5807,0.6497,
+areas below Expected standard,Primary,2 or more,disadvantage,Disadvantaged pupils and the pupil premium,760,261,0.3434,0.3105,0.3779,
+areas below Expected standard,Primary,2 or more,attendance,Attendance and punctuality,760,362,0.4763,0.4410,0.5119,
+areas below Expected standard,Primary,2 or more,behaviour,Behaviour and attitudes,760,142,0.1868,0.1607,0.2161,
+areas below Expected standard,Primary,2 or more,personal_development,"Personal development, wider curriculum and preparation for life",760,178,0.2342,0.2055,0.2656,precision below 0.8
+areas below Expected standard,Primary,2 or more,early_years,Early years,760,301,0.3961,0.3619,0.4313,
+areas below Expected standard,Primary,2 or more,post16,Sixth form and post-16,760,0,0.0000,0.0000,0.0050,precision below 0.8
+areas below Expected standard,Primary,2 or more,leadership,"Leadership oversight, evaluation and governance",760,415,0.5461,0.5105,0.5811,
+areas below Expected standard,Primary,2 or more,staff_development,"Staff expertise, training and workload",760,255,0.3355,0.3029,0.3698,
+areas below Expected standard,Primary,2 or more,parents_partnerships,"Parents, families and partnerships",760,78,0.1026,0.0830,0.1262,
+areas below Expected standard,Primary,2 or more,outcomes,Published outcomes and attainment,760,240,0.3158,0.2837,0.3497,precision below 0.8
+areas below Expected standard,Primary,2 or more,other,Other (no theme),760,0,0.0000,0.0000,0.0050,
+areas below Expected standard,Secondary,0,curriculum_design,Curriculum design and sequencing,513,46,0.0897,0.0679,0.1175,precision below 0.8
+areas below Expected standard,Secondary,0,teaching_quality,Quality and consistency of teaching,513,230,0.4483,0.4058,0.4916,
+areas below Expected standard,Secondary,0,assessment,"Assessment, checking understanding and closing gaps",513,176,0.3431,0.3033,0.3852,
+areas below Expected standard,Secondary,0,foundational,"Reading, writing, language and number foundations",513,87,0.1696,0.1396,0.2045,
+areas below Expected standard,Secondary,0,send,SEND and adaptation,513,244,0.4756,0.4328,0.5189,
+areas below Expected standard,Secondary,0,disadvantage,Disadvantaged pupils and the pupil premium,513,132,0.2573,0.2214,0.2968,
+areas below Expected standard,Secondary,0,attendance,Attendance and punctuality,513,175,0.3411,0.3014,0.3832,
+areas below Expected standard,Secondary,0,behaviour,Behaviour and attitudes,513,37,0.0721,0.0528,0.0978,
+areas below Expected standard,Secondary,0,personal_development,"Personal development, wider curriculum and preparation for life",513,139,0.2710,0.2343,0.3110,precision below 0.8
+areas below Expected standard,Secondary,0,early_years,Early years,513,<10,,,,
+areas below Expected standard,Secondary,0,post16,Sixth form and post-16,513,80,0.1559,0.1271,0.1899,precision below 0.8
+areas below Expected standard,Secondary,0,leadership,"Leadership oversight, evaluation and governance",513,118,0.2300,0.1957,0.2684,
+areas below Expected standard,Secondary,0,staff_development,"Staff expertise, training and workload",513,54,0.1053,0.0816,0.1348,
+areas below Expected standard,Secondary,0,parents_partnerships,"Parents, families and partnerships",513,12,0.0234,0.0134,0.0404,
+areas below Expected standard,Secondary,0,outcomes,Published outcomes and attainment,513,129,0.2515,0.2159,0.2908,precision below 0.8
+areas below Expected standard,Secondary,0,other,Other (no theme),513,11,0.0214,0.0120,0.0380,
+areas below Expected standard,Secondary,1,curriculum_design,Curriculum design and sequencing,127,18,0.1417,0.0916,0.2129,precision below 0.8
+areas below Expected standard,Secondary,1,teaching_quality,Quality and consistency of teaching,127,65,0.5118,0.4258,0.5971,
+areas below Expected standard,Secondary,1,assessment,"Assessment, checking understanding and closing gaps",127,68,0.5354,0.4489,0.6199,
+areas below Expected standard,Secondary,1,foundational,"Reading, writing, language and number foundations",127,31,0.2441,0.1776,0.3256,
+areas below Expected standard,Secondary,1,send,SEND and adaptation,127,61,0.4803,0.3953,0.5665,
+areas below Expected standard,Secondary,1,disadvantage,Disadvantaged pupils and the pupil premium,127,39,0.3071,0.2335,0.3920,
+areas below Expected standard,Secondary,1,attendance,Attendance and punctuality,127,71,0.5591,0.4722,0.6424,
+areas below Expected standard,Secondary,1,behaviour,Behaviour and attitudes,127,18,0.1417,0.0916,0.2129,
+areas below Expected standard,Secondary,1,personal_development,"Personal development, wider curriculum and preparation for life",127,31,0.2441,0.1776,0.3256,precision below 0.8
+areas below Expected standard,Secondary,1,early_years,Early years,127,<10,,,,
+areas below Expected standard,Secondary,1,post16,Sixth form and post-16,127,19,0.1496,0.0979,0.2219,precision below 0.8
+areas below Expected standard,Secondary,1,leadership,"Leadership oversight, evaluation and governance",127,36,0.2835,0.2123,0.3673,
+areas below Expected standard,Secondary,1,staff_development,"Staff expertise, training and workload",127,16,0.1260,0.0791,0.1949,
+areas below Expected standard,Secondary,1,parents_partnerships,"Parents, families and partnerships",127,<10,,,,
+areas below Expected standard,Secondary,1,outcomes,Published outcomes and attainment,127,57,0.4488,0.3651,0.5356,precision below 0.8
+areas below Expected standard,Secondary,1,other,Other (no theme),127,0,0.0000,0.0000,0.0294,
+areas below Expected standard,Secondary,2 or more,curriculum_design,Curriculum design and sequencing,247,61,0.2470,0.1973,0.3043,precision below 0.8
+areas below Expected standard,Secondary,2 or more,teaching_quality,Quality and consistency of teaching,247,150,0.6073,0.5452,0.6661,
+areas below Expected standard,Secondary,2 or more,assessment,"Assessment, checking understanding and closing gaps",247,186,0.7530,0.6957,0.8027,
+areas below Expected standard,Secondary,2 or more,foundational,"Reading, writing, language and number foundations",247,108,0.4372,0.3768,0.4996,
+areas below Expected standard,Secondary,2 or more,send,SEND and adaptation,247,187,0.7571,0.6999,0.8064,
+areas below Expected standard,Secondary,2 or more,disadvantage,Disadvantaged pupils and the pupil premium,247,100,0.4049,0.3456,0.4671,
+areas below Expected standard,Secondary,2 or more,attendance,Attendance and punctuality,247,175,0.7085,0.6490,0.7616,
+areas below Expected standard,Secondary,2 or more,behaviour,Behaviour and attitudes,247,68,0.2753,0.2234,0.3341,
+areas below Expected standard,Secondary,2 or more,personal_development,"Personal development, wider curriculum and preparation for life",247,98,0.3968,0.3378,0.4589,precision below 0.8
+areas below Expected standard,Secondary,2 or more,early_years,Early years,247,0,0.0000,0.0000,0.0153,
+areas below Expected standard,Secondary,2 or more,post16,Sixth form and post-16,247,38,0.1538,0.1142,0.2041,precision below 0.8
+areas below Expected standard,Secondary,2 or more,leadership,"Leadership oversight, evaluation and governance",247,122,0.4939,0.4321,0.5559,
+areas below Expected standard,Secondary,2 or more,staff_development,"Staff expertise, training and workload",247,66,0.2672,0.2159,0.3256,
+areas below Expected standard,Secondary,2 or more,parents_partnerships,"Parents, families and partnerships",247,33,0.1336,0.0967,0.1817,
+areas below Expected standard,Secondary,2 or more,outcomes,Published outcomes and attainment,247,112,0.4534,0.3925,0.5158,precision below 0.8
+areas below Expected standard,Secondary,2 or more,other,Other (no theme),247,0,0.0000,0.0000,0.0153,
+areas below Expected standard,Special,0,curriculum_design,Curriculum design and sequencing,132,31,0.2348,0.1707,0.3140,precision below 0.8
+areas below Expected standard,Special,0,teaching_quality,Quality and consistency of teaching,132,56,0.4242,0.3432,0.5095,
+areas below Expected standard,Special,0,assessment,"Assessment, checking understanding and closing gaps",132,44,0.3333,0.2586,0.4175,
+areas below Expected standard,Special,0,foundational,"Reading, writing, language and number foundations",132,28,0.2121,0.1510,0.2895,
+areas below Expected standard,Special,0,send,SEND and adaptation,132,33,0.2500,0.1839,0.3302,
+areas below Expected standard,Special,0,disadvantage,Disadvantaged pupils and the pupil premium,132,13,0.0985,0.0585,0.1612,
+areas below Expected standard,Special,0,attendance,Attendance and punctuality,132,15,0.1136,0.0701,0.1790,
+areas below Expected standard,Special,0,behaviour,Behaviour and attitudes,132,<10,,,,
+areas below Expected standard,Special,0,personal_development,"Personal development, wider curriculum and preparation for life",132,19,0.1439,0.0941,0.2139,precision below 0.8
+areas below Expected standard,Special,0,early_years,Early years,132,<10,,,,
+areas below Expected standard,Special,0,post16,Sixth form and post-16,132,<10,,,,precision below 0.8
+areas below Expected standard,Special,0,leadership,"Leadership oversight, evaluation and governance",132,41,0.3106,0.2380,0.3940,
+areas below Expected standard,Special,0,staff_development,"Staff expertise, training and workload",132,28,0.2121,0.1510,0.2895,
+areas below Expected standard,Special,0,parents_partnerships,"Parents, families and partnerships",132,11,0.0833,0.0472,0.1431,
+areas below Expected standard,Special,0,outcomes,Published outcomes and attainment,132,22,0.1667,0.1127,0.2395,precision below 0.8
+areas below Expected standard,Special,0,other,Other (no theme),132,<10,,,,
+areas below Expected standard,Special,1,curriculum_design,Curriculum design and sequencing,13,<10,,,,precision below 0.8
+areas below Expected standard,Special,1,teaching_quality,Quality and consistency of teaching,13,11,0.8462,0.5777,0.9567,
+areas below Expected standard,Special,1,assessment,"Assessment, checking understanding and closing gaps",13,<10,,,,
+areas below Expected standard,Special,1,foundational,"Reading, writing, language and number foundations",13,<10,,,,
+areas below Expected standard,Special,1,send,SEND and adaptation,13,<10,,,,
+areas below Expected standard,Special,1,disadvantage,Disadvantaged pupils and the pupil premium,13,<10,,,,
+areas below Expected standard,Special,1,attendance,Attendance and punctuality,13,<10,,,,
+areas below Expected standard,Special,1,behaviour,Behaviour and attitudes,13,<10,,,,
+areas below Expected standard,Special,1,personal_development,"Personal development, wider curriculum and preparation for life",13,<10,,,,precision below 0.8
+areas below Expected standard,Special,1,early_years,Early years,13,<10,,,,
+areas below Expected standard,Special,1,post16,Sixth form and post-16,13,0,0.0000,0.0000,0.2281,precision below 0.8
+areas below Expected standard,Special,1,leadership,"Leadership oversight, evaluation and governance",13,<10,,,,
+areas below Expected standard,Special,1,staff_development,"Staff expertise, training and workload",13,<10,,,,
+areas below Expected standard,Special,1,parents_partnerships,"Parents, families and partnerships",13,<10,,,,
+areas below Expected standard,Special,1,outcomes,Published outcomes and attainment,13,<10,,,,precision below 0.8
+areas below Expected standard,Special,1,other,Other (no theme),13,0,0.0000,0.0000,0.2281,
+areas below Expected standard,Special,2 or more,curriculum_design,Curriculum design and sequencing,24,<10,,,,precision below 0.8
+areas below Expected standard,Special,2 or more,teaching_quality,Quality and consistency of teaching,24,17,0.7083,0.5083,0.8509,
+areas below Expected standard,Special,2 or more,assessment,"Assessment, checking understanding and closing gaps",24,19,0.7917,0.5953,0.9076,
+areas below Expected standard,Special,2 or more,foundational,"Reading, writing, language and number foundations",24,10,0.4167,0.2447,0.6117,
+areas below Expected standard,Special,2 or more,send,SEND and adaptation,24,17,0.7083,0.5083,0.8509,
+areas below Expected standard,Special,2 or more,disadvantage,Disadvantaged pupils and the pupil premium,24,<10,,,,
+areas below Expected standard,Special,2 or more,attendance,Attendance and punctuality,24,11,0.4583,0.2789,0.6493,
+areas below Expected standard,Special,2 or more,behaviour,Behaviour and attitudes,24,10,0.4167,0.2447,0.6117,
+areas below Expected standard,Special,2 or more,personal_development,"Personal development, wider curriculum and preparation for life",24,<10,,,,precision below 0.8
+areas below Expected standard,Special,2 or more,early_years,Early years,24,<10,,,,
+areas below Expected standard,Special,2 or more,post16,Sixth form and post-16,24,<10,,,,precision below 0.8
+areas below Expected standard,Special,2 or more,leadership,"Leadership oversight, evaluation and governance",24,21,0.8750,0.6900,0.9566,
+areas below Expected standard,Special,2 or more,staff_development,"Staff expertise, training and workload",24,<10,,,,
+areas below Expected standard,Special,2 or more,parents_partnerships,"Parents, families and partnerships",24,<10,,,,
+areas below Expected standard,Special,2 or more,outcomes,Published outcomes and attainment,24,<10,,,,precision below 0.8
+areas below Expected standard,Special,2 or more,other,Other (no theme),24,0,0.0000,0.0000,0.1380,
+areas below Expected standard,Nursery,0,curriculum_design,Curriculum design and sequencing,49,<10,,,,precision below 0.8
+areas below Expected standard,Nursery,0,teaching_quality,Quality and consistency of teaching,49,18,0.3673,0.2467,0.5073,
+areas below Expected standard,Nursery,0,assessment,"Assessment, checking understanding and closing gaps",49,11,0.2245,0.1302,0.3588,
+areas below Expected standard,Nursery,0,foundational,"Reading, writing, language and number foundations",49,11,0.2245,0.1302,0.3588,
+areas below Expected standard,Nursery,0,send,SEND and adaptation,49,<10,,,,
+areas below Expected standard,Nursery,0,disadvantage,Disadvantaged pupils and the pupil premium,49,<10,,,,
+areas below Expected standard,Nursery,0,attendance,Attendance and punctuality,49,12,0.2449,0.1460,0.3809,
+areas below Expected standard,Nursery,0,behaviour,Behaviour and attitudes,49,<10,,,,
+areas below Expected standard,Nursery,0,personal_development,"Personal development, wider curriculum and preparation for life",49,<10,,,,precision below 0.8
+areas below Expected standard,Nursery,0,early_years,Early years,49,16,0.3265,0.2121,0.4662,
+areas below Expected standard,Nursery,0,post16,Sixth form and post-16,49,0,0.0000,0.0000,0.0727,precision below 0.8
+areas below Expected standard,Nursery,0,leadership,"Leadership oversight, evaluation and governance",49,13,0.2653,0.1621,0.4026,
+areas below Expected standard,Nursery,0,staff_development,"Staff expertise, training and workload",49,<10,,,,
+areas below Expected standard,Nursery,0,parents_partnerships,"Parents, families and partnerships",49,<10,,,,
+areas below Expected standard,Nursery,0,outcomes,Published outcomes and attainment,49,<10,,,,precision below 0.8
+areas below Expected standard,Nursery,0,other,Other (no theme),49,<10,,,,
+areas below Expected standard,Nursery,1,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,1,teaching_quality,Quality and consistency of teaching,<10,,,,,
+areas below Expected standard,Nursery,1,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+areas below Expected standard,Nursery,1,foundational,"Reading, writing, language and number foundations",<10,,,,,
+areas below Expected standard,Nursery,1,send,SEND and adaptation,<10,,,,,
+areas below Expected standard,Nursery,1,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+areas below Expected standard,Nursery,1,attendance,Attendance and punctuality,<10,,,,,
+areas below Expected standard,Nursery,1,behaviour,Behaviour and attitudes,<10,,,,,
+areas below Expected standard,Nursery,1,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,1,early_years,Early years,<10,,,,,
+areas below Expected standard,Nursery,1,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,1,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+areas below Expected standard,Nursery,1,staff_development,"Staff expertise, training and workload",<10,,,,,
+areas below Expected standard,Nursery,1,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+areas below Expected standard,Nursery,1,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,1,other,Other (no theme),<10,,,,,
+areas below Expected standard,Nursery,2 or more,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,2 or more,teaching_quality,Quality and consistency of teaching,<10,,,,,
+areas below Expected standard,Nursery,2 or more,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+areas below Expected standard,Nursery,2 or more,foundational,"Reading, writing, language and number foundations",<10,,,,,
+areas below Expected standard,Nursery,2 or more,send,SEND and adaptation,<10,,,,,
+areas below Expected standard,Nursery,2 or more,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+areas below Expected standard,Nursery,2 or more,attendance,Attendance and punctuality,<10,,,,,
+areas below Expected standard,Nursery,2 or more,behaviour,Behaviour and attitudes,<10,,,,,
+areas below Expected standard,Nursery,2 or more,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,2 or more,early_years,Early years,<10,,,,,
+areas below Expected standard,Nursery,2 or more,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,2 or more,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+areas below Expected standard,Nursery,2 or more,staff_development,"Staff expertise, training and workload",<10,,,,,
+areas below Expected standard,Nursery,2 or more,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+areas below Expected standard,Nursery,2 or more,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+areas below Expected standard,Nursery,2 or more,other,Other (no theme),<10,,,,,
+areas below Expected standard,Alternative provision,0,curriculum_design,Curriculum design and sequencing,40,<10,,,,precision below 0.8
+areas below Expected standard,Alternative provision,0,teaching_quality,Quality and consistency of teaching,40,16,0.4000,0.2635,0.5540,
+areas below Expected standard,Alternative provision,0,assessment,"Assessment, checking understanding and closing gaps",40,<10,,,,
+areas below Expected standard,Alternative provision,0,foundational,"Reading, writing, language and number foundations",40,12,0.3000,0.1807,0.4543,
+areas below Expected standard,Alternative provision,0,send,SEND and adaptation,40,13,0.3250,0.2008,0.4798,
+areas below Expected standard,Alternative provision,0,disadvantage,Disadvantaged pupils and the pupil premium,40,<10,,,,
+areas below Expected standard,Alternative provision,0,attendance,Attendance and punctuality,40,10,0.2500,0.1419,0.4019,
+areas below Expected standard,Alternative provision,0,behaviour,Behaviour and attitudes,40,<10,,,,
+areas below Expected standard,Alternative provision,0,personal_development,"Personal development, wider curriculum and preparation for life",40,<10,,,,precision below 0.8
+areas below Expected standard,Alternative provision,0,early_years,Early years,40,0,0.0000,0.0000,0.0876,
+areas below Expected standard,Alternative provision,0,post16,Sixth form and post-16,40,0,0.0000,0.0000,0.0876,precision below 0.8
+areas below Expected standard,Alternative provision,0,leadership,"Leadership oversight, evaluation and governance",40,10,0.2500,0.1419,0.4019,
+areas below Expected standard,Alternative provision,0,staff_development,"Staff expertise, training and workload",40,<10,,,,
+areas below Expected standard,Alternative provision,0,parents_partnerships,"Parents, families and partnerships",40,<10,,,,
+areas below Expected standard,Alternative provision,0,outcomes,Published outcomes and attainment,40,<10,,,,precision below 0.8
+areas below Expected standard,Alternative provision,0,other,Other (no theme),40,<10,,,,
+areas below Expected standard,Alternative provision,1,curriculum_design,Curriculum design and sequencing,0,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,1,teaching_quality,Quality and consistency of teaching,0,,,,,
+areas below Expected standard,Alternative provision,1,assessment,"Assessment, checking understanding and closing gaps",0,,,,,
+areas below Expected standard,Alternative provision,1,foundational,"Reading, writing, language and number foundations",0,,,,,
+areas below Expected standard,Alternative provision,1,send,SEND and adaptation,0,,,,,
+areas below Expected standard,Alternative provision,1,disadvantage,Disadvantaged pupils and the pupil premium,0,,,,,
+areas below Expected standard,Alternative provision,1,attendance,Attendance and punctuality,0,,,,,
+areas below Expected standard,Alternative provision,1,behaviour,Behaviour and attitudes,0,,,,,
+areas below Expected standard,Alternative provision,1,personal_development,"Personal development, wider curriculum and preparation for life",0,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,1,early_years,Early years,0,,,,,
+areas below Expected standard,Alternative provision,1,post16,Sixth form and post-16,0,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,1,leadership,"Leadership oversight, evaluation and governance",0,,,,,
+areas below Expected standard,Alternative provision,1,staff_development,"Staff expertise, training and workload",0,,,,,
+areas below Expected standard,Alternative provision,1,parents_partnerships,"Parents, families and partnerships",0,,,,,
+areas below Expected standard,Alternative provision,1,outcomes,Published outcomes and attainment,0,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,1,other,Other (no theme),0,,,,,
+areas below Expected standard,Alternative provision,2 or more,curriculum_design,Curriculum design and sequencing,<10,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,2 or more,teaching_quality,Quality and consistency of teaching,<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,assessment,"Assessment, checking understanding and closing gaps",<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,foundational,"Reading, writing, language and number foundations",<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,send,SEND and adaptation,<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,disadvantage,Disadvantaged pupils and the pupil premium,<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,attendance,Attendance and punctuality,<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,behaviour,Behaviour and attitudes,<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,personal_development,"Personal development, wider curriculum and preparation for life",<10,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,2 or more,early_years,Early years,<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,post16,Sixth form and post-16,<10,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,2 or more,leadership,"Leadership oversight, evaluation and governance",<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,staff_development,"Staff expertise, training and workload",<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,parents_partnerships,"Parents, families and partnerships",<10,,,,,
+areas below Expected standard,Alternative provision,2 or more,outcomes,Published outcomes and attainment,<10,,,,,precision below 0.8
+areas below Expected standard,Alternative provision,2 or more,other,Other (no theme),<10,,,,,
