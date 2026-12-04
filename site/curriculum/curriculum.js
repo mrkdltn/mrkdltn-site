@@ -740,8 +740,41 @@
     }).concat(a != null && b == null ? F.c.filter((r) => r.b === 'gone' && r.st === a) : []);
   }
 
+  /* ---------- size of change: every subject, counted afresh from its statements (scripts/curriculum_change.py) ---------- */
+  const CH_COLS = [['cw', 'Words today'], ['dw', 'Words in the draft'], ['cn', 'Statements today'], ['dn', 'Statements in the draft'], ['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New'], ['gone', 'Not in the draft'], ['listed', 'Listed items']];
+  let CH = null, chKs = 'all';
+  async function drawChange() {
+    if (!CH) { if (!cache.change) cache.change = getJSON('/curriculum/data/change.json').catch(() => null); CH = await cache.change; if (!CH) return; }
+    const seg = $('cc-change-ks');
+    if (!seg.childElementCount) [['all', 'All'], ...KS.map((k) => [k, k])].forEach(([k, l]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l; b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
+      b.addEventListener('click', () => { chKs = k; drawChange(); }); seg.appendChild(b);
+    });
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === chKs));
+    const rows = CH.subjects.map((s) => ({s, r: s.stages[chKs]})), tot = {};
+    CH_COLS.forEach(([c]) => { tot[c] = rows.reduce((a, x) => a + (x.r ? x.r[c] : 0), 0); });
+    const cell = (r, c) => r ? n0(r[c]) : '–';
+    $('cc-change').innerHTML = `<table class="cc-ctab"><caption class="cc-vh">Size of change, ${chKs === 'all' ? 'all key stages' : KSN[chKs]}</caption><thead><tr><th scope="col">Subject</th>${CH_COLS.map(([c, l]) => `<th scope="col" class="c-${c}">${l}</th>`).join('')}</tr></thead><tbody>`
+      + rows.map(({s, r}) => `<tr class="${s.key === st.s ? 'on' : ''}${r ? '' : ' na'}"><th scope="row"><a href="?s=${s.key}&ks=${chKs}" data-s="${s.key}">${esc(s.name)}</a>${r ? '' : ' <small>none at this key stage</small>'}</th>${CH_COLS.map(([c]) => `<td class="c-${c}">${cell(r, c)}</td>`).join('')}</tr>`).join('')
+      + `</tbody><tfoot><tr><th scope="row">All subjects</th>${CH_COLS.map(([c]) => `<td class="c-${c}">${n0(tot[c])}</td>`).join('')}</tr></tfoot></table>`;
+    $('cc-change').querySelectorAll('a[data-s]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); st.s = a.dataset.s; st.part = ''; if (chKs !== 'all') st.ks = chKs; drill(null); $('cc-subj').value = st.s; load().then(changed); }));
+    const both = rows.filter((x) => x.r && x.r.cw), grew = both.filter((x) => x.r.dw > x.r.cw);
+    const top = both.slice().sort((a, b) => b.r.dw / b.r.cw - a.r.dw / a.r.cw)[0];
+    const at = chKs === 'all' ? '' : ' at ' + KSN[chKs], cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const lead = grew.length === both.length ? `Every subject shared with today’s curriculum is longer in the draft${at}` : `${cap(words(grew.length))} of the ${words(both.length)} subjects shared with today’s curriculum are longer in the draft${at}`;
+    $('cc-change-h').textContent = both.length ? `${lead}; ${top.s.key === "english" ? top.s.name : lc(top.s.name)} grows most, to ${(top.r.dw / top.r.cw).toFixed(1)} times as many words` : '';
+    $('cc-change-src').innerHTML = `Source: ${esc(CH.draft.source)}, release ${esc(CH.draft.release)} (${esc(CH.draft.commit_date)}); ${esc(CH.current.source)}. Statutory statements only; words counted in those statements. Matched ${esc(CH.built)}. New is an upper bound: in the hand check, 10 of 40 statements called new had a counterpart a reader would accept (Method).`;
+  }
+  function changeCsv() {
+    if (!CH) return;
+    const out = [['Subject', 'Key stage'].concat(CH_COLS.map(([, l]) => l))];
+    CH.subjects.forEach((s) => ['all', ...KS].forEach((k) => { const r = s.stages[k]; if (r) out.push([s.name, k === 'all' ? 'All key stages' : k].concat(CH_COLS.map(([c]) => r[c]))); }));
+    saveCsv('curriculum size of change all subjects', out);
+  }
+
   /* ---------- all subjects ---------- */
   function drawAll() {
+    drawChange();
     const fams = IDX.families.filter((f) => f.idx != null || f.key === 'rshe');
     const cols = ['KS1', 'KS2', 'KS3', 'KS4'];
     const cell = (v) => v == null ? '<span class="cell na">–</span>' : `<span class="cell" style="background:${mix('#F1ECE0', '#0B1A2E', Math.min(1, v / 100))};color:${v > 50 ? '#fff' : '#0B1A2E'}">${Math.round(v)}</span>`;
@@ -806,6 +839,7 @@ ${checkHTML()}
 <li><b>Shared content</b> (0 to 100): the share of the draft’s statements with a counterpart (carried over or reworked) today, and the share of today’s with one in the draft, combined as a harmonic mean, so a high score needs both. A key stage’s score counts statements taught in it.</li>
 <li><b>Timing</b>: for each draft statement with a counterpart, the key stage it sits in now against the key stage it sits in the draft.</li>
 <li><b>Year by year</b> (primary English, mathematics and science, which both curricula set out by year or pair of years): the same, by year. A statement and its counterpart are in the same year when their years overlap, so a draft statement for years 3 and 4 is in the same year as today’s year 4. Choosing a year shows every statement set out for that year or a pair of years that includes it, with statements for a whole key stage alongside.</li>
+<li><b>Size of change</b> (All subjects): for each subject and key stage, the words and statutory statements in each curriculum, and how many of the draft’s statements are carried over, reworked (reworded), related only or new (added), and how many of today’s are not in the draft (removed). A statement set out across two key stages counts in each. The figures are counted afresh from the statements by <code>scripts/curriculum_change.py</code>, and a test checks they agree with the matching. In languages, the draft’s word list items and sounds are given as listed items, not matched; the <a href="/curriculum/languages/">Languages lists</a> page shows them.</li>
 <li><b>Downloads</b>: the side-by-side statements, the statements not in the draft, any list opened from a chart and the all-subjects table can be saved as CSV, with each statement’s match, its counterpart and both similarity scores.</li>
 <li><b>Builds on</b> (0 to 100): for each statement in a key stage, the meaning similarity of the closest statement in the key stage before, averaged. <b>Fresh</b>: the share of a key stage’s statements with no statement in any earlier key stage at a meaning of ${b.rew_sem2} or more. Both are computed within one curriculum, so the two curricula can be compared stage by stage.</li>
 <li><b>Words that rose and fell</b>: each word’s use in the draft against today’s, as a log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008), shown where the z-score is beyond 1.96. A single key stage is judged against the whole subject’s use of each word; where that leaves fewer than four words, the subject’s list is shown instead.</li>
@@ -818,8 +852,16 @@ ${checkHTML()}
 <li>Relationships, sex and health education has no programme of study in today’s national curriculum; it is taught under separate statutory guidance, which is not compared here.</li>
 <li>The draft may change after consultation. This comparison will be rebuilt when it does.</li>
 </ul>
+<h3>Change log</h3>
+<ul>
+<li>4 December 2026: Size of change table on All subjects; Languages lists page; Method updated.</li>
+<li>3 December 2026: gaps marked on the selectors (key stages, parts, years).</li>
+<li>1 December 2026: GCSE and Threads pages; year by year for primary English, mathematics and science; downloads.</li>
+<li>30 November 2026: first version, from release 0.1.0 of the draft.</li>
+</ul>
 <h3>Reproduce it</h3>
-<p>The scripts are <code>scripts/fetch_curriculum.py</code>, <code>scripts/curriculum_parse.py</code> and <code>scripts/build_curriculum.py</code> in the site’s repository.</p>`;
+<p>The scripts are <code>scripts/fetch_curriculum.py</code>, <code>scripts/curriculum_parse.py</code>, <code>scripts/build_curriculum.py</code> and <code>scripts/curriculum_change.py</code> in the site’s repository; <code>scripts/test_curriculum.py</code> checks the figures.</p>
+<p class="cc-fb"><a href="/contact/">Tell me what you see</a>: an error, a gap, or something that would help.</p>`;
   }
 
   function checkRate(k) { const c = IDX.check && IDX.check.bands[k]; return c && c.n ? Math.round(100 * c.counterpart / c.n) : null; }
@@ -868,7 +910,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     document.querySelectorAll('#cc-main section.ax-card').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
-      const csvOf = sec.querySelector('#cc-sbs') ? 'side' : sec.querySelector('#cc-gone') ? 'gone' : sec.querySelector('#cc-heat') ? 'all' : '';
+      const csvOf = sec.querySelector('#cc-sbs') ? 'side' : sec.querySelector('#cc-gone') ? 'gone' : sec.querySelector('#cc-heat') ? 'all' : sec.querySelector('#cc-change, #cc-size') ? 'change' : '';
       t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>' + (csvOf ? '<button type="button" class="cc-tbtn" data-a="csv">Download CSV</button>' : '');
       t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : b.dataset.a === 'csv' ? cardCsv(csvOf) : slide(sec, b); });
       sec.prepend(t);
@@ -894,6 +936,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
   function cardCsv(which) {
     if (which === 'side') return statementsCsv(st._side || [], 'draft statements');
     if (which === 'gone') return statementsCsv(figures().c.filter((r) => r.b === 'gone'), 'not in the draft');
+    if (which === 'change') return changeCsv();
     const out = [['Subject', 'KS1', 'KS2', 'KS3', 'KS4', 'All key stages', 'Statements in the draft', 'Statements today']];
     IDX.families.forEach((f) => out.push([f.name].concat(KS.map((k) => f.ks[k] && f.ks[k].idx != null ? Math.round(f.ks[k].idx) : ''), [f.idx != null ? Math.round(f.idx) : '', f.d.n, f.c.n])));
     saveCsv('curriculum shared content all subjects', out);
