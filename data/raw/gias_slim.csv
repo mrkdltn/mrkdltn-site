@@ -263,7 +263,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 100604,Lambeth,London,,London,SW8 2HP,Open,,,Not applicable,,
 100609,Lambeth,London,,London,SE11 4PH,Open,,,Not applicable,,
 100610,Lambeth,London,,London,SW9 6HN,Open,,,Not applicable,,
-100612,Lambeth,London,,,SW4 0NU,Open,,,Not applicable,,
+100612,Lambeth,London,,London,SW4 0NU,Open,,,Not applicable,,
 100613,Lambeth,London,,London,SW9 9DE,Open,,,Not applicable,,
 100614,Lambeth,London,,London,SE5 0SX,Open,,,Not applicable,,
 100615,Lambeth,London,,London,SW9 7HH,Open,,,Not applicable,,
@@ -2321,7 +2321,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 106288,Trafford,North West,,Altrincham,WA15 6BZ,Open,,,Not applicable,106292,
 106289,Trafford,North West,,Altrincham,WA14 5JQ,Open,,,Not applicable,,
 106290,Trafford,North West,,Altrincham,WA15 7JU,Open,,,Not applicable,,
-106293,Trafford,North West,,Altrincham,WA15 8QA,"Open, but proposed to close",1900-01-01,2026-12-31,Not applicable,,152691
+106293,Trafford,North West,,Altrincham,WA15 8QA,"Open, but proposed to close",1900-01-01,2027-01-31,Not applicable,,152691
 106294,Trafford,North West,,Altrincham,WA15 6PP,Open,,,Not applicable,,
 106295,Trafford,North West,,Altrincham,WA15 7NQ,Open,1900-01-01,,Not applicable,,
 106298,Trafford,North West,,Sale,M33 7XS,Open,,,Not applicable,,
@@ -2712,7 +2712,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 107722,Kirklees,Yorkshire and the Humber,,Huddersfield,HD4 6TZ,Open,,,Not applicable,,
 107723,Kirklees,Yorkshire and the Humber,,Liversedge,WF15 6PR,Open,,,Not applicable,,
 107725,Kirklees,Yorkshire and the Humber,,Mirfield,WF14 9PD,Open,,,Not applicable,,
-107727,Kirklees,Yorkshire and the Humber,,Huddersfield,HD5 8XW,"Open, but proposed to close",1900-01-01,2026-12-31,Not Recorded,,152799
+107727,Kirklees,Yorkshire and the Humber,,Huddersfield,HD5 8XW,"Open, but proposed to close",1900-01-01,2027-01-31,Not Recorded,,152799
 107728,Kirklees,Yorkshire and the Humber,,Mirfield,WF14 9QH,Open,,,Not applicable,,
 107730,Kirklees,Yorkshire and the Humber,,Bradford,BD11 2JE,Open,,,Not applicable,127780,
 107734,Kirklees,Yorkshire and the Humber,,Huddersfield,HD4 7HF,Open,,,Not applicable,,
@@ -3850,7 +3850,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 111245,Cheshire West and Chester,North West,,Neston,CH64 2TN,Open,,,Not applicable,,
 111246,Cheshire West and Chester,North West,,Northwich,CW9 6LB,Open,,,Not applicable,,152715
 111247,Cheshire West and Chester,North West,,Frodsham,WA6 6AF,Open,,,Not applicable,,
-111248,Cheshire West and Chester,North West,,Northwich,CW9 6HQ,"Open, but proposed to close",,2026-12-31,Not applicable,,152716
+111248,Cheshire West and Chester,North West,,Northwich,CW9 6HQ,"Open, but proposed to close",,2027-01-31,Not applicable,,152716
 111252,Cheshire East,North West,,Macclesfield,SK10 5EG,Open,,,Not applicable,,
 111254,Cheshire East,North West,,Macclesfield,SK11 9AY,Open,,,Not applicable,,
 111255,Cheshire East,North West,,Stoke-on-Trent,ST7 3NQ,Open,,,Not applicable,,
@@ -3859,7 +3859,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 111262,Cheshire West and Chester,North West,,Winsford,CW7 4AT,Open,,,Not applicable,,
 111263,Cheshire West and Chester,North West,,Winsford,CW7 2LU,Open,,,Not applicable,,
 111268,Cheshire East,North West,,Malpas,SY14 8AP,Open,,,Not applicable,,
-111270,Cheshire West and Chester,North West,,Chester,CH3 7HW,"Open, but proposed to close",,2026-12-31,Not applicable,,152717
+111270,Cheshire West and Chester,North West,,Chester,CH3 7HW,"Open, but proposed to close",,2027-02-28,Not applicable,,152717
 111273,Cheshire West and Chester,North West,,Chester,CH3 7ES,Open,,,Not applicable,,
 111277,Cheshire East,North West,,Knutsford,WA16 7RA,Open,,,Not applicable,,
 111281,Cheshire West and Chester,North West,,Tarporley,CW6 0EL,Open,,,Not applicable,,152786
@@ -4607,7 +4607,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 113417,Plymouth,South West,,Plymouth,PL1 3AY,Open,,,Not applicable,,
 113422,Devon,South West,,Honiton,EX14 3PJ,Open,,,Not applicable,,
 113425,Devon,South West,,Budleigh Salterton,EX9 6QF,Open,,,Not applicable,,
-113430,Devon,South West,,Exmouth,EX8 2SR,"Open, but proposed to close",1900-01-01,2027-03-31,Not applicable,,152903
+113430,Devon,South West,,Exmouth,EX8 2SR,"Open, but proposed to close",1900-01-01,2027-08-31,Not applicable,,152903
 113433,Devon,South West,,Honiton,EX14 3EA,Open,,,Not applicable,,
 113438,Devon,South West,,Sidmouth,EX10 0AG,Open,,,Not applicable,,
 113440,Devon,South West,,Exeter,EX5 1EA,Open,,,Not applicable,,
@@ -17028,7 +17028,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 145287,Middlesbrough,North East,SPARK EDUCATION TRUST,Middlesbrough,TS7 0JL,Open,2017-11-01,,Fresh Start,138656,
 145288,Wolverhampton,West Midlands,ST CHAD'S ACADEMIES TRUST,Wolverhampton,WV10 0UB,Open,2019-03-01,,Academy Converter,131439,
 145297,Hertfordshire,East of England,GENERATIONS MULTI ACADEMY TRUST,Waltham Cross,EN8 9LY,Open,2017-12-01,,Academy Converter,117596,
-145299,Norfolk,East of England,,Norwich,NR11 6QG,Closed,2018-01-01,2026-08-31,New Provision,120799 143053,
+145299,Norfolk,East of England,,Norwich,NR11 6QG,Closed,2018-01-01,2026-08-31,New Provision,120799,143053
 145300,Shropshire,West Midlands,DIOCESE OF HEREFORD MULTI ACADEMY TRUST,Shrewsbury,SY5 7JL,Open,2017-12-01,,New Provision,123545,
 145301,Norfolk,East of England,CLARION CORVUS TRUST,Norwich,NR8 6EP,Open,2017-12-01,,New Provision,131278,
 145302,Cambridgeshire,East of England,GRACE SCHOOLS,Peterborough,PE7 3AR,Open,2018-02-01,,New Provision,110811,
