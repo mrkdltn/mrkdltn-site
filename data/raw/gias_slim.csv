@@ -4340,7 +4340,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 112639,Derbyshire,East Midlands,,Alfreton,DE55 5PB,Open,,,Not applicable,,
 112640,Derbyshire,East Midlands,,Alfreton,DE55 5PP,Open,,,Not applicable,,
 112642,Derbyshire,East Midlands,,Dronfield,S18 4AB,Open,,,Not applicable,112644,
-112643,Derbyshire,East Midlands,,Dronfield,S18 4AL,Open,,,Not applicable,112644,
+112643,Derbyshire,East Midlands,,Dronfield,S18 4AL,Open,,,Not applicable,112644,152975
 112646,Derbyshire,East Midlands,,Alfreton,DE55 6DQ,Open,,,Not applicable,,
 112647,Derbyshire,East Midlands,,High Peak,SK23 7HX,Open,,,Not applicable,,152795
 112648,Derbyshire,East Midlands,,High Peak,SK23 7PQ,Open,,,Not applicable,,
@@ -6271,7 +6271,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 118001,East Riding of Yorkshire,Yorkshire and the Humber,,Driffield,YO25 9SH,Open,,,Not applicable,,
 118002,East Riding of Yorkshire,Yorkshire and the Humber,,Beverley,HU17 7RF,Open,,,Not applicable,,
 118003,East Riding of Yorkshire,Yorkshire and the Humber,,Brough,HU15 2EP,Open,,,Not applicable,,
-118004,North Lincolnshire,Yorkshire and the Humber,,Barnetby,DN38 6JD,"Open, but proposed to close",1900-01-01,2027-03-31,Not applicable,,152941
+118004,North Lincolnshire,Yorkshire and the Humber,,Barnetby,DN38 6JD,"Open, but proposed to close",1900-01-01,2027-05-31,Not applicable,,152941
 118005,North Lincolnshire,Yorkshire and the Humber,,Barrow-upon-Humber,DN19 7AP,Open,,,Not applicable,,
 118006,North Lincolnshire,Yorkshire and the Humber,,Barton-upon-Humber,DN18 5HB,Open,,,Not applicable,,
 118007,North Lincolnshire,Yorkshire and the Humber,,Doncaster,DN9 1LR,Open,,,Not applicable,,
@@ -8335,7 +8335,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 124192,Staffordshire,West Midlands,,Wolverhampton,WV5 0JR,Open,,,Not applicable,,
 124193,Staffordshire,West Midlands,,Wolverhampton,WV5 8BH,Open,,,Not applicable,,
 124195,Staffordshire,West Midlands,,Stafford,ST18 9PQ,Open,,,Not applicable,,152797
-124199,Staffordshire,West Midlands,,Stafford,ST16 3TW,Open,,,Not applicable,,
+124199,Staffordshire,West Midlands,,Stafford,ST16 3TW,Open,,,Not applicable,,152976
 124202,Staffordshire,West Midlands,,Stafford,ST17 9PS,Open,,,Not applicable,,
 124205,Staffordshire,West Midlands,,Stafford,ST17 9DR,Open,1900-01-01,,Not applicable,,
 124207,Staffordshire,West Midlands,,Burntwood,WS7 1AH,Open,,,Not applicable,,
@@ -13550,7 +13550,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 140750,Redcar and Cleveland,North East,NICHOLAS POSTGATE CATHOLIC ACADEMY TRUST,Middlesbrough,TS7 9LF,Open,2014-04-01,,Academy Converter,111716,
 140751,Redcar and Cleveland,North East,NICHOLAS POSTGATE CATHOLIC ACADEMY TRUST,Middlesbrough,TS6 6SP,Open,2014-04-01,,Academy Converter,111762,
 140752,Bromley,London,ORION EDUCATION,Bromley,BR1 2PR,Open,2014-04-01,,Academy Converter,101636,
-140753,Norfolk,East of England,UNITY EDUCATION TRUST,Norwich,NR10 5JW,Open,2014-04-01,,Academy Converter,137490,150354
+140753,Norfolk,East of England,UNITY EDUCATION TRUST,Norwich,NR10 5JW,Open,2014-04-01,,Academy Converter,137490 152977 152978,150354
 140754,Leicestershire,East Midlands,MOWBRAY EDUCATION TRUST LIMITED,Melton Mowbray,LE14 2PZ,Open,2014-04-01,,Academy Converter,119951,
 140755,Dorset,South West,PLYMOUTH CAST,Weymouth,DT4 0RH,Open,2014-04-01,,Academy Converter,113837,
 140757,Dorset,South West,PLYMOUTH CAST,Bridport,DT6 3TR,Open,2014-04-01,,Academy Converter,113823,
@@ -15865,7 +15865,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 143756,Hackney,London,CITY OF LONDON ACADEMIES TRUST,London,N1 5JU,Open,2017-09-01,,,,
 143758,Barnet,London,BARNET SPECIAL EDUCATION TRUST,Barnet,EN5 5TS,Open,2023-09-01,,Academy Free School,,
 143761,Leeds,Yorkshire and the Humber,THE GORSE ACADEMIES TRUST,Leeds,LS11 8PG,Open,2017-09-01,,,,
-143762,Oldham,North West,KINGFISHER LEARNING TRUST,"Oldham,  Ol9 9qe",,Open,2022-01-01,,Free Special School,,
+143762,Oldham,North West,KINGFISHER LEARNING TRUST,"Oldham,  OL9 9QE",,Open,2022-01-01,,Free Special School,,
 143763,Manchester,North West,VANTAGE CE ACADEMIES TRUST,Manchester,M18 7GR,Open,2018-09-01,,,,
 143766,Milton Keynes,South East,INSPIRING FUTURES THROUGH LEARNING,Milton Keynes,MK11 4BA,Open,2017-09-01,,Academy Free School,,
 143768,Halton,North West,THE HEATH FAMILY (NORTH WEST),Runcorn,WA7 2QW,Open,2016-09-01,,,137301,
@@ -20385,7 +20385,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 150207,Derbyshire,East Midlands,DERBY DIOCESAN ACADEMY TRUST,Ashbourne,DE6 5BJ,Open,2023-12-01,,New Provision,112846,
 150208,Dorset,South West,THE FIRST FEDERATION TRUST,Bridport,DT6 6LR,Open,2023-09-01,,New Provision,113662,
 150210,Liverpool,North West,,Liverpool,L19 9AR,Open,2023-09-01,,Result of Amalgamation,104543 104544,
-150212,North Yorkshire,Yorkshire and the Humber,,Ripon,HG4 3HT,"Open, but proposed to close",2024-01-01,2027-08-31,Academy Converter,121578,
+150212,North Yorkshire,Yorkshire and the Humber,LEEDS DIOCESAN LEARNING TRUST,Ripon,HG4 3HT,"Open, but proposed to close",2024-01-01,2027-08-31,Academy Converter,121578,
 150213,North Yorkshire,Yorkshire and the Humber,LEEDS DIOCESAN LEARNING TRUST,Skipton,BD23 2AP,Open,2024-01-01,,Academy Converter,121590,
 150215,Rotherham,Yorkshire and the Humber,JAMES MONTGOMERY ACADEMY TRUST,ROTHERHAM,S66 3QW,Open,2025-02-01,,Academy Converter,106861,
 150216,Dorset,South West,PICKWICK ACADEMY TRUST,Gillingham,SP8 5QD,Open,2024-02-01,,Academy Converter,113801,
@@ -20926,7 +20926,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 150991,"Bournemouth, Christchurch and Poole",South West,TWYNHAM LEARNING,Christchurch,BH23 2AE,Open,2024-09-01,,Academy Converter,113734,
 150992,Dorset,South West,HAMWIC EDUCATION TRUST,Wimborne,BH21 7LX,Open,2024-11-01,,Academy Converter,113802,
 150999,Barnet,London,BELLEVUE PLACE EDUCATION TRUST,London,NW7 2BU,Open,2024-09-01,,Academy Converter,101275,
-151001,Devon,South West,,Seaton,EX12 3DA,Open,2024-09-01,,Academy Converter,113348,
+151001,Devon,South West,LINK ACADEMY TRUST,Seaton,EX12 3DA,Open,2024-09-01,,Academy Converter,113348,
 151002,Devon,South West,LINK ACADEMY TRUST,Honiton,EX14 3NF,Open,2024-09-01,,Academy Converter,113349,
 151003,Devon,South West,LINK ACADEMY TRUST,Colyton,EX24 6EQ,Open,2024-09-01,,Academy Converter,113432,
 151004,Devon,South West,LINK ACADEMY TRUST,Exeter,EX5 1PP,Open,2024-09-01,,Academy Converter,113441,
