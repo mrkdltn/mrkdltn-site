@@ -3,10 +3,10 @@
  "as_at": "2026-10-31",
  "report_cards": 3637,
  "daily": {
-  "to": "2026-11-30",
-  "reports_read": 745,
-  "replaced_a_report_card_in_mi": 7,
-  "first_report_card": 738,
+  "to": "2026-12-07",
+  "reports_read": 917,
+  "replaced_a_report_card_in_mi": 10,
+  "first_report_card": 907,
   "not_in_mi": 0
  },
  "counts": {
@@ -45,7 +45,7 @@
    "title": "Management information - state-funded schools - latest inspections as at 31 October 2026",
    "url": "https://assets.publishing.service.gov.uk/media/6af2dfeb8b63641b15a5c8ba/Management_information_-_state-funded_schools_-_latest_inspections_as_at_31_October_2026.csv",
    "as_at": "2026-10-31",
-   "fetched": "2026-12-01",
+   "fetched": "2026-12-08",
    "sha256": "791eea96966d6a2de0a50687abd9ea74fd3fa32be6396c8c56ea7bf0f111d53f",
    "pre_registered": true
   },
@@ -53,18 +53,18 @@
    "title": "Special educational needs in England: School level data - 2026",
    "url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/c5490fd8-6cf3-469e-9f60-0b4262134cb5/csv",
    "dataset_id": "c5490fd8-6cf3-469e-9f60-0b4262134cb5",
-   "fetched": "2026-12-01",
+   "fetched": "2026-12-08",
    "sha256": "a339a409b811099bd200e09ddb3bcd7f9dffb2aa989297f1f27de8e4a749d653",
    "pre_registered": true
   },
   "gias": {
-   "title": "Get Information about Schools, extract 20261201",
-   "url": "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata20261201.csv",
-   "fetched": "2026-12-01",
-   "sha256": "0c76cde77f2d38d423badc8a691909095abf2083a60e545e1688494f712374b1"
+   "title": "Get Information about Schools, extract 20261208",
+   "url": "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata20261208.csv",
+   "fetched": "2026-12-08",
+   "sha256": "7ea7de526551e3be16fa6de4f2d16b6a05b3d07488707e8667083c9aba4bfe17"
   },
   "ks4": "DfE key stage 4 performance 2024/25 (final) and 2025/26 (provisional, 28 October 2026), via the Explorer; open replica of the DfE and Ofsted similar-schools model",
-  "daily": "Report cards read from Ofsted's published reports, to 2026-11-30"
+  "daily": "Report cards read from Ofsted's published reports, to 2026-12-07"
  },
  "held": {
   "Primary": [
