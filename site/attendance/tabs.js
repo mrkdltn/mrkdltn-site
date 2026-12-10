@@ -27,7 +27,7 @@
     const list = secs(); list.forEach((s) => { if (!s.id) s.id = slug(s.dataset.nav); });
     TABS.forEach(([key]) => { btn[key].hidden = !list.some((s) => tabOf(s.dataset.nav) === key && !s.closest('[hidden]')); });
     const open1 = TABS.map((t) => t[0]).find((k) => !btn[k].hidden) || 'overview', now = btn[wanted].hidden ? open1 : wanted, moved = now !== T.current; T.current = now;
-    list.forEach((s) => s.classList.toggle('ax-tab-off', tabOf(s.dataset.nav) !== T.current));
+    list.forEach((s) => s.classList.toggle('ax-tab-off', s.dataset.nav !== 'Feedback' && tabOf(s.dataset.nav) !== T.current));          // the feedback form sits at the foot of every tab, as on the other two tools
     // controls show only where they change something: none on Method or Enforcement (penalty notices are not published
     // by phase, pupil group or measure), and no choice of pupil group on Schools, where no pupil-group figure is published
     const bar = main.querySelector('.ax-controls'); if (bar) bar.classList.toggle('ax-tab-off', T.current === 'method' || T.current === 'enforcement');
