@@ -70,6 +70,31 @@ Updated 23 November 2026 as each "Now" item ships: Met 4 · Partly met 10 · Not
 
 Other specifics found: portrait `site/assets/img/mark-dalton.webp` is 400 × 500 but declared 880w, and the 480w file is identical; home links Progress 8 twice under different titles; the report-cards piece is dated "November 2026" with no day; colophon and 404 descriptions are one word; the 404 page carries a canonical.
 
+## Re-score, 10 December 2026
+
+Met 4 · Partly met 10 · Not met 2, unchanged in total since 23 November. Measured on the live site the same day as the Explorers' re-score (`docs/benchmarks.md`, section 3b): headless Chromium on a throttled phone profile, axe at 375 and 1,400 px, headers read with curl. Standards 1, 9 and 12 are carried over from 23 November with a spot check; 11 was not retested.
+
+| # | Standard | Status | What changed or was found on 10 December |
+| --- | --- | --- | --- |
+| 1 | Identity | Met | Role line still under the home headline |
+| 2 | Reachable | Partly | Contact in every header. Still no speaking and press page |
+| 3 | Followable | Met | `/feed.xml` carries all 5 articles (validity not rechecked) |
+| 4 | One template | Partly | 5 articles: Cite as on all 5; a dated update box on 2 (Curriculum review, Progress 8); no author note or related reading on any |
+| 5 | Figures current | Partly | No figure register yet |
+| 6 | Citable | Partly | No BibTeX or RIS; the three tools offer CSV downloads, the articles do not |
+| 7 | Corrections | Not met | No corrections page |
+| 8 | Body of work | Not met | No theme or record pages |
+| 9 | Shares well | Met | Build gate (`check_meta.py`) still in place; the three tools each have a share card |
+| 10 | Findable | Partly | Sitemap lists 7,221 addresses, the three tools included; Person JSON-LD on home. Shared school-page titles not rechecked |
+| 11 | Honest imagery | Partly | Not retested |
+| 12 | Text before motion | Met | Carried over |
+| 13 | Accessible | Partly | axe clean on home, Writing, an article, Contact, Colophon, What's new and the accessibility statement (`/explorer/accessibility/`). The Curriculum Explorer fails (see the benchmarks re-score). No walk-through yet |
+| 14 | Fast | Partly | Home LCP 1.2 s, 426 KB; article 0.8 s, 166 KB; CLS 0 on every main-site page; fingerprinted assets `immutable` for a year, HTML revalidated. INP not measured; the Explorers miss the budget |
+| 15 | Secure | Partly | HSTS still `max-age=86400` and the CSP still report-only, 17 days after the 23 November plan to enforce it after a clean week; privacy note in the Colophon |
+| 16 | Built and checked | Partly | Metadata and attendance gates run; no site-wide gate (links, HTML, axe, budget) and no site changelog beyond the Explorers' What's new |
+
+Quick wins found: enforce the CSP and lengthen HSTS (a header change, Mark's Go); an update box on the three articles without one.
+
 ## Plan
 
 Each item is its own branch and preview. Nothing reaches `main` without Mark's "Go".

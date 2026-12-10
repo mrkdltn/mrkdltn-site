@@ -6,7 +6,7 @@ Research brief, 22 November 2026. Written for whoever builds the Explorer (Claud
 
 - Section 1 names the benchmark set and what each does best.
 - Section 2 turns that into twelve standards, each with a test you can check before a preview goes to Mark.
-- Section 3 is an honest audit of the Explorer today against those standards.
+- Section 3 is the audit of 22 November; section 3b re-scores all three tools on 10 December 2026.
 - Section 4 is the build order. Each item is a branch and a preview; nothing goes live without Mark's "Go".
 - Section 5 lists what not to copy.
 - Every claim about another site has a source and date at the end. Re-check a site before copying a specific behaviour: these products change.
@@ -74,28 +74,49 @@ Chosen because each is either the best-regarded tool of its kind or the closest 
 9. **No spine chart:** "How alike are they?" is close, but there is no single at-a-glance summary of every measure against England and the 50 (Fingertips).
 10. **No "Get the data" page or API:** versioned CSVs, a data dictionary and a licence for researchers and journalists.
 
+## 3b. Re-score, 10 December 2026: all three tools
+
+Every item in the 22 November build order's Now and Next is live (Get the data, chart exhibits, likely ranges, speed and accessibility, spine chart, Explore a measure, per-view sharing, Compare), so section 3 above is history. This re-score applies the same twelve tests to the Ofsted, Attendance and Curriculum Explorers.
+
+**How it was measured.** The live site, one run per page, headless Chromium: a 375 × 812 phone on Lighthouse-style slow 4G (150 ms, 1.6 Mbit/s) with the processor slowed fourfold, cold cache; axe (WCAG 2.0 to 2.2 A and AA, serious and critical only) at 375 and 1,400 px; console errors; a count of each page's Table, CSV and image buttons and source lines; and a screenshot of the first screen. Transfer is what arrived in the six seconds after load, so on slow pages it is a lower bound. Not a real phone, and no keyboard or screen-reader walk-through this time. Pages: Ofsted home, a secondary school (Dunraven), a primary school (West Hampstead), Explore a measure, Compare, Get the data, Verbatim, Areas; Attendance school (Fortismere), local authority (Tower Hamlets), Areas, Patterns; Curriculum home, Languages, GCSE, Threads.
+
+| # | Standard | Ofsted | Attendance | Curriculum |
+| --- | --- | --- | --- | --- |
+| 1 | One question, answered first | Partly: secondary pages show the name and a finding sentence in the first phone screen, but the report card starts below it; primary pages open with an explainer, not a finding | Met: school and area pages show the name and a finding heading in the first phone screen | Met: the hero is a finding ("71% of the draft's English at key stage 3 carries over or reworks today's curriculum") |
+| 2 | Fair comparison by default | Met | Met: England, local authority and similar schools on every school page | Met: draft beside today's curriculum throughout |
+| 3 | Uncertainty visible | Met: likely ranges on readings, the strip and key stage 2 | Partly: a chance range for persistent absence only (no pupil-level spread is published for overall absence); small-number rules applied | Partly: match accuracy is published in Method (precision 90.5%, recall 68.8%; "new" an upper bound) but not on each figure |
+| 4 | Picture, table, download | Met: 13 Table switches, 13 CSV, PNG and SVG on a school page | Partly: Save image on every card and CSV on tables; no table view of any chart | Partly: CSV, Print and Save as slide; no table view of any chart |
+| 5 | Source on the exhibit | Met: source and data version drawn inside exported images and printed under each figure | Partly: the source is drawn into saved images; only two source lines on a page | Partly: source lines on some cards and slides; none on GCSE or Threads |
+| 6 | Two journeys | Met: school first, Explore a measure, Compare | Met: Schools, Areas, Patterns | Met: subject first, and theme first in Threads |
+| 7 | Shareable state | Met: links carry the view, the preview matches, and a notice shows when the data has been rebuilt since | Partly: addresses carry the place and tab and the title names the place; one share image for the whole tool; no data-changed notice | Partly: addresses carry the subject and stage; one title and one share image for every view; no data-changed notice |
+| 8 | Controls only where they matter | Met | Met (tabs show only their own controls) | Not tested by hand this time |
+| 9 | Method in the open, in layers | Met (Get the data, method tabs, model files) | Met (Method tab on every page names each release) | Met (Method tab, hand-check figures, licences) |
+| 10 | Accessible | Partly: axe clean but for the known white on Exceptional at 4.49:1 (kept by Mark's decision); walk-through not repeated | Partly: axe clean at both widths; walk-through not done | Not met: on the home page 120 buttons with no name, 59 whose name differs from their label, 7 controls nested in controls, 9 charts with no text alternative and 4 contrast failures (white on brass and slate cells, 3.99 to 4.16:1); Languages lists have 78 targets under 24 px at 375 px; GCSE and Threads the same kinds |
+| 11 | Fast on a phone | Partly: school pages LCP about 1.5 s but layout shift 0.125 on the secondary page and about 930 KB transferred; home page LCP 4.1 s | Not met: local authority LCP 4.8 s; layout shift 0.17 (school), 0.19 (local authority), 0.46 (Areas), 0.71 (Patterns); school and local authority pages over 1 MB | Partly: under 200 KB and LCP about 1 s, but layout shift 0.89 on the home page |
+| 12 | Honest about what it is | Partly: What's new and feedback on every page; secondary pages say "a reading of the data, not a judgement on the school", primary pages do not | Partly: What's new and feedback on every page; no "not a judgement" line on school pages (it appears only inside saved images) | Met: "It describes how the two texts differ; it does not judge either", feedback and What's new on every page |
+
+**Totals.** Ofsted: Met 8, Partly 4. Attendance: Met 5, Partly 6, Not met 1. Curriculum: Met 5, Partly 5, Not met 1, not tested 1. No console errors on any page tested.
+
 ## 4. Build order
 
-Each item is its own branch and preview. Respect every rule in `CLAUDE.md`; nothing here overrides them.
+### Done (22 November list)
+Now 1 to 4 and Next 5 to 8 are live: Get the data, picture, table and download for every Ofsted chart, uncertainty drawn, the speed and accessibility baseline, the spine chart, Explore a measure, per-view sharing and Compare.
 
-### Now (closes the biggest gaps against every benchmark)
-1. **Get the data.** A `/explorer/data/` page: versioned CSVs (schools and results, report cards, similar-schools lists, model coefficients), a data dictionary, sources with dates, licence (Open Government Licence for the inputs; state the licence for derived data), build checksum from `build.json`. A "Download CSV" for the selected school and its 50. *Done when* a researcher can rebuild any number on a school page from the downloads.
-2. **Every chart: table, download, source line.** A shared helper so each figure has Chart / Table toggles and Download (PNG, SVG, CSV), with the source and data date drawn inside the exported image. *Done when* standards 4 and 5 pass for every figure.
-3. **Uncertainty drawn.** Likely ranges on the four readings and the strip (batch 6), the cohort size beside every school figure, and plain "too small to read" text where suppressed. *Done when* standard 3 passes.
-4. **Speed and accessibility baseline.** Measure LCP, CLS and transfer on a school page (phone profile); split the data so a school view loads only what it needs; run axe and a keyboard walk-through; fix serious issues; publish an accessibility statement. *Done when* standards 10 and 11 pass and the numbers are recorded in the changelog.
+### Now (from the 10 December re-score; each its own branch and preview)
+1. **Curriculum Explorer accessibility.** Name every button (the 120 cell buttons need a label that matches their text), take controls out of controls, give each chart a text alternative, lift the four cell colours to 4.5:1 without changing what they mean, and make the Languages list targets at least 24 px. *Done when* axe reports no serious or critical issue on all four pages at 375 and 1,400 px.
+2. **Stop the layout shift.** Reserve space for what loads late on Attendance (school, local authority, Areas, Patterns), the Curriculum home page and the Ofsted secondary page; bring the local authority page's LCP under 2.5 s. *Done when* every page above shows CLS under 0.1 and LCP under 2.5 s on the same throttled run.
+3. **"A reading of the data, not a judgement" on every school page.** Ofsted primary pages and Attendance school pages lack it. One line each, in the words the secondary pages use.
+4. **Table view for Attendance and Curriculum charts.** A Chart / Table switch beside the existing Save image and CSV, built from the data the chart draws, as `exhibit.js` does for the Ofsted Explorer; a source line under every chart.
 
 ### Next
-5. **Spine chart summary** at the top of the profile: one row per measure, England range bar, similar-schools tick, this school's diamond, colour only where the difference is statistically clear, with a table view.
-6. **Measure-first journey:** "Explore a measure" from the Explorer home: choose a measure, see every school (sortable table and scatter), filter by region, phase and context fifth, click through to a school.
-7. **Per-view sharing:** share links carry the view state and get a matching preview image; links show a notice if the data has been rebuilt since they were made.
-8. **Compare two or three schools** side by side (batch 7), with the same comparators and caveats.
+5. **Per-view titles and share images** for Attendance places and Curriculum subjects (a card per local authority and per subject is within the file limit; per school is not), and a notice on old links when the data has been rebuilt.
+6. **Keyboard and screen-reader walk-through** of all three tools, recorded on the accessibility page.
+7. **Report card in the first phone screen** on Ofsted school pages, and a finding sentence first on primary pages.
 
 ### Later
-9. **Your own similar schools** (after Schools Like Yours): adjust the factor weights within limits, see the group change, with the replica always shown as the reference. Never presented as official.
-10. **Guided tour and "Discoveries":** a three-step first-visit tour; short dated findings that open the Explorer in a pre-set view (as Stanford and OWID do).
-11. **Embed:** an embeddable school card and chart (iframe) with source and link back, for trusts, governors and journalists.
-12. **Public API:** read-only JSON per school and per measure, versioned, documented on the Get the data page.
-13. **User research:** five short sessions (a head, a governor, a parent, a journalist, a researcher), the findings logged, and the build order revisited.
+8. **Discoveries:** short dated findings across the three tools, each opening a tool in a set view.
+9. **User research:** five short sessions (a head, a governor, a parent, a journalist, a researcher); feedback so far is two messages, both acted on.
+10. **Your own similar schools**, **embed**, **public API**, as in the 22 November list (formerly 9, 11 and 12).
 
 ## 5. What not to copy
 
