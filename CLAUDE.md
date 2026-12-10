@@ -35,7 +35,7 @@ British English. Mark's voice: precise, evidence-led, warm, restrained. Lead wit
 | --- | --- |
 | `site/` | The site as served (static) |
 | `site/explorer/` | `dash.js` (data loading, URL state, draw registry), `app.js` (core page, OE helpers), `extra.js` (commentary, profile, map, table), `method.js` (method figures and tabs), `slide.js` (PNG slides), `feedback.js` (form), `explorer.css`, `index.html`, `areas/`, `updates/` (What's new) |
-| `functions/api/feedback.js` | Pages Function: POST `/api/feedback` into Cloudflare D1 `explorer-feedback`, bound as `FEEDBACK` (production and preview) |
+| `functions/api/feedback.js`, `site/assets/feedback.js` | Pages Function: POST `/api/feedback` into Cloudflare D1 `explorer-feedback`, bound as `FEEDBACK` (production and preview). One form for all three tools (`feedback.js` and `feedback.css` in `site/assets/`, drawn into `<section id="feedback" data-tool=...>`); the tool is told by the start of `page`. The weekly process is `docs/feedback.md` |
 | `data/raw/` | Inputs: `ks4_model_v3.csv`, `ofsted_rc.csv`, `reports_daily.csv`, `gias_slim.csv`, `fig3.csv` |
 | `scripts/build_data.py` | Builds `site/explorer/data/` (`ks4.json`, `rc.json`, `nn/` shards, `model.json`, `build.json`), then calls `build_pages.py` (a page and share image per school). Runs on every Cloudflare build |
 | `scripts/fetch_reports.py`, `fetch_gias.py` | Daily report-card reader and GIAS lookup (GitHub Action `daily-report-cards.yml`, 06:17 UTC, commits to `main`) |

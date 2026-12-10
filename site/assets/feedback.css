@@ -1,0 +1,18 @@
+/* The feedback form shared by the three tools (/assets/feedback.js). The card around it is the tool's own. */
+.fb form{max-width:640px}
+.fb .fb-sub{font-size:15px;line-height:1.55;color:#55627A;max-width:64ch;margin:0 0 16px}
+.fb-row{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.fb-row label{font-weight:600;font-size:15px;color:#0B1A2E}
+.fb select,.fb textarea,.fb input[type=email]{font:400 16px/1.4 inherit;font-family:inherit;color:#0B1A2E;background:#fff;border:1px solid #8A96A8;border-radius:2px;padding:10px 12px;min-height:44px;box-sizing:border-box;width:100%;max-width:100%}
+.fb textarea{resize:vertical;min-height:120px}
+.fb input[type=email]:disabled{background:#F3F4F6;color:#55627A}
+.fb select:focus,.fb textarea:focus,.fb input:focus,.fb .fb-send:focus-visible{outline:2px solid #2F6F66;outline-offset:1px}
+.fb-chk{font-weight:400!important;display:flex;gap:8px;align-items:center;min-height:44px}
+.fb-chk input{width:18px;height:18px;margin:0}
+.fb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-note{font-size:14px;line-height:1.5;color:#55627A;max-width:64ch}
+.fb-act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fb-send{font:600 15px/1 inherit;font-family:inherit;background:#0B1A2E;color:#fff;border:1px solid #0B1A2E;border-radius:2px;min-height:44px;padding:0 22px;cursor:pointer}
+.fb-send:disabled{opacity:.6;cursor:default}
+.fb-status{font-size:15px;color:#2F6F66}.fb-status.bad{color:#A3402B}
+@media print{.fb{display:none!important}}

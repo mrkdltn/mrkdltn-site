@@ -861,7 +861,7 @@ ${checkHTML()}
 </ul>
 <h3>Reproduce it</h3>
 <p>The scripts are <code>scripts/fetch_curriculum.py</code>, <code>scripts/curriculum_parse.py</code>, <code>scripts/build_curriculum.py</code> and <code>scripts/curriculum_change.py</code> in the site’s repository; <code>scripts/test_curriculum.py</code> checks the figures.</p>
-<p class="cc-fb"><a href="/contact/">Tell me what you see</a>: an error, a gap, or something that would help.</p>`;
+<p class="cc-fb"><a href="#feedback">Tell me what you see</a> in the form below: an error, a gap, or something that would help.</p>`;
   }
 
   function checkRate(k) { const c = IDX.check && IDX.check.bands[k]; return c && c.n ? Math.round(100 * c.counterpart / c.n) : null; }
@@ -907,7 +907,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
 
   /* ---------- print a section, or save it as a slide (1920 x 1080 PNG, as the Ofsted Explorer's slides) ---------- */
   function tools() {
-    document.querySelectorAll('#cc-main section.ax-card').forEach((sec) => {
+    document.querySelectorAll('#cc-main section.ax-card:not(#feedback)').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
       const csvOf = sec.querySelector('#cc-sbs') ? 'side' : sec.querySelector('#cc-gone') ? 'gone' : sec.querySelector('#cc-heat') ? 'all' : sec.querySelector('#cc-change, #cc-size') ? 'change' : '';

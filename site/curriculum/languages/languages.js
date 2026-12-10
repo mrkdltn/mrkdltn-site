@@ -195,7 +195,7 @@ ${K ? `<h3>Key stage 3 and GCSE</h3>
 <ul><li>4 December 2026: page added (vocabulary, word classes, grammar across languages, key stage 3 against the DfE’s GCSE vocabulary annex).</li></ul>
 <h3>Reproduce it</h3>
 <p><code>scripts/curriculum_languages.py</code> and <code>scripts/curriculum_ks4.py</code> in the site’s repository; tests in <code>scripts/test_curriculum.py</code>.</p>
-<p class="cc-fb"><a href="/contact/">Tell me what you see</a>: an error, a gap, or something that would help.</p>`;
+<p class="cc-fb"><a href="#feedback">Tell me what you see</a> in the form below: an error, a gap, or something that would help.</p>`;
   }
 
   function draw() {

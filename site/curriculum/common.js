@@ -80,7 +80,7 @@
   /* Print one card, or save it as a slide */
   const SERIF = '"Libre Caslon Display", Georgia, serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
   function tools(label, sources, file) {
-    document.querySelectorAll('main section.ax-card').forEach((sec) => {
+    document.querySelectorAll('main section.ax-card:not(#feedback)').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
       t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>';
