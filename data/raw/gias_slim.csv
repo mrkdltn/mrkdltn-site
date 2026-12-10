@@ -844,7 +844,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 102054,Enfield,London,,Enfield,EN3 4LA,Open,,,Not applicable,,
 102055,Enfield,London,,London,N9 9TN,Open,,,Not applicable,,
 102056,Enfield,London,,London,N14 7HY,Open,,,Not applicable,,
-102058,Enfield,London,,Enfield,EN1 4NP,Open,,,Not applicable,,
+102058,Enfield,London,,Enfield,EN1 4NP,Open,,,Not applicable,,152983
 102066,Enfield,London,,Enfield,EN3 5BY,Open,,,Not applicable,,
 102067,Enfield,London,,London,N9 9TU,Open,,,Not applicable,,
 102069,Enfield,London,,London,N14 4HN,Open,,,Not applicable,,
@@ -1868,7 +1868,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 104932,Sefton,North West,,Liverpool,L21 8JH,Open,,,Result of Amalgamation,104933,
 104934,Sefton,North West,,Liverpool,L23 9XH,Open,,,Not applicable,,
 104935,Sefton,North West,,Liverpool,L21 0EP,Open,,,Not applicable,,
-104936,Sefton,North West,,Merseyside,L31 2LB,Open,,,Not applicable,,
+104936,Sefton,North West,,Merseyside,L31 2LB,Open,,,Not applicable,,152984
 104937,Sefton,North West,,Liverpool,L23 6TT,Open,,,Not applicable,,
 104938,Sefton,North West,,Liverpool,L37 2LX,Open,,,Not applicable,,152944
 104940,Sefton,North West,,Liverpool,L10 6NJ,Open,,,Not applicable,,
@@ -8201,7 +8201,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 123629,Telford and Wrekin,West Midlands,,Telford,TF7 4BW,Open,,,Not applicable,,
 123631,Telford and Wrekin,West Midlands,,Telford,TF4 3PX,Open,,,Not applicable,,
 123635,Telford and Wrekin,West Midlands,,Telford,TF1 5NQ,Open,,,Not applicable,129835 129833,
-123641,Somerset,South West,,Wells,BA5 1RD,Open,,,Not applicable,,
+123641,Somerset,South West,,Wells,BA5 1RD,"Open, but proposed to close",,2027-03-31,Not applicable,,152985
 123642,Somerset,South West,,Shepton Mallet,BA4 6RB,Open,,,Not applicable,,
 123643,Somerset,South West,,Minehead,TA24 6RX,Open,,,Not applicable,,
 123644,Somerset,South West,,Frome,BA11 3DB,Open,,,Not applicable,,
@@ -9968,7 +9968,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 136061,Warwickshire,West Midlands,,Atherstone,CV9 1EH,Open,2010-09-01,,Result of Amalgamation,125502 125587,
 136062,Liverpool,North West,,Liverpool,L8 6QB,Open,2010-08-31,,Result of Amalgamation,,
 136066,South Gloucestershire,South West,,Frampton Cotterell,BS36 2LE,Open,2011-01-01,,Result of Amalgamation,109035 109015,
-136074,Gloucestershire,South West,,Brockworth,GL3 4DY,Open,2011-09-01,,New Provision,,
+136074,Gloucestershire,South West,,Brockworth,GL3 4DY,Open,2011-09-01,,New Provision,,152982
 136076,Salford,North West,,Salford,M7 1QZ,Open,2011-09-01,,Result of Amalgamation,105887 105891,
 136078,Hampshire,South East,,Havant,PO9 3HN,Open,2011-04-01,,Result of Amalgamation,115905 115906,
 136079,Salford,North West,,Salford,M6 5TJ,Open,2010-09-01,,Result of Amalgamation,105885 105888 105890,
