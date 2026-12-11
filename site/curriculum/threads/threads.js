@@ -3,7 +3,7 @@
    A statement belongs to a thread when it uses one of the thread's published words. */
 (function () {
   'use strict';
-  const {$, esc, n0, pct, words, cap, lc, el, svg, text, width, COL, mix, tipped, drill, sectionsNav, tools, getJSON} = window.CC;
+  const {$, esc, n0, pct, words, cap, lc, el, svg, text, width, COL, mix, readable, tipped, drill, sectionsNav, tools, getJSON} = window.CC;
   const CLOSES = '7 February 2027', CONSULT = 'https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/';
   const SECS = [['overview', 'All threads'], ['grid', 'Subject by subject'], ['words', 'How a statement joins'], ['method', 'Method']];
   const KS = ['KS1', 'KS2', 'KS3', 'KS4'];
@@ -58,8 +58,8 @@
     const share = (a, b) => b ? a / b : 0;
     const cell = (f, k) => {
       const g = th.grid[f.key + '|' + k]; if (!g) return '<td><span class="cell na">–</span></td>';
-      const [nd, td, nc, tc] = g, sh = share(nd, td);
-      return `<td><button type="button" class="cc-tcell" data-f="${f.key}" data-k="${k}" style="background:${mix('#F6F3EC', '#0B1A2E', Math.min(1, sh * 2.2))};color:${sh > 0.25 ? '#fff' : '#0B1A2E'}" aria-label="${esc(f.name)}, ${k}: ${nc} statements today, ${nd} in the draft"><span class="a">${tc ? n0(nc) : '–'}</span><span class="ar">→</span><span class="b">${n0(nd)}</span></button></td>`;
+      const [nd, td, nc, tc] = g, sh = share(nd, td), col = readable(mix('#F6F3EC', '#0B1A2E', Math.min(1, sh * 2.2)));
+      return `<td><button type="button" class="cc-tcell" data-f="${f.key}" data-k="${k}" style="background:${col.bg};color:${col.fg}" aria-label="${tc ? n0(nc) : '–'} → ${n0(nd)}: ${esc(f.name)}, ${k}, ${nc} statements today, ${nd} in the draft"><span class="a">${tc ? n0(nc) : '–'}</span><span class="ar" aria-hidden="true">→</span><span class="b">${n0(nd)}</span></button></td>`;
     };
     host.innerHTML = `<table class="cc-heat cc-tgrid"><thead><tr><th>Subject</th>${KS.map((k) => `<th>${k}</th>`).join('')}</tr></thead><tbody>${rows.map((f) => `<tr><td>${esc(f.name)}</td>${KS.map((k) => cell(f, k)).join('')}</tr>`).join('')}</tbody></table>`;
     host.querySelectorAll('.cc-tcell').forEach((b) => b.addEventListener('click', () => {

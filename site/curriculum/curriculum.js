@@ -31,7 +31,7 @@
   const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
   const words = (n) => ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || n0(n);
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const svg = (host, w, h) => { host.innerHTML = ''; return el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}, host); };
+  const svg = (host, w, h) => { host.innerHTML = ''; const s = el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}, host); nameChart(host, s); return s; };
   const text = (p, x, y, t, a) => { const e = el('text', Object.assign({x, y}, a || {}), p); e.textContent = t; return e; };
   const width = (host) => Math.max(280, host.clientWidth || host.parentNode.clientWidth || 600);
   const subjName = () => D ? D.name : '';
@@ -88,6 +88,14 @@
     return esc(t).replace(/[A-Za-z0-9]+/g, (w) => { const l = w.toLowerCase(); return !STOP.has(l) && S.has(stem(l)) ? '<mark>' + w + '</mark>' : w; });
   }
 
+
+  /* accessibility: a colour pair that reaches 4.5:1 (mid shades are nudged darker or lighter), and charts named by their section heading */
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const readable = (bg) => { const ink = '#0B1A2E', dark = ratio(ink, bg) >= ratio('#ffffff', bg), fg = dark ? ink : '#ffffff'; let b = bg; for (let i = 0; i < 30 && ratio(fg, b) < 4.6; i++) b = mix(b, dark ? '#ffffff' : ink, 0.06); return {bg: b, fg}; };
+  const plain = (html) => { const d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/g, '. '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const nameChart = (host, s) => { const sec = host.closest('section'), h = sec && sec.querySelector('h2, h3'); if (h) { h.id = h.id || 'cc-h-' + Math.random().toString(36).slice(2, 8); s.setAttribute('aria-labelledby', h.id); } else s.setAttribute('aria-label', 'Chart'); };
+
   /* ---------- tooltip ---------- */
   const tip = $('cc-tip');
   function tipOn(e, html) { tip.innerHTML = html; tip.hidden = false; tipMove(e); }
@@ -101,7 +109,8 @@
   function tipped(node, html, pick) {
     node.style.cursor = pick ? 'pointer' : 'default';
     if (pick) {
-      node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button'); node.setAttribute('aria-label', plain(html) + '. Lists the statements');
+      queueMicrotask(() => { if (node.ownerSVGElement) node.ownerSVGElement.setAttribute('role', 'group'); });
       node.addEventListener('click', (e) => { e.stopPropagation(); tipOff(); pick(); });
       node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       html += '<br><i>Select to list the statements</i>';
@@ -165,7 +174,6 @@
     const seg = $('cc-ks');
     [['all', 'All'], ['KS1', 'KS1'], ['KS2', 'KS2'], ['KS3', 'KS3'], ['KS4', 'KS4']].forEach(([k, l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
-      b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
       b.addEventListener('click', () => { st.ks = k; st.y = ''; st.lim = 80; drill(null); segSync(); partsSync(); stamp(); draw(); changed(); });
       seg.appendChild(b);
     });
@@ -200,7 +208,6 @@
       const b = document.createElement('button'); b.type = 'button'; const name = k ? (D.draft_names[k] || k) : 'All';
       const none = k && !at(k);
       b.innerHTML = esc(name) + (none ? '<small>none here</small>' : ''); b.disabled = !!none;
-      if (none) b.setAttribute('aria-label', `${name}: none at ${KSN[st.ks]} in the draft`);
       b.setAttribute('aria-pressed', st.part === k);
       b.addEventListener('click', () => { st.part = k; drill(null); partsSync(); stamp(); draw(); changed(); });
       host.appendChild(b);
@@ -222,7 +229,6 @@
       }
       b.disabled = tag === 'none'; b.setAttribute('aria-pressed', k === st.ks);
       b.innerHTML = esc(b.dataset.k === 'all' ? 'All' : k) + (tag ? `<small>${tag}</small>` : '');
-      b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k] + (why ? ', ' + why : ''));
       b.title = why ? `${subjName()} at ${KSN[k]}: ${why}` : '';
     });
     const list = (ks) => ks.map((k) => k.slice(2)).join(ks.length > 2 ? ', ' : ' or ').replace(/, (\d)$/, ' or $1');
@@ -573,11 +579,11 @@
     const tl = text(s, 10, T + cs * present.length / 2, 'Today', {class: 'ink', 'font-weight': 600, 'text-anchor': 'middle', transform: `rotate(-90 10 ${T + cs * present.length / 2})`});
     present.forEach((a, i) => present.forEach((b, j) => {
       const v = N[a + '>' + b] || 0, t = v / max;
-      const fill = v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3';
+      const pair = readable(v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3'), fill = v ? pair.bg : '#FAF8F3';
       const r = el('rect', {x: L + cs * j + 1, y: T + cs * i + 1, width: cs - 2, height: cs - 2, fill, stroke: i === j ? '#C9A24B' : 'none', 'stroke-width': i === j ? 2 : 0}, s);
       if (st.ks !== 'all' && (a === st.ks || b === st.ks)) r.setAttribute('opacity', 1); else if (st.ks !== 'all') r.setAttribute('opacity', 0.45);
       tipped(r, `<b>Counterpart today at ${KSN[a]}, draft at ${KSN[b]}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}${i === j ? ' at the same stage' : j > i ? ' later in the draft' : ' earlier in the draft'}`, v ? () => drill('cc-matrix', `Draft at ${KSN[b]}, counterpart today at ${KSN[a]}`, mv.filter((m) => m.from === a && m.to === b).map((m) => m.r)) : null);
-      if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${t > 0.35 ? '#fff' : '#0B1A2E'}`, 'font-size': 14});
+      if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${pair.fg}`, 'font-size': 14});
     }));
     const later = mv.filter((m) => m.dir > 0).length, earlier = mv.filter((m) => m.dir < 0).length, same = mv.length - later - earlier;
     $('cc-move-h').textContent = `${pct(same, mv.length)} of matched draft content sits at the same key stage as its counterpart today; ${n0(later)} statements sit later and ${n0(earlier)} earlier`;
@@ -615,12 +621,12 @@
     text(s, 10, T + cs * rowsL.length / 2, 'Today', {class: 'ink', 'font-weight': 600, 'text-anchor': 'middle', transform: `rotate(-90 10 ${T + cs * rowsL.length / 2})`});
     rowsL.forEach((a, i) => colsL.forEach((b, j) => {
       const v = N[a + '>' + b] || 0, t = v / max, same = all.find((m) => m.from === a && m.to === b), dir = same ? same.dir : null;
-      const fill = v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3';
+      const pair = readable(v ? mix('#F1ECE0', '#0B1A2E', 0.12 + 0.88 * Math.sqrt(t)) : '#FAF8F3'), fill = v ? pair.bg : '#FAF8F3';
       const r = el('rect', {x: L + cs * j + 1, y: T + cs * i + 1, width: cs - 2, height: cs - 2, fill, stroke: v && dir === 0 ? '#C9A24B' : 'none', 'stroke-width': v && dir === 0 ? 2 : 0}, s);
       if (st.y) r.setAttribute('opacity', covers(a) || covers(b) ? 1 : 0.4);
       const where_ = dir === 0 ? 'the same year' : dir > 0 ? 'later in the draft' : 'earlier in the draft';
       tipped(r, `<b>Today ${lc(a)}, the draft ${lc(b)}</b><br>${n0(v)} statement${v === 1 ? '' : 's'}${v ? ', ' + where_ : ''}`, v ? () => drill('cc-years', `Draft ${lc(b)}, counterpart today ${lc(a)}`, all.filter((m) => m.from === a && m.to === b).map((m) => m.r)) : null);
-      if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${t > 0.35 ? '#fff' : '#0B1A2E'}`, 'font-size': cs < 44 ? 12 : 14});
+      if (v) text(s, L + cs * j + cs / 2, T + cs * i + cs / 2 + 5, n0(v), {'text-anchor': 'middle', 'font-weight': 600, style: `fill:${pair.fg}`, 'font-size': cs < 44 ? 12 : 14});
     }));
     const mv = st.y ? all.filter((m) => covers(m.from) || covers(m.to)) : all;
     const later = mv.filter((m) => m.dir > 0).length, earlier = mv.filter((m) => m.dir < 0).length, same = mv.length - later - earlier;
@@ -747,7 +753,7 @@
     if (!CH) { if (!cache.change) cache.change = getJSON('/curriculum/data/change.json').catch(() => null); CH = await cache.change; if (!CH) return; }
     const seg = $('cc-change-ks');
     if (!seg.childElementCount) [['all', 'All'], ...KS.map((k) => [k, k])].forEach(([k, l]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l; b.setAttribute('aria-label', k === 'all' ? 'All key stages' : KSNum[k]);
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
       b.addEventListener('click', () => { chKs = k; drawChange(); }); seg.appendChild(b);
     });
     seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === chKs));
@@ -777,10 +783,10 @@
     drawChange();
     const fams = IDX.families.filter((f) => f.idx != null || f.key === 'rshe');
     const cols = ['KS1', 'KS2', 'KS3', 'KS4'];
-    const cell = (v) => v == null ? '<span class="cell na">–</span>' : `<span class="cell" style="background:${mix('#F1ECE0', '#0B1A2E', Math.min(1, v / 100))};color:${v > 50 ? '#fff' : '#0B1A2E'}">${Math.round(v)}</span>`;
+    const cell = (v) => { if (v == null) return '<span class="cell na">–</span>'; const c = readable(mix('#F1ECE0', '#0B1A2E', Math.min(1, v / 100))); return `<span class="cell" style="background:${c.bg};color:${c.fg}">${Math.round(v)}</span>`; };
     const ranked = fams.filter((f) => f.idx != null).sort((a, b) => b.idx - a.idx);
-    const go = (k, v) => v == null ? cell(v) : `<button type="button" class="cc-cellbtn" data-k="${k}" aria-label="Open this subject at ${k === 'all' ? 'all key stages' : KSN[k]}">${cell(v)}</button>`;
-    $('cc-heat').innerHTML = `<table class="cc-heat"><thead><tr><th>Subject</th>${cols.map((k) => `<th>${k}</th>`).join('')}<th>All</th></tr></thead><tbody>${fams.map((f) => `<tr class="${f.key === st.s ? 'on' : ''}" data-s="${f.key}"><td><a href="?s=${f.key}&ks=${st.ks}" data-s="${f.key}">${esc(f.name)}</a></td>${cols.map((k) => `<td>${go(k, f.ks[k] ? f.ks[k].idx : null)}</td>`).join('')}<td>${go('all', f.idx)}</td></tr>`).join('')}</tbody></table>`;
+    const go = (f, k, v) => v == null ? cell(v) : `<button type="button" class="cc-cellbtn" data-k="${k}" aria-label="${Math.round(v)}: ${esc(f.name)} at ${k === 'all' ? 'all key stages' : KSN[k]}. Opens this subject">${cell(v)}</button>`;
+    $('cc-heat').innerHTML = `<table class="cc-heat"><thead><tr><th>Subject</th>${cols.map((k) => `<th>${k}</th>`).join('')}<th>All</th></tr></thead><tbody>${fams.map((f) => `<tr class="${f.key === st.s ? 'on' : ''}" data-s="${f.key}"><td><a href="?s=${f.key}&ks=${st.ks}" data-s="${f.key}">${esc(f.name)}</a></td>${cols.map((k) => `<td>${go(f, k, f.ks[k] ? f.ks[k].idx : null)}</td>`).join('')}<td>${go(f, 'all', f.idx)}</td></tr>`).join('')}</tbody></table>`;
     const open = (s_, k) => { st.s = s_; st.part = ''; if (k) st.ks = k; drill(null); $('cc-subj').value = s_; load().then(changed); };
     $('cc-heat').querySelectorAll('a[data-s]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a.dataset.s); }));
     $('cc-heat').querySelectorAll('.cc-cellbtn').forEach((b) => b.addEventListener('click', () => open(b.closest('tr').dataset.s, b.dataset.k)));
