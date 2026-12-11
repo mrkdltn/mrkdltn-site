@@ -412,3 +412,5 @@ body:has(.ax-hero) .site-head a:hover{color:#C9A24B}
 html:not(.ax-ready):has(main.ax:not(.cc)) :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:hidden;animation:ax-reveal 0s 3s forwards}
 @keyframes ax-reveal{to{visibility:visible}}
 @media print{html :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:visible!important}}
+/* the Areas page's day-by-day calendar arrives after the rest (its own file): hold its place, about its drawn height at every width */
+.ax #ax-ribbon:empty{min-height:330px}
