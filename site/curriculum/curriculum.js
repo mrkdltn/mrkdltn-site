@@ -1065,13 +1065,15 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
   }
 
   /* ---------- start ---------- */
+  // the parts that move as the page sets itself up appear together once the first subject is drawn (curriculum.css, 11 December 2026)
+  const ready = () => setTimeout(() => document.documentElement.classList.add('cc-ready'), 120);
   async function start() {
     sectionsNav();
     try { IDX = await getJSON('/curriculum/data/index.json'); }
-    catch (e) { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; return; }
+    catch (e) { ready(); $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; return; }
     controls();
     texture();
-    await load();
+    await load().finally(ready);
     if (P.get('tab') && P.get('tab') !== 'overview') setTimeout(() => jump(P.get('tab')), 300);       // older links that named a tab
   }
   start();

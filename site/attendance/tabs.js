@@ -3,6 +3,8 @@
    (25 November 2026). A tab with nothing in it for a kind of place is not offered. Must load before chrome.js, which leaves the section menu alone when window.AXtabs exists.
    The tab is kept in the address (tab=), so a copied link opens the same part; an old link to #sec-<name> opens the tab that
    holds that section. Every tab is shown when the page is printed. */
+/* A page shows its moving parts once its first figures are drawn (attendance.css, 11 December 2026): each page calls AXready(). */
+window.AXready = () => { if (window.AXready.done) return; window.AXready.done = true; setTimeout(() => document.documentElement.classList.add('ax-ready'), 120); };
 (function () {
   const q = new URLSearchParams(location.search), host = document.getElementById('ax-secnav'), main = document.querySelector('main.ax');
   if (!host || !main || q.get('brief') || !main.querySelector('section[data-nav]')) return;

@@ -112,5 +112,5 @@ ${T.check ? (() => { const c = T.check, r = c.revised; return `<h3>Checked by ha
     let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
     draw();
   }
-  start().catch(() => { $('cc-loading').textContent = 'The threads could not be loaded. Please reload the page.'; });
+  start().finally(window.CC.ready).catch(() => { $('cc-loading').textContent = 'The threads could not be loaded. Please reload the page.'; });
 })();

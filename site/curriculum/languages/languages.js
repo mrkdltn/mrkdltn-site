@@ -214,5 +214,5 @@ ${K ? `<h3>Key stage 3 and GCSE</h3>
     $('cc-loading').remove();
     controls(); fillSelects(); draw();
   }
-  start();
+  start().finally(window.CC.ready);
 })();

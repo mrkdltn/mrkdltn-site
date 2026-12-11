@@ -47,6 +47,7 @@
   const stamp = () => { if (window.AXtabs) AXtabs.stamp(); };          // keep the open tab in the address when the page rewrites it
 
   function head() {
+    if (window.AXready) AXready();
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop(), now = S.h[L], was = prevP && S.h[prevP];
     const la = B.la_names[S.la] || '', e = bench('E', S.ph, L), l = bench(S.la, S.ph, L);
     $('sx-name').textContent = S.n;

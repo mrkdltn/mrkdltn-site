@@ -260,3 +260,9 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
   .cc-stack td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}
   .cc-stack td[data-l=""]::before{content:none}
 }
+
+/* Layout shift (11 December 2026): on every Curriculum page the texture, the consultation notice, the choices, the section menu and the page body appear together once the
+   page is first drawn (ready() in curriculum.js, CC.ready in common.js). Never longer than 3 s, so a failed load still shows the page. */
+html:not(.cc-ready):has(main.cc) :is(#cc-tex, .ax-hero .cc-notice, .ax-hero .cc-controls, .ax-hero .ax-field, .cc-secnav, main.cc){visibility:hidden;animation:cc-reveal 0s 3s forwards}
+@keyframes cc-reveal{to{visibility:visible}}
+@media print{html :is(.cc-secnav, main.cc){visibility:visible!important}}

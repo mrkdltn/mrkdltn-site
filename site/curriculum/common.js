@@ -154,5 +154,8 @@
   }
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 
-  window.CC = {$, esc, n0, pct, words, cap, lc, el, svg, text, width, BL, COL, mix, readable, tipped, drill, sectionsNav, tools, getJSON};
+  // the parts that move as a page sets itself up appear together once it is drawn (curriculum.css, 11 December 2026)
+  const ready = () => setTimeout(() => document.documentElement.classList.add('cc-ready'), 120);
+
+  window.CC = {ready, $, esc, n0, pct, words, cap, lc, el, svg, text, width, BL, COL, mix, readable, tipped, drill, sectionsNav, tools, getJSON};
 })();
