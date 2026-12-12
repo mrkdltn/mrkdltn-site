@@ -90,7 +90,16 @@ def test_alignment():
         check(k4.match(it[lg], annex[lg])[0] == r['rule_now'], f'hand-check item {r["item"]} has a different verdict now')
 
 
-TESTS = [test_change, test_languages, test_alignment]
+def test_threads():
+    # a thread's total counts each statement once, however many key stages it is set out across
+    T = load('threads.json')
+    for t in T['threads']:
+        for v, k in (('d', 'td'), ('c', 'tc')):
+            n = sum(r['v'] == v and t['key'] in r['th'] for r in T['rows'])
+            check(t[k] == n, f'thread {t["key"]} {k}: {t[k]} against {n} statements listed')
+
+
+TESTS = [test_change, test_languages, test_alignment, test_threads]
 
 if __name__ == '__main__':
     for t in TESTS:

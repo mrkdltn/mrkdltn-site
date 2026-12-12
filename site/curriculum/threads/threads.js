@@ -9,7 +9,16 @@
   const KS = ['KS1', 'KS2', 'KS3', 'KS4'];
   const P = new URLSearchParams(location.search);
   const st = {t: P.get('t') || 'oracy'};
-  let T = null, fam = {};
+  let T = null, fam = {}, jump = null, X = null;
+  const {cnt} = window.CCbars;
+  function bars() {
+    X = window.CCbars.make({file: () => 'curriculum ' + st.t, title: () => 'Threads · ' + thread().name, redraw: draw, links: [{text: 'How this page works', href: '#method', go: (e) => { e.preventDefault(); jump('method'); }}],
+      say: 'Contains public sector information licensed under the Open Government Licence v3.0. A statement joins a thread by using one of its words: a reading of the texts, not a judgement.',
+      source: () => 'Draft national curriculum in England (2028), DfE, release 0.1.0 (30 November 2026); National curriculum in England: programmes of study (gov.uk, updated 2013 to 2021).'});
+    X.add('cc-all', 'threads');
+    X.list('cc-grid', 'by-subject', {data: () => { const th = thread(); return {cols: [{t: 'Subject'}].concat(KS.flatMap((k) => [cnt(k + ', today'), cnt(k + ', the draft')])), rows: T.families.filter((f) => KS.some((k) => th.grid[f.key + '|' + k])).map((f) => ({cells: [f.name].concat(KS.flatMap((k) => { const g = th.grid[f.key + '|' + k]; return g ? [g[3] ? g[2] : null, g[0]] : [null, null]; }))}))}; }});
+    X.list('cc-wlist', 'words', {data: () => ({cols: [{t: 'Word or phrase'}, cnt('Statements today'), cnt('Statements in the draft')], rows: (st._words || []).map(([w, v]) => ({cells: [w, v.c, v.d]}))})});
+  }
 
   const thread = () => T.threads.find((x) => x.key === st.t) || T.threads[0];
   const stage = (r) => r.y && r.y.length ? (r.y.length > 1 ? 'Years ' + (r.y.length > 2 ? r.y[0].slice(1) + ' to ' + r.y[r.y.length - 1].slice(1) : r.y.map((y) => y.slice(1)).join(' and ')) : 'Year ' + r.y[0].slice(1)) : (r.ks.includes('-') ? 'Key stages ' + r.ks.slice(2).replace('-', ' and ') : 'Key stage ' + r.ks.slice(2));
@@ -40,6 +49,7 @@
     const narrow = W < 560, L = narrow ? 8 : Math.min(260, W * 0.42), R = narrow ? 16 : 40, rh = narrow ? 52 : 34, H = rh * list.length + 30, max = Math.max(...list.map((t) => Math.max(t.td, t.tc)));
     const s = svg(host, W, H), x = (v) => L + (W - L - R) * v / max;
     [0, Math.round(max / 2), max].forEach((v) => { el('line', {x1: x(v), x2: x(v), y1: 0, y2: H - 22, stroke: '#EEF1F5'}, s); text(s, x(v), H - 6, n0(v), {'text-anchor': 'middle'}); });
+    X.put('cc-all', () => ({cols: [{t: 'Thread'}, cnt('Statements today'), cnt('Statements in the draft'), cnt('Subjects today'), cnt('Subjects in the draft')], rows: list.map((t) => ({me: t.key === st.t, cells: [t.name, t.tc, t.td, t.sc, t.sd]})), note: 'A statement can belong to several threads.'}));
     list.forEach((t, i) => {
       const y = (narrow ? 34 : 16) + i * rh;
       const nm = narrow ? text(s, 0, y - 14, t.name, {class: 'ink', 'font-weight': t.key === st.t ? 700 : 400}) : text(s, L - 12, y + 4, t.name, {'text-anchor': 'end', class: 'ink', 'font-weight': t.key === st.t ? 700 : 400});
@@ -62,6 +72,7 @@
       return `<td><button type="button" class="cc-tcell" data-f="${f.key}" data-k="${k}" style="background:${col.bg};color:${col.fg}" aria-label="${tc ? n0(nc) : '–'} → ${n0(nd)}: ${esc(f.name)}, ${k}, ${nc} statements today, ${nd} in the draft"><span class="a">${tc ? n0(nc) : '–'}</span><span class="ar" aria-hidden="true">→</span><span class="b">${n0(nd)}</span></button></td>`;
     };
     host.innerHTML = `<table class="cc-heat cc-tgrid"><thead><tr><th>Subject</th>${KS.map((k) => `<th>${k}</th>`).join('')}</tr></thead><tbody>${rows.map((f) => `<tr><td>${esc(f.name)}</td>${KS.map((k) => cell(f, k)).join('')}</tr>`).join('')}</tbody></table>`;
+    X.put('cc-grid');
     host.querySelectorAll('.cc-tcell').forEach((b) => b.addEventListener('click', () => {
       const f = b.dataset.f, k = b.dataset.k;
       open('cc-grid', `${fam[f]}, ${k}`, rowsOf((r) => r.f === f && ksOf(r).includes(k)));
@@ -79,6 +90,7 @@
     const th = thread(), c = new Map();
     T.rows.forEach((r) => { if (!r.th.includes(st.t)) return; const w = r.why[st.t]; if (!c.has(w)) c.set(w, {d: 0, c: 0}); c.get(w)[r.v]++; });
     const list = [...c.entries()].sort((a, b) => (b[1].d + b[1].c) - (a[1].d + a[1].c));
+    st._words = list; X.put('cc-wlist');
     $('cc-words-h').textContent = list.length ? `“${list[0][0]}” brings in the most statements: ${n0(list[0][1].d)} in the draft, ${n0(list[0][1].c)} today` : 'No statements';
     $('cc-wlist').innerHTML = `<p class="ax-sub">The words that make a statement part of this thread (an asterisk takes any ending): <b>${th.words.map(esc).join(', ')}</b>. Each statement is counted once, under the first word found.</p><ul class="cc-wl">${list.map(([w, v]) => `<li><button type="button" class="w cc-wbtn" data-w="${esc(w)}">${esc(w)}</button><span>${n0(v.c)} today → ${n0(v.d)} in the draft</span><span class="c"></span></li>`).join('')}</ul>`;
     $('cc-wlist').querySelectorAll('.cc-wbtn').forEach((b) => b.addEventListener('click', () => open('cc-wlist', `Statements joined by “${b.dataset.w}”`, rowsOf((r) => r.why[st.t] === b.dataset.w))));
@@ -94,7 +106,7 @@ ${T.check ? (() => { const c = T.check, r = c.revised; return `<h3>Checked by ha
   }
 
   async function start() {
-    sectionsNav(SECS, CONSULT, CLOSES);
+    jump = sectionsNav(SECS, CONSULT, CLOSES);
     T = await getJSON('/curriculum/data/threads.json');
     T.families.forEach((f) => { fam[f.key] = f.name; });
     if (!T.threads.some((t) => t.key === st.t)) st.t = T.threads[0].key;
@@ -110,6 +122,7 @@ ${T.check ? (() => { const c = T.check, r = c.revised; return `<h3>Checked by ha
     sel.addEventListener('change', () => { st.t = sel.value; drill(null); draw(); });
     host.after(sel);
     let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+    bars();
     draw();
   }
   start().finally(window.CC.ready).catch(() => { $('cc-loading').textContent = 'The threads could not be loaded. Please reload the page.'; });

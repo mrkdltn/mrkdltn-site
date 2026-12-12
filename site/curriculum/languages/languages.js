@@ -60,7 +60,7 @@
       : '<p class="cc-empty">No items match. Try fewer filters, or search in another language.</p>';
     labelCells($('cc-vtab'));
     const m = $('cc-vmore'); if (m) m.addEventListener('click', () => { st.vlim = rows.length; vocab(); });
-    $('cc-v-src').innerHTML = source('Word list items');
+    X.put('cc-vtab');
   }
   function fillSelects() {
     const cls = [...new Set(L.items.map((r) => r.cls))].sort(), lists = [...new Set(L.items.map((r) => r.list))].sort((a, b) => a.localeCompare(b));
@@ -92,7 +92,6 @@
       st.cls = b.dataset.c; st.list = ''; st.q = ''; st.ks = b.dataset.k; st.vlim = 60; $('cc-vq').value = ''; $('cc-vlist').value = ''; $('cc-vcls').value = st.cls;
       draw(); const s = document.querySelector('section[data-tab="vocab"]'); scrollTo({top: s.getBoundingClientRect().top + scrollY - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     }));
-    $('cc-c-src').innerHTML = source('Word list items, by the word class the draft gives each');
   }
 
   /* ---------- grammar ---------- */
@@ -112,7 +111,7 @@
       + rows.map((r) => { const have = ['fr', 'de', 'es'].filter((k) => r.ex[k]); return `<tr><th scope="row" lang="en"><span class="cc-grp">${esc(r.group)}</span>${esc(cap(r.text))}</th><td>${r.ks.slice(2)}</td><td>${have.length === 3 ? 'Shared by all three' : have.map((k) => LN[k]).join(', ')}</td>${lg.map((k) => `<td lang="${k}">${r.ex[k] ? esc(r.ex[k]) : '<span class="cc-na">No example</span>'}</td>`).join('')}<td>${srcLink(r)}<br><a class="cc-srcl" href="${esc(L.site)}grammar" target="_blank" rel="noopener">strand page</a></td></tr>`; }).join('')
       + '</tbody></table>' : '<p class="cc-empty">No statements match.</p>';
     labelCells($('cc-gtab'));
-    $('cc-g-src').innerHTML = source('Grammar content descriptors (statutory) and their examples (non-statutory)');
+    X.put('cc-gtab');
   }
 
   /* ---------- key stage 3 and GCSE: the draft's items against the DfE's GCSE vocabulary annex (scripts/curriculum_ks4.py) ---------- */
@@ -141,34 +140,23 @@
     labelCells($('cc-k'));
     seg($('cc-kc'), Object.entries(CAT).map(([k, l]) => [k, l]), kcat, (k) => { kcat = k; klim = 50; ks4(); });
     const km = $('cc-kmore'); if (km) km.addEventListener('click', () => { klim = 1e4; ks4(); });
-    $('cc-k-src').innerHTML = `Sources: the draft (above) and ${esc(A.title)}, DfE, ${esc(A.date)}, <a href="${esc(A.page)}" target="_blank" rel="noopener">gov.uk</a> (<a href="${esc(A.url)}">spreadsheet</a>), ${esc(A.licence)}, accessed ${esc(A.accessed)}. Key stage ${ks.slice(2)} shown${st.ks === 'all' ? '; choose key stage 2 above for its items' : ''}.`;
+    $('cc-k-src').textContent = `Key stage ${ks.slice(2)} shown${st.ks === 'all' ? '; choose key stage 2 above for its items' : ''}.`;
+    X.put('cc-k');
   }
   const ks4Csv = () => { const ks = kStage(); return [['Identifier', 'Key stage', 'Word class', 'English', 'French', 'French in the GCSE annex', 'German', 'German in the GCSE annex', 'Spanish', 'Spanish in the GCSE annex']].concat(L.items.filter((r) => r.ks === ks).map((r) => [r.id, r.ks, r.cls, r.en].concat(...['fr', 'de', 'es'].map((k) => { const v = K.items[r.id][k]; return [r[k], CAT[v[0]] + (v[1] ? ' (' + v[1] + ')' : '')]; })))); };
 
-  function source(what) {
-    return `Source: ${esc(what)}, ${esc(L.source)}, release ${esc(L.release)} (${esc(L.commit_date)}), <a href="${esc(L.file)}" target="_blank" rel="noopener">published file</a>. ${esc(L.licence)}. Draft for consultation, not in force.`;
-  }
-
-  /* ---------- CSV ---------- */
-  function saveCsv(name, rows) {
-    const q = (v) => { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    rows = rows.concat([[], [`Source: ${L.source}, release ${L.release}, ${L.commit_date}. ${L.file}. ${L.licence}. Draft for consultation, not in force.`], [location.href]]);
-    const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['﻿' + rows.map((r) => r.map(q).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'}));
-    a.href = url; a.download = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }
-  const CSV = {
-    vocab: () => saveCsv('draft languages vocabulary ' + (st.ks === 'all' ? 'ks2 ks3' : st.ks), [['Identifier', 'Key stage', 'Word class', 'List', 'English', 'French', 'German', 'Spanish', 'Source line']].concat(vocabRows().map((r) => [r.id, r.ks, r.cls, r.list, r.en, r.fr, r.de, r.es, r.line]))),
-    classes: () => { const cls = [...new Set(L.items.map((r) => r.cls))]; saveCsv('draft languages vocabulary by word class', [['Word class', 'KS2', 'KS3', 'Both']].concat(cls.map((c) => [c, ...['KS2', 'KS3'].map((k) => L.items.filter((r) => r.cls === c && r.ks === k).length), L.items.filter((r) => r.cls === c).length]))); },
-    grammar: () => saveCsv('draft languages grammar ' + (st.ks === 'all' ? 'ks2 ks3' : st.ks), [['Identifier', 'Key stage', 'Group', 'Statement', 'French example', 'German example', 'Spanish example', 'Source line']].concat(grammarRows().map((r) => [r.id, r.ks, r.group, r.stem + ' ' + r.text, r.ex.fr || '', r.ex.de || '', r.ex.es || '', r.line]))),
-    ks4: () => K && saveCsv('draft ' + kStage().toLowerCase() + ' languages vocabulary against gcse annex e', ks4Csv()),
-  };
-  function csvButtons() {
-    document.querySelectorAll('main section.ax-card[data-tab]').forEach((sec) => {
-      const t = sec.querySelector(':scope > .cc-tools'), k = sec.dataset.tab; if (!t || !CSV[k] || t.querySelector('[data-a=csv]') || (k === 'ks4' && !K)) return;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'cc-tbtn'; b.dataset.a = 'csv'; b.textContent = 'Download CSV';
-      b.addEventListener('click', (e) => { e.stopPropagation(); CSV[k](); }); t.appendChild(b);
-    });
+  /* ---------- the bar with each table's CSV and source (/curriculum/bars.js) ---------- */
+  let X = null, jump = null;
+  function bars() {
+    const how = {text: 'How this page works', href: '#method', go: (e) => { e.preventDefault(); jump('method'); }}, {day, cnt} = window.CCbars, t = (a) => a.map((x) => ({t: x}));
+    const draft = (what) => () => `${what}, ${L.source}, release ${L.release} (${day(L.commit_date)}). ${L.licence}. Draft for consultation, not in force.`;
+    const links = [{text: 'Published file', href: L.file}, how], rows = (list, f) => list.map((r) => ({cells: f(r)}));
+    X = window.CCbars.make({file: () => 'curriculum ' + (st.ks === 'all' ? 'ks2 ks3' : st.ks), title: () => 'Languages lists', source: draft('Languages lists'), links, redraw: draw});
+    X.list('cc-vtab', 'languages-vocabulary', {after: 'cc-v-n', source: draft('Word list items'), data: () => ({cols: t(['Identifier', 'Key stage', 'Word class', 'List', 'English', 'French', 'German', 'Spanish', 'Source line']), rows: rows(vocabRows(), (r) => [r.id, r.ks, r.cls, r.list, r.en, r.fr, r.de, r.es, r.line])})});
+    X.list('cc-ctab', 'languages-word-classes', {source: draft('Word list items, by the word class the draft gives each'), data: () => ({cols: [{t: 'Word class'}, cnt('KS2'), cnt('KS3'), cnt('Both')], rows: rows([...new Set(L.items.map((r) => r.cls))], (c) => [c, ...['KS2', 'KS3'].map((k) => L.items.filter((r) => r.cls === c && r.ks === k).length), L.items.filter((r) => r.cls === c).length])})});
+    X.list('cc-gtab', 'languages-grammar', {after: 'cc-g-n', source: draft('Grammar content descriptors (statutory) and their examples (non-statutory)'), data: () => ({cols: t(['Identifier', 'Key stage', 'Group', 'Statement', 'French example', 'German example', 'Spanish example', 'Source line']), rows: rows(grammarRows(), (r) => [r.id, r.ks, r.group, r.stem + ' ' + r.text, r.ex.fr, r.ex.de, r.ex.es, r.line])})});
+    if (K) { const A = K.annex; X.list('cc-k', 'languages-against-gcse', {links: [{text: 'Annex E on gov.uk', href: A.page}, {text: 'Spreadsheet', href: A.url}, {text: 'Published file', href: L.file}, how],
+      source: () => `Word list items, ${L.source}, release ${L.release} (${day(L.commit_date)}); ${A.title}, DfE, ${A.date}. ${A.licence}, accessed ${day(A.accessed)}.`, data: () => { const [h, ...b] = ks4Csv(); return {cols: t(h), rows: rows(b, (r) => r)}; }}); }
   }
 
   function method() {
@@ -204,15 +192,14 @@ ${K ? `<h3>Key stage 3 and GCSE</h3>
     document.querySelectorAll('#cc-lks button').forEach((b, i) => b.setAttribute('aria-pressed', ['all', 'KS2', 'KS3'][i] === st.ks));
     vocab(); classes(); grammar(); ks4(); method(); stamp();
     tools(() => `Curriculum Explorer  ·  Languages lists${st.lg === 'all' ? '' : '  ·  ' + LN[st.lg]}`, [`Source: ${L.source}, release ${L.release} (${L.commit_date}). OGL v3.0.`, `Draft for consultation until ${CLOSES}, not in force. Quoted as published; nothing translated or rated.`], (sec) => `curriculum-languages-${sec.dataset.tab}`);
-    csvButtons();
   }
 
   async function start() {
-    sectionsNav(SECS, CONSULT, CLOSES);
+    jump = sectionsNav(SECS, CONSULT, CLOSES);
     L = await getJSON('/curriculum/data/languages_lists.json');
     K = await getJSON('/curriculum/data/ks4_vocab.json').catch(() => null);
     $('cc-loading').remove();
-    controls(); fillSelects(); draw();
+    controls(); fillSelects(); bars(); draw();
   }
   start().finally(window.CC.ready);
 })();

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Attendance Explorer: the gate to pass before any commit that touches site/attendance. Stops at the first failure.
+# Attendance Explorer: the gate to pass before any commit that touches site/attendance, or the chart bar the Curriculum Explorer shares with it. Stops at the first failure.
 #   sh scripts/check_attendance.sh        (serve the site first: python3 -m http.server 8765 -d site)
 set -e
 cd "$(dirname "$0")/.."
@@ -12,14 +12,14 @@ node - <<'JS' || { echo "A PAGE FAILED TO LOAD CLEANLY"; exit 1; }
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); let bad = 0;
   const pages = ['/attendance/', '/attendance/areas/', '/attendance/areas/#area=E08000025&phase=S', '/attendance/school/?urn=141741', '/attendance/school/?urn=107702', '/attendance/group/?k=a&id=E08000025&phase=S', '/attendance/group/?k=y&id=kent',
-    '/attendance/group/?k=c&id=E14001063', '/attendance/group/?k=w&id=E05000954', '/attendance/patterns/', '/explorer/'];
+    '/attendance/group/?k=c&id=E14001063', '/attendance/group/?k=w&id=E05000954', '/attendance/patterns/', '/explorer/', '/curriculum/', '/curriculum/gcse/', '/curriculum/threads/', '/curriculum/languages/'];
   for (const w of [375, 1300]) { const p = await b.newPage({ viewport: { width: w, height: 850 } }); const errs = [];
     p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(String(e)));
     for (const u of pages) { errs.length = 0; await p.goto('http://localhost:8765' + u); await p.waitForTimeout(2000);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth), svgs = await p.locator('svg').count(),
-        bare = u.includes('/attendance/') ? await p.evaluate(() => [...document.querySelectorAll('.ax-chart svg')].filter((s) => s.getClientRects().length && !s.closest('[data-chartbar]')).length) : 0;          // every chart has the shared bar
+        bare = /attendance|curriculum/.test(u) ? await p.evaluate(() => [...document.querySelectorAll('.ax-chart svg, .cc-chart svg')].filter((s) => s.getClientRects().length && !s.closest('[data-chartbar]')).length) : 0;          // every chart has the shared bar
      
-      if (errs.length || sw > w || svgs < 2 || bare) { bad++; console.log('FAIL', w, u, 'scrollWidth', sw, 'charts', svgs, 'without a bar', bare, errs.slice(0, 2)); } }
+      if (errs.length || sw > w || (svgs < 2 && !u.includes('languages')) || bare) { bad++; console.log('FAIL', w, u, 'scrollWidth', sw, 'charts', svgs, 'without a bar', bare, errs.slice(0, 2)); } }
     await p.close(); }
   await b.close(); console.log(bad ? bad + ' page loads failed' : 'pages load cleanly at 375 and 1300'); process.exit(bad ? 1 : 0); })();
 JS

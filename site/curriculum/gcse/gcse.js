@@ -8,8 +8,18 @@
   const SECS = [['overview', 'Overview'], ['sections', 'By section'], ['ks4', 'Key stage 4 not in GCSE'], ['side', 'Side by side'], ['method', 'Method']];
   const P = new URLSearchParams(location.search);
   const st = {g: P.get('g') || 'english-language', show: {kept: true, reworked: true, related: true, new: true}, sec: '', q: '', lim: 60};
-  let IDX = null, G = null, byD = {};
+  let IDX = null, G = null, byD = {}, jump = null;
   const cache = {};
+  const {cnt, pct: pcol, share} = window.CCbars;
+  let X = null;
+  function bars() {
+    X = window.CCbars.make({file: () => 'curriculum gcse ' + st.g, title: () => 'GCSE ' + G.name, redraw: draw, links: [{text: 'How this page works', href: '#method', go: (e) => { e.preventDefault(); jump('method'); }}],
+      source: () => `GCSE ${G.name} subject content, DfE (draft for consultation, 30 November 2026); Draft national curriculum in England (2028), DfE, release 0.1.0 (30 November 2026).`});
+    X.add('cc-mix', 'match'); X.add('cc-secs', 'sections');
+    X.list('cc-ks4', 'ks4-not-in-gcse', {after: $('cc-ks4').previousElementSibling, data: () => ({cols: ['Draft statement, key stage 4', 'Strand', 'Match', 'Closest in the GCSE content'].map((t) => ({t})), rows: (st._ks4 || []).map((r) => ({cells: [r.t, r.st, r.b === 'gone' ? 'Not in the GCSE content' : 'Related only', (G.gById[r.m] || {}).t]}))})});
+    X.list('cc-sbs', 'statements', {after: 'cc-count', data: () => ({cols: ['GCSE statement', 'Section', 'Tier', 'Match', 'Closest in the draft curriculum', 'Key stage', 'Strand'].map((t) => ({t})).concat({t: 'Meaning (0 to 1)', d: 2}, {t: 'Wording (0 to 1)', d: 2}),
+      rows: (st._side || []).map((r) => { const o = byD[r.m] || {}; return {cells: [r.t, (r.top ? r.top + ': ' : '') + r.sec, r.tier, BLG[r.b], o.t, o.ks, o.st, r.s, r.x]}; })})});
+  }
   const BLG = {kept: 'Carried over', reworked: 'Reworked', related: 'Related only', new: 'New at GCSE'};
   const KSN = {KS3: 'key stage 3', KS4: 'key stage 4'};
 
@@ -30,6 +40,7 @@
     byD = {}; G.d.forEach((r) => { byD[r.id] = r; });
     G.gById = {}; G.g.forEach((r) => { G.gById[r.id] = r; });
     history.replaceState(null, '', location.pathname + '?g=' + st.g);
+    if (!X) bars();
     draw();
   }
 
@@ -71,6 +82,7 @@
       if (w > 36) text(s, x + 6, 28, pct(v, F.g.length), {'font-weight': 600, style: `fill:${b === 'kept' || b === 'reworked' ? '#fff' : '#0B1A2E'}`});
       x += w;
     });
+    X.put('cc-mix', () => ({cols: [{t: 'Match'}, cnt('GCSE statements'), pcol('Share')], rows: ['kept', 'reworked', 'related', 'new'].map((b) => ({cells: [BLG[b], F.c[b], share(F.c[b], F.g.length)]})).concat({me: true, cells: ['All statements', F.g.length, null]})}));
     $('cc-key').innerHTML = ['kept', 'reworked', 'related', 'new'].map((b) => `<span><i class="cc-sw ${b}"></i>${BLG[b]}</span>`).join('');
   }
 
@@ -78,6 +90,7 @@
     const host = $('cc-secs'), W = width(host), m = new Map();
     F.g.forEach((r) => { const k = r.top ? r.top + ': ' + r.sec : r.sec; if (!m.has(k)) m.set(k, {n: 0, rows: []}); const o = m.get(k); o.n++; o[r.b] = (o[r.b] || 0) + 1; o.rows.push(r); });
     const list = [...m.entries()], max = Math.max(1, ...list.map((x) => x[1].n)), rh = 46, s = svg(host, W, rh * list.length + 6);
+    X.put('cc-secs', () => ({cols: [{t: 'Section'}, cnt('Statements')].concat(['kept', 'reworked', 'related', 'new'].map((b) => cnt(BLG[b]))), rows: list.map(([n, o]) => ({cells: [n, o.n].concat(['kept', 'reworked', 'related', 'new'].map((b) => o[b] || 0))})), note: 'In the order of the GCSE document.'}));
     list.forEach(([name, o], i) => {
       const y = i * rh;
       const nm = text(s, 0, y + 14, name.length > 80 ? name.slice(0, 78) + '…' : name, {class: 'ink', 'font-weight': 600});
@@ -91,9 +104,9 @@
   }
 
   function ks4(F) {
-    const host = $('cc-ks4');
+    const host = $('cc-ks4'); st._ks4 = F.d4.filter((r) => !['kept', 'reworked'].includes(r.bb || r.b)); X.put('cc-ks4');
     if (!F.d4.length) { host.innerHTML = `<p class="cc-empty">The draft curriculum has no key stage 4 in ${esc(G.name.toLowerCase())}.</p>`; $('cc-ks4-h').textContent = 'No key stage 4 to compare'; return; }
-    const out = F.d4.filter((r) => !['kept', 'reworked'].includes(r.bb || r.b));
+    const out = st._ks4;
     const by = new Map(); out.forEach((r) => { if (!by.has(r.st)) by.set(r.st, []); by.get(r.st).push(r); });
     $('cc-ks4-h').textContent = out.length ? `${cap(words(out.length))} of the draft’s ${n0(F.d4.length)} key stage 4 statements have no counterpart in ${G.pair ? 'either English GCSE' : 'the GCSE content'}${by.size ? `, most in ${lc([...by.entries()].sort((a, b) => b[1].length - a[1].length)[0][0])}` : ''}` : 'Every key stage 4 statement has a counterpart in the GCSE content';
     host.innerHTML = [...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([s, rows]) => `<h3 class="cc-strand">${esc(s)}<small>${n0(rows.length)} statement${rows.length === 1 ? '' : 's'}</small></h3><ol class="cc-dl">${rows.map((r) => `<li>${row(r)}</li>`).join('')}</ol>`).join('');
@@ -106,6 +119,7 @@
     document.querySelectorAll('#cc-chips [data-n]').forEach((x) => { x.textContent = ' ' + n0(F.c[x.dataset.n]); });
     let rows = F.g.filter((r) => st.show[r.b] && (!st.sec || (r.top ? r.top + ': ' + r.sec : r.sec) === st.sec));
     if (q) rows = rows.filter((r) => r.t.toLowerCase().includes(q) || (byD[r.m] && byD[r.m].t.toLowerCase().includes(q)));
+    st._side = rows; X.put('cc-sbs');
     const shown = rows.slice(0, st.lim);
     $('cc-count').textContent = rows.length ? `${n0(rows.length)} GCSE statement${rows.length === 1 ? '' : 's'}${rows.length > shown.length ? `; showing the first ${n0(shown.length)}` : ''}` : 'No statement matches these choices.';
     let html = '<div class="cc-head" aria-hidden="true"><span>The draft curriculum</span><span style="text-align:center">Match</span><span>The GCSE content</span></div>';
@@ -131,7 +145,7 @@ ${IDX.check ? `<h3>Checked by hand</h3><p>${esc(IDX.check.how)} A reviewer’s �
   }
 
   async function start() {
-    sectionsNav(SECS, CONSULT, CLOSES);
+    jump = sectionsNav(SECS, CONSULT, CLOSES);
     IDX = await getJSON('/curriculum/data/gcse/index.json');
     const sel = $('cc-g');
     IDX.docs.forEach((d) => { const o = document.createElement('option'); o.value = d.key; o.textContent = 'GCSE ' + d.name; sel.appendChild(o); });

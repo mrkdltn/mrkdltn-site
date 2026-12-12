@@ -111,7 +111,7 @@
       return {h: b.h, draw: (ctx, y) => b.draw(ctx, y, dx)}; });
   }
   function multiBlock(multi) {
-    const cols = multi.classList.contains('en-lines') ? 2 : 3, gap = 20, cw = (CW - gap * (cols - 1)) / cols, f = {font: '600 13px ' + SANS, color: INK, asc: 13};
+    const cols = multi.matches('.en-lines, .cc-pair') ? 2 : 3, gap = 20, cw = (CW - gap * (cols - 1)) / cols, f = {font: '600 13px ' + SANS, color: INK, asc: 13};
     const boxes = Array.from(multi.children).filter((c) => shown(c) && c.querySelector('svg,canvas'));
     return Promise.all(boxes.map((bx, i) => { const x = PAD + (i % cols) * (cw + gap), h3 = bx.querySelector('h3'), t = h3 ? clean(h3.textContent) : '';
       const lines = t ? wrapRuns([{t, f}], cw) : [];
@@ -131,12 +131,13 @@
   const clear = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
   function swatch(i) {
     const cs = getComputedStyle(i), w = parseFloat(cs.width) || 14, h = parseFloat(cs.height) || 0, bw = parseFloat(cs.borderTopWidth) || 0;
-    const ml = parseFloat(cs.marginLeft) || 0, mr = parseFloat(cs.marginRight) || 0, grad = /gradient/.test(cs.backgroundImage);
+    const ml = parseFloat(cs.marginLeft) || 0, mr = parseFloat(cs.marginRight) || parseFloat(getComputedStyle(i.parentNode).columnGap) || 0, grad = /gradient/.test(cs.backgroundImage);
     if (i.classList.contains('ln') || (h === 0 && bw > 0)) { const st = cs.borderTopStyle, col = cs.borderTopColor, lw = bw || 3;
       return {w, ml, mr, draw: (ctx, x, yMid) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(st === 'dashed' ? [lw * 2, lw * 1.4] : st === 'dotted' ? [lw, lw] : []);
         ctx.beginPath(); ctx.moveTo(x, yMid); ctx.lineTo(x + w, yMid); ctx.stroke(); ctx.restore(); }}; }
     if (grad) { let c = colours(cs.backgroundImage); if (c.length < 2) c = ['#E9EDF3', INK]; const hh = h || 10;
       return {w, ml, mr, draw: (ctx, x, yMid) => { const g = ctx.createLinearGradient(x, 0, x + w, 0); c.forEach((col, j) => g.addColorStop(j / (c.length - 1), col)); ctx.fillStyle = g; ctx.fillRect(x, yMid - hh / 2, w, hh); }}; }
+    const inset = /inset/.test(cs.boxShadow) && colours(cs.boxShadow)[0];          // an outline drawn as an inset shadow
     const bg = cs.backgroundColor, bst = cs.borderTopStyle, bc = cs.borderTopColor, round = /%/.test(cs.borderTopLeftRadius) || parseFloat(cs.borderTopLeftRadius) >= Math.min(w, h || 10) / 2;
     const ow = w + (cs.boxSizing === 'border-box' ? 0 : bw * 2), oh = (h || 10) + (cs.boxSizing === 'border-box' ? 0 : bw * 2);
     let rot = 0; const tm = /^matrix\(([^,]+),([^,]+),/.exec(cs.transform || ''); if (tm) rot = Math.atan2(parseFloat(tm[2]), parseFloat(tm[1])) || 0;
@@ -144,6 +145,7 @@
       if (rot) { ctx.translate(x + ow / 2, yMid); ctx.rotate(rot); ctx.translate(-(x + ow / 2), -yMid); } ctx.beginPath();
       if (round) ctx.ellipse(x + ow / 2, yMid, ow / 2 - bw / 2, oh / 2 - bw / 2, 0, 0, Math.PI * 2); else ctx.rect(x + bw / 2, yMid - oh / 2 + bw / 2, ow - bw, oh - bw);
       if (!clear(bg)) { ctx.fillStyle = bg; ctx.fill(); }
+      if (inset) { ctx.strokeStyle = inset; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, yMid - oh / 2 + 0.5, ow - 1, oh - 1); }
       if (bw > 0 && bst !== 'none' && !clear(bc)) { ctx.strokeStyle = bc; ctx.lineWidth = bw; ctx.stroke(); } ctx.restore(); }};
   }
   function keyBlock(key) {
@@ -190,28 +192,29 @@
     const h1 = document.querySelector('main.ax h1') || document.querySelector('h1');
     return clean(card.dataset.axTitle || document.body.dataset.axTitle || (h1 && h1.textContent) || 'Attendance Explorer');
   }
+  /* opts.nodes, title, source and brand {label, site, file} are for the other tools (curriculum/bars.js) */
   function compose(card, opts) {
-    const o = opts || {}, scope = o.scope || card;
+    const o = opts || {}, scope = o.scope || card, brand = o.brand || {label: 'ATTENDANCE EXPLORER', site: 'mrkdltn.com/attendance', file: 'attendance'};
     return fontsReady().then(() => {
-      const h2 = card.querySelector('h2'), title = pageTitle(card), sub = clean(o.sub || (h2 && h2.textContent));
-      const nodes = Array.from(scope.querySelectorAll('.ax-chart, .ax-multi, .ax-key, .ax-reading')).filter((n) => shown(n) && !(n.classList.contains('ax-chart') && n.parentNode.closest('.ax-multi')));
+      const h2 = card.querySelector('h2'), title = o.title || pageTitle(card), sub = clean(o.sub || (h2 && h2.textContent));
+      const nodes = (o.nodes || Array.from(scope.querySelectorAll('.ax-chart, .ax-multi, .ax-key, .ax-reading'))).filter((n) => shown(n) && !(n.classList.contains('ax-chart') && n.parentNode.closest('.ax-multi')));
       const jobs = nodes.map((n) => {
-        if (n.classList.contains('ax-multi')) return multiBlock(n).then((b) => b && {b, gap: 16, chart: true});
-        if (n.classList.contains('ax-chart')) return chartBlock(n).then((b) => b && {b, gap: 16, chart: true});
-        if (n.classList.contains('ax-key')) return Promise.resolve(keyBlock(n)).then((b) => b && {b, gap: 10});
+        if (n.matches('.ax-multi, .cc-pair')) return multiBlock(n).then((b) => b && {b, gap: 16, chart: true});
+        if (n.matches('.ax-chart, .cc-chart')) return chartBlock(n).then((b) => b && {b, gap: 16, chart: true});
+        if (n.matches('.ax-key, .cc-key')) return Promise.resolve(keyBlock(n)).then((b) => b && {b, gap: 10});
         return Promise.resolve(readingBlock(n)).then((b) => b && {b, gap: 16});
       });
       return Promise.all(jobs).then((list) => {
         list = list.filter(Boolean); if (!list.some((o) => o.chart)) throw new Error('nothing to draw');
         const head = [
-          {b: textBlock('ATTENDANCE EXPLORER', {font: '600 12px ' + SANS, color: BRASS_TEXT, ls: '1.1px', asc: 11}, 16), gap: 0},
+          {b: textBlock(brand.label, {font: '600 12px ' + SANS, color: BRASS_TEXT, ls: '1.1px', asc: 11}, 16), gap: 0},
           {b: textBlock(title, {font: '400 30px ' + DISPLAY, color: INK, asc: 27}, 35), gap: 10},
         ];
         if (sub) head.push({b: textBlock(sub, {font: '600 20px ' + SANS, color: INK, asc: 20}, 26), gap: 12});
         const all = head.concat(list);
         /* footer */
-        const ff = {font: '400 12px ' + SANS, color: MUTED}, right = 'mrkdltn.com/attendance', rw = width(right, ff);
-        const src = clean(card.dataset.axSource || document.body.dataset.axSource) || 'Source: Department for Education', fl = wrapRuns([{t: src, f: ff}], CW - rw - 24), flh = 17;
+        const ff = {font: '400 12px ' + SANS, color: MUTED}, right = brand.site, rw = width(right, ff);
+        const src = clean(o.source || card.dataset.axSource || document.body.dataset.axSource) || 'Source: Department for Education', fl = wrapRuns([{t: src, f: ff}], CW - rw - 24), flh = 17;
         let h = PAD; all.forEach((o) => { h += o.gap + o.b.h; });
         const ruleY = h + 22, footY = ruleY + 14; h = footY + fl.length * flh + PAD - 10;
         if (h > MAX_H) throw new Error('too tall');
@@ -222,7 +225,7 @@
         ctx.fillStyle = LINE; ctx.fillRect(PAD, ruleY, CW, 1);
         fl.forEach((l, i) => drawLine(ctx, l, PAD, footY + i * flh + 12));
         setFont(ctx, ff); ctx.fillStyle = MUTED; ctx.textAlign = 'right'; ctx.fillText(right, W - PAD, footY + 12); ctx.textAlign = 'left';
-        const name = 'attendance-' + (slug(title) || 'explorer') + '-' + (slug(sub) || 'chart') + '.png';
+        const name = brand.file + '-' + (slug(title) || 'explorer') + '-' + (slug(sub) || 'chart') + '.png';
         return new Promise((res, rej) => { try { cv.toBlob((blob) => (blob ? res({blob, name, canvas: cv}) : rej(new Error('no image'))), 'image/png'); } catch (e) { rej(e); } });
       });
     });

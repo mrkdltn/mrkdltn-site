@@ -266,3 +266,9 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 html:not(.cc-ready):has(main.cc) :is(#cc-tex, .ax-hero .cc-notice, .ax-hero .cc-controls, .ax-hero .ax-field, .cc-secnav, main.cc){visibility:hidden;animation:cc-reveal 0s 3s forwards}
 @keyframes cc-reveal{to{visibility:visible}}
 @media print{html :is(.cc-secnav, main.cc){visibility:visible!important}}
+
+/* the bar under every chart (/assets/chartbar.css, /curriculum/bars.js) */
+.cc-fig{min-width:0;width:100%}
+.cc-offstage{position:absolute!important;left:-10000px;top:0;width:760px!important}
+.cc .md-src{overflow-wrap:anywhere}
+.cc-wl .cc-wbtn{min-height:24px}

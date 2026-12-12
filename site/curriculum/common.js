@@ -65,8 +65,7 @@
       const m = box.querySelector('.cc-dmore'); if (m) m.addEventListener('click', () => { lim = rows.length; draw(); });
     };
     draw();
-    const after = host.nextElementSibling && host.nextElementSibling.classList.contains('cc-key') ? host.nextElementSibling : host;
-    after.after(box);
+    window.CCbars.foot(host).after(box);
     if (box.getBoundingClientRect().top > innerHeight - 80) box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
   }
 
@@ -110,6 +109,7 @@
   async function slide(sec, btn, label, sources, file) {
     const W = 1920, H = 1080, M = 96, C = {ground: '#0B1A2E', ink: '#F5F1E8', muted: '#A8B5C8', brass: '#C9A24B', text: '#0B1A2E', sub: '#55627A'};
     btn.disabled = true; const old = btn.textContent; btn.textContent = 'Drawing…';
+    const back = window.CCbars.stage(sec), own = window.CCbars.chrome(sec);
     try {
       if (document.fonts) await Promise.all([`400 60px ${SERIF}`, `400 24px ${SANS}`, `600 24px ${SANS}`].map((f) => document.fonts.load(f).catch(() => null)));
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
@@ -143,13 +143,13 @@
         if (read) wrap(read.textContent, 26, 400, SANS, bw).slice(0, 6).forEach((l, j) => txt(l, bx, by + 290 + j * 38, {size: 26, fill: C.text}));
       } else {
         let yy = by;
-        sec.innerText.replace(h2, '').split('\n').map((t) => t.trim()).filter((t) => t && !/^(Print|Save as slide)$/.test(t))
+        sec.innerText.replace(h2, '').split('\n').map((t) => t.trim()).filter((t) => t && !own.has(t))
           .forEach((t) => wrap(t, 24, 400, SANS, bw).forEach((l) => { if (yy <= by + bh - 30) txt(l, bx, yy, {size: 24, fill: C.text}); yy += 32; }));
       }
       sources.forEach((l, i) => txt(l, M, H - 86 + i * 28, {size: 18, fill: C.muted}));
       const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
       const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = file + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (e) { alert('The slide could not be drawn in this browser.'); }
+    } catch (e) { alert('The slide could not be drawn in this browser.'); } finally { back(); }
     btn.disabled = false; btn.textContent = old;
   }
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
