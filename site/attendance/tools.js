@@ -224,7 +224,7 @@
         const all = head.concat(list);
         /* footer */
         const ff = {font: '400 12px ' + SANS, color: MUTED}, right = 'mrkdltn.com/attendance', rw = width(right, ff);
-        const src = clean(document.body.dataset.axSource) || 'Source: Department for Education', fl = wrapRuns([{t: src, f: ff}], CW - rw - 24), flh = 17;
+        const src = clean(card.dataset.axSource || document.body.dataset.axSource) || 'Source: Department for Education', fl = wrapRuns([{t: src, f: ff}], CW - rw - 24), flh = 17;
         let h = PAD; all.forEach((o) => { h += o.gap + o.b.h; });
         const ruleY = h + 22, footY = ruleY + 14; h = footY + fl.length * flh + PAD - 10;
         if (h > MAX_H) throw new Error('too tall');
@@ -271,6 +271,7 @@
   }
 
   function cards() {
+    if (document.body.dataset.chartbar != null) return;          // this page uses the bar shared by all three tools (/assets/chartbar.js)
     try {
       document.querySelectorAll('.ax .ax-card:not(.ax-method)').forEach((card) => {
         const hasChart = !!card.querySelector('.ax-chart, .ax-multi'), hasTable = !!card.querySelector('table.ax-table');
@@ -341,6 +342,6 @@
   }
 
   window.addEventListener('storage', (e) => { if (e.key === PIN_KEY || e.key === null) refresh(); });
-  window.AXtools = {cards, setPlace, pins, renderPins, seen, saveImage: (card) => saveImage(card, null), compose};
+  window.AXtools = {cards, savePng: (card) => compose(card).then((o) => { download(o.blob, o.name); return true; }), setPlace, pins, renderPins, seen, saveImage: (card) => saveImage(card, null), compose};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cards); else cards();
 })();
