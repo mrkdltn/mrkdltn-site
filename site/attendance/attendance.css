@@ -406,3 +406,11 @@ body:has(.ax-hero) .site-head a:hover{color:#C9A24B}
   .ax-hero .ax-top .ax-label{display:none}
   .ax-hero .ax-top h1{font-size:28px;margin:0 0 8px}
 }
+
+/* Layout shift (11 December 2026): the tab bar, the hero's last rows and the page body appear together once the page's first figures are drawn
+   (AXready() in tabs.js, called by each page), not one by one as scripts and data arrive. Never longer than 3 s, so a failed load still shows the page. */
+html:not(.ax-ready):has(main.ax:not(.cc)) :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:hidden;animation:ax-reveal 0s 3s forwards}
+@keyframes ax-reveal{to{visibility:visible}}
+@media print{html :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:visible!important}}
+/* the Areas page's day-by-day calendar arrives after the rest (its own file): hold its place, about its drawn height at every width */
+.ax #ax-ribbon:empty{min-height:330px}

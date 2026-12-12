@@ -12,12 +12,19 @@
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const lc = (s) => /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);     // keeps AI, GCSE
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const svg = (host, w, h) => { host.innerHTML = ''; return el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}, host); };
+  const svg = (host, w, h) => { host.innerHTML = ''; const s = el('svg', {width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img'}, host); nameChart(host, s); return s; };
   const text = (p, x, y, t, a) => { const e = el('text', Object.assign({x, y}, a || {}), p); e.textContent = t; return e; };
   const width = (host) => Math.max(280, host.clientWidth || host.parentNode.clientWidth || 600);
   const BL = {kept: 'Carried over', reworked: 'Reworked', related: 'Related only', new: 'New', gone: 'Not in the GCSE content'};
   const COL = {kept: '#0B1A2E', reworked: '#55627A', related: '#B9C1CE', new: '#C9A24B', gone: '#F1ECE0', cur: '#8A96A8', dr: '#0B1A2E'};
   const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+
+  /* accessibility: a colour pair that reaches 4.5:1 (mid shades are nudged darker or lighter), and charts named by their section heading */
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const readable = (bg) => { const ink = '#0B1A2E', dark = ratio(ink, bg) >= ratio('#ffffff', bg), fg = dark ? ink : '#ffffff'; let b = bg; for (let i = 0; i < 30 && ratio(fg, b) < 4.6; i++) b = mix(b, dark ? '#ffffff' : ink, 0.06); return {bg: b, fg}; };
+  const plain = (html) => { const d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/g, '. '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const nameChart = (host, s) => { const sec = host.closest('section'), h = sec && sec.querySelector('h2, h3'); if (h) { h.id = h.id || 'cc-h-' + Math.random().toString(36).slice(2, 8); s.setAttribute('aria-labelledby', h.id); } else s.setAttribute('aria-label', 'Chart'); };
 
   /* tooltip */
   let tip = null;
@@ -31,7 +38,8 @@
   function tipped(node, html, pick) {
     node.style.cursor = pick ? 'pointer' : 'default';
     if (pick) {
-      node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button'); node.setAttribute('aria-label', plain(html) + '. Lists the statements');
+      queueMicrotask(() => { if (node.ownerSVGElement) node.ownerSVGElement.setAttribute('role', 'group'); });
       node.addEventListener('click', (e) => { e.stopPropagation(); tipOff(); pick(); });
       node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       html += '<br><i>Select to list the statements</i>';
@@ -146,5 +154,8 @@
   }
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 
-  window.CC = {$, esc, n0, pct, words, cap, lc, el, svg, text, width, BL, COL, mix, tipped, drill, sectionsNav, tools, getJSON};
+  // the parts that move as a page sets itself up appear together once it is drawn (curriculum.css, 11 December 2026)
+  const ready = () => setTimeout(() => document.documentElement.classList.add('cc-ready'), 120);
+
+  window.CC = {ready, $, esc, n0, pct, words, cap, lc, el, svg, text, width, BL, COL, mix, readable, tipped, drill, sectionsNav, tools, getJSON};
 })();

@@ -254,11 +254,12 @@
     $('px-phase').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) { phase = k.dataset.p; draw(); } });
     $('px-rview').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) { rview = k.dataset.v; draw(); } });
     $('px-meas').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) { meas = k.dataset.m; draw(); } });
+    if (window.AXready) AXready();
     $('px-date').textContent = `Full school years to ${ay(B.fy_last)}, and each school’s figures for the autumn and spring terms ${ay(B.latest)}. Published by the DfE on ${date(B.release.full_year.published)} and ${date(B.release.autumn_spring.published)}.`;
     $('px-src-fy').textContent = `full school years ${ay(P.fy[0])} to ${ay(B.fy_last)}, published ${date(B.release.full_year.published)}`;
     $('px-src-as').textContent = `autumn and spring terms ${ay(B.latest)}, published ${date(B.release.autumn_spring.published)}`;
     document.querySelectorAll('.px-latest').forEach((n) => { n.textContent = ay(B.latest); }); document.querySelectorAll('.px-fylast').forEach((n) => { n.textContent = ay(B.fy_last); });
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); addEventListener('ax-redraw', draw);
     draw();
-  }).catch((e) => { console.error(e); $('px-date').textContent = 'The data could not be loaded. Please try again shortly.'; });
+  }).catch((e) => { console.error(e); if (window.AXready) AXready(); $('px-date').textContent = 'The data could not be loaded. Please try again shortly.'; });
 })();

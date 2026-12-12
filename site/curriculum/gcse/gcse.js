@@ -154,5 +154,5 @@ ${IDX.check ? `<h3>Checked by hand</h3><p>${esc(IDX.check.how)} A reviewerâ€™s â
     let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
     await load();
   }
-  start().catch(() => { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; });
+  start().finally(window.CC.ready).catch(() => { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; });
 })();

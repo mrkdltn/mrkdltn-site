@@ -59,6 +59,7 @@
     k.hidden = !text; k.textContent = label; h2.textContent = text || label; };
 
   function head() {
+    if (window.AXready) AXready();
     const a = byCode.get(state.area), eng = P.areas[0].c, ph = state.phase;
     const y = P.ytd[a.c][cur][ph], yl = P.ytd[a.c][prev] && P.ytd[a.c][prev][ph], e = P.ytd[eng][cur][ph];
     const w = P.weekly[a.c][cur][ph].abs; let li = w.length - 1; while (li >= 0 && w[li] == null) li--;
