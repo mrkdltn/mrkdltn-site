@@ -1,7 +1,9 @@
-"""Build site/index.html: the home page as a school day, dawn to dusk.
+"""Build site/index.html: the home page. A search over the field of schools, this week, the tools, the writing,
+then four stops of a school day leading into the national picture.
 
 Run from the repository root: python3 scripts/home/build_home.py
-Not part of the Cloudflare build; the output is committed.
+Not part of the Cloudflare build; the output is committed. Figures between <!--hm:KEY--> marks are
+rewritten on every build by scripts/home/home_data.py. Run that (through build_data.py) after this.
 
 Each stop is a plate (an illustration, with a short video move on wide and
 tablet screens) carrying a card of text, a brass thread traced over the
@@ -9,7 +11,7 @@ image, and small badges that branch off the thread. Paths are in the plate's
 own coordinates: 1600 x 900 for wide plates, 900 x 1200 for tall ones.
 """
 import html
-import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +37,18 @@ ICONS = {
 LI_SVG = '<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
 
 
+HMV = dict(re.findall(r'<!--hm:([a-z0-9-]+)-->(.*?)<!--/hm:', (SITE / 'index.html').read_text(encoding='utf-8')))   # the figures already in the committed page, so a rebuild keeps them until the next data build
+
+
+def HM(key):
+    return '<!--hm:%s-->%s<!--/hm:%s-->' % (key, HMV.get(key, '…'), key)
+
+
+def e(s):
+    """Escape text, leaving the build's figure marks alone."""
+    return re.sub(r'&lt;!--(/?hm:[a-z0-9-]+)--&gt;', r'<!--\1-->', html.escape(s))
+
+
 def icon(name):
     return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ICONS[name]
 
@@ -55,8 +69,7 @@ SWAPS = {
     '05-canteen': {'academy': dict(w='/assets/plates/academy-dining.webp', t='/assets/plates/academy-dining-v.webp',
                                    alt='Illustration: an empty modern dining hall at midday, sunlight falling across long tables.')},
 }
-ROTATION_HEAD = r'''<meta name="hero-plates" data-classic-w="/assets/plates/00-facade.webp" data-classic-t="/assets/plates/00-facade-v.webp" data-academy-w="/assets/plates/academy-entrance.webp" data-academy-t="/assets/plates/academy-entrance-v.webp">
-<script>
+ROTATION_HEAD = r'''<script>
 /* The school changes with the day: one setting per calendar day, the same on every visit that day.
    ?setting=<name> shows a given setting, for checking. Each swappable <picture> carries
    data-<setting>-w, -t, -alt and optional -vw, -vt (clips); paths live in the HTML so the build can
@@ -68,12 +81,6 @@ ROTATION_HEAD = r'''<meta name="hero-plates" data-classic-w="/assets/plates/00-f
   var name = q && names.indexOf(q[1]) >= 0 ? q[1] : names[day % names.length];
   document.documentElement.setAttribute('data-setting', name);
   function at(el, k) { return el.getAttribute('data-' + name + '-' + k); }
-  var m = document.querySelector('meta[name="hero-plates"]');
-  [['landscape', 'w'], ['portrait', 't']].forEach(function (x) {
-    var l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'image'; l.href = at(m, x[1]); l.media = '(orientation:' + x[0] + ')';
-    document.head.appendChild(l);
-  });
   // Called by an inline script straight after each <picture>, before the browser fetches it.
   window.mdSet = function () {
     var pic = document.currentScript && document.currentScript.previousElementSibling;
@@ -85,6 +92,8 @@ ROTATION_HEAD = r'''<meta name="hero-plates" data-classic-w="/assets/plates/00-f
 })();
 </script>'''
 
+
+DAY = ['01-corridor', '02-classroom', '03-book', '07-street']   # the stops on the page, in order; the others are kept for use
 
 # ---- the day -------------------------------------------------------------
 # path: thread in plate coordinates. It must start above the top edge and end
@@ -102,8 +111,8 @@ STOPS = [
          t=dict(path='M745,-300 V560 L560,672 V1500', badges=[('clock', '08:35', (250, 300), (745, 300))]),
          label='The corridor', h2='It starts before the first lesson.',
          body='Who is here, who is late, who has not been seen since Tuesday. The first evidence of the day is a register.',
-         fig='7.0%', figsub='of sessions were missed by pupils in secondary schools in England between 7 September and 6 November 2026, against 7.2% at the same point last year.',
-         src='DfE, Pupil attendance in schools, published 19 November 2026.',
+         fig=HM('abs-now'), figsub='of sessions were missed by pupils in secondary schools in England from 7 September to ' + HM('abs-to') + ', ' + HM('abs-change') + '.',
+         src='DfE, Pupil attendance in schools, published ' + HM('abs-pub') + '.',
          link=('/attendance/', 'Absence for any school or area in the Attendance Explorer', 'ex')),
     dict(key='02-classroom', time='09:50', ground='#E6EBEE', tone='day', side='left',
          alt='Illustration: a sunlit classroom with a display screen showing a grid of one hundred squares.',
@@ -123,8 +132,8 @@ STOPS = [
          t=dict(path='M450,-300 V1500', badges=[('pen', '2028', (700, 220), (450, 220))]),
          label='The book', h2='The work itself.',
          body='An exercise book is the most honest record a school keeps. It shows what was asked, and what came back.',
-         note='A revised national curriculum is due for first teaching in September 2028.',
-         link=('/writing/curriculum-review/', 'The questions every school leader should be asking now', 'car')),
+         note='A revised national curriculum is due for first teaching in September 2028. The draft is out for consultation until 7 February 2027.',
+         link=('/curriculum/', 'Read the draft beside today’s curriculum', 'ex')),
     dict(key='05-canteen', time='12:30', ground='#F4EEDF', tone='day', side='left',
          alt='Illustration: an empty dining hall at midday, sunshine pouring through tall windows onto a long table.',
          w=dict(path='M720,-300 V500 L1500,596 V1300', badges=[('meal', '29.8%', (980, 300), (720, 300))]),
@@ -166,7 +175,6 @@ STOPS = [
 THUMBS = {'p8': '/assets/writing/progress-8.webp', 'car': '/assets/writing/curriculum-review.webp',
           'rc': '/assets/writing/report-cards.webp', 'ex': None}
 
-e = html.escape
 
 # How far each stop's thread has turned from midnight towards brass (0 = #0B1A2E, 1 = #C9A24B).
 WARM = {'00-facade': 0, '01-corridor': 0, '02-classroom': 0, '03-book': 0, '05-canteen': 0.08,
@@ -263,21 +271,40 @@ def card(st):
     return '<div class="pc %s %s">%s</div>' % (st.get('side', 'left'), st['tone'], ''.join(out))
 
 
-def hero(st):
-    return ('<section class="stop hero" data-ground="%s" style="--th:%s">%s'
-            '<div class="hero-copy"><h1><span>Leading schools.</span> <span>Challenging assumptions.</span> <span>Building what comes next.</span></h1><p class="role">Secondary principal in the West Midlands</p></div>'
-            '</div>'
-            '<div class="hero-cards">'
-            '<div class="pc left day intro"><p>I lead a secondary school in the West Midlands, and write about fair accountability, disadvantage and building teachers: national measures read through the practice of a school, with every figure linked to its source.</p>'
-            '<p class="acts"><a class="btn" href="#writing">Read the writing</a><a class="btn quiet lin" href="%s">%s<span>Follow on LinkedIn</span></a></p></div>'
-            '<div class="pc right sheet explorer"><p class="pw"><span>Free tool</span> Report cards added daily</p>'
-            '<h2>Ofsted Explorer</h2>'
-            '<div class="ex-row"><p>Look up any secondary school in England: its report card beside its GCSE results, read against the national average and its 50 most similar schools.</p>'
-            '<figure class="mini"><svg viewBox="0 0 120 120" role="img" aria-label="Achievement grades of the 756 secondary schools with a report card"><g class="grid" data-counts="%s" data-x="0" data-y="0" data-size="10" data-gap="2"></g></svg>'
-            '<figcaption>Achievement grades, 756 secondary report cards</figcaption></figure></div>'
-            '<p class="acts"><a class="btn" href="/explorer/">Open the Explorer</a><span class="n">3,298 secondary schools</span></p></div>'
-            '</div><svg class="seam" aria-hidden="true"><path class="th"/><circle class="tip" r="4.5"/></svg></section>') % (
-        st['ground'], thread_colour(st['key']), plate(st, 0), LINKEDIN, LI_SVG, ACH)
+TRY = [('/attendance/group/?k=a&id=E08000035', 'Leeds'), ('/attendance/group/?k=y&id=cornwall', 'Cornwall'),
+       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random')]
+KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', 'Expected standard'),
+       ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement'), ('#5E78A8', 'No report card yet')]
+
+
+def hero():
+    return """<section class="front midnight" id="front">
+  <div class="field" id="field"><canvas aria-hidden="true"></canvas><span class="field-name" id="field-name" hidden></span></div>
+  <div class="wrap front-in">
+    <p class="role">Secondary principal in the West Midlands</p>
+    <h1><span>Leading schools.</span> <span>Challenging assumptions.</span> <span>Building what comes next.</span></h1>
+    <div class="find" role="search">
+      <label for="find">Find any school, area or subject</label>
+      <div class="find-box">%s<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="School, town or subject" aria-controls="find-list" aria-describedby="find-status"></div>
+      <div class="find-list" id="find-list" hidden></div>
+      <p class="vh" id="find-status" role="status"></p>
+      <p class="try"><span>Try</span> %s</p>
+    </div>
+  </div>
+  <div class="wrap field-note"><p>%s secondary schools. Higher means a higher Attainment 8 score; further right, a higher average among the 50 schools most like it.</p>
+    <p class="field-key"><span>Ofsted achievement grade</span>%s</p>
+    <p class="field-src">DfE, Key stage 4 performance 2025/26 (provisional); Ofsted report cards to %s.</p></div>
+</section>""" % (icon('search'), ' '.join('<a href="%s">%s</a>' % (h.replace('&', '&amp;'), t) for h, t in TRY), HM('dots-n'),
+                 ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('cards-to'))
+
+
+def week():
+    return """<section class="week" id="week"><div class="wrap">
+  <h2 class="vh">This week</h2>
+  <a class="wk" href="/explorer/week/"><span class="k">This week’s report cards</span><b>%s</b><span class="t">%s</span><span class="s">Ofsted, read each morning. See the week by phase and grade</span></a>
+  <a class="wk" href="/curriculum/"><span class="k">Draft national curriculum</span><b id="cur-days" data-closes="2027-02-07">7 Feb</b><span class="t" id="cur-text">is the last day to respond. The draft runs to %s words of statutory statements, against %s today.</span><span class="s">DfE, 30 November 2026. Read the draft beside today’s</span></a>
+  <a class="wk" href="/attendance/areas/"><span class="k">Absence this school year</span><b>%s</b><span class="t">of secondary sessions missed in England to %s, %s.</span><span class="s">DfE, %s. Find your area</span></a>
+</div></section>""" % (HM('week-n'), HM('week-when'), HM('cur-draft'), HM('cur-now'), HM('abs-now'), HM('abs-to'), HM('abs-change'), HM('abs-pub'))
 
 
 def stop(st, i):
@@ -322,22 +349,25 @@ ENTRIES = [
 
 # Each figure here has its source on the tool's own page and in its method section.
 TOOLS = [
-    ('/explorer/', '', 'Ofsted Explorer', 'Any secondary school’s report card beside its GCSE results, read against England and its 50 most similar schools.',
-     '3,298 secondary schools. Report cards added daily.'),
-    ('/attendance/', 'New', 'Attendance Explorer', 'Absence for every state-funded school in England, and for every region, local authority, county, constituency and ward, read against England, the local authority and the schools most like it.',
-     'From the DfE’s termly absence statistics and fortnightly attendance data.'),
-    ('/explorer/verbatim/', 'New', 'Verbatim', 'How inspectors write report cards. Search any phrase and see how often it is used by grade, phase, area and month.',
-     # the figures between the markers are rewritten from the data by scripts/language/build_page.py on every build
-     '<!--vb:reports-->4,281<!--/vb:reports--> report cards published to <!--vb:cutoff-->28 November 2026<!--/vb:cutoff-->, every name removed.'),
+    ('/explorer/', 'Ofsted Explorer', 'How do a school’s results look beside schools like it?',
+     'Any school with an Ofsted report card, and every secondary, set against England and the 50 schools most like it.',
+     HM('cards-n') + ' report cards to ' + HM('cards-to')),
+    ('/attendance/', 'Attendance Explorer', 'Who is missing school, and where?',
+     'Absence for every state-funded school, local authority, county, constituency and ward in England.',
+     'This school year to ' + HM('abs-to')),
+    ('/curriculum/', 'Curriculum Explorer', 'What would the draft curriculum change?',
+     'The 2028 draft beside what schools teach today, statement by statement, in every subject.',
+     'Consultation closes 7 February 2027'),
+    ('/explorer/verbatim/', 'Verbatim', 'What do inspectors actually write?',
+     'Search any phrase in Ofsted’s report cards and see how often it is used by grade, phase and month.',
+     # the figures between the vb markers are rewritten from the data by scripts/language/build_page.py on every build
+     '<!--vb:reports-->4,281<!--/vb:reports--> report cards to <!--vb:cutoff-->28 November 2026<!--/vb:cutoff-->'),
 ]
 
 
-def tool_cards():
-    out = []
-    for href, new, name, desc, note in TOOLS:
-        tag = ' <span class="new">%s</span>' % new if new else ''
-        out.append('<a class="wcard tool" href="%s"><span class="b"><span class="when">Free tool%s</span><span class="t">%s</span><span class="d">%s</span><span class="n">%s</span></span></a>' % (href, tag, e(name), e(desc), note if '<!--vb:' in note else e(note)))
-    return '\n'.join(out)
+def tool_rows():
+    return '\n'.join('<a class="tool-row" href="%s"><span class="q">%s</span><span class="d"><b>%s</b>%s</span><span class="n">%s</span>%s</a>' % (
+        href, e(q), e(name), e(desc), note, icon('arrow')) for href, name, q, desc, note in TOOLS)
 
 
 def page():
@@ -347,43 +377,45 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mark Dalton · Leading schools. Challenging assumptions. Building what comes next.</title>
-<meta name="description" content="Mark Dalton, secondary principal, FRSA, FCCT. Writing and open tools on school accountability, disadvantage and the teaching workforce in England, including the Ofsted Explorer, Verbatim and the Attendance Explorer.">
+<meta name="description" content="Mark Dalton, secondary principal, FRSA, FCCT. Writing and open tools on school accountability, disadvantage and the teaching workforce in England, including the Ofsted Explorer, the Attendance Explorer, the Curriculum Explorer and Verbatim.">
 <link rel="canonical" href="https://mrkdltn.com/">
 <meta property="og:title" content="Mark Dalton">
 <meta property="og:description" content="Leading schools. Challenging assumptions. Building what comes next. Writing and open tools on school accountability in England.">
-<meta name="theme-color" content="#C9D7E6">
+<meta name="theme-color" content="#0B1A2E">
 <link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
 %s
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/front.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the content</a>
-<header class="site-head over"><div class="wrap">
+<header class="site-head band midnight"><div class="wrap">
   <a class="brand" href="/">Mark Dalton</a>
   <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav>
 </div></header>
 <main id="main">
-<div class="day" id="day">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
-    body = hero(STOPS[0]) + '\n' + '\n'.join(stop(s, i) for i, s in enumerate(STOPS) if i) + '\n' + national() + '\n</div>\n'
-    about = '''<div class="paper" id="after">
+    stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
+    body = hero() + '\n' + week() + '\n' + '''<div class="paper">
 <section class="wrap block" id="tools">
-  <p class="label">Free tools</p>
-  <h2 class="sec-h">Read any school in context.</h2>
-  <div class="wcards tools">
+  <h2 class="sec-h">Ask a question of the data.</h2>
+  <div class="tool-rows">
 %s
   </div>
 </section>
 <section class="wrap block" id="writing">
-  <p class="label">Writing</p>
   <h2 class="sec-h">Challenging assumptions.</h2>
-  <div class="wcards">
+  <div class="wcards lead-one">
 %s
   </div>
   <p class="all"><a href="/writing/">All writing</a></p>
 </section>
+<section class="wrap block day-head"><h2 class="sec-h">The evidence in a school day.</h2></section>
+</div>
+''' % (tool_rows(), writing_cards(ENTRIES)) + '<div class="day" id="day">\n' + '\n'.join(stop(s, i + 1) for i, s in enumerate(stops)) + '\n' + national() + '\n</div>\n'
+    about = '''<div class="paper" id="after">
 <section class="wrap block about" id="about">
   <img src="/assets/img/mark-dalton.webp" srcset="/assets/img/mark-dalton-480.webp 480w, /assets/img/mark-dalton.webp 880w" sizes="(max-width:760px) 70vw, 340px" width="880" height="1100" alt="Mark Dalton" loading="lazy">
   <div class="prose">
@@ -399,20 +431,21 @@ def page():
 </section>
 <footer class="site-foot"><div class="wrap">
   <span>© 2026 Mark Dalton. Views are my own.</span>
-  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
+  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/curriculum/">Curriculum Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
 </div></footer>
 </div>
 </main>
+<script src="/assets/front.js" defer></script>
 <script src="/assets/day.js" defer></script>
 </body>
 </html>
-''' % (tool_cards(), writing_cards(ENTRIES), LINKEDIN, LI_SVG, LINKEDIN)
+''' % (LINKEDIN, LI_SVG, LINKEDIN)
     return head + body + about
 
 
 if __name__ == '__main__':
     out = page()
-    (SITE / 'index.html').write_text(out, encoding='utf-8')
+    (SITE / 'index.html').write_text(out, encoding='utf-8', newline='\n')
     print('index.html', len(out))
     # the share-card and Open Graph tags come from one source: scripts/site_meta.py
     import sys

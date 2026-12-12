@@ -485,6 +485,10 @@ def main():
     # This week's report cards (/explorer/week/): a page per week of publications and a feed, from the same report cards
     import build_week
     build_week.main(rc)
+    # the home page: its counts, the field of schools and the search's list of Ofsted Explorer pages
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home'))
+    import home_data
+    home_data.main(ks4, rc)
 
     # share cards for the main site, then fail the build if any page lacks its share tags
     import site_meta
