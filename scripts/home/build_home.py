@@ -298,6 +298,14 @@ def hero():
                  ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('cards-to'))
 
 
+def finding():
+    """One of several hundred findings (scripts/home/findings.py), a different one each visit: site/assets/finding.js."""
+    return """<section class="finding" id="finding" aria-label="A finding from the data"><div class="wrap">
+  <p class="fd-k"><b>A new finding every visit</b><span id="fd-n">One of %s, worked out from the Explorers’ data</span></p>
+  <div class="fd" id="fd" aria-live="polite">%s</div>
+</div></section>""" % (HM('find-n'), HM('find'))
+
+
 def week():
     return """<section class="week" id="week"><div class="wrap">
   <h2 class="vh">This week</h2>
@@ -398,7 +406,7 @@ def page():
 <main id="main">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
     stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
-    body = hero() + '\n' + week() + '\n' + '''<div class="paper">
+    body = hero() + '\n' + finding() + '\n' + week() + '\n' + '''<div class="paper">
 <section class="wrap block" id="tools">
   <h2 class="sec-h">Ask a question of the data.</h2>
   <div class="tool-rows">
@@ -436,6 +444,7 @@ def page():
 </div>
 </main>
 <script src="/assets/front.js" defer></script>
+<script src="/assets/finding.js" defer></script>
 <script src="/assets/day.js" defer></script>
 </body>
 </html>

@@ -114,7 +114,9 @@ def stamp(figs):
 
 def main(ks4, rc):
     n = data_files(ks4, rc)
-    figs = {'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
+    import findings
+    findings.main(ks4, rc)
+    figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
             **week_figures(rc), **attendance_figures(), **curriculum_figures()}
     stamp(figs)
-    print('home page:', json.dumps(figs, ensure_ascii=False))
+    print('home page:', json.dumps({k: v for k, v in figs.items() if k != 'find'}, ensure_ascii=False))
