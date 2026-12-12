@@ -718,7 +718,7 @@ def curriculum():
     for tag, (r, nm, key, a), w in (('most', rank[0], 'most'),):
         add(f'cur-grow-{tag}', 'curriculum', CUR, f'{d1(r)}×', f'{nm} is the subject that grows {w} in the draft curriculum.', f"Its statutory statements go from {n0(a['cw'])} words to {n0(a['dw'])}. The word lists in languages are not counted. Citizenship and RSHE are left out, as neither has statutory primary content in today’s national curriculum.", src, f'/curriculum/?s={key}&tab=all', 'Compare every subject', bars([(n, x) for x, n, _, _ in rank], lambda x: f'{x:.1f}×', nm))
     fam = {f['key']: f['name'] for f in T['families']}
-    note = 'Themes are found by published lists of words, so a few statements will be missed or included loosely. RSHE is left out.'
+    note = 'Themes are found by published lists of words, so a few statements will be missed or included loosely. RSHE is left out. The Explorer’s own totals for the draft include it, so they can be higher.'
     for t in T['threads']:
         dr, cu = collections.Counter(), collections.Counter()
         for x in T['rows']:          # each statement once, however many key stages it covers
