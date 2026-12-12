@@ -94,6 +94,7 @@ ROTATION_HEAD = r'''<script>
 
 
 DAY = ['01-corridor', '02-classroom', '03-book', '07-street']   # the stops on the page, in order; the others are kept for use
+WIDE = ('01-corridor', '03-book')   # left out on phones, where This week already gives the same two subjects (front.css)
 
 # ---- the day -------------------------------------------------------------
 # path: thread in plate coordinates. It must start above the top edge and end
@@ -316,8 +317,8 @@ def week():
 
 
 def stop(st, i):
-    return ('<section class="stop" data-ground="%s" style="--th:%s">%s%s</div><svg class="seam" aria-hidden="true"><path class="th"/><circle class="tip" r="4.5"/></svg></section>') % (
-        st['ground'], thread_colour(st['key']), plate(st, i), card(st))
+    return ('<section class="stop%s" data-ground="%s" style="--th:%s">%s%s</div><svg class="seam" aria-hidden="true"><path class="th"/><circle class="tip" r="4.5"/></svg></section>') % (
+        ' wide' if st['key'] in WIDE else '', st['ground'], thread_colour(st['key']), plate(st, i), card(st))
 
 
 NATIONAL = '''<section class="national" data-ground="#0B1A2E">

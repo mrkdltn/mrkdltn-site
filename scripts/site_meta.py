@@ -37,9 +37,9 @@ EXPLORER_IMG = ('/writing/ofsted-report-cards/img/explorer-card.png', 1600, 900,
 
 # file (under site/), card slug, illustration (under site/), what the illustration shows, card fields, type, dates
 PAGES = [
-    dict(file='index.html', slug='home', art='assets/plates/00-facade.webp', focus=0.55,
-         shows='the long front of a two-storey school at sunrise, seen across a field',
-         card_title='Mark Dalton', kicker='WRITING · OFSTED EXPLORER', card_sub='Writing and open tools on school accountability in England'),
+    dict(file='index.html', slug='home', dots='assets/home/dots.json', card_title='Mark Dalton',
+         alt='Mark Dalton. Writing and open tools on schools in England. Behind the words, every secondary school in England as a dot, '
+             'placed by its Attainment 8 and that of the 50 schools most like it, coloured by Ofsted achievement grade.'),
     dict(file='writing/index.html', slug='writing', art='assets/plates/03-book.webp', focus=0.5,
          shows='an open exercise book with blank ruled pages on a desk in late-morning light',
          card_title='Writing', card_sub='School accountability, disadvantage, curriculum and the teaching workforce'),
@@ -143,7 +143,7 @@ def head_block(p, h):
         tags.append(('property', 'og:url', ORIGIN + path))
         if p.get('slug'):
             img = (f'/{CARDS}/{p["slug"]}.jpg', W, H,
-                   f'Illustration: {p["shows"]}. Title: ' + card_title(p, h).rstrip('.') + '.')
+                   p.get('alt') or f'Illustration: {p["shows"]}. Title: ' + card_title(p, h).rstrip('.') + '.')
         else:
             img = p['image']
         tags += [('property', 'og:image', ORIGIN + img[0]),
@@ -281,6 +281,35 @@ def render(p, h, f):
     return im
 
 
+def render_dots(p, f):
+    """The home page's card: the field of secondary schools the page opens with, from the build's own data."""
+    from PIL import Image, ImageDraw
+    disp, sans = f
+    k = 3                                                     # drawn large and reduced, for clean edges
+    im = Image.new('RGB', (W * k, H * k), MIDNIGHT)
+    d = ImageDraw.Draw(im)
+    with open(os.path.join(SITE, p['dots']), encoding='utf-8') as g:
+        dots = json.load(g)
+    col = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02']          # Ofsted's colours, unaltered
+    for graded in (False, True):
+        for _, x, y, g in dots:                               # the same scales as site/assets/front.js
+            if (g >= 0) != graded:
+                continue
+            cx, cy, r = (470 + (x / 10 - 27) / 51 * 730) * k, (H - (y / 10 - 18) / 70 * H) * k, 3.4 * k
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col[g] if graded else '#3C507A')
+    im = im.resize((W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    M = 64
+    d.text((M, 150), 'Mark Dalton', font=disp(84), fill=INK)
+    d.rectangle([M, 272, M + 72, 275], fill=BRASS)
+    y = 306
+    for ln in ('Writing and open tools', 'on schools in England'):
+        d.text((M, y), ln, font=sans(32, 450), fill=INK)
+        y += 43
+    d.text((M, H - 64 - 24), 'mrkdltn.com', font=sans(24, 450), fill=MUTED)
+    return im
+
+
 def render_cards(only=None):
     out = os.path.join(SITE, *CARDS.split('/'))
     os.makedirs(out, exist_ok=True)
@@ -290,7 +319,7 @@ def render_cards(only=None):
             continue
         h = read(p['file'])
         path = os.path.join(out, p['slug'] + '.jpg')
-        render(p, h, f).save(path, 'JPEG', quality=86, optimize=True, progressive=True)
+        (render_dots(p, f) if p.get('dots') else render(p, h, f)).save(path, 'JPEG', quality=86, optimize=True, progressive=True)
         print('card', p['slug'], os.path.getsize(path))
 
 

@@ -99,6 +99,8 @@
   .lead-one .wcard{flex-direction:column}.lead-one .wcard img{width:100%;min-height:0;aspect-ratio:16/9}
 }
 @media(max-width:700px){
+  .stop.wide{display:none}
+  .tool-row{padding:16px 0}.tool-row .n{display:none}.lead-one .wcard:not(:first-child) .d{display:none}
   .finding .wrap{padding-top:22px;padding-bottom:28px}.fd-k{margin-bottom:12px}.fd-k b{font-size:15px}.fd-d{font-size:17px}.fd-v{font-size:14px}.fd-v th{max-width:128px;min-width:60px;padding-right:10px}.fd-v .fd-x i{height:13px}
   .fd-a .btn{flex:1 1 auto;justify-content:center;text-align:center}
   .front-in{padding-top:22px}
