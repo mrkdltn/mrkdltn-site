@@ -92,6 +92,27 @@ def ld_problems(rel, h, tags):
     return probs
 
 
+def finding_problems():
+    """Every finding has its share card, at the declared size, and a key that can stand in an address."""
+    home, probs = os.path.join(SITE, 'assets', 'home'), []
+    if not os.path.exists(os.path.join(home, 'findings.json')):
+        return ['findings.json missing: run build_data.py']
+    from PIL import Image
+    with open(os.path.join(home, 'findings.json'), encoding='utf-8') as f:
+        keys = [x['k'] for x in json.load(f)['f']]
+    for k in keys:
+        card = os.path.join(home, 'cards', k + '.png')
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,90}', k):
+            probs.append(f'finding key not fit for an address: {k}')
+        elif not os.path.exists(card):
+            probs.append(f'finding without a share card: {k}')
+        else:
+            with Image.open(card) as im:
+                if im.size != (1200, 630):
+                    probs.append(f'finding card is {im.size}: {k}')
+    return probs
+
+
 def check(path, sizes):
     rel = os.path.relpath(path, SITE).replace(os.sep, '/')
     h = head(path)
@@ -241,6 +262,7 @@ def main():
                         articles.append(url)
     probs, schools = school_problems()
     failures += probs
+    failures += finding_problems()
     failures += site_problems(pages + schools, articles)
     if failures:
         print(f'metadata check: {len(failures)} problems in {n} pages')

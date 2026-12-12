@@ -1,6 +1,7 @@
 /* A different finding on the home page each visit. The findings are written at build by scripts/home/findings.py.
    This browser remembers which ones it has shown (nothing is sent anywhere), so none comes round again until all have
-   been seen. Going back to the page shows the same one; /?f=<key> opens a particular one, so a finding can be shared. */
+   been seen. Going back to the page shows the same one. /finding/<key>/ (functions/finding/[key].js) is this page opened at
+   a particular finding, with that finding's own share card; the older /?f=<key> still opens one too. */
 (function () {
   'use strict';
   var box = document.getElementById('fd'), count = document.getElementById('fd-n'); if (!box || !window.fetch) return;
@@ -31,9 +32,10 @@
 
     function show(f, byUser) {
       seen = seen.filter(function (k) { return k !== f.k; }); seen.push(f.k); save(ls, SEEN, seen); save(ss, NOW, f.k);
-      var w = el('div', 'fd-w'), b = el('p', 'fd-b', f.b), acts = el('p', 'fd-a'), go = el('a', 'btn', f.c), more = el('button', 'btn quiet', 'Show me another'), link = el('button', 'fd-l', 'Copy link');
+      var w = el('div', 'fd-w'), b = el('p', 'fd-b', f.b), acts = el('p', 'fd-a'), go = el('a', 'btn', f.c), more = el('button', 'btn quiet', 'Show me another'), link = el('button', 'fd-l', 'Copy link'), li = el('a', 'fd-l', 'Share on LinkedIn');
+      var here = location.origin + '/finding/' + f.k + '/';
       b.classList.toggle('long', f.b.length > 6 || /→/.test(f.b));
-      go.href = f.u; more.type = link.type = 'button'; acts.append(go, more, link);
+      go.href = f.u; more.type = link.type = 'button'; li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(here); li.target = '_blank'; li.rel = 'noopener'; li.append(el('span', 'vh', ' (opens in a new tab)')); acts.append(go, more, link, li);
       w.append(el('h2', 'fd-t', f.t), el('p', 'fd-d', f.d));
       if (f.v.length) {
         var top = Math.max.apply(null, f.v.map(function (r) { return r[1]; })) || 1, t = el('table', 'fd-v'), body = el('tbody');
@@ -47,9 +49,9 @@
       w.append(el('p', 'fd-s', f.n + '. Source: ' + f.s + '.'), acts);
       box.replaceChildren(b, w);
       count.textContent = seen.length < 2 ? 'One of ' + all.length + ', worked out from the Explorers’ data' : 'You have seen ' + seen.length + ' of ' + all.length;
-      more.addEventListener('click', function () { if (/[?&]f=/.test(location.search)) history.replaceState(null, '', location.pathname); show(next(), true); });
+      more.addEventListener('click', function () { if (asked) history.replaceState(null, '', '/'); show(next(), true); });
       link.addEventListener('click', function () {
-        var u = location.origin + '/?f=' + encodeURIComponent(f.k), ok = function () { link.textContent = 'Link copied'; };
+        var u = here, ok = function () { link.textContent = 'Link copied'; };
         if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copy this link', u); }); else prompt('Copy this link', u);
       });
       if (byUser) { more.focus({preventScroll: true}); var y = box.parentNode.getBoundingClientRect().top; if (y < 0) scrollTo(0, scrollY + y - 12); }
@@ -57,6 +59,7 @@
 
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     var asked = new URLSearchParams(location.search).get('f'), back = nav && nav.type === 'back_forward' ? read(ss, NOW, '') : '';
+    asked = (location.pathname.match(/^\/finding\/([\w-]+)\/?$/) || [])[1] || asked;
     show(by[asked] || by[back] || next());
     if (by[asked]) box.closest('section').scrollIntoView();
   }).catch(function () { /* the finding written into the page stays */ });

@@ -116,6 +116,8 @@ def main(ks4, rc):
     n = data_files(ks4, rc)
     import findings
     findings.main(ks4, rc)
+    import cards
+    cards.main()
     figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
             **week_figures(rc), **attendance_figures(), **curriculum_figures()}
     stamp(figs)
