@@ -10,10 +10,12 @@ Rules, kept here in code so that a new data release cannot break them:
 - Comparisons and ranks are made on unrounded figures; a figure is rounded once, when written. A difference is rounded from
   the unrounded values (as on the Attendance Explorer).
 - No school or trust is ever named. A local authority or county is named only for lower absence, for a fall or for a narrow
-  gap: the front page does not single one out for the opposite. A local authority needs five schools of the phase.
+  gap: the front page does not single one out for the opposite. A local authority needs ten schools of the phase.
 - A lead or a lowest place must still show once the figures are rounded; no finding rests on a tie. A share that differs
   between groups of report cards must pass a two-proportion test (z of 2 or more). No percentage of report cards rests on
   fewer than 30 schools, and no finding on fewer than 10 schools counted.
+- Every sentence is also drawn on a share card and may be read alone, months later: it says when, who is counted, and nothing
+  that only the line of context puts right. Where the figure shown large is a change, it carries a sign.
 - 'Typical' always means the median school.
 - Nothing is worded as a cause or a judgement.
 - Keys (k) are steady from build to build: the visitor's browser remembers them, and /?f=<key> opens one.
@@ -113,7 +115,7 @@ def add(k, g, tool, big, title, text, src, url, cta, v=None):
     SEEN.add(k)
     if g in ('place', 'placegap', 'thisyear', 'region', 'poverty', 'groups'):
         x = [float(z) for z in re.findall(r'(\d+\.\d)%', text)[:2]]
-        z = re.search(r'(\d+\.\d) percentage point', title + ' ' + (text if g != 'region' else '')) or re.match(r'[−+](\d+\.\d)$', big)
+        z = re.search(r'(\d+\.\d) percentage point', title + ' ' + (text if g != 'region' else '')) or re.match(r'[−+](\d+\.\d) pts$', big)
         if len(x) == 2 and z and 0.05 < abs(abs(x[0] - x[1]) - float(z[1])) < 0.15:
             text += ' The difference is taken before rounding.'
     F.append({'k': k, 'g': g, 'n': tool, 'b': big, 't': title, 'd': text, 's': src, 'u': url, 'c': cta, 'v': v or []})
@@ -189,9 +191,10 @@ def in_year():
         for col, w in what.items():
             x, z = a[col] / 100, b[col] / 100
             f = p2 if max(x, z) < 1.5 else p1
-            if f(x) != f(z) and (col == 'abs' or abs(x - z) > 0.03 * z):
-                add(f'ytd-{p}-{col}', 'thisyear', ATT, f(x), f"{cap(w)} in {PH[p]} schools is {'lower' if x < z else 'higher'} than at this point last year.",
-                    f'{f(x)} of sessions up to {to}, against {f(z)} at the same point a year earlier.', pub,
+            ch = f(abs(x - z))[:-1]
+            if f(x) != f(z) and abs(x - z) >= 0.05 and (col == 'abs' or abs(x - z) > 0.03 * z):
+                add(f'ytd-{p}-{col}', 'thisyear', ATT, ('−' if x < z else '+') + ch + ' pts', f"Up to {to}, {w} in {PH[p]} schools was {'lower' if x < z else 'higher'} than a year earlier.",
+                    f'{f(x)} of sessions missed this school year, against {f(z)} at the same point last year.', pub,
                     f"/attendance/areas/?tab={'reasons' if col in ('ill', 'hol_u') else 'overview'}#area={ENG}&phase={p}", 'Follow this year',
                     bars([('Last year', z), ('This year', x)], f, 'This year'))
 
@@ -205,17 +208,17 @@ def in_year():
         x, z, c = R[n]
         down = sum(v[0] < v[1] for v in R.values())
         if z - x > 0.05 and p1(x) != p1(z):
-            add(f'ytd-region-{p}', 'thisyear', ATT, '−' + d1(z - x), f'{cap(rn(n))} has the largest fall in {PH[p]} absence so far this year.',
+            add(f'ytd-region-{p}', 'thisyear', ATT, '−' + d1(z - x) + ' pts', f'{cap(rn(n))} had the largest fall of any region in {PH[p]} absence up to {to}.',
                 f"Down from {p1(z)} at the same point last year to {p1(x)}. It fell in {'every region' if down == 9 else f'{COUNT[down]} of the nine regions'}.", pub,
                 f'/attendance/areas/?tab=areas#area={c}&phase={p}', f'See {rn(n)} this year', bars([('Last year', z), ('This year', x)], p1, 'This year'))
         every = [(a['n'], a['c']) + moved(a['c'], p) for a in P['areas'] if a['l'] == 'la' and moved(a['c'], p)]          # the page's own count takes in every one
-        L = [t for t in every if size[(t[1], p)] >= 5]
+        L = [t for t in every if size[(t[1], p)] >= 10]
         L.sort(key=lambda t: t[2] - t[3])
         fell = sum(t[2] < t[3] for t in every)
         for n, c, x, z in L[:6]:
             if z - x >= 0.3:
-                add(f'ytd-la-{p}-{c}', 'placenow', ATT, p1(x), f'{n} is among the places where {PH[p]} absence has fallen most this year.',
-                    f'{p1(x)} of sessions missed up to {to}, against {p1(z)} at the same point last year. It is lower in {fell} of the {len(every)} local authorities compared.', pub,
+                add(f'ytd-la-{p}-{c}', 'placenow', ATT, '−' + d1(z - x) + ' pts', f'{n} is among the places where {PH[p]} absence had fallen most by {to}, compared with a year earlier.',
+                    f'{p1(x)} of sessions missed this school year, against {p1(z)} at the same point last year. It is lower in {fell} of the {len(every)} local authorities compared.', pub,
                     f'/attendance/areas/#area={c}&phase={p}', f'Follow {n}', bars([('Last year', z), ('This year', x)], p1, 'This year'))
 
 
@@ -236,35 +239,36 @@ def attendance_long(B, T):
             s = {y: E[j][i] / 100 for j, y in enumerate(ys)}
             a, b = s[base], s[last]
             rise = b / a
-            ttl = (f'{cap(w)} in {PH[p]} schools is {d1(rise)} times what it was before the pandemic.' if rise >= 1.25 else
-                   f"{cap(w)} in {PH[p]} schools is {'still above' if b > a else 'back below'} its level before the pandemic.")
+            ttl = (f'{cap(w)} in {PH[p]} schools in {yr(last)} was {d1(rise)} times what it was before the pandemic.' if rise >= 1.25 else
+                   f"{cap(w)} in {PH[p]} schools in {yr(last)} was {'still above' if b > a else 'back below'} its level before the pandemic.")
             add(f'long-{p}-{m}', 'long', ATT, f'{d1(rise)}×' if rise >= 1.25 else p1(b), ttl, f'{p1(b)} {unit} in {yr(last)}, against {p1(a)} in {yr(base)}.', full,
                 U + '?tab=time', 'See the years side by side', bars([(yr(y), s[y]) for y in ys if int(y) >= 2016], p1, yr(last)))
             pk = max(ys, key=s.get)
             if int(pk) > 2020 and pk != last and s[pk] - b > 0.1 and b > a:
                 back = 100 * (s[pk] - b) / (s[pk] - a)
-                add(f'recover-{p}-{m}', 'long', ATT, p0(back), f'{cap(w)} in {PH[p]} schools has come {p0(back)} of the way back from its peak.',
+                add(f'recover-{p}-{m}', 'long', ATT, p0(back), f'{cap(w)} in {PH[p]} schools had come {p0(back)} of the way back from its peak to its {yr(base)} level by {yr(last)}.',
                     f'From {p1(a)} in {yr(base)} it rose to {p1(s[pk])} in {yr(pk)}, and stood at {p1(b)} in {yr(last)}.', full, U + '?tab=time', 'See the years side by side',
                     bars([(yr(base), a), (yr(pk), s[pk]), (yr(last), b)], p1, yr(last)))
-            elif pk == last and i == 4:
-                add(f'peak-{p}-{m}', 'long', ATT, p1(b), f'{cap(w)} in {PH[p]} schools is the highest since this series began.', f'{p1(b)} {unit} in {yr(last)}. In {yr(ys[0])}, the first year, it was {p1(s[ys[0]])}.', full,
+            elif pk == last and i == 4 and B['bench']['E'][p]['2025AS'][4] > B['bench']['E'][p]['2024AS'][4]:          # not if the newer, two-term figures have turned
+                add(f'peak-{p}-{m}', 'long', ATT, p1(b), f'{cap(w)} in {PH[p]} schools in {yr(last)} was the highest since this series began.', f'{p1(b)} {unit} in {yr(last)}. In {yr(ys[0])}, the first year, it was {p1(s[ys[0]])}.', full,
                     U + '?tab=time', 'See the years side by side', bars([(yr(y), s[y]) for y in ys], p1, yr(last)))
             now, was = {n: R[n][jl][i] / 100 for n in R}, {n: R[n][jb][i] / 100 for n in R}
             o, ow, ch = sorted(now, key=now.get), sorted(was, key=was.get), {n: now[n] - was[n] for n in R}
             if p1(now[o[0]]) != p1(now[o[1]]):
-              add(f'region-low-{p}-{m}', 'region', ATT, p1(now[o[0]]), f'{cap(rn(o[0]))} has the lowest {w} of any region in {PH[p]} schools.',
+              add(f'region-low-{p}-{m}', 'region', ATT, p1(now[o[0]]), f'{cap(rn(o[0]))} had the lowest {w} of any region in {PH[p]} schools in {yr(last)}.',
                 f'{p1(now[o[0]])} {unit} in {yr(last)}. The highest of the nine regions is at {p1(now[o[-1]])}.' + (f' In {yr(base)} the lowest was {rn(ow[0])}.' if ow[0] != o[0] else ''),
                 full, U + '?tab=regions', 'Compare the regions', bars([(n, now[n]) for n in o], p1, o[0]))
             c = min(ch, key=ch.get)
             if ch[c] > 0 and m != 'sev':
-                add(f'region-rise-{p}-{m}', 'region', ATT, '+' + d1(ch[c]), f'No region is back to its {yr(base)} level of {w} in {PH[p]} schools.',
-                    f'{cap(rn(c))} is closest, {pts(ch[c])} above. Across England the rise is {pts(b - a)}.', full, U + '?tab=regions', 'Compare the regions',
+                add(f'region-rise-{p}-{m}', 'region', ATT, '+' + d1(ch[c]) + ' pts', f'By {yr(last)} no region was back to its {yr(base)} level of {w} in {PH[p]} schools.',
+                    f'{cap(rn(c))} was closest, {pts(ch[c])} above. Across England the rise is {pts(b - a)}.', full, U + '?tab=regions', 'Compare the regions',
                     bars([(n, ch[n]) for n in sorted(ch, key=ch.get)], lambda x: '+' + d1(x), c))
             for n in R:
                 q0, q1 = ow.index(n), o.index(n)
-                if q0 - q1 >= 3 and p != 'X':
+                alone = all(sum(p1(t[z]) == p1(t[n]) for z in R) == 1 for t in (now, was))          # no place in an order that rests on a tie
+                if q0 - q1 >= 3 and p != 'X' and alone:
                     add(f"region-move-{p}-{m}-{re.sub('[^a-z]+', '-', n.lower())}", 'region', ATT, f'{q0 + 1} → {q1 + 1}',
-                        f'{cap(rn(n))} has gone from {place[q0]} to {place[q1]} of the nine regions for {w} in {PH[p]} schools.',
+                        f'{cap(rn(n))} went from {place[q0]} to {place[q1]} of the nine regions for {w} in {PH[p]} schools between {yr(base)} and {yr(last)}.',
                         f'{p1(was[n])} in {yr(base)} and {p1(now[n])} in {yr(last)}. England went from {p1(a)} to {p1(b)}.', full, U + '?tab=regions', 'Compare the regions',
                         bars([(x, now[x]) for x in o], p1, n))
     five = ['Fewest', '2nd', '3rd', '4th', 'Most']
@@ -273,13 +277,13 @@ def attendance_long(B, T):
         for m, i, w, unit in MEAS:
             v, u = [r[jl][i] / 100 for r in g], [r[jb][i] / 100 for r in g]
             if all(v[x] < v[x + 1] for x in range(4)):
-                add(f'fsm-{p}-{m}', 'poverty', ATT, f'{d1(v[4] / v[0])}×', f'The more {PH[p]} pupils are eligible for free school meals, the higher {w} is, at every step.',
+                add(f'fsm-{p}-{m}', 'poverty', ATT, f'{d1(v[4] / v[0])}×', f'{cap(PH[p])} schools with more pupils eligible for free school meals have higher {w}, at every step from fewest to most.',
                     f'Schools in five equal groups: {p1(v[0])} {unit} where fewest are eligible, {p1(v[4])} where most are, in {yr(last)}.', full, U + '?tab=overview', 'Explore the pattern',
                     bars(list(zip(five, v)), p1, 'Most'))
             gn, gw = v[4] - v[0], u[4] - u[0]
             if abs(gn - gw) > 0.2:
-                add(f'fsmgap-{p}-{m}', 'poverty', ATT, d1(gn) + ' pts', f"The gap in {w} between the {PH[p]} schools with most and fewest pupils on free school meals has {'widened' if gn > gw else 'narrowed'}.",
-                    f'It was {pts(gw)} in {yr(base)} and {pts(gn)} in {yr(last)}, comparing the top and bottom fifths of schools.', full, U + '?tab=overview', 'Explore the pattern',
+                add(f'fsmgap-{p}-{m}', 'poverty', ATT, d1(gn) + ' pts', f"The gap in {w} between the {PH[p]} schools with most and fewest pupils eligible for free school meals {'widened' if gn > gw else 'narrowed'} between {yr(base)} and {yr(last)}.",
+                    f'It was {pts(gw)} in {yr(base)} and {pts(gn)} in {yr(last)}, comparing the top and bottom fifths of schools. Schools are grouped by their share of eligible pupils today.', full, U + '?tab=overview', 'Explore the pattern',
                     bars([(yr(base), gw), (yr(last), gn)], d1, yr(last)))
 
 
@@ -348,7 +352,7 @@ def contexts(two):
                     add(f'ctx-{p}-{f}-{m}', 'context', ATT, p1(v[4]), f"{cap(nm)} in {PH[p]} schools is {'higher' if d > 0 else 'lower'} {where}{', at every step' if steps else ''}.",
                         f'Lined up by {w}, {high} of schools has {p1(v[4])} and {low} {p1(v[0])}, {term}. Nothing else is held constant.', src, U, 'Plot it yourself', B)
                 elif i == 0 and abs(d) < 0.3:
-                    add(f'ctx-{p}-{f}-{m}', 'context', ATT, d1(abs(d)) + ' pts', f'Line {PH[p]} schools up by {w} and absence at the two ends is much the same.',
+                    add(f'ctx-{p}-{f}-{m}', 'context', ATT, d1(abs(d)) + ' pts', (f'The smallest and largest {PH[p]} schools have much the same absence.' if f == 'pupils' else f'{cap(PH[p])} schools with the lowest and highest {w[4:]} have much the same absence.'),
                         f'{p1(v[0])} in {low} of schools and {p1(v[4])} in {high}, {term}.', src, U, 'Plot it yourself', B)
         a, b = [pool([u for u in inc if cx[u]['rural'] == z]) for z in '10']
         for i, m, nm in ((0, 'abs', 'absence'), (1, 'pa', 'persistent absence')):
@@ -397,7 +401,7 @@ def places(B, G, two):
         if re.fullmatch(r'[ay]\d+\.json', f):
             L.update({(f[0], k): v for k, v in J(d + f).items()})
     for p in 'PS':
-        A = {c: v for (k, c), v in L.items() if k == 'a' and size[(c, p)] >= 5 and all(v['bench'].get(p, {}).get(q) for q in ('2025AS', '2024AS'))}
+        A = {c: v for (k, c), v in L.items() if k == 'a' and size[(c, p)] >= 10 and all(v['bench'].get(p, {}).get(q) for q in ('2025AS', '2024AS'))}
         now, was = {c: v['bench'][p]['2025AS'] for c, v in A.items()}, {c: v['bench'][p]['2024AS'] for c, v in A.items()}
         for m, i, w, _ in MEAS[:2]:
             U = lambda c: f'/attendance/group/?k=a&id={c}&phase={p}' + ('&m=pa' if i else '')
@@ -405,15 +409,15 @@ def places(B, G, two):
             lows = sorted(A, key=lambda c: now[c][i])[:5]
             for r, c in enumerate(lows):
                 n, x = A[c]['name'], now[c][i] / 100
-                add(f'la-low-{p}-{m}-{c}', 'place', ATT, p1(x), f"{n}’s {PH[p]} schools have {'the lowest' if r == 0 and p1(x) != p1(now[lows[1]][i] / 100) else 'some of the lowest'} {w} in England.",
-                    f'{p1(x)} over the autumn and spring terms of 2025/26, against {p1(eb)} nationally. {len(A)} local authorities with five or more schools are compared. Nothing about the places is held constant.', two, U(c), f'Explore {n}',
+                add(f'la-low-{p}-{m}-{c}', 'place', ATT, p1(x), (f'{cap(w)} in {PH[p]} schools was lower in {n} than in any other local authority compared, in 2025/26.' if r == 0 and p1(x) != p1(now[lows[1]][i] / 100) else f'{n} was among the local authorities with the lowest {w} in {PH[p]} schools in 2025/26.'),
+                    f'{p1(x)} over the autumn and spring terms of 2025/26, against {p1(eb)} nationally. {len(A)} local authorities with ten or more schools are compared. Nothing about the places is held constant.', two, U(c), f'Explore {n}',
                     bars([(n, x), ('England', eb)], p1, n))
             step = (E[p]['2025AS'][i] - E[p]['2024AS'][i]) / 100
             verb = 'fell' if step < 0 else 'rose'
             for c in sorted(A, key=lambda c: now[c][i] - was[c][i])[:6]:
                 n, x, y = A[c]['name'], now[c][i] / 100, was[c][i] / 100
                 if y - x >= 0.3:
-                    add(f'la-fall-{p}-{m}-{c}', 'place', ATT, '−' + d1(y - x), f'{cap(w)} in {n}’s {PH[p]} schools fell by {pts(y - x)} in a year.',
+                    add(f'la-fall-{p}-{m}-{c}', 'place', ATT, '−' + d1(y - x) + ' pts', f'{cap(w)} in {PH[p]} schools in {n} fell by {pts(y - x)} between 2024/25 and 2025/26.',
                         f"From {p1(y)} to {p1(x)}, autumn and spring terms compared. {'Across England it barely changed.' if abs(step) < 0.05 else f'Across England it {verb} by {pts(abs(step))}.'}", two, U(c), f'Explore {n}',
                         bars([('2024/25', y), ('2025/26', x)], p1, '2025/26'))
         gaps = {}
@@ -425,19 +429,19 @@ def places(B, G, two):
         eg = (en[p]['fsm']['2025AS'][0] - en[p]['nfsm']['2025AS'][0]) / 100
         for r, c in enumerate(sorted(gaps, key=lambda c: gaps[c][0])[:8]):
             g, x, y, n = gaps[c]
-            add(f'la-fsmgap-{p}-{c}', 'placegap', ATT, d1(g) + ' pts', f"{n} has {'the narrowest' if r == 0 else 'one of the narrowest'} attendance gap{'' if r == 0 else 's'} between {PH[p]} pupils on free school meals and their classmates.",
-                f'Pupils on free school meals missed {p1(x)} of sessions and others {p1(y)}, a gap of {pts(g)}. Across England it is {pts(eg)}. {len(gaps)} local authorities with five or more schools are compared.', gsrc, f'/attendance/group/?k=a&id={c}&phase={p}&tab=pupils&g=fsm', f'See pupil groups in {n}',
+            add(f'la-fsmgap-{p}-{c}', 'placegap', ATT, d1(g) + ' pts', f"{n} has {'the narrowest' if r == 0 else 'one of the narrowest'} absence gap{'' if r == 0 else 's'} between {PH[p]} pupils eligible for free school meals and other pupils.",
+                f'Eligible pupils missed {p1(x)} of sessions and others {p1(y)}, a gap of {pts(g)}. Across England it is {pts(eg)}. {len(gaps)} local authorities with ten or more schools are compared.', gsrc, f'/attendance/group/?k=a&id={c}&phase={p}&tab=pupils&g=fsm', f'See pupil groups in {n}',
                 bars([(n, g), ('England', eg)], d1, n))
         nat, under = en[p]['all']['2025AS'][0] / 100, [c for c in gaps if gaps[c][1] < en[p]['all']['2025AS'][0] / 100]
         if len(under) > 1:
-            add(f'fsm-beats-{p}', 'placegap', ATT, str(len(under)), f'In {len(under)} local authorities, {PH[p]} pupils on free school meals miss less school than the average pupil in England.',
-                f"The average for all {PH[p]} pupils is {p1(nat)}; for those on free school meals nationally it is {p1(en[p]['fsm']['2025AS'][0] / 100)}. {len(gaps)} local authorities are compared.", gsrc,
+            add(f'fsm-beats-{p}', 'placegap', ATT, str(len(under)), f'In {COUNT[len(under)] if len(under) < 10 else len(under)} local authorities, {PH[p]} pupils eligible for free school meals miss less school than the average {PH[p]} pupil in England.',
+                f"The average for all {PH[p]} pupils is {p1(nat)}; for those eligible for free school meals nationally it is {p1(en[p]['fsm']['2025AS'][0] / 100)}. {len(gaps)} local authorities are compared.", gsrc,
                 f'/attendance/group/?k=a&id={min(under, key=lambda c: gaps[c][1])}&phase={p}&tab=pupils&g=fsm', 'See one of them')
         Y = {c: v for (k, c), v in L.items() if k == 'y' and all(v['bench'].get(p, {}).get(q) for q in ('2025AS', '2024AS')) and v['bench'][p]['2025AS'][3] >= 10}
         for c in sorted(Y, key=lambda c: Y[c]['bench'][p]['2025AS'][0] - Y[c]['bench'][p]['2024AS'][0])[:4]:
             n, x, y = Y[c]['name'], Y[c]['bench'][p]['2025AS'][0] / 100, Y[c]['bench'][p]['2024AS'][0] / 100
             if y - x >= 0.2 and p1(x) != p1(y):
-                add(f'county-fall-{p}-{c}', 'place', ATT, p1(x), f'{n} is among the counties where {PH[p]} absence fell most in a year.', f'From {p1(y)} to {p1(x)}, a fall of {pts(y - x)}, autumn and spring terms compared. {len(Y)} counties are compared.',
+                add(f'county-fall-{p}-{c}', 'place', ATT, '−' + d1(y - x) + ' pts', f'{n} is among the counties where {PH[p]} absence fell most between 2024/25 and 2025/26.', f'From {p1(y)} to {p1(x)}, a fall of {pts(y - x)}, autumn and spring terms compared. {len(Y)} counties are compared.',
                     two, f'/attendance/group/?k=y&id={c}&phase={p}', f'Explore {n}', bars([('2024/25', y), ('2025/26', x)], p1, '2025/26'))
 
 
@@ -452,13 +456,13 @@ def enforcement():
     f0 = lambda x: f'{x:.0f}'
     ks = [k for k in sorted(Y) if Y[k].get('hols') and Y[k].get('enrol')]
     if v['hols'] and v['enrol']:
-        add('prm-hol', 'fines', ATT, f0(rate(v)), f'About {rate(v):.0f} penalty notices for term-time holidays were issued for every 1,000 pupils in a year.', f"{n0(v['hols'])} across England in {yr(last)}. A family can receive more than one.", src, U, 'See the regions')
+        add('prm-hol', 'fines', ATT, f0(rate(v)), f'About {rate(v):.0f} penalty notices for term-time holidays were issued for every 1,000 pupils in {yr(last)}.', f"{n0(v['hols'])} across England in {yr(last)}. A family can receive more than one.", src, U, 'See the regions')
     if len(ks) > 2 and ks[-1] == last:
         x, y = rate(Y[ks[0]]), rate(v)
-        add('prm-hol-change', 'fines', ATT, f'{x:.0f} → {y:.0f}', f"Penalty notices for term-time holidays have {'risen' if y > x else 'fallen'} since {yr(ks[0])}.", f'From {x:.0f} to {y:.0f} for every 1,000 pupils in England.', src, U, 'See the regions', bars([(yr(k), rate(Y[k])) for k in ks], f0, yr(last)))
+        add('prm-hol-change', 'fines', ATT, f'{x:.0f} → {y:.0f}', f"Penalty notices for term-time holidays {'rose' if y > x else 'fell'} between {yr(ks[0])} and {yr(last)}.", f'From {x:.0f} to {y:.0f} for every 1,000 pupils in England.', src, U, 'See the regions', bars([(yr(k), rate(Y[k])) for k in ks], f0, yr(last)))
     if v['paid'] and v['issued']:
         s = 100 * v['paid'] / v['issued']
-        add('prm-paid', 'fines', ATT, p0(s), f'{p0(s)} of penalty notices for absence were recorded as paid.', f'Across England in {yr(last)}. The others were withdrawn, led to prosecution or had not been settled when the figures were collected.', src, U, 'See the regions')
+        add('prm-paid', 'fines', ATT, p0(s), f'{p0(s)} of penalty notices for absence in {yr(last)} were recorded as paid.', f'Across England. The others were withdrawn, led to prosecution or had not been settled when the figures were collected.', src, U, 'See the regions')
 
 
 # ---------- Ofsted report cards ----------
@@ -495,7 +499,7 @@ def cards(rc):
             for k in o[1:-1]:
                 v, n, h = D[k]
                 if tag == 'up':
-                    add(f'card-{ph}-{tag}-{k}', 'cards', OFS, p0(v), f'{p0(v)} of {pn} schools are graded Strong standard or Exceptional for {GA[k]}.', f'{n0(h)} of the {n0(n)} with a report card.', src, U, cta, chart(k))
+                    add(f'card-{ph}-{tag}-{k}', 'cards', OFS, p0(v), f'Of {pn} schools with a report card, {p0(v)} are graded Strong standard or Exceptional for {GA[k]}.', f'{n0(h)} of {n0(n)} schools.', src, U, cta, chart(k))
         al = [r for r in S if all(r.get(k) in GN for k in GA)]
         for tag, test, ttl in (('same', lambda r: len({r[k] for k in GA}) == 1, 'have the same grade in all six main areas'), ('nolow', lambda r: not any(r[k] in LOW for k in GA), 'are at Expected standard or above in all six main areas'),
                                ('exc', lambda r: any(r[k] == 'Exceptional' for k in GA), 'are graded Exceptional in at least one main area'), ('mix', lambda r: any(r[k] in UP for k in GA) and any(r[k] in LOW for k in GA), 'have both a grade above Expected standard and one below it')):
@@ -503,7 +507,7 @@ def cards(rc):
             if h < 10:
                 continue
             s = share(100 * h / len(al))
-            add(f'card-{ph}-{tag}', 'cards', OFS, s, f'{cap(s)} of {pn} schools {ttl}.', f'{n0(h)} of the {n0(len(al))} with a report card.', src, AREAS + '#together' if ph == 'Secondary' else WEEK, 'See how grades travel together' if ph == 'Secondary' else cta)
+            add(f'card-{ph}-{tag}', 'cards', OFS, s, f'Of {pn} schools with a report card, {s} {ttl}.', f'{n0(h)} of the {n0(len(al))} with a grade in all six areas.', src, AREAS + '#together' if ph == 'Secondary' else WEEK, 'See how grades travel together' if ph == 'Secondary' else cta)
         if ph != 'Secondary':          # the page on areas together and in context covers secondary schools only
             continue
         for a in GA:
@@ -532,7 +536,7 @@ def cards(rc):
         a, b = got(by['Primary'], k, UP), got(by['Secondary'], k, UP)
         if abs(a[0] - b[0]) >= 4 and differ(a[2], a[1], b[2], b[1]):
             w, l = ('Primary', 'secondary') if a[0] > b[0] else ('Secondary', 'primary')
-            add(f'phase-{k}', 'cards', OFS, p0(max(a[0], b[0])), f'{w} schools are graded Strong standard or Exceptional for {GA[k]} more often than {l} schools.', f'{p0(a[0])} of {n0(a[1])} primary schools and {p0(b[0])} of {n0(b[1])} secondary schools.', src, WEEK,
+            add(f'phase-{k}', 'cards', OFS, p0(max(a[0], b[0])), f'Of schools with a report card, {w.lower()} schools are graded Strong standard or Exceptional for {GA[k]} more often than {l} schools.', f'{p0(a[0])} of {n0(a[1])} primary schools and {p0(b[0])} of {n0(b[1])} secondary schools.', src, WEEK,
                 'See report cards by phase and grade', bars([('Primary', a[0]), ('Secondary', b[0])], p0, w))
 
 
@@ -573,7 +577,7 @@ def results(ks4):
     sim, sc = src + '; similar schools worked out by the Explorer', 'See the gaps to similar schools'
     G = [r for r in S if f(r, 'ss_diff') is not None]
     near = sum(abs(f(r, 'ss_diff')) <= 2 for r in G)
-    add('ks4-similar', 'similar', OFS, p0(100 * near / len(G)), f'{p0(100 * near / len(G))} of secondary schools are within two Attainment 8 points of the 50 schools most like them.', f'{n0(near)} of {n0(len(G))} schools, each set beside the average of its own 50.', sim, X + 'ss_diff/', sc)
+    add('ks4-similar', 'similar', OFS, p0(100 * near / len(G)), f'{p0(100 * near / len(G))} of secondary schools are within two Attainment 8 points of the average of the 50 schools most like them.', f'{n0(near)} of {n0(len(G))} schools, each set beside the average of its own 50.', sim, X + 'ss_diff/', sc)
     for tag, side, half, way, hit in (('ahead', lambda v: v < allm, 'lower', 'above', lambda d: d > 0), ('behind', lambda v: v >= allm, 'upper', 'below', lambda d: d < 0)):
         A = [r for r in G if side(f(r, 'a8'))]
         h = sum(hit(f(r, 'ss_diff')) for r in A)
@@ -583,8 +587,8 @@ def results(ks4):
             A = [r for r in G if hit(f(r, 'ss_diff')) and r.get(k) in GN]
             if len(A) >= 30:
                 h = sum(r[k] in gr for r in A)
-                add(f'ks4-grade-{k}-{tag}', 'similargrade', OFS, p0(100 * h / len(A)), f"Of secondary schools {words_} on results, {p0(100 * h / len(A))} are graded {'below Expected standard' if tag == 'below' else 'Strong standard or Exceptional'} for {w}.",
-                    f'{n0(h)} of {n0(len(A))} schools with a report card. Results are Attainment 8, against the 50 schools most like each one.', src + '; Ofsted report cards; similar schools worked out by the Explorer', '/explorer/areas/#results', 'See results beside grades')
+                add(f'ks4-grade-{k}-{tag}', 'similargrade', OFS, p0(100 * h / len(A)), f"Of secondary schools with a report card and Attainment 8 {words_}, {p0(100 * h / len(A))} are graded {'below Expected standard' if tag == 'below' else 'Strong standard or Exceptional'} for {w}.",
+                    f'{n0(h)} of {n0(len(A))} schools. Each is set beside the average of the 50 schools most like it.', src + '; Ofsted report cards; similar schools worked out by the Explorer', '/explorer/areas/#results', 'See results beside grades')
     Y = collections.defaultdict(dict)
     for r in rows('data/raw/ks4_years.csv'):
         if r['a8'] and r['pupils'] and float(r['pupils']) >= 60:
@@ -613,7 +617,7 @@ def primary():
         add(f'ks2-{a}-{b}', 'primary', OFS, p0(100 * n / len(B)), f'In {p0(100 * n / len(B))} of primary schools, more pupils meet the expected standard in {T[a]} than in {T[b]}.', f'{n0(n)} of {n0(len(B))} schools; in {p0(100 * sum(g(r, a) < g(r, b) for r in B) / len(B))} it is the other way round and in the rest the two are equal. In the typical school it is {p0(M[a])} for {T[a]} and {p0(M[b])} for {T[b]}.', src, U, c, bars([(cap(T[k]), M[k]) for k in (a, b)], p0, cap(T[a])))
     d = [abs(g(r, 'rwm') - g(r, 'rwm_24')) for r in S if g(r, 'rwm') is not None and g(r, 'rwm_24') is not None and g(r, 'telig') >= 25]
     add('ks2-swing', 'primary', OFS, f'{med(d):.0f} pts', f'A typical primary school’s key stage 2 result moves by {med(d):.0f} percentage points from one year to the next.', f'Up or down, 2023/24 to 2024/25, across {n0(len(d))} schools with 25 or more Year 6 pupils, on {std}.', src, U, c)
-    cx = {r['urn']: r for r in rows('data/raw/ks2/ks2_model.csv')}
+    cx = {r['ks2_urn'] or r['urn']: r for r in rows('data/raw/ks2/ks2_model.csv')}          # a school that became an academy has a new number: join on the one its results carry
     for k, w in (('fsm', 'pupils eligible for free school meals'), ('sen', 'pupils on SEN support')):
         o = sorted((float(cx[r['urn']][k]), r['urn'], g(r, 'rwm')) for r in S if r['urn'] in cx and cx[r['urn']][k] and g(r, 'rwm') is not None)
         v = fifths(o, lambda t: t[2])
@@ -669,20 +673,20 @@ def words():
             continue
         q = [(g, x[0]) for g, x in q]
         if len(q) >= 3 and all(q[i][1] < q[i + 1][1] for i in range(len(q) - 1)) and q[-1][1] >= 1.5 * q[0][1]:
-            add(f'next-grade-{k}', 'nextsteps', VER, p0(q[-1][1]), f'The lower a school’s lowest grade, the more often it is asked to work on {NEXT[k]}.', f'It comes up in {p0(q[-1][1])} of reports where the lowest grade is {q[-1][0]}, against {p0(q[0][1])} where it is {q[0][0]}.', src, N, nc, bars(q, p0, q[-1][0]))
+            add(f'next-grade-{k}', 'nextsteps', VER, p0(q[-1][1]), f'Schools whose lowest grade is lower are more likely to be asked to work on {NEXT[k]}.', f'It comes up in {p0(q[-1][1])} of reports where the lowest grade is {q[-1][0]}, against {p0(q[0][1])} where it is {q[0][0]}.', src, N, nc, bars(q, p0, q[-1][0]))
     top = sorted(((val[('all reports', 'All phases', 'All', k)][0], k) for k in ok), reverse=True)
     add('next-top', 'nextsteps', VER, p0(top[0][0]), f'Schools are asked to work on {NEXT[top[0][1]]} more than on anything else.', f'It comes up in the next steps of {p0(top[0][0])} of reports, followed by {NEXT[top[1][1]]} ({p0(top[1][0])}).', src, N, nc, bars([(cap(NEXT[k]), x) for x, k in top[:5]], p0, cap(NEXT[top[0][1]])))
     it = L['next_steps']['items_per_report_by_lowest_grade']
     if all(it[GN[i]] < it[GN[i + 1]] for i in range(1, 4)):
-        add('next-count', 'nextsteps', VER, d1(it[GN[4]]), 'The lower a school’s lowest grade, the longer its list of next steps.', f'An average of {d1(it[GN[4]])} where the lowest grade is Urgent improvement, against {d1(it[GN[1]])} where it is Strong standard.', src, N, nc, bars(list(it.items()), d1, GN[4]))
+        add('next-count', 'nextsteps', VER, d1(it[GN[4]]), 'Schools whose lowest grade is lower are given more next steps.', f'An average of {d1(it[GN[4]])} where the lowest grade is Urgent improvement, against {d1(it[GN[1]])} where it is Strong standard.', src, N, nc, bars(list(it.items()), d1, GN[4]))
 
 
 # ---------- the draft national curriculum ----------
-# 'grammar' and 'spelling' are left out: today's appendices on both are not among the statements counted
-WORDS = {'climate': r'climat\w+', 'misinformation': r'misinformation|disinformation', 'debate': r'debat\w*', 'evidence': r'evidence', 'democracy': r'democra\w+', 'poetry': r'poe(?:try|ms?)', 'Shakespeare': r'shakespeare\w*', 'handwriting': r'handwriting', 'phonics': r'phonic\w*',
+# 'grammar', 'spelling' and 'phonics' are left out: today's appendices on both are not among the statements counted
+WORDS = {'climate': r'climat\w+', 'misinformation': r'misinformation|disinformation', 'debate': r'debat\w*', 'evidence': r'evidence', 'democracy': r'democra\w+', 'poetry': r'poe(?:try|ms?)', 'Shakespeare': r'shakespeare\w*', 'handwriting': r'handwriting',
          'fluency': r'fluen\w+', 'vocabulary': r'vocabulary', 'data': r'data', 'algorithm': r'algorithm\w*', 'artificial intelligence': r'artificial intelligence|AI', 'online': r'online', 'digital': r'digital\w*', 'sustainable': r'sustainab\w+', 'empire': r'empires?', 'migration': r'migrat\w+', 'money': r'money',
          'safely': r'safe\w*', 'resilience': r'resilien\w+', 'creativity': r'creativ\w+', 'confidence': r'confiden\w+', 'enjoyment': r'enjoy\w*', 'reasoning': r'reasoning', 'bias': r'bias\w*', 'biodiversity': r'biodivers\w+', 'energy': r'energy', 'evolution': r'evol(?:ution\w*|ve[ds]?)',
-         'rehearse': r'rehears\w+', 'audience': r'audiences?', 'culture': r'cultur\w+', 'identity': r'identit\w+', 'rights': r'rights', 'argument': r'arguments?', 'drama': r'drama\w*', 'local': r'local\w*', 'textiles': r'textiles?', 'food': r'food\w*', 'explain': r'explain\w*', 'discuss': r'discuss\w*', 'compare': r'compar\w+', 'evaluate': r'evaluat\w+', 'Britain': r'brit(?:ain|ish)'}
+         'rehearse': r'rehears\w+', 'audience': r'audiences?', 'culture': r'cultur\w+', 'identity': r'identit\w+', 'rights': r'rights', 'argument': r'arguments?', 'drama': r'drama\w*', 'local': r'local\w*', 'textiles': r'textiles?', 'food': r'food\w*', 'explain': r'expla(?:in\w*|nations?)', 'discuss': r'discuss\w*', 'compare': r'compar\w+', 'evaluate': r'evaluat\w+', 'Britain': r'brit(?:ain|ish)'}
 
 
 def curriculum():
@@ -698,29 +702,33 @@ def curriculum():
         D = J(f'site/curriculum/data/{key}.json')
         texts[key] = tuple([x['t'] for x in D[z] if not (x.get('k') or x.get('ns'))] for z in 'dc') + (nm,)          # not the word lists or the non-statutory items
         a = s['stages']['all']
-        if key != 'citizenship':          # no statutory primary citizenship today
+        # Today's English appendices (spelling, grammar) are statutory but not among the statements counted, and the draft writes
+        # much of them into its own; so nothing is said about how English grows, or what is new in it, at key stages 1 and 2.
+        apx = key == 'english'
+        if key != 'citizenship' and not apx:          # no statutory primary citizenship today
             rank.append((a['dw'] / a['cw'], nm, key, a))
         for ks, v in s['stages'].items():
-            if ks == 'all' or not v['cw'] or v['dn'] < 12:
+            if ks == 'all' or not v['cw'] or v['dn'] < 12 or apx and ks in ('KS1', 'KS2'):
                 continue
             r, U = v['dw'] / v['cw'], f'/curriculum/?s={key}&ks={ks}'
             if r >= 1.5 or r <= 0.9:
-                size = f'{d1(r)} times the length of' if r >= 1.5 else f"{p0(abs(100 * (r - 1)))} {'longer' if r > 1 else 'shorter'} than"
-                add(f'cur-words-{key}-{ks}', 'curriculum', CUR, f'{d1(r)}×' if r >= 1.5 else ('+' if r > 1 else '−') + p0(abs(100 * (r - 1))), f'The draft {low(nm)} curriculum at {KN[ks]} is {size} today’s.', f"{n0(v['dw'])} words of statutory statements, against {n0(v['cw'])}." + (' The draft’s word lists are not counted.' if key == 'languages' else ''), src, U, f'Read {low(nm)} side by side',
+                size = f'run to {d1(r)} times the words of' if r >= 1.5 else f"are {p0(abs(100 * (r - 1)))} {'longer' if r > 1 else 'shorter'}, in words, than"
+                add(f'cur-words-{key}-{ks}', 'curriculum', CUR, f'{d1(r)}×' if r >= 1.5 else ('+' if r > 1 else '−') + p0(abs(100 * (r - 1))), f'The draft’s statutory {low(nm)} statements at {KN[ks]} {size} today’s.', f"{n0(v['dw'])} words, against {n0(v['cw'])}." + (' The draft’s word lists are not counted.' if key == 'languages' else ''), src, U, f'Read {low(nm)} side by side',
                     bars([('Today', v['cw']), ('Draft', v['dw'])], n0, 'Draft'))
             nw = 100 * v['new'] / v['dn']
             if nw >= 50 and v['dn'] >= 20:
-                add(f'cur-new-{key}-{ks}', 'curriculum', CUR, p0(nw), f'{p0(nw)} of the draft’s {low(nm)} statements at {KN[ks]} have no close match in today’s curriculum.', f"{v['new']} of {v['dn']} statements, by the Explorer’s own matching of wording and meaning. A check by hand found a counterpart for about a quarter of statements like these, so read it as an upper limit.", src, U, 'See which are new')
+                add(f'cur-new-{key}-{ks}', 'curriculum', CUR, p0(nw), f'The Explorer’s matching finds no close counterpart today for {p0(nw)} of the draft’s {low(nm)} statements at {KN[ks]}.', f"{v['new']} of {v['dn']} statements, matched by wording and meaning. A check by hand found a counterpart for about a quarter of statements like these, so read it as an upper limit.", src, U, 'See which are new')
             on = lambda q: 100 * (s['stages'][q]['kept'] + s['stages'][q]['reworked']) / s['stages'][q]['dn']          # as the page's own heading counts it
             if v['dn'] >= 20 and on(ks) >= 70 and ks == max((q for q in KN if q in s['stages'] and s['stages'][q]['dn'] >= 20), key=on):
-                add(f'cur-kept-{key}-{ks}', 'curriculum', CUR, p0(on(ks)), f'{p0(on(ks))} of the draft’s {low(nm)} at {KN[ks]} carries over or reworks today’s curriculum.', f"{v['kept'] + v['reworked']} of {v['dn']} statements, by the Explorer’s own matching of wording and meaning. {v['kept']} of them stay close to today’s wording.", src, U, 'See the statements side by side')
+                add(f'cur-kept-{key}-{ks}', 'curriculum', CUR, p0(on(ks)), f'By the Explorer’s matching, {p0(on(ks))} of the draft’s {low(nm)} statements at {KN[ks]} carry over or rework today’s.', f"{v['kept'] + v['reworked']} of {v['dn']} statements, matched by computer on wording and meaning, so some matches will be wrong. {v['kept']} stay close to today’s wording.", src, U, 'See the statements side by side')
     rank.sort(reverse=True)
     for tag, (r, nm, key, a), w in (('most', rank[0], 'most'),):
-        add(f'cur-grow-{tag}', 'curriculum', CUR, f'{d1(r)}×', f'{nm} is the subject that grows {w} in the draft curriculum.', f"Its statutory statements go from {n0(a['cw'])} words to {n0(a['dw'])}. The word lists in languages are not counted. Citizenship and RSHE are left out, as neither has statutory primary content in today’s national curriculum.", src, f'/curriculum/?s={key}&tab=all', 'Compare every subject', bars([(n, x) for x, n, _, _ in rank], lambda x: f'{x:.1f}×', nm))
+        add(f'cur-grow-{tag}', 'curriculum', CUR, f'{d1(r)}×', f'Of the {len(rank)} subjects compared, {low(nm)} grows {w} in length in the draft national curriculum.', f"Its statutory statements go from {n0(a['cw'])} words to {n0(a['dw'])}. Word lists in languages are not counted; with them, languages would grow most. English, citizenship and RSHE are left out, as today’s documents cannot be set beside the draft like for like. The six that grow most are shown.", src, f'/curriculum/?s={key}&tab=all', 'Compare every subject', bars([(n, x) for x, n, _, _ in rank[:6]], lambda x: f'{x:.1f}×', nm))
     fam = {f['key']: f['name'] for f in T['families']}
     note = 'Themes are found by published lists of words, so a few statements will be missed or included loosely. RSHE is left out. The Explorer’s own totals for the draft include it, so they can be higher.'
     for t in T['threads']:
         dr, cu = collections.Counter(), collections.Counter()
+        rs = sum(x['f'] == 'rshe' and x['v'] == 'd' and t['key'] in x['th'] for x in T['rows'])
         for x in T['rows']:          # each statement once, however many key stages it covers
             if x['f'] != 'rshe' and t['key'] in x['th']:
                 (dr if x['v'] == 'd' else cu)[x['f']] += 1
@@ -729,7 +737,7 @@ def curriculum():
         if c and d / c >= 1.15 * na / nb:          # more than the draft's own growth in statements
             add(f"thread-{t['key']}", 'threads', CUR, f'{c} → {d}', f'{tn}: {n0(d)} statements in the draft curriculum touch on this theme, against {n0(c)} today.', f'The draft has {n0(na)} statements in all and today’s curriculum {n0(nb)}. {note}', src, U, 'Follow the thread', bars([('Today', c), ('Draft', d)], n0, 'Draft'))
         top = dr.most_common(5)
-        if len(top) >= 3 and top[0][1] > top[1][1]:
+        if len(top) >= 3 and top[0][1] > max(top[1][1], rs) and t['key'] != 'reading':          # 'in every subject' is that theme's own name
             add(f"thread-top-{t['key']}", 'threads', CUR, n0(top[0][1]), f'{tn}: {low(fam[top[0][0]])} carries more of this theme in the draft than any other subject.', f'{n0(top[0][1])} of the {n0(d)} draft statements that touch on it. {note}', src, U, 'Follow the thread', bars([(fam[k], v) for k, v in top], n0, fam[top[0][0]]))
     A, B = [(k, t) for k, v in texts.items() for t in v[0]], [(k, t) for k, v in texts.items() for t in v[1]]
     for w, rx in WORDS.items():
@@ -741,8 +749,9 @@ def curriculum():
         if not up and not flat:
             continue
         k, n = collections.Counter(hd).most_common(1)[0]
-        ttl = f'“{cap(w)}” appears in {d} statements of the draft curriculum and in none of today’s statutory statements.' if not c else f'“{cap(w)}” has a bigger place in the draft curriculum than in today’s.' if up else f'“{cap(w)}” holds its ground, in a draft curriculum with {d1(len(A) / len(B))} times as many statements.'
-        add(f"curword-{re.sub('[^a-z]+', '-', w.lower())}", 'curwords', CUR, f'{c} → {d}', ttl, f"{d} of {n0(len(A))} draft statements use the word or a close form of it, against {c} of {n0(len(B))} today. {texts[k][2]} has the most in the draft, with {n}. RSHE is left out.", src, f'/curriculum/?s={k}', f'Open {low(texts[k][2])}',
+        word = 'AI' if w == 'artificial intelligence' else cap(w)          # the draft writes the letters, never the two words
+        ttl = (f'The draft curriculum mentions AI in {d} statements. Today’s statutory statements never do.' if word == 'AI' else f'“{word}” or a close form of it appears in {d} statements of the draft curriculum and in none of today’s statutory statements.') if not c else f'“{cap(w)}” has a bigger place in the draft curriculum than in today’s.' if up else f'“{cap(w)}” is in about as many statements as today, in a draft curriculum with {d1(len(A) / len(B))} times as many.'
+        add(f"curword-{re.sub('[^a-z]+', '-', w.lower())}", 'curwords', CUR, f'{c} → {d}', ttl, f"{d} of {n0(len(A))} draft statements use {'the term' if word == 'AI' else 'the word or a close form of it'}, against {c} of {n0(len(B))} today. {texts[k][2]} has the most in the draft, with {n}. RSHE is left out.", src, f'/curriculum/?s={k}', f'Open {low(texts[k][2])}',
             bars([('Today', c), ('Draft', d)], n0, 'Draft'))
 
 

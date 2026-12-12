@@ -59,6 +59,8 @@ def draw(f, disp, sans):
             plan = (ts, title, th, ctx, cs, rows)
             break
     assert plan, 'no room for ' + f['k']
+    if not plan[3]:
+        print('  card without its context:', f['k'])
     ts, title, th, ctx, cs, rows = plan
     y = TOP - round(ts * 0.16)
     for ln in title:
