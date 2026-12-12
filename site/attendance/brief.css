@@ -17,7 +17,7 @@ html.ax-brief .ax-hero .ax-top{margin-top:10px}
 
 @media print{
   html.ax-brief,html.ax-brief body{background:#fff!important}
-  html.ax-brief .site-head,html.ax-brief .ax-hero,html.ax-brief .ax-controls,html.ax-brief .ax-tools,html.ax-brief .ax-brief-actions,html.ax-brief .ax-tip,
+  html.ax-brief .site-head,html.ax-brief .ax-hero,html.ax-brief .ax-controls,html.ax-brief .md-bar,html.ax-brief .ax-brief-actions,html.ax-brief .ax-tip,
   html.ax-brief .ax-compare .ax-find,html.ax-brief .ax-more,html.ax-brief .ax-pinbtn,html.ax-brief .ax-seg,html.ax-brief .site-foot{display:none!important}
   html.ax-brief main.ax{max-width:none;padding:0;gap:10px}
   html.ax-brief #sx-body:not([hidden]),html.ax-brief #gx-body:not([hidden]){gap:10px}

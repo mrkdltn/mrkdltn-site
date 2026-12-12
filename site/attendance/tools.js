@@ -1,4 +1,4 @@
-/* Attendance Explorer tools: save a card as an image, copy a link, and pin places in this browser.
+/* Attendance Explorer tools: draw a chart as an image (the bar in /assets/chartbar.js calls it), and pin places in this browser.
    Exposed as window.AXtools. No dependencies; nothing leaves the device. */
 (function () {
   'use strict';
@@ -17,20 +17,6 @@
     t = t.replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     return t.length > 60 ? t.slice(0, 61).replace(/-[^-]*$/, '') : t; };
   const shown = (n) => !!(n && n.getClientRects().length);
-  const flash = (btn, text) => { if (btn._axT) clearTimeout(btn._axT); if (btn._axLabel == null) btn._axLabel = btn.textContent;
-    btn.textContent = text; const st = btn.parentNode && btn.parentNode.querySelector('.ax-tools-status'); if (st) st.textContent = text;
-    btn._axT = setTimeout(() => { btn.textContent = btn._axLabel; if (st) st.textContent = ''; btn._axT = null; }, 2000); };
-
-  /* ---------- copy link ---------- */
-  function copyText(text) {
-    const legacy = () => new Promise((res, rej) => {
-      const ta = el('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';
-      document.body.appendChild(ta); let ok = false;
-      try { ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      ta.remove(); if (ok) res(); else rej(new Error('copy failed')); });
-    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(legacy); } catch (e) { /* fall through */ }
-    return legacy();
-  }
 
   /* ---------- canvas text ---------- */
   const mctx = () => (mctx.c || (mctx.c = document.createElement('canvas').getContext('2d')));
@@ -125,7 +111,7 @@
       return {h: b.h, draw: (ctx, y) => b.draw(ctx, y, dx)}; });
   }
   function multiBlock(multi) {
-    const cols = 3, gap = 20, cw = (CW - gap * (cols - 1)) / cols, f = {font: '600 13px ' + SANS, color: INK, asc: 13};
+    const cols = multi.classList.contains('en-lines') ? 2 : 3, gap = 20, cw = (CW - gap * (cols - 1)) / cols, f = {font: '600 13px ' + SANS, color: INK, asc: 13};
     const boxes = Array.from(multi.children).filter((c) => shown(c) && c.querySelector('svg,canvas'));
     return Promise.all(boxes.map((bx, i) => { const x = PAD + (i % cols) * (cw + gap), h3 = bx.querySelector('h3'), t = h3 ? clean(h3.textContent) : '';
       const lines = t ? wrapRuns([{t, f}], cw) : [];
@@ -204,10 +190,11 @@
     const h1 = document.querySelector('main.ax h1') || document.querySelector('h1');
     return clean(card.dataset.axTitle || document.body.dataset.axTitle || (h1 && h1.textContent) || 'Attendance Explorer');
   }
-  function compose(card) {
+  function compose(card, opts) {
+    const o = opts || {}, scope = o.scope || card;
     return fontsReady().then(() => {
-      const h2 = card.querySelector('h2'), title = pageTitle(card), sub = clean(h2 && h2.textContent);
-      const nodes = Array.from(card.querySelectorAll('.ax-chart, .ax-multi, .ax-key, .ax-reading')).filter((n) => shown(n) && !(n.classList.contains('ax-chart') && n.parentNode.closest('.ax-multi')));
+      const h2 = card.querySelector('h2'), title = pageTitle(card), sub = clean(o.sub || (h2 && h2.textContent));
+      const nodes = Array.from(scope.querySelectorAll('.ax-chart, .ax-multi, .ax-key, .ax-reading')).filter((n) => shown(n) && !(n.classList.contains('ax-chart') && n.parentNode.closest('.ax-multi')));
       const jobs = nodes.map((n) => {
         if (n.classList.contains('ax-multi')) return multiBlock(n).then((b) => b && {b, gap: 16, chart: true});
         if (n.classList.contains('ax-chart')) return chartBlock(n).then((b) => b && {b, gap: 16, chart: true});
@@ -244,52 +231,8 @@
     const url = URL.createObjectURL(blob), a = el('a'); a.href = url; a.download = name; a.style.display = 'none';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
-  function saveImage(card, btn) {
-    if (btn && btn._axBusy) return Promise.resolve(false);
-    if (btn) btn._axBusy = true;
-    let p; try { p = compose(card); } catch (e) { p = Promise.reject(e); }
-    return p.then((o) => { download(o.blob, o.name); return true; })
-      .catch(() => { if (btn) flash(btn, 'Could not save image'); return false; })
-      .then((ok) => { if (btn) btn._axBusy = false; return ok; });
-  }
-
-  /* ---------- card toolbars ---------- */
-  /* A card's table as a CSV file: the rows on screen, with the page's source line and address beneath, so a figure
-     taken away still says where it came from. */
-  function downloadCsv(card, what) {
-    try {
-      card.dispatchEvent(new CustomEvent('ax-csv'));          // a folded table opens in full first
-      const t = card.querySelector('table.ax-table'); if (!t) return false;
-      const q = (v) => { v = clean(v).replace(/−/g, '-'); if (/^[=@]/.test(v) || (/^[+-]/.test(v) && !/^[+-][\d.]+%?$/.test(v))) v = "'" + v; /* nothing a spreadsheet would run as a formula */ return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-      const rows = Array.from(t.querySelectorAll('tr')).filter((r) => !r.hidden).map((r) => Array.from(r.children).map((c) => q(c.textContent)).join(','));
-      if (rows.length < 2) return false;
-      rows.push('', q(document.body.dataset.axSource || 'Source: Department for Education'), q(location.href));
-      const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], {type: 'text/csv;charset=utf-8'}));
-      a.href = url; a.download = (clean(what || document.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'attendance') + '.csv';
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); return true;
-    } catch (e) { return false; }
-  }
-
-  function cards() {
-    if (document.body.dataset.chartbar != null) return;          // this page uses the bar shared by all three tools (/assets/chartbar.js)
-    try {
-      document.querySelectorAll('.ax .ax-card:not(.ax-method)').forEach((card) => {
-        const hasChart = !!card.querySelector('.ax-chart, .ax-multi'), hasTable = !!card.querySelector('table.ax-table');
-        if (!hasChart && !hasTable) return;
-        if (Array.from(card.children).some((c) => c.classList && c.classList.contains('ax-tools'))) return;
-        const bar = el('div', 'ax-tools'), h2 = card.querySelector('h2'), what = clean(h2 && h2.textContent);
-        bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', what ? 'Share: ' + what : 'Share this chart');
-        const save = el('button', 'ax-tool', 'Save image'); save.type = 'button';
-        const copy = el('button', 'ax-tool', 'Copy link'); copy.type = 'button';
-        const st = el('span', 'ax-tools-status'); st.setAttribute('role', 'status');
-        save.addEventListener('click', () => { saveImage(save.closest('.ax-card'), save); });
-        copy.addEventListener('click', () => { copyText(location.href).then(() => flash(copy, 'Link copied'), () => flash(copy, 'Could not copy link')); });
-        if (hasChart) bar.appendChild(save);
-        if (hasTable) { const csv = el('button', 'ax-tool', 'Download CSV'); csv.type = 'button'; csv.addEventListener('click', () => { downloadCsv(csv.closest('.ax-card'), what) ? flash(csv, 'Downloaded') : flash(csv, 'Nothing to download'); }); bar.appendChild(csv); }
-        bar.appendChild(copy); bar.appendChild(st); card.appendChild(bar);
-      });
-    } catch (e) { /* the page works without the tools */ }
-  }
+  // the PNG of a chart: opts.scope is the part of the card to draw and opts.sub its heading, where a card holds several charts
+  const savePng = (card, opts) => compose(card, opts).then((o) => { download(o.blob, o.name); return true; });
 
   /* ---------- pinned places ---------- */
   let place = null; const lists = [];
@@ -342,6 +285,27 @@
   }
 
   window.addEventListener('storage', (e) => { if (e.key === PIN_KEY || e.key === null) refresh(); });
-  window.AXtools = {cards, savePng: (card) => compose(card).then((o) => { download(o.blob, o.name); return true; }), setPlace, pins, renderPins, seen, saveImage: (card) => saveImage(card, null), compose};
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cards); else cards();
+  /* ---------- the bar under every chart (/assets/chartbar.js), as the attendance pages use it ----------
+     const X = AXtools.bars({file: () => the place, say: the sentence after the source on an image, redraw});
+     X.add(id, name, {source, ...}) puts a bar under the chart with that id; X.put(id, () => ({cols, rows, note})) hands it the
+     figures the chart has just drawn, so table, CSV and chart cannot drift apart; X.put(id, null) takes the bar away.
+     Options: host (the element, where it has no id), title, hide and keep (see chartbar.js); scope and sub, for a card with
+     several charts; from (a table's id or element), after (what its bar follows) and data, for a table with no chart. */
+  function bars(page) {
+    const all = {}, get = (x) => (typeof x === 'string' ? document.getElementById(x) : x);
+    const about = window.AXtabs ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); window.AXtabs.show('method', true); }} : null;
+    return {all,
+      add: (id, name, o) => { if (!window.MDchart) return; const at = get(o.host || o.from || id), card = at.closest('.ax-card'), h2 = card.querySelector('h2');
+        const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep};
+        if (o.from) Object.assign(cfg, {host: get(o.after) || at.parentNode, from: at, data: o.data, before: o.before});
+        else Object.assign(cfg, {host: at, redraw: o.still ? null : () => dispatchEvent(new Event('ax-redraw')), images: {PNG: () => { card.dataset.axSource = 'Source: ' + o.source() + ' ' + page.say; return savePng(card, {scope: get(o.scope), sub: o.sub && o.sub()}); }}});
+        all[id] = window.MDchart.mount(cfg); },
+      put: (id, fn) => { if (all[id]) all[id].set(fn); },
+      refresh: () => Object.values(all).forEach((b) => b && b.refresh())};
+  }
+  // columns and figures for those tables: stored hundredths of a point in, tenths out, rounded once as the charts round them
+  const T = {pct: (t, d) => ({t, u: '%', d: d == null ? 1 : d}), pts: (t) => ({t, u: 'points', d: 1, s: true}), cnt: (t) => ({t, d: 0}),
+    r1: (v) => (v == null ? null : Math.round(v / 10) / 10), g1: (a, b) => { if (a == null || b == null) return null; const d = a - b; return Math.sign(d) * Math.round(Math.abs(d) / 10) / 10; }};
+
+  window.AXtools = {bars, T, savePng, setPlace, pins, renderPins, seen, compose};
 })();

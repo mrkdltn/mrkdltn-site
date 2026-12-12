@@ -46,10 +46,7 @@
   const cap = (t) => t.replace(/^./, (c) => c.toUpperCase()), joinAnd = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
   /* ---------- the bar under every chart: Chart / Table, Download and the source (/assets/chartbar.js, 12 December 2026) ----------
      Each chart hands put() the figures it has just drawn; the table and the CSV are made from those, so they cannot drift apart. */
-  const bars = {};
-  const put = (id, fn) => { if (bars[id]) bars[id].set(fn); };
-  const r1 = (v) => (v == null ? null : Math.round(v / 10) / 10), g1 = (a, b) => (a == null || b == null ? null : gap(a, b) / 10);          // the same single rounding the charts use
-  const PCT = (t) => ({t, u: '%', d: 1}), PTS = (t) => ({t, u: 'points', d: 1, s: true}), CNT = (t) => ({t, d: 0});
+  const {r1, g1, pct: PCT, pts: PTS, cnt: CNT} = AXtools.T, X = AXtools.bars({file: () => (S ? S.n : ''), say: 'A reading of the data, not a judgement on the school.'}), put = X.put;
   const dfe = (r, more) => 'Department for Education, Pupil absence in schools in England, ' + B.release[r].release + ' (published ' + date(B.release[r].published) + ')' + (more || '') + '.';
   const SRC = {
     'sx-among': () => dfe('autumn_spring', S && S.ofs ? '; similar schools as on the Ofsted Explorer' : ''), 'sx-simt': () => SRC['sx-among'](),
@@ -59,16 +56,11 @@
     'sx-moved': () => dfe('full_year', '; overall absence now from ' + B.release.autumn_spring.release + ' (published ' + date(B.release.autumn_spring.published) + ')'),
     'sx-cmp': () => dfe('autumn_spring', '; change since ' + ay(B.base) + ' from ' + B.release.full_year.release + ' (published ' + date(B.release.full_year.published) + ')') };
   function mountBars() {
-    if (!window.MDchart) return;
-    const about = window.AXtabs ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); AXtabs.show('method', true); }} : null;
-    const add = (id, name, from) => { const h = $(id), card = h.closest('.ax-card'), source = SRC[id] || (() => dfe('autumn_spring')), h2 = card.querySelector('h2');
-      const cfg = {name, source, about, file: () => (S ? S.n : ''), title: () => h2.textContent};
-      if (from) Object.assign(cfg, {host: from, from: h, before: () => card.dispatchEvent(new CustomEvent('ax-csv'))});
-      else Object.assign(cfg, {host: h, redraw: () => dispatchEvent(new Event('ax-redraw')), images: {PNG: () => { card.dataset.axSource = 'Source: ' + source() + ' A reading of the data, not a judgement on the school.'; return AXtools.savePng(card); }}});
-      bars[id] = MDchart.mount(cfg); };
+    const add = (id, name, from) => X.add(id, name, Object.assign({source: SRC[id] || (() => dfe('autumn_spring'))}, from));
     add('sx-read', 'absence-three-ways'); add('sx-kind', 'kinds-of-absence'); add('sx-among', 'absence-similar-schools'); add('sx-map', 'map-similar-schools'); add('sx-res', 'absence-and-attainment-8');
     add('sx-dist', 'absence-distribution'); add('sx-hist', 'absence-by-year'); add('sx-rank', 'place-among-similar-schools'); add('sx-chg', 'absence-change');
-    add('sx-simt', 'similar-schools-table', $('sx-simt-more')); add('sx-moved', 'similar-schools-moved', $('sx-moved').parentNode); add('sx-cmp', 'side-by-side', $('sx-cmp').parentNode); add('sx-near', 'schools-nearby', $('sx-near').parentNode);
+    add('sx-simt', 'similar-schools-table', {from: 'sx-simt', after: 'sx-simt-more', before: () => { if (!simAll) { simAll = true; simTable(); } }});
+    add('sx-moved', 'similar-schools-moved', {from: 'sx-moved'}); add('sx-cmp', 'side-by-side', {from: 'sx-cmp'}); add('sx-near', 'schools-nearby', {from: 'sx-near'});
   }
   // a histogram as a table: the same bins, with the tails gathered in the first and last as the chart gathers them
   const binTable = (v, mine, what, all, fmt) => ({cols: [{t: what}, CNT(all), CNT('Others in its local authority')], rows: v.bins.map((b, i) => ({me: b.me, cells: [(i === 0 ? 'Below ' + fmt(b.x1) : i === v.bins.length - 1 ? fmt(b.x0) + ' or more' : fmt(b.x0) + ' to ' + fmt(b.x1)) + (b.me ? ' (this school)' : ''), b.n, b.la]})),
@@ -250,7 +242,7 @@
 
   /* ---------- more about the school: kinds of absence, its similar schools one by one, results, rank ---------- */
   const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
-  const getNames = () => { if (!namesP) namesP = d3.json('/attendance/data/schools.json').then((j) => { names = new Map(j.data.urn.map((u, i) => [u, {urn: u, name: j.data.name[i], town: j.data.town[i]}])); Object.values(bars).forEach((b) => b && b.refresh()); }); return namesP; };
+  const getNames = () => { if (!namesP) namesP = d3.json('/attendance/data/schools.json').then((j) => { names = new Map(j.data.urn.map((u, i) => [u, {urn: u, name: j.data.name[i], town: j.data.town[i]}])); X.refresh(); }); return namesP; };
   const shownEl = (el) => !!(el && el.offsetParent);
   const KIND = [['Illness', '#0B1A2E'], ['Other authorised absence', '#4A5B76'], ['Unauthorised holiday', '#8D9AB0'], ['Other unauthorised absence', '#C9D0DB']];
   const parts = (o, u, ill, hol) => (o == null || u == null || ill == null || hol == null ? null : [ill, Math.max(0, o - u - ill), hol, Math.max(0, u - hol)]);
@@ -444,7 +436,6 @@
     document.addEventListener('click', (e) => { const b = e.target.closest('.sx-meas button'); if (b && b.dataset.m !== meas) { meas = b.dataset.m; draw(); } });          // the choice sits beside each chart it changes
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; if (S) draw(); } }); addEventListener('ax-redraw', () => { if (S) { draw(); if (dist) { position(); changed(); } } });
     $('sx-simt').addEventListener('click', (e) => { const b = e.target.closest('.ax-sortbtn'); if (b) { simSort = b.dataset.s; simTable(); } });
-    $('sx-simt-c').addEventListener('ax-csv', () => { if (!simAll) { simAll = true; simTable(); } });
     $('sx-guess').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const v = $('sx-guess-n').value; guessFor = urn; guessVal = b.dataset.g === 'go' && v !== '' ? Math.max(0, Math.round(+v)) : null; if (meas !== 'abs' && guessVal != null) meas = 'abs'; amongCard(); });
     $('sx-what').addEventListener('input', whatIf);
     $('sx-simt-more').addEventListener('click', () => { simAll = !simAll; simTable(); });

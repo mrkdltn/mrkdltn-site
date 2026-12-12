@@ -23,6 +23,18 @@
   const tipOn = (sel, html) => sel.on('pointerenter pointermove', (ev, d) => showTip(ev, html(d))).on('pointerleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); showTip(ev, html(d)); });
   document.addEventListener('click', hideTip); addEventListener('scroll', hideTip, {passive: true});
 
+  // ---- the bar under every chart: Chart / Table, Download and the source
+  const {r1, g1, pct: PCT, pts: PTS, cnt: CNT} = AXtools.T, X = AXtools.bars({file: () => 'England ' + PH[phase], say: 'Association, not cause.'}), put = X.put, cap = (t) => t.replace(/^./, (c) => c.toUpperCase());
+  const dfe = (r, more) => 'Department for Education, Pupil absence in schools in England, ' + B.release[r].release + ' (published ' + date(B.release[r].published) + ')' + (more || '') + '.', CENSUS = 'Schools, pupils and their characteristics, January 2026 (published June 2026)';
+  function mountBars() {
+    X.add('px-grad', 'gap-by-free-school-meals', {source: () => dfe('full_year', '; ' + CENSUS)});
+    X.add('px-gr', 'absence-by-ofsted-grade', {source: () => dfe('autumn_spring', '; Ofsted report cards from inspections up to ' + date(P.grades_to))});
+    X.add('px-scat', 'absence-by-circumstance', {source: () => dfe('autumn_spring', '; ' + (xf === 'sen' || xf === 'ehcp' ? 'Special educational needs in England, January 2026 (published June 2026)' : CENSUS))});
+    X.add('px-ridge', 'how-schools-are-spread', {source: () => dfe('full_year')}); X.add('px-sev', 'severe-absence-by-year', {source: () => dfe('full_year')});
+    X.add('px-reg', 'absence-by-region', {source: () => dfe('full_year'), hide: [$('px-rview')]});
+    X.add('px-cal', 'absence-day-by-day', {source: () => { const r = B.release.in_year; return 'Department for Education, Pupil attendance in schools, figures to ' + date(r.to) + ' (published ' + date(r.published) + ').'; }});
+  }
+
   let B, P, phase = 'S', meas = 'abs', xf = 'fsm'; const dists = new Map();
   const getDist = (ph) => { if (!dists.has(ph)) dists.set(ph, d3.json('/attendance/data/dist_' + ph + '.json')); return dists.get(ph); };
   const years = () => d3.range(+P.fy[0], +P.fy[P.fy.length - 1] + 1).map(String);
@@ -43,6 +55,7 @@
       tipOn(s.append('g').selectAll('circle').data(d.filter((k) => k.v != null)).join('circle').attr('cx', (k) => x(k.p)).attr('cy', (k) => y(k.v)).attr('r', 8).attr('fill', 'transparent'), (k) => `<b>${name(q)}</b> (${g.cut[q][0]}% to ${g.cut[q][1]}% eligible)<br>${ay(k.p)}: ${MN[meas]} ${pc(k.v)}`);
       const last = d.filter((k) => k.v != null).pop(); if (W >= 560 && last) s.append('text').attr('x', x(last.p) + 12).attr('y', y(last.v) + 4).attr('class', q === 0 || q === 4 ? 'strong' : null).text(name(q) + ' ' + pc(last.v)); });
     key(el, g.cut.map((c, q) => `<i class="ln" style="border-color:${SHADES[q]}"></i>${name(q)}: ${c[0]}% to ${c[1]}%`));
+    put('px-grad', () => ({cols: [{t: 'School year'}].concat(g.cut.map((c, q) => PCT(`${name(q)} (${c[0]}% to ${c[1]}%)`))), rows: yrs.map((p) => ({cells: [ay(p)].concat(g.cut.map((c, q) => r1(val(q, p))))})), note: `${cap(MN[meas])} in five equal groups of ${PH[phase]}, by the share of pupils eligible for free school meals. No figures were published for 2019/20.`}));
     const a = '2018', b = P.fy[P.fy.length - 1], g0 = gap(val(4, a), val(0, a)), g1 = gap(val(4, b), val(0, b));
     $('px-grad-h').textContent = g1 > g0 ? 'The gap by free school meals has widened' : 'The gap by free school meals';
     $('px-grad-r').innerHTML = `In ${ay(b)}, ${MN[meas]} in the fifth of ${PH[phase]} with the most pupils eligible for free school meals was <b>${pc(val(4, b))}</b>, against <b>${pc(val(0, b))}</b> in the fifth with the fewest. That is a gap of <b>${pts(g1)}</b> points. In ${ay(a)} the gap was ${pts(g0)} points.`;
@@ -50,7 +63,7 @@
 
   function scatter(D) {
     const card = $('px-scat-c'), el = $('px-scat'); card.hidden = phase === 'X' && xf !== 'fsm' && xf !== 'eal' ? false : false; el.innerHTML = '';
-    $('px-scat-r').hidden = false; if (meas === 'sev') { el.innerHTML = ''; $('px-scat-r').innerHTML = 'Severe absence is never shown for a single school, where it usually describes a handful of children, so there is no school-by-school chart for it. Choose overall or persistent absence to see one.'; return; }
+    $('px-scat-r').hidden = false; if (meas === 'sev') { put('px-scat', null); el.innerHTML = ''; $('px-scat-r').innerHTML = 'Severe absence is never shown for a single school, where it usually describes a handful of children, so there is no school-by-school chart for it. Choose overall or persistent absence to see one.'; return; }
     const ys = D[meas], xs = D[xf], idx = d3.range(ys.length).filter((i) => ys[i] != null && xs[i] != null);
     const W = width(el), H = Math.round(Math.min(460, Math.max(280, W * 0.56))), m = {t: 12, r: 14, b: 40, l: 44};
     const xd = [0, d3.quantile(idx.map((i) => xs[i]).sort(d3.ascending), 0.995)], yd = [0, d3.quantile(idx.map((i) => ys[i]).sort(d3.ascending), 0.995)];
@@ -65,6 +78,7 @@
     const sorted = idx.slice().sort((a, b) => xs[a] - xs[b]), bins = d3.range(20).map((k) => sorted.slice(Math.floor(k * sorted.length / 20), Math.floor((k + 1) * sorted.length / 20))).map((b) => ({x: d3.median(b, (i) => xs[i]), v: d3.median(b, (i) => ys[i])}));
     const line = d3.line().x((d) => x(d.x)).y((d) => y(d.v));
     s.append('path').attr('d', line(bins)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 5); s.append('path').attr('d', line(bins)).attr('fill', 'none').attr('stroke', INK).attr('stroke-width', 2.5);
+    put('px-scat', () => ({cols: [{t: 'Twentieth of schools'}, PCT('Pupils ' + XN[xf] + ', middle school'), PCT(cap(MN[meas]) + ', middle school')], rows: bins.map((b, k) => ({cells: [k === 0 ? '1 (fewest)' : k === 19 ? '20 (most)' : String(k + 1), b.x, r1(b.v)]})), note: `The dark line as figures: ${idx.length.toLocaleString('en-GB')} ${PH[phase]} in twenty equal groups, in order of their share of pupils ${XN[xf]}. Single schools are not listed here; each has its own page.`}));
     const M = P.model && P.model.phases[phase], items = [`<i style="background:${SOFT};border-radius:50%;width:8px;height:8px"></i>${idx.length.toLocaleString('en-GB')} ${PH[phase]}`, `<i class="ln" style="border-color:${INK}"></i>Middle school of each twentieth`];
     key(el, items);
     $('px-scat-r').innerHTML = `In the twentieth of ${PH[phase]} with the fewest pupils ${XN[xf]}, the middle school had ${MN[meas]} of <b>${pc(bins[0].v)}</b>. In the twentieth with the most, it had <b>${pc(bins[19].v)}</b>.`;
@@ -106,6 +120,7 @@
     tipOn(s.append('g').selectAll('rect').data(got).join('rect').attr('x', (k) => x(k.p) - st / 2).attr('width', st).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent'),
       (k) => `<b>${ay(k.p)}</b> · ${k.n.toLocaleString('en-GB')} ${PH[phase]}<br>The middle school: <b>${pc(k.q[2])}</b><br>The middle half: ${pc(k.q[1])} to ${pc(k.q[3])}<br>The middle eight in ten: ${pc(k.q[0])} to ${pc(k.q[4])}`);
     key(el, [`<i class="ln" style="border-color:${INK}"></i>The middle school`, `<i style="background:#C9D0DB"></i>The middle half of schools`, `<i style="background:#E9EDF3"></i>The middle eight in ten`, `<i style="background:#F4F5F8;border:1px solid #D5DBE5"></i>${yrs.filter((p) => !Q[p]).map(ay).join(', ')}: no figures published`]);
+    put('px-ridge', () => ({cols: [{t: 'School year'}, CNT('Schools'), PCT('One in ten below'), PCT('A quarter below'), PCT('The middle school'), PCT('Three quarters below'), PCT('Nine in ten below')], rows: yrs.map((p) => ({cells: [ay(p), Q[p] ? Q[p].n : null].concat([0, 1, 2, 3, 4].map((k) => (Q[p] ? r1(Q[p].q[k]) : null)))})), note: 'Overall absence in ' + PH[phase] + '. No figures were published for 2019/20.'}));
     const a = Q[base].q, b = Q[last].q, sa = gap(a[3], a[1]), sb = gap(b[3], b[1]);
     $('px-ridge-h').textContent = sb > sa ? 'Schools are further apart than in ' + ay(base) : 'How schools are spread, year by year';
     $('px-ridge-r').innerHTML = `In ${ay(last)} the middle half of ${PH[phase]} had overall absence between <b>${pc(b[1])}</b> and <b>${pc(b[3])}</b>, a spread of <b>${pts(sb)}</b> points. In ${ay(base)} the spread was <b>${pts(sa)}</b> points, from ${pc(a[1])} to ${pc(a[3])}. The middle school moved from <b>${pc(a[2])}</b> to <b>${pc(b[2])}</b>.`;
@@ -130,6 +145,7 @@
       s.append('line').attr('x1', x(q[1])).attr('x2', x(q[1])).attr('y1', y - 11).attr('y2', y + 11).attr('stroke', INK).attr('stroke-width', 3);
       s.append('text').attr('x', x(q[2]) + 8).attr('y', y + 4).text(pc(q[1]) + (narrow ? '' : ' · ' + d.g.n.toLocaleString('en-GB') + ' schools')); });
     key(el, [`<i style="background:${INK};width:3px;height:14px"></i>The middle school`, `<i style="background:${SOFT}"></i>The middle half of schools`].concat(ev != null ? [`<i class="ln" style="border-color:${MUTED};border-top-style:dashed"></i>England’s ${PH[phase]} taken together, ${pc(ev)}`] : []));
+    put('px-gr', () => ({cols: [{t: 'Grade for attendance and behaviour'}, CNT('Schools'), PCT('A quarter below'), PCT('The middle school'), PCT('Three quarters below')], rows: rows.map((d) => ({cells: [OG[d.i][0], d.g.n].concat(d.g[k].map(r1))})), note: `${cap(MN[k])} in ${PH[phase]}. A grade with fewer than ten schools is left out.`}));
     const a = rows[0], b = rows[rows.length - 1], n = d3.sum(rows, (d) => d.g.n), to = P.grades_to ? new Date(P.grades_to + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
     $('px-gr-h').textContent = a.g[k][1] < b.g[k][1] ? `The middle school’s ${MN[k]} rises with each lower grade` : 'Absence by Ofsted grade';
     if (!rows.every((d, j) => j === 0 || d.g[k][1] > rows[j - 1].g[k][1])) $('px-gr-h').textContent = 'Absence by Ofsted grade';
@@ -142,7 +158,7 @@
     /* everything in tenths of a point, rounded first, so every gap agrees with the figures as printed */
     const now = (n) => Math.round(val(n, last) / 10), chg = (n) => gap(val(n, last), val(n, base));
     const names = Object.keys(R).filter((n) => n !== 'England' && val(n, last) != null && val(n, base) != null).sort((p, q) => val(p, last) - val(q, last) || p.localeCompare(q));
-    const W = width(el), wide = W >= 720, seg = $('px-rview'); seg.hidden = wide;
+    const W = width(el), wide = W >= 720, seg = $('px-rview'); seg.hidden = wide;          /* put away with the chart when the table is open, which has both views */
     seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === rview)));
     const V = {now: {f: now, fmt: (t) => (t / 10).toFixed(1) + '%', title: ay(last), tick: (t) => (t / 10) + '%'},
       chg: {f: chg, fmt: signed, title: 'Change since ' + ay(base) + ', percentage points', tick: (t) => signed(t).replace('.0', '')}};
@@ -166,6 +182,7 @@
     tipOn(s.append('g').selectAll('rect').data(names).join('rect').attr('x', 0).attr('width', W).attr('y', (n, k) => top + k * rh).attr('height', rh).attr('fill', 'transparent'),
       (n) => `<b>${n}</b><br>${ay(last)}: ${MN[meas]} ${V.now.fmt(now(n))}, ${rel(now(n) - now('England'), 'England')} (${V.now.fmt(now('England'))})<br>${ay(base)}: ${pc(val(n, base))}<br>Change: ${signed(chg(n))} points; England ${signed(chg('England'))}`);
     key(el, [`<i style="background:${AXc.VERD}"></i>Below England`, `<i style="background:${AXc.RUST}"></i>Above England`, `<i style="background:${MUTED};width:2px;height:12px;vertical-align:-2px"></i>England`]);
+    put('px-reg', () => ({cols: [{t: 'Region'}, PCT(ay(last)), PCT(ay(base)), PTS('Change')], rows: names.concat(['England']).map((n) => ({me: n === 'England', cells: [n, r1(val(n, last)), r1(val(n, base)), g1(val(n, last), val(n, base))]})), note: `${cap(MN[meas])} in ${PH[phase]}, lowest first, with England last.`}));
     const ends = (f) => { const a = d3.min(names, f), b = d3.max(names, f); return {lo: a, hi: b, los: names.filter((n) => f(n) === a).sort(), his: names.filter((n) => f(n) === b).sort()}; };
     // which region is lowest, highest, or changed least or most is decided on the unrounded figures; the figures quoted are as shown
     const endsBy = (f, show) => { const a = d3.least(names, f), b = d3.greatest(names, f); return {lo: show(a), hi: show(b), los: [a], his: [b]}; };
@@ -206,6 +223,7 @@
       tipOn(s.append('g').selectAll('circle').data(d.filter((k) => k.v != null)).join('circle').attr('cx', (k) => x(k.p)).attr('cy', (k) => y(k.v)).attr('r', on ? 3.5 : 8).attr('fill', on ? INK : 'transparent'), (k) => `<b>${PH[ph].replace(/^./, (c) => c.toUpperCase())}</b><br>${ay(k.p)}: severe absence ${pc(k.v)}`);
       const last = d.filter((k) => k.v != null).pop(); if (W >= 560 && last) s.append('text').attr('x', x(last.p) + 12).attr('y', y(last.v) + 4).attr('class', on ? 'strong' : null).text(PH[ph].replace(/^./, (c) => c.toUpperCase()).replace(' schools', '') + ' ' + pc(last.v)); });
     key(el, [`<i class="ln" style="border-color:${INK}"></i>${PH[phase].replace(/^./, (c) => c.toUpperCase())}`, `<i class="ln" style="border-color:${SOFT}"></i>The other phases`]);
+    put('px-sev', () => ({cols: [{t: 'School year'}].concat(phs.map((ph) => PCT(cap(PH[ph])))), rows: yrs.map((p) => ({cells: [ay(p)].concat(phs.map((ph) => r1(get(ph, p))))})), note: 'The share of pupils who missed half or more of their sessions. No figures were published for 2019/20.'}));
     const a = get(phase, '2018'), last = P.fy[P.fy.length - 1], b = get(phase, last);
     $('px-sev-h').textContent = a && b && b >= 2 * a ? 'Severe absence has more than doubled since 2018/19' : 'Severe absence, year by year';
     $('px-sev-r').innerHTML = a == null || b == null ? '' : `In ${ay(last)}, <b>${pc(b)}</b> of pupils in ${PH[phase]} missed half or more of their sessions. In 2018/19 it was <b>${pc(a)}</b>, so the share is ${(b / a).toFixed(1)} times what it was.`;
@@ -231,6 +249,7 @@
       tipOn(g.selectAll('rect.c').data(cells).join('rect').attr('class', 'c').attr('x', (c) => left + Math.floor((Date.parse(c.iso + 'T00:00:00Z') - base(yy)) / 6048e5) * cw).attr('y', (c) => dow(c.iso) * chh).attr('width', cw - gp).attr('height', chh - gp).attr('fill', (c) => AXc.div(c.v, mid, span)),
         (c) => `<b>${fmt(c.iso)}</b><br>Overall absence ${pc(c.v)}`); });
     key(el, [AXc.legend(mid, span, 'the average day of ' + ay(full)), 'Blank squares are holidays, or days when fewer than 80% of the usual sessions were due' + (phase === 'S' ? '. In secondary schools that includes most days from June, once Year 11 has left' : '')]);
+    put('px-cal', () => ({cols: [{t: 'School day'}, PCT('Overall absence')], rows: yrsC.flatMap((yy) => Pz.days[yy].map((iso, i) => [iso, D[yy][ph].abs[i]]).filter((c) => c[1] != null).map((c) => ({cells: [new Date(c[0] + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'}), r1(c[1])]}))), note: `England’s ${PH[ph]}. This school year first, then last year. Days with no figure are left out.`}));
     const by = [0, 1, 2, 3, 4].map((d) => d3.mean(Pz.days[full].map((iso, i) => (dow(iso) === d ? D[full][ph].abs[i] : null)).filter((v) => v != null))), midwk = d3.mean([by[1], by[2], by[3]]);
     // a month is quoted only if it has at least ten school days with figures (secondary schools have almost none after Year 11 leaves)
     const mAvg = (m) => { const v = Pz.days[full].map((iso, i) => (+iso.slice(5, 7) === m ? D[full][ph].abs[i] : null)).filter((x) => x != null); return v.length >= 10 ? d3.mean(v) : null; };
@@ -260,6 +279,6 @@
     $('px-src-as').textContent = `autumn and spring terms ${ay(B.latest)}, published ${date(B.release.autumn_spring.published)}`;
     document.querySelectorAll('.px-latest').forEach((n) => { n.textContent = ay(B.latest); }); document.querySelectorAll('.px-fylast').forEach((n) => { n.textContent = ay(B.fy_last); });
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); addEventListener('ax-redraw', draw);
-    draw();
+    mountBars(); draw();
   }).catch((e) => { console.error(e); if (window.AXready) AXready(); $('px-date').textContent = 'The data could not be loaded. Please try again shortly.'; });
 })();

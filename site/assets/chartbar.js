@@ -1,4 +1,4 @@
-/* One bar under every chart, for all three tools (12 December 2026; first used on the Attendance Explorer's school page).
+/* One bar under every chart, for all three tools (12 December 2026; on every page of the Attendance Explorer).
 
    MDchart.mount({host, name, ...}) adds, under a figure:
      - a Chart / Table switch: the table is built from the same figures the chart draws;
@@ -17,6 +17,9 @@
      redraw   () => draw the chart again, called when it comes back into view
      from     a <table> already on the page: the bar then has no switch, and the CSV is that table
      before   () => called just before a CSV is made from that table, to unfold it
+     data     () => {cols, rows}, with from: the CSV is made from these figures and not read off the table
+     hide     elements that only change the chart (a choice of map, say), put away while the table is open
+     keep     an object of the page's own, for a chart the page builds again from nothing: it remembers whether the table was open
 
    mount() returns {set, refresh}. set(fn) is called each time the chart is drawn; fn() gives the table:
      {cols: [{t, u, s, d}], rows: [{me, cells: []}], note}
@@ -37,10 +40,14 @@
   // nothing a spreadsheet would run as a formula; a true minus sign becomes a hyphen so the figure is read as a number
   const q = (v) => { let s = v == null ? '' : String(v).replace(/\s+/g, ' ').trim().replace(/−/g, '-'); if (/^[=@]/.test(s) || (/^[+-]/.test(s) && !/^[+-][\d.]+%?$/.test(s))) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 
+  // a cell of a table on the page as text: small print after the name goes in brackets, and a number that only keys a chart is dropped
+  const cellText = (c) => { const k = c.cloneNode(true); k.querySelectorAll('.ax-num').forEach((n) => n.remove()); k.querySelectorAll('small').forEach((n) => { n.textContent = n.textContent.trim() ? ' (' + n.textContent.trim() + ')' : ''; }); return k.textContent; };
+  const lines = (t) => [t.cols.map(csvHead)].concat(t.rows.map((r) => t.cols.map((c, i) => (r.cells[i] == null ? '' : num(c) ? r.cells[i].toFixed(c.d) : r.cells[i]))));
+
   function mount(cfg) {
     const host = cfg.host; if (!host || host.dataset.chartbar) return null; host.dataset.chartbar = cfg.name;
     const root = el('div', 'md-bar noprint'), st = el('span', 'md-status', 'Download'), note = el('p', 'md-note'); st.setAttribute('role', 'status');          // the word Download gives way to what happened, then comes back
-    let get = null, table = false;
+    let get = null, given = false, table = !!(cfg.keep && cfg.keep[cfg.name]);
     const seg = el('div', 'md-seg'), bC = el('button', '', 'Chart'), bT = el('button', '', 'Table'), tw = el('div', 'md-tab'); tw.hidden = true; tw.id = 'md-t-' + cfg.name;
     seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show as'); [bC, bT].forEach((b) => { b.type = 'button'; seg.append(b); }); bT.setAttribute('aria-controls', tw.id);
     tw.tabIndex = 0; tw.setAttribute('role', 'region');          // a wide table scrolls sideways inside itself, from the keyboard too
@@ -52,7 +59,7 @@
       const hr = el('tr'); t.cols.forEach((c) => { const h = el('th', num(c) ? 'n' : '', head(c)); h.scope = 'col'; hr.append(h); }); const th = el('thead'); th.append(hr); tb.append(th);
       const body = el('tbody'); t.rows.forEach((r) => { const tr = el('tr', r.me ? 'me' : ''); t.cols.forEach((c, i) => { const d = el(i ? 'td' : 'th', num(c) ? 'n' : '', shown(r.cells[i], c)); if (!i) d.scope = 'row'; tr.append(d); }); body.append(tr); }); tb.append(body); tw.append(tb); };
     const setSrc = () => { const s = cfg.source ? cfg.source() : ''; src.textContent = s ? 'Source: ' + s + ' ' : ''; if (cfg.about) { const a = el('a', '', cfg.about.text); a.href = cfg.about.href || '#'; if (cfg.about.go) a.addEventListener('click', cfg.about.go); src.append(a); } };
-    const press = () => { bC.setAttribute('aria-pressed', String(!table)); bT.setAttribute('aria-pressed', String(table)); host.classList.toggle('md-off', table); tw.hidden = note.hidden = !table; };
+    const press = () => { bC.setAttribute('aria-pressed', String(!table)); bT.setAttribute('aria-pressed', String(table)); host.classList.toggle('md-off', table); tw.hidden = note.hidden = !table; (cfg.hide || []).forEach((e) => e && e.classList.toggle('md-hid', table)); if (cfg.keep) cfg.keep[cfg.name] = table; };
     const show = (on) => { if (on === table) return; table = on; press(); if (table) fill(); else if (cfg.redraw) cfg.redraw(); };
     bC.addEventListener('click', () => show(false)); bT.addEventListener('click', () => show(true));
 
@@ -63,16 +70,17 @@
     const staged = (f) => async () => { if (!table) return f(); host.style.setProperty('--md-w', root.clientWidth + 'px'); host.classList.add('md-stage'); try { if (cfg.redraw) cfg.redraw(); return await f(); } finally { host.classList.remove('md-stage'); host.style.removeProperty('--md-w'); } };
     Object.keys(cfg.images || {}).forEach((k) => button(k, 'Download this chart as ' + (k === 'SVG' ? 'an SVG' : 'a ' + k) + ' image', staged(cfg.images[k])));
     button('CSV', cfg.from ? 'Download this table as CSV' : 'Download this chart’s figures as CSV', () => { let rows;
-      if (cfg.from) { if (cfg.before) cfg.before(); rows = [...cfg.from.querySelectorAll('tr')].filter((r) => !r.hidden).map((r) => [...r.children].map((c) => c.textContent)); }
-      else { const t = read(); if (!t) return false; rows = [t.cols.map(csvHead)].concat(t.rows.map((r) => t.cols.map((c, i) => (r.cells[i] == null ? '' : num(c) ? r.cells[i].toFixed(c.d) : r.cells[i])))); }
+      if (cfg.data) { const t = cfg.data(); if (!t) return false; rows = lines(t); }
+      else if (cfg.from) { if (cfg.before) cfg.before(); rows = [...cfg.from.querySelectorAll('tr')].filter((r) => !r.hidden).map((r) => [...r.children].map(cellText)); }
+      else { const t = read(); if (!t) return false; rows = lines(t); }
       if (rows.length < 2) return false;
       const end = [cfg.source ? cfg.source() : '', location.href], out = rows.map((r, i) => r.concat(i ? end : ['Source', 'Page']).map(q).join(','));
       save(new Blob(['\ufeff' + out.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}), slug(cfg.name + ' ' + (cfg.file ? cfg.file() : '')) + '.csv'); return true; });
 
     if (!cfg.from) root.append(seg); root.append(dl); host.after(root, tw, note, src); press();
-    const refresh = () => { const has = cfg.from ? true : !!read(); root.hidden = src.hidden = !has; if (!has && table) { table = false; press(); } if (table) fill(); setSrc(); };
+    const refresh = () => { const has = cfg.from ? !cfg.data || !!(cfg.data() || {rows: []}).rows.length : !!read(); root.hidden = src.hidden = !has; if (!has && table && given) { table = false; press(); } if (table) fill(); setSrc(); };
     refresh();
-    return {set: (fn) => { get = fn; refresh(); }, refresh};
+    return {set: (fn) => { get = fn; given = true; refresh(); }, refresh};
   }
   window.MDchart = {mount};
 })();

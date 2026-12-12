@@ -1,10 +1,7 @@
-/* Attendance Explorer tools: card toolbar, pin button, pinned places. Midnight and Paper. */
-.ax-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid #D8DDE5}
-.ax-tool,.ax-pinbtn{font:inherit;font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.2;color:#0B1A2E;background:#fff;border:1px solid #D8DDE5;border-radius:6px;padding:8px 12px;min-height:36px;margin:0;cursor:pointer;max-width:100%;-webkit-appearance:none;appearance:none}
-.ax-tool{color:#55627A}
-.ax-tool:hover,.ax-pinbtn:hover{border-color:#55627A;color:#0B1A2E}
-.ax-tool:focus-visible,.ax-pinbtn:focus-visible,.ax-places a:focus-visible,.ax-places-x:focus-visible{outline:2px solid #0B1A2E;outline-offset:2px}
-.ax-tools-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* Attendance Explorer tools: pin button, pinned places. Midnight and Paper. */
+.ax-pinbtn{font:inherit;font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.2;color:#0B1A2E;background:#fff;border:1px solid #D8DDE5;border-radius:6px;padding:8px 12px;min-height:36px;margin:0;cursor:pointer;max-width:100%;-webkit-appearance:none;appearance:none}
+.ax-pinbtn:hover{border-color:#55627A;color:#0B1A2E}
+.ax-pinbtn:focus-visible,.ax-places a:focus-visible,.ax-places-x:focus-visible{outline:2px solid #0B1A2E;outline-offset:2px}
 
 .ax-pinbtn{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 14px;font-size:15px}
 .ax-pinmark{display:inline-block;flex:none;box-sizing:border-box;width:9px;height:9px;border:1.5px solid #C9A24B;transform:rotate(45deg)}
@@ -24,12 +21,11 @@
 .ax-places-x:hover{border-color:#D8DDE5;color:#0B1A2E}
 
 @media (pointer:coarse),(max-width:480px){
-  .ax-tool,.ax-pinbtn{min-height:44px;padding:10px 14px}
+  .ax-pinbtn{min-height:44px;padding:10px 14px}
   .ax-places-x{width:44px;height:44px}
   .ax-places a{padding:10px 0}
 }
 @media (max-width:480px){
-  .ax-tools{margin-top:14px}
   .ax-places{padding:14px 16px}
 }
-@media print{.ax-tools,.ax-pinbtn,.ax-places-x{display:none!important}}
+@media print{.ax-pinbtn,.ax-places-x{display:none!important}}

@@ -18,12 +18,13 @@
 .md-tab tbody th,.md-tab td{padding:8px 10px 8px 0;border-bottom:1px solid #D8DDE5;vertical-align:top}
 .md-tab .n{text-align:right;font-variant-numeric:tabular-nums;padding-left:10px;padding-right:2px;white-space:nowrap}
 .md-tab thead .n{white-space:normal}
+.md-tab .n+:not(.n){padding-left:16px}
 .md-tab tr.me th,.md-tab tr.me td{background:#F3F1EA;font-weight:600}
 .md-note{font:400 13px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#55627A;margin:10px 0 0;max-width:none}
 .md-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .md-src{font:400 13px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#55627A;margin:10px 0 0;max-width:none}
 .md-src a{color:#0B1A2E;text-decoration-color:#C9A24B;text-underline-offset:3px}
-.md-off{display:none!important}
+.md-off,.md-hid{display:none!important}
 .md-off.md-stage{display:block!important;position:absolute!important;left:-10000px;top:0;width:var(--md-w,800px)}
 @media (pointer:coarse),(max-width:480px){.md-bar button{min-height:44px}.md-dl button{min-width:44px}}
 @media print{.md-bar{display:none!important}.md-tab{max-height:none;overflow:visible}.md-src{font-size:8.5pt}}

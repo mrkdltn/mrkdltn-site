@@ -204,7 +204,6 @@ body.explorer{background:#ECE9E1}
 /* second usability pass, 24 November 2026 */
 .ax-kinds{display:flex}body[data-ax-page=group] .ax-kinds{display:none}      /* place pages carry a breadcrumb instead */
 .ax-places:has(.ax-places-none){display:none}                               /* nothing saved: no empty card above England's figures */
-.ax-tools .ax-tool:nth-child(2){display:none}                               /* one Copy link per page (in the header), Save image per chart */
 .ax-picked{margin:10px 0 0;font:15px/1.4 var(--sans);color:var(--ink);background:#F6F3EC;padding:8px 12px;border-radius:2px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 .ax-picked .ax-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:40px}
 .ax-pgt{margin-top:14px}.ax-pgt td small{display:block;color:var(--muted);font-size:12px;font-weight:400}.ax-pgt tr.on td{background:#F6F3EC}.ax-pgt td.n span{font-weight:600}
@@ -238,7 +237,7 @@ body.explorer{background:#ECE9E1}
 .en-st{font:400 20px/1.25 var(--display, "Libre Caslon Display", serif);color:var(--ink);margin:0}
 .en-k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .en-k3 .ax-kpi{padding:10px}.en-k3 .ax-kpi .v{font-size:22px}
-.en-strand .en-mini{margin-top:16px}
+.en-strand .en-mini{margin-top:16px}.en-lines{display:block}
 @media (max-width:1000px){.en-k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .en-names{line-height:1.8}.en-names b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.en-use th:nth-child(3),.en-use td:nth-child(3){display:none}}

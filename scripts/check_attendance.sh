@@ -16,8 +16,10 @@ const { chromium } = require('playwright');
   for (const w of [375, 1300]) { const p = await b.newPage({ viewport: { width: w, height: 850 } }); const errs = [];
     p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(String(e)));
     for (const u of pages) { errs.length = 0; await p.goto('http://localhost:8765' + u); await p.waitForTimeout(2000);
-      const sw = await p.evaluate(() => document.documentElement.scrollWidth), svgs = await p.locator('svg').count();
-      if (errs.length || sw > w || svgs < 2) { bad++; console.log('FAIL', w, u, 'scrollWidth', sw, 'charts', svgs, errs.slice(0, 2)); } }
+      const sw = await p.evaluate(() => document.documentElement.scrollWidth), svgs = await p.locator('svg').count(),
+        bare = u.includes('/attendance/') ? await p.evaluate(() => [...document.querySelectorAll('.ax-chart svg')].filter((s) => s.getClientRects().length && !s.closest('[data-chartbar]')).length) : 0;          // every chart has the shared bar
+     
+      if (errs.length || sw > w || svgs < 2 || bare) { bad++; console.log('FAIL', w, u, 'scrollWidth', sw, 'charts', svgs, 'without a bar', bare, errs.slice(0, 2)); } }
     await p.close(); }
   await b.close(); console.log(bad ? bad + ' page loads failed' : 'pages load cleanly at 375 and 1300'); process.exit(bad ? 1 : 0); })();
 JS
