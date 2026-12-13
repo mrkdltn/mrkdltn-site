@@ -278,6 +278,12 @@ KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', '
        ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement'), ('#5E78A8', 'No report card yet')]
 
 
+def mine():
+    """'Your school': empty until a visitor chooses one (site/assets/mine.js). The script follows its section directly, not
+    deferred, so that a returning visitor's panel is there at the first paint and nothing moves."""
+    return '<section class="mine" id="mine" aria-labelledby="mine-h" hidden></section>\n<script src="/assets/mine.js"></script>'
+
+
 def hero():
     return """<section class="front midnight" id="front">
   <div class="field" id="field"><canvas aria-hidden="true"></canvas><span class="field-name" id="field-name" hidden></span></div>
@@ -290,6 +296,8 @@ def hero():
       <div class="find-list" id="find-list" hidden></div>
       <p class="vh" id="find-status" role="status"></p>
       <p class="try"><span>Try</span> %s</p>
+      <p class="mine-ask"><button type="button" id="mine-ask-b">Choose your school or area</button> <span>This page will then open with its latest figures.</span></p>
+      <p class="mine-stop"><button type="button" id="mine-stop-b">Back to the full search</button></p>
     </div>
   </div>
   <div class="wrap field-note"><p>%s secondary schools. Higher means a higher Attainment 8 score; further right, a higher average among the 50 schools most like it.</p>
@@ -407,7 +415,7 @@ def page():
 <main id="main">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
     stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
-    body = hero() + '\n' + finding() + '\n' + week() + '\n' + '''<div class="paper">
+    body = mine() + '\n' + hero() + '\n' + finding() + '\n' + week() + '\n' + '''<div class="paper">
 <section class="wrap block" id="tools">
   <h2 class="sec-h">Ask a question of the data.</h2>
   <div class="tool-rows">

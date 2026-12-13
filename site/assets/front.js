@@ -52,7 +52,7 @@
       front.addEventListener('pointermove', function (e) {
         if (!done) return;
         if (!asked) { asked = true; get('/assets/home/names.json').then(function (n) { names = n; }).catch(function () {}); }
-        var over = e.target.closest && e.target.closest('a,input,label,.find-list,h1 span,.field-note');
+        var over = e.target.closest && e.target.closest('a,button,input,label,.find-list,h1 span,.field-note');
         var b = box.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = 144, k = -1;
         if (!over) for (var i = 0; i < pos.length; i++) { var dx = pos[i][0] - x, dy = pos[i][1] - y, q = dx * dx + dy * dy; if (q < best) { best = q; k = i; } }
         if (k === hot) return; hot = k; draw(1); front.style.cursor = k >= 0 && names ? 'pointer' : '';
@@ -61,7 +61,7 @@
         tag.style.left = px + 'px'; tag.style.top = Math.max(4, pos[k][1] - 16) + 'px';
       });
       front.addEventListener('pointerleave', function () { hot = -1; tag.hidden = true; draw(1); });
-      front.addEventListener('click', function (e) { if (hot >= 0 && names && !e.target.closest('a,input,label,.find-list')) location.href = oePage(dots[hot][0]); });
+      front.addEventListener('click', function (e) { if (hot >= 0 && names && !e.target.closest('a,button,input,label,.find-list')) location.href = oePage(dots[hot][0]); });
     }).catch(function () { /* the page reads without its picture */ });
   })();
 
@@ -80,7 +80,7 @@
         var d = r[0].data, g = r[1].data; oe = new Set(r[2].urn);
         schools = d.urn.map(function (u, i) { return { u: +u, name: d.name[i], sub: [PH[d.ph[i]], d.town[i], d.pc[i]].filter(Boolean).join(' · '), pc: d.pc[i], ax: 1, nk: norm(d.name[i]), key: norm(d.name[i] + ' ' + d.town[i]) + ' ' + (d.pc[i] + ' ' + d.pc[i].replace(' ', '')).toLowerCase() }; })
           .concat(r[2].only.map(function (o) { return { u: o[0], name: o[1], sub: [o[2], o[3]].filter(Boolean).join(' · '), pc: o[3], ax: 0, nk: norm(o[1]), key: norm(o[1] + ' ' + o[2]) + ' ' + (o[3] + ' ' + o[3].replace(' ', '')).toLowerCase() }; }));
-        areas = g.id.map(function (id, i) { return { k: g.k[i], name: g.name[i], n: g.n[i], href: '/attendance/group/?k=' + g.k[i] + '&id=' + encodeURIComponent(id), key: norm(g.name[i]) }; });
+        areas = g.id.map(function (id, i) { return { k: g.k[i], id: id, name: g.name[i], n: g.n[i], href: '/attendance/group/?k=' + g.k[i] + '&id=' + encodeURIComponent(id), key: norm(g.name[i]) }; });
       });
       loading.catch(function () { loading = null; });
       return loading;
@@ -97,6 +97,24 @@
       return { sc: sc, ar: ar, su: SUBJ.filter(all(t)), wr: WRITE.filter(all(t)), lead: ar.length && (ar[0].k === 'a' || ar[0].k === 'y') && ar[0].key.indexOf(ph) === 0 };
     }
     function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+    // choosing "your school" (mine.js) uses this same search: each result is then a single button
+    var M = window.MINE, label = document.querySelector('label[for=find]'), words = [label.textContent, input.placeholder], askB = $('mine-ask-b'), stopB = $('mine-stop-b');
+    if (M && askB) {
+      M.onpick = function (on) { label.textContent = on ? 'Choose your school or local authority' : words[0]; input.placeholder = on ? 'School, town, postcode or area' : words[1]; input.value = ''; close(); if (on) { input.focus(); input.closest('.find').scrollIntoView({ block: 'center' }); } };
+      askB.addEventListener('click', M.start); stopB.addEventListener('click', function () { M.stop(); input.focus(); });
+    }
+    function choice(k, id, name, sub) {
+      var b = el('button', 'fr', name); b.type = 'button'; b.append(el('small', '', sub));
+      b.addEventListener('click', function () { b.disabled = true; M.choose(k, id).catch(function () { b.disabled = false; status.textContent = 'That did not load. Check the connection and try again.'; list.prepend(el('p', 'fnone', status.textContent)); }); }); return b;
+    }
+    function pickList(r) {
+      list.textContent = ''; var las = r.ar.filter(function (x) { return x.k === 'a'; }).slice(0, 4), S = el('div', 'fg'), A = el('div', 'fg');
+      if (las.length) { A.append(el('p', 'fh', 'Local authorities')); las.forEach(function (x) { A.append(choice('a', x.id, x.name, x.n + ' schools')); }); }
+      if (r.sc.length) { S.append(el('p', 'fh', r.sc.length > 8 ? 'Schools, first 8 of ' + r.sc.length.toLocaleString('en-GB') : 'Schools')); r.sc.slice(0, 8).forEach(function (x) { S.append(choice('s', x.u, x.name, x.sub)); }); }
+      (r.lead ? [A, S] : [S, A]).forEach(function (p) { if (p.children.length) list.append(p); });
+      if (!list.children.length) list.append(el('p', 'fnone', 'Nothing matches. Try a town, a postcode or a shorter name.'));
+      list.hidden = false; status.textContent = r.sc.length + ' schools and ' + las.length + ' local authorities found. Press the down arrow to move to the results.';
+    }
     function link(href, text, cls) { var a = el('a', cls || '', text); a.href = href; return a; }
     function simple(title, rows, sub) {
       if (!rows.length) return null;
@@ -104,6 +122,7 @@
       rows.forEach(function (r) { var a = link(r.href, r.name, 'fr'); if (sub) a.append(el('small', '', sub(r))); s.append(a); }); return s;
     }
     function render(r) {
+      if (M && M.picking) return pickList(r);
       list.textContent = '';
       var parts = [], sc = r.sc.slice(0, 6);
       var S = null; if (sc.length) {
@@ -132,7 +151,7 @@
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { close(); input.focus(); return; }
       if (list.hidden) return;
-      var ls = [].slice.call(list.querySelectorAll('a')), i = ls.indexOf(document.activeElement);
+      var ls = [].slice.call(list.querySelectorAll('a,button')), i = ls.indexOf(document.activeElement);
       if (e.key === 'Enter' && document.activeElement === input && ls[0]) { e.preventDefault(); ls[0].click(); }
       else if (e.key === 'ArrowDown' && ls.length) { e.preventDefault(); ls[Math.min(ls.length - 1, i + 1)].focus(); }
       else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (i ? ls[i - 1] : input).focus(); }
