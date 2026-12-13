@@ -36,7 +36,7 @@ BACK = 'Schools in the DfE’s latest release, followed back through earlier yea
 GAP = 'No figures were published for 2019/20, so your line is not measured there. 2020/21 was a year of partial school closures.'
 A8 = 'Attainment 8 is a score out of 90 for a pupil’s grades across eight GCSE-level slots.'
 K4SRC = 'DfE, Key stage 4 performance 2025/26 (provisional), published 28 October 2026'
-K2SRC = f"DfE, Key stage 2 attainment 2024/25 (revised), version of {day(J('data/raw/ks2/ks2_release.json')['performance']['published'])}"
+K2SRC = f"DfE, Key stage 2 attainment 2025/26 (revised), version of {day(J('data/raw/ks2/ks2_release.json')['performance']['published'])}"
 CENSUS = '; school census, January 2026'
 GSH = {'Exceptional': 'Exceptional', 'Strong standard': 'Strong', 'Expected standard': 'Expected', 'Needs attention': 'Needs att.', 'Urgent improvement': 'Urgent'}
 
@@ -183,7 +183,7 @@ def spread(A, two, ks4):
     bands('spread-a8', 'How are secondary schools spread by Attainment 8?', 'Attainment 8', some(ks4, 'a8'), (30, 35, 40, 45, 50, 55, 60), '', K4SRC, X, cta, f'{n4} {A8}')
     bands('spread-em5', 'How are secondary schools spread by the share of pupils with grade 5 or above in English and maths?', '% of pupils', some(ks4, 'em5'), (20, 30, 40, 50, 60, 70), '%', K4SRC, X + 'em5/', cta, n4)
     bands('spread-rwm', 'How are primary schools spread by the share of pupils meeting the expected standard in reading, writing and maths?', '% of pupils', some(KS2(), 'rwm'), (40, 50, 60, 70, 80, 90), '%', K2SRC, '/explorer/', 'Find a primary school',
-          'state-funded schools in England with 11 or more Year 6 pupils, 2024/25.')
+          'state-funded schools in England with 11 or more Year 6 pupils, 2025/26.')
 
 
 def results(ks4):
@@ -208,7 +208,7 @@ def results(ks4):
         for m in ms:
             o = sorted((r for r in S if num(r, m) is not None and num(cx[r['urn']], c) is not None), key=lambda r: (num(cx[r['urn']], c), r['urn']))
             add(f"ks2-{c}-{m.replace('_', '')}", 'primary', f'How does the share of pupils meeting {STD[m]} change {q}?', f'Primary schools are in five equal groups, by {b}. The first is given. Draw the share at the typical school in the other four.', [a, '2nd', '3rd', '4th', z],
-                fifths(o, lambda g: med([num(r, m) for r in g])), K2SRC + CENSUS, '/explorer/', 'Find a primary school', f'{len(o):,} state-funded schools in England with 11 or more Year 6 pupils and census figures. Results are for 2024/25 and the groups are by the January 2026 census. The typical school is the middle one of its group. {ALONE}', d=0, e=e)
+                fifths(o, lambda g: med([num(r, m) for r in g])), K2SRC + CENSUS, '/explorer/', 'Find a primary school', f'{len(o):,} state-funded schools in England with 11 or more Year 6 pupils and census figures. Results are for 2025/26 and the groups are by the January 2026 census. The typical school is the middle one of its group. {ALONE}', d=0, e=e)
 
 
 def grades(rc, ks4, T, two):

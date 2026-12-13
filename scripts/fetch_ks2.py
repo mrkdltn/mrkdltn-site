@@ -13,14 +13,16 @@ Writes data/raw/ks2/:
   ks2_schools.csv   one row per school in the school information file. Values are as the DfE published them,
                     suppression codes included (c = small cohort, x = not available, z = not applicable); nothing
                     is turned into a number here. Columns:
-                      urn, laestab, name, la, nftype (DfE school type code), agerange, telig (eligible pupils at
-                      the end of KS2, 2024/25), ptmobn (% of them non-mobile), urn_ac and open_ac (the academy
-                      that replaced the school after the census, and its opening date; 0 and z where none)
-                      2024/25: rwm, rwm_hi (% expected / higher standard, reading writing and maths), read, writ, mat
-                      (% expected standard), read_ss, mat_ss (average scaled score)
-                      2023/24: rwm_24, rwm_hi_24, read_ss_24, mat_ss_24
-                      2022/23: rwm_23, read_ss_23, mat_ss_23, read_pr_23, mat_pr_23 (KS1-to-KS2 progress scores)
-  ks2_national.csv  England, all state-funded schools, the same measures for 2022/23 to 2024/25
+                      urn, laestab, name, la, nftype (DfE school type code), agerange, telig (eligible pupils at the end
+                      of KS2, 2025/26), telig_25 and telig_24 (the same for the two years before), ptmobn (% non-mobile),
+                      ks1_aps (key stage 1 average points score of the 2025/26 Year 6, assessed in 2022), read_cov, writ_cov,
+                      mat_cov (% of them counted in each progress score), urn_ac and open_ac (the academy that replaced the
+                      school after the census, and its opening date; 0 and z where none)
+                      2025/26: rwm, rwm_hi (% expected / higher standard, reading writing and maths), read, writ, mat
+                      (% expected standard), read_ss, mat_ss (average scaled score); read_pr, read_lo, read_hi and the same
+                      for writ and mat (KS1-to-KS2 progress score and its 95% confidence interval)
+                      2024/25 and 2023/24: rwm_25, rwm_24
+  ks2_national.csv  England, all state-funded schools, the same measures for 2023/24 to 2025/26
   ks2_release.json  what was read and when it was published
 No pupil-group rows (disadvantaged, sex, first language, prior attainment group) are kept: the page never shows them.
 """
@@ -34,27 +36,27 @@ UA = 'mrkdltn.com Ofsted Explorer (open data; https://mrkdltn.com/explorer/)'
 
 # (time period, subject, indicator) -> column
 WANT = {
-    ('202425', 'Reading, writing and maths', 'expected_standard_pupil_percent'): 'rwm',
-    ('202425', 'Reading, writing and maths', 'higher_standard_pupil_percent'): 'rwm_hi',
-    ('202425', 'Reading', 'expected_standard_pupil_percent'): 'read',
-    ('202425', 'Writing', 'expected_standard_pupil_percent'): 'writ',
-    ('202425', 'Maths', 'expected_standard_pupil_percent'): 'mat',
-    ('202425', 'Reading', 'average_scaled_score'): 'read_ss',
-    ('202425', 'Maths', 'average_scaled_score'): 'mat_ss',
+    ('202526', 'Reading, writing and maths', 'expected_standard_pupil_percent'): 'rwm',
+    ('202526', 'Reading, writing and maths', 'higher_standard_pupil_percent'): 'rwm_hi',
+    ('202526', 'Reading', 'expected_standard_pupil_percent'): 'read',
+    ('202526', 'Writing', 'expected_standard_pupil_percent'): 'writ',
+    ('202526', 'Maths', 'expected_standard_pupil_percent'): 'mat',
+    ('202526', 'Reading', 'average_scaled_score'): 'read_ss',
+    ('202526', 'Maths', 'average_scaled_score'): 'mat_ss',
+    ('202425', 'Reading, writing and maths', 'expected_standard_pupil_percent'): 'rwm_25',
     ('202324', 'Reading, writing and maths', 'expected_standard_pupil_percent'): 'rwm_24',
-    ('202324', 'Reading, writing and maths', 'higher_standard_pupil_percent'): 'rwm_hi_24',
-    ('202324', 'Reading', 'average_scaled_score'): 'read_ss_24',
-    ('202324', 'Maths', 'average_scaled_score'): 'mat_ss_24',
-    ('202223', 'Reading, writing and maths', 'expected_standard_pupil_percent'): 'rwm_23',
-    ('202223', 'Reading', 'average_scaled_score'): 'read_ss_23',
-    ('202223', 'Maths', 'average_scaled_score'): 'mat_ss_23',
-    ('202223', 'Reading', 'progress_measure_score'): 'read_pr_23',
-    ('202223', 'Maths', 'progress_measure_score'): 'mat_pr_23',
 }
+for _s, _c in (('Reading', 'read'), ('Writing', 'writ'), ('Maths', 'mat')):
+    WANT[('202526', _s, 'progress_measure_score')] = _c + '_pr'
+    WANT[('202526', _s, 'progress_measure_lower_conf_interval')] = _c + '_lo'
+    WANT[('202526', _s, 'progress_measure_upper_conf_interval')] = _c + '_hi'
 RES = list(dict.fromkeys(WANT.values()))
 INFO_COLS = [('school_urn', 'urn'), ('school_laestab', 'laestab'), ('school_name', 'name'), ('la_name', 'la'),
-             ('nftype', 'nftype'), ('agerange', 'agerange'), ('telig', 'telig'), ('ptmobn', 'ptmobn'),
-             ('urn_ac', 'urn_ac'), ('open_ac', 'open_ac')]
+             ('nftype', 'nftype'), ('agerange', 'agerange'), ('published_eligible_pupil_number', 'telig'),
+             ('eligible_pupil_count_minus1year', 'telig_25'), ('eligible_pupil_count_minus2years', 'telig_24'),
+             ('percent_eligible_pupils_nonmobile', 'ptmobn'), ('cohort_level_key_stage_1_average_points_score', 'ks1_aps'),
+             ('reading_progress_measure_coverage', 'read_cov'), ('writing_progress_measure_coverage', 'writ_cov'),
+             ('maths_progress_measure_coverage', 'mat_cov'), ('urn_ac', 'urn_ac'), ('open_ac', 'open_ac')]
 
 
 def get(url, accept='application/json'):
@@ -71,7 +73,8 @@ def rows(ds):
 def meta(ds):
     d = json.loads(get(API + ds))
     v = d['latestVersion']
-    first = min(x['published'][:10] for x in json.loads(get(API + ds + '/versions'))['results'])
+    major = v['version'].split('.')[0]   # first published: the first version of this year's release, not of the data set
+    first = min(x['published'][:10] for x in json.loads(get(API + ds + '/versions'))['results'] if x['version'].split('.')[0] == major)
     return {'id': ds, 'title': d['title'], 'version': v['version'], 'published': v['published'][:10], 'first_published': first,
             'time_periods': v['timePeriods']}
 
@@ -79,6 +82,8 @@ def meta(ds):
 def main():
     os.makedirs(OUT, exist_ok=True)
     release = {k: meta(ds) for k, ds in (('performance', PERF), ('school_information', INFO), ('national', LA))}
+    if release['performance']['time_periods']['end'] != '2025/26':
+        raise SystemExit('the DfE file now ends in another year: change the years in this script first')
     res = {}
     for r in rows(PERF):
         if r['breakdown'] != 'Total' or r['breakdown_topic'] != 'All pupils':
@@ -90,7 +95,7 @@ def main():
     with open(os.path.join(OUT, 'ks2_schools.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow([c for _, c in INFO_COLS] + RES)
-        for r in sorted(rows(INFO), key=lambda r: int(r['school_urn'])):
+        for r in sorted((x for x in rows(INFO) if x['time_period'] == '202526'), key=lambda r: int(r['school_urn'])):
             x = res.get(r['school_urn'], {})
             w.writerow([r[s] for s, _ in INFO_COLS] + [x.get(c, '') for c in RES])
             n += 1
