@@ -5,13 +5,13 @@ async function get({env, request, params}) {
   const key = String(params.key || ''), here = new URL(request.url), page = new URL('/draw/', here), raw = here.searchParams.get('beat') || '';
   const beat = /^\d{1,3}$/.test(raw) ? Math.min(100, Number(raw)) : null;
   let title, card, alt, url = `https://mrkdltn.com/draw/${key}/`;
-  let text = 'Three patterns in England’s schools. Draw what you think happened, then see the real line and your score out of 100.';
+  let text = 'Three patterns in England’s schools. Say what you think happened, then see the real figures and your score out of 100.';
   if (/^\d{4}-\d\d-\d\d$/.test(key) && !Number.isNaN(Date.parse(key))) {
     const when = new Date(key + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', timeZone: 'UTC'});
-    title = beat == null ? `Draw it yourself, ${when}` : `Can you beat ${beat}?`;
+    title = beat == null ? `Educated Guess, ${when}` : `Can you beat ${beat}?`;
     card = beat == null ? 'daily' : `beat/${beat}`;
-    alt = beat == null ? 'Three patterns a day. An empty chart waits for a line to be drawn.' : `Draw it yourself. Can you beat ${beat} out of 100?`;
-    if (beat != null) { url += `?beat=${beat}`; text = `Someone scored ${beat} out of 100 drawing three patterns in England’s schools. Draw yours.`; }
+    alt = beat == null ? 'Three patterns a day. An empty chart waits for a line to be drawn.' : `Educated Guess. Can you beat ${beat} out of 100?`;
+    if (beat != null) { url += `?beat=${beat}`; text = `Someone scored ${beat} out of 100 on three patterns in England’s schools. Make your own guesses.`; }
   } else {
     let q = null;
     try {
@@ -19,7 +19,7 @@ async function get({env, request, params}) {
       if (r.ok) q = (await r.json()).find((x) => x.k === key) || null;
     } catch (e) { /* treated as not found */ }
     if (!q) return Response.redirect(page.toString(), 302);
-    title = `Draw it yourself: ${q.q}`; card = key; alt = `${q.q} An empty chart waits for a line to be drawn.`;
+    title = `Educated Guess: ${q.q}`; card = key; alt = `${q.q} An empty chart waits for a line to be drawn.`;
   }
   const set = (v) => ({element(e) { e.setAttribute('content', v); }});
   return new HTMLRewriter()

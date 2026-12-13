@@ -1,4 +1,4 @@
-"""Draw it yourself: three national patterns a day, each answered by drawing a line before seeing the real one.
+"""Educated Guess (first called Draw it yourself): three national patterns a day, each answered by drawing a line before seeing the real one.
 
 The questions come from draw_bank.py. This file gives each its scale, its scoring and its answer in words, and writes
   site/assets/home/draw/index.json      the first day, how many days the calendar runs before it starts again, the questions in all
@@ -180,7 +180,7 @@ def cards(Q):
     from PIL import Image, ImageDraw
     import cards as C
     disp, sans = C.site_meta.fonts()
-    daily = dict(Q[0], k='daily', q='Three patterns a day. Draw each line, then see the real one.')
+    daily = dict(Q[0], k='daily', q='Three patterns a day. Make your guess, then see what happened.')
     for q in [daily] + Q:
         im = Image.new('RGB', (C.W, C.H), '#FFFFFF')
         d = ImageDraw.Draw(im)
@@ -193,7 +193,7 @@ def cards(Q):
             size -= 2
         lines = C.site_meta.wrap(d, q['q'], disp(size), 470)
         y = 330 - len(lines) * size * 0.58
-        d.text((44, y - 34), 'Draw it yourself', font=sans(24, 650), fill=C.BRASS, anchor='ls')
+        d.text((44, y - 34), 'Educated Guess', font=sans(24, 650), fill=C.BRASS, anchor='ls')
         for ln in lines:
             d.text((44, y), ln, font=disp(size), fill=C.IVORY)
             y += size * 1.16
@@ -224,10 +224,10 @@ def beat_cards():
         im = Image.new('RGB', (C.W, C.H), C.MIDNIGHT)
         d = ImageDraw.Draw(im)
         d.text((64, 60), 'Mark Dalton', font=disp(31), fill=C.IVORY)
-        d.text((64, 232), 'Draw it yourself', font=sans(26, 650), fill=C.BRASS, anchor='ls')
+        d.text((64, 232), 'Educated Guess', font=sans(26, 650), fill=C.BRASS, anchor='ls')
         d.text((64, 262), 'Can you', font=disp(104), fill=C.IVORY)
         d.text((64, 372), f'beat {s}?', font=disp(104), fill=C.IVORY)
-        d.text((64, C.FOOT), 'Three patterns in England’s schools, drawn by hand', font=sans(24, 500), fill=C.SLATE, anchor='ls')
+        d.text((64, C.FOOT), 'Three patterns in England’s schools, every day', font=sans(24, 500), fill=C.SLATE, anchor='ls')
         k, r = 3, 178          # the ring is drawn large and reduced, for a clean edge
         g = Image.new('RGB', (420 * k, 420 * k), C.MIDNIGHT)
         e, b = ImageDraw.Draw(g), [(210 - r) * k, (210 - r) * k, (210 + r) * k, (210 + r) * k]
@@ -267,7 +267,7 @@ def main(ks4, rc, plan=False):
     save(os.path.join(HOME, 'draw.json'), first)
     cards(first)
     beat_cards()
-    print(f'draw it yourself: {len(by)} questions, {len(days)} days of three')
+    print(f'educated guess: {len(by)} questions, {len(days)} days of three')
     return by
 
 

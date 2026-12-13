@@ -67,7 +67,7 @@ PAGES = [
          shows='a long school corridor in morning sun, a few pupils far down it seen from behind',
          card_title='Contact', card_sub='Speaking, press, research and anything else'),
     dict(file='draw/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
-         'Three patterns a day. Draw each line, then see the real one. An empty chart waits for a line to be drawn.')),
+         'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
     dict(file='404.html', slug=None,
          description='There is no page at this address on mrkdltn.com. Go to the home page, read the writing '
                      'or open the Ofsted Explorer.'),

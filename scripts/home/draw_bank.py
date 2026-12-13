@@ -1,4 +1,4 @@
-"""The questions behind "Draw it yourself" (draw.py): every national pattern in the Explorers' data that can be drawn as one line.
+"""The questions behind "Educated Guess" (draw.py): every national pattern in the Explorers' data that can be drawn as one line.
 
 Each question is worked out from the data at every build, answer included, so no answer can go out of date. Rules:
 - National or regional patterns only. No school, trust, local authority or constituency; nothing about cause.

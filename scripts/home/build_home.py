@@ -316,10 +316,10 @@ def finding():
 
 
 def draw():
-    """Draw it yourself: guess a national pattern, then see the real line (scripts/home/draw.py, site/assets/draw.js)."""
+    """Educated Guess: guess a national pattern, then see the real line (scripts/home/draw.py, site/assets/draw.js)."""
     return """<section class="draw" id="draw" aria-labelledby="dr-h"><div class="wrap">
-  <p class="fd-k"><b>Draw it yourself: three a day</b><span id="dr-n">Three questions</span></p>
-  <h2 class="dr-t" id="dr-h">Draw what you think happened. Then see what did.</h2>
+  <p class="fd-k"><b>Three a day</b><span id="dr-n">Three questions</span></p>
+  <h2 class="dr-t" id="dr-h">Educated Guess: what do you think happened?</h2>
   <div class="dr" id="dr"></div>
   <noscript><style>.draw{display:none}</style></noscript>
 </div></section>"""

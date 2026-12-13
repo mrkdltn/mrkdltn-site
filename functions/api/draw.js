@@ -1,4 +1,4 @@
-// /api/draw: how a day's score in "Draw it yourself" compares with everyone else's.
+// /api/draw: how a day's score in "Educated Guess" compares with everyone else's.
 //   POST {d: "2026-12-13", s: 82} adds one to the count of people who scored 82 that day, and answers with the comparison.
 //   GET ?d=2026-12-13&s=82 answers with the comparison and adds nothing.
 // What is kept is a tally: the day, the score and how many people got it. There is no row for a person, no time, no address

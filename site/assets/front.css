@@ -82,7 +82,7 @@
 .mine-ask span{display:block;margin-top:-6px;font-size:15px}
 .mine-stop,.has-mine .mine-ask,.is-picking .mine-ask,.is-picking .try{display:none}.is-picking .mine-stop{display:block}
 button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}button.fr:focus-visible{outline:2px solid #0B1A2E;outline-offset:-2px}
-/* draw it yourself (draw.js) */
+/* Educated Guess (draw.js) */
 .draw{background:#fff;color:#0B1A2E;border-top:2px solid #C9A24B;--ink:#0B1A2E}
 .draw .wrap{padding-top:34px;padding-bottom:44px}.draw .fd-k{margin-bottom:10px;min-height:45px}
 .dr-t{font:400 clamp(32px,3.6vw,48px)/1.12 var(--display);margin:0 0 26px;text-wrap:balance}

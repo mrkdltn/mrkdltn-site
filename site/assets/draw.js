@@ -1,4 +1,4 @@
-/* Draw it yourself: three national patterns a day. A visitor draws what they think happened, then the real line draws itself
+/* Educated Guess: three national patterns a day. A visitor draws what they think happened, then the real line draws itself
    beside theirs. The questions and figures are written at build by scripts/home/draw.py, and everyone has the same three on the
    same day, which begins at midnight in the United Kingdom. Used on the home page and on /draw/.
    A question is a line to draw, bars to set one by one, or a chart with one value missing (t in the data: line, bars, gap).
@@ -70,7 +70,7 @@
     if (rec && Array.isArray(rec.a)) rec.a.forEach(function (y, j) { if (y && Q[j]) { first[Q[j].k] = y.s; if (y.k === Q[j].k && Array.isArray(y.p)) lines[y.k] = y.p; } });
     var sofar = function () { return Q.filter(function (q) { return first[q.k] != null; }).length; }, at = Math.max(0, Q.findIndex(function (q) { return D ? first[q.k] == null : q.k === part; }));
     if (sofar() === 3) box.before(res); else box.after(res);
-    if (beat != null && D) { var dare = el('p', 'dr-b'); dare.append(el('b', '', 'Someone scored ' + beat + ' on these three.'), sofar() === 3 ? ' You scored ' + mean3(rec) + '.' : ' Draw yours and see if you can beat it.'); sec.querySelector('.dr-t').after(dare); }
+    if (beat != null && D) { var dare = el('p', 'dr-b'); dare.append(el('b', '', 'Someone scored ' + beat + ' on these three.'), sofar() === 3 ? ' You scored ' + mean3(rec) + '.' : ' Make your guesses and see if you can beat it.'); sec.querySelector('.dr-t').after(dare); }
     head(); ask(at, false); if (sofar() === 3) result();
 
     function head() {
@@ -91,7 +91,7 @@
     }
     function shared() {
       var sc = Math.round((first[Q[0].k] + first[Q[1].k] + first[Q[2].k]) / 3), t = tally(mine);
-      return { score: sc, url: location.origin + (D ? '/draw/' + D + '/?beat=' + sc : '/draw/'), text: 'Draw it yourself' + (D ? ', ' + words(D) : '') + '\n' + Q.map(function (q, j) { return squares(j).map(function (x) { return SQ[x]; }).join('') + ' ' + first[q.k]; }).join('\n') + '\n' + sc + ' out of 100' + (live && t.streak > 1 ? ' · ' + t.streak + '-day streak' : '') };
+      return { score: sc, url: location.origin + (D ? '/draw/' + D + '/?beat=' + sc : '/draw/'), text: 'Educated Guess' + (D ? ', ' + words(D) : '') + '\n' + Q.map(function (q, j) { return squares(j).map(function (x) { return SQ[x]; }).join('') + ' ' + first[q.k]; }).join('\n') + '\n' + sc + ' out of 100' + (live && t.streak > 1 ? ' · ' + t.streak + '-day streak' : '') };
     }
     function result() {          // all three done: the score, the squares, the streak, a way to share it, and when the next three come
       var x = shared(), t = tally(mine), g = el('div', 'dr-sq'), n = el('div'), a = el('p', 'dr-a'), hd = el('p', 'dr-v', (D ? (live ? 'Today’s three: ' : words(D) + ': ') : 'All three: ') + x.score + ' out of 100'); hd.tabIndex = -1;
@@ -279,7 +279,7 @@
         out.replaceChildren(p, el('p', 'dr-w', q.a));
         out.append(el('p', 'fd-s', q.n + (gap ? ' Guessing the average of the others would score ' : bars ? ' Setting every bar level with the first would score ' : ' A flat line would score ') + q.fl + '. Source: ' + q.s + '.')); R.append(key(), t);
         var a = el('a', 'btn quiet', q.c); a.href = q.l; var left = Q.map(function (x, k) { return k; }).filter(function (k) { return first[Q[k].k] == null; }), to = left.filter(function (k) { return k > at; })[0]; if (to == null) to = left[0];
-        var nx = all ? button('btn', 'See your result', function () { res.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); res.querySelector('.dr-v').focus({ preventScroll: true }); }) : button('btn', 'Next question', function () { ask(to, true); }), re = button('fd-l', 'Draw it again', function () { ask(at, true, true); });
+        var nx = all ? button('btn', 'See your result', function () { res.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); res.querySelector('.dr-v').focus({ preventScroll: true }); }) : button('btn', 'Next question', function () { ask(to, true); }), re = button('fd-l', 'Try it again', function () { ask(at, true, true); });
         if (all && old) acts.replaceChildren(a, re); else acts.replaceChildren(nx, a, re); keys.remove(); if (old) return; h.focus({ preventScroll: true });
         if (!G.small) return; var y = hold.getBoundingClientRect(); if (y.top < 0 || y.bottom > innerHeight) hold.scrollIntoView({ block: 'start' });
       }
