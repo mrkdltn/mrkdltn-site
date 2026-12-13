@@ -180,10 +180,12 @@
     bar('en-use', uh, 'how-many-used-each-measure', () => `How many local authorities used each measure, ${ay(L)}`, () => ({cols: [{t: 'Measure'}].concat(SEG.map((s) => T.cnt(s[1]))), rows: MS.map(([c, n]) => { const sp = spread(c, L); return {cells: [n].concat(SEG.map((s) => sp[s[0]]))}; })}));
   }
 
-  d3.json('/attendance/data/prm.json').then((j) => { D = j; j.cols.forEach((c, i) => { C[c] = i; });
+  const start = () => d3.json('/attendance/data/prm.json').then((j) => { D = j; j.cols.forEach((c, i) => { C[c] = i; });
     if (area) { let last = ''; const go = () => { const sig = location.search + '|' + (($('gx-name') || {}).textContent || ''); if (sig === last) return; last = sig; place(); };
       const nm = $('gx-name'); if (nm) new MutationObserver(go).observe(nm, {childList: true, characterData: true, subtree: true}); addEventListener('popstate', () => setTimeout(go, 50)); go();
       let t = null; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { last = ''; go(); }, 200); }); addEventListener('ax-redraw', () => { last = ''; go(); }); }
     if (all) { england(); addEventListener('ax-redraw', england); let t = null, w = innerWidth; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(england, 200); }); }
   }).catch(() => { const c = $('gx-enf-c') || $('px-enf-c'); if (c) c.hidden = true; });
+  // on a place's page this belongs to another tab, so it waits until the page has drawn its first figures
+  if (area && window.AXready && !AXready.done) addEventListener('ax-drawn', start, {once: true}); else start();
 })();
