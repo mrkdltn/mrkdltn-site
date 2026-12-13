@@ -114,6 +114,13 @@ def finding_problems():
         for q in json.load(f):
             if not os.path.exists(os.path.join(home, 'draw', q['k'] + '.png')):
                 probs.append(f"drawing question without a share card: {q['k']}")
+    with open(os.path.join(home, 'draw', 'index.json'), encoding='utf-8') as f:
+        days = json.load(f)['days']
+    for i in range(days):
+        p = os.path.join(home, 'draw', 'd', f'{i}.json')
+        if not os.path.exists(p) or len({q['k'] for q in json.load(open(p, encoding='utf-8'))}) != 3:
+            probs.append(f'drawing game: day {i} does not have three questions')
+    probs += [f'drawing game: no share card {n}' for n in ['daily'] + [f'beat/{s}' for s in range(101)] if not os.path.exists(os.path.join(home, 'draw', n + '.png'))]
     return probs
 
 

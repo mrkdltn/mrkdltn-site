@@ -1,27 +1,37 @@
-// Pages Function: /draw/<key>/ is the home page opened at one "Draw it yourself" question, with that question's title and
-// share card, which show the question and never the answer (scripts/home/draw.py). No bindings. An unknown key goes home.
+// Pages Function: /draw/<day>/ is the game (site/draw/index.html) opened at one day's three questions, and with ?beat=<score>,
+// from a shared result, its title and card ask whether the reader can beat that score. /draw/<key>/ opens one of the three
+// questions first asked. No title or card shows an answer (scripts/home/draw.py). No bindings. Anything else goes to /draw/.
 async function get({env, request, params}) {
-  const key = String(params.key || ''), home = new URL('/', request.url);
-  let q = null;
-  try {
-    const r = await env.ASSETS.fetch(new URL('/assets/home/draw.json', request.url));
-    if (r.ok) q = (await r.json()).find((x) => x.k === key) || null;
-  } catch (e) { /* treated as not found */ }
-  if (!q) return Response.redirect(home.toString(), 302);
-  const page = await env.ASSETS.fetch(home);
-  const url = `https://mrkdltn.com/draw/${key}/`, text = 'Draw what you think happened, then see the real line and your score out of 100.';
+  const key = String(params.key || ''), here = new URL(request.url), page = new URL('/draw/', here), raw = here.searchParams.get('beat') || '';
+  const beat = /^\d{1,3}$/.test(raw) ? Math.min(100, Number(raw)) : null;
+  let title, card, alt, url = `https://mrkdltn.com/draw/${key}/`;
+  let text = 'Three patterns in England’s schools. Draw what you think happened, then see the real line and your score out of 100.';
+  if (/^\d{4}-\d\d-\d\d$/.test(key) && !Number.isNaN(Date.parse(key))) {
+    const when = new Date(key + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+    title = beat == null ? `Draw it yourself, ${when}` : `Can you beat ${beat}?`;
+    card = beat == null ? 'daily' : `beat/${beat}`;
+    alt = beat == null ? 'Three patterns a day. An empty chart waits for a line to be drawn.' : `Draw it yourself. Can you beat ${beat} out of 100?`;
+    if (beat != null) { url += `?beat=${beat}`; text = `Someone scored ${beat} out of 100 drawing three patterns in England’s schools. Draw yours.`; }
+  } else {
+    let q = null;
+    try {
+      const r = await env.ASSETS.fetch(new URL('/assets/home/draw.json', here));
+      if (r.ok) q = (await r.json()).find((x) => x.k === key) || null;
+    } catch (e) { /* treated as not found */ }
+    if (!q) return Response.redirect(page.toString(), 302);
+    title = `Draw it yourself: ${q.q}`; card = key; alt = `${q.q} An empty chart waits for a line to be drawn.`;
+  }
   const set = (v) => ({element(e) { e.setAttribute('content', v); }});
   return new HTMLRewriter()
-    .on('title', {element(e) { e.setInnerContent(`${q.q} · Mark Dalton`); }})
+    .on('title', {element(e) { e.setInnerContent(`${title} · Mark Dalton`); }})
     .on('meta[name="description"]', set(text))
-    .on('meta[property="og:title"]', set(`Draw it yourself: ${q.q}`))
+    .on('meta[property="og:title"]', set(title))
     .on('meta[property="og:description"]', set(text))
     .on('meta[property="og:url"]', set(url))
-    .on('meta[property="og:image"]', set(new URL(`/assets/home/draw/${key}.png`, request.url).toString()))
-    .on('meta[property="og:image:type"]', set('image/png'))
-    .on('meta[property="og:image:alt"]', set(`${q.q} An empty chart waits for a line to be drawn.`))
-    .on('link[rel="canonical"]', {element(e) { e.setAttribute('href', url); e.after('<meta name="robots" content="noindex">', {html: true}); }})
-    .transform(page);
+    .on('meta[property="og:image"]', set(new URL(`/assets/home/draw/${card}.png`, here).toString()))
+    .on('meta[property="og:image:alt"]', set(alt))
+    .on('link[rel="canonical"]', {element(e) { e.setAttribute('href', 'https://mrkdltn.com/draw/'); e.after('<meta name="robots" content="noindex">', {html: true}); }})
+    .transform(await env.ASSETS.fetch(page));
 }
 
 // HEAD is answered as GET is, without the body: link checkers and some crawlers ask with HEAD.

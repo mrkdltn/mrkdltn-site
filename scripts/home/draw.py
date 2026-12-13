@@ -1,43 +1,173 @@
-"""'Draw it yourself' on the home page: the questions a visitor answers by drawing a line before seeing the real one.
+"""Draw it yourself: three national patterns a day, each answered by drawing a line before seeing the real one.
 
-Writes site/assets/home/draw.json, read by site/assets/draw.js. Each question:
-  k key, q question, how what to draw, x the labels along the foot, v the real values (null where none was published),
-  g how many points are given at the start, top the top of the scale, u unit ('%' or ''), w what a gap is measured in,
-  a the answer in words, n the note, s the source, l the link and c its words, e the two ends of the foot (groups only).
-The scale is a round number well above the answer, so that it does not give the answer away. National patterns only: no place or
-school is named, and no cause is given.
-  z the miss that scores 0: twice the average miss of a flat line, so that a flat line scores 50 on every question,
-  h how near a point must be to count as a hit, hw the same in words.
-Each question also has a share card, site/assets/home/draw/<key>.png, which shows the question and never the answer; the page that
-carries it is functions/draw/[key].js. An answer is written from the data, and the build stops if its claim is no longer true.
+The questions come from draw_bank.py. This file gives each its scale, its scoring and its answer in words, and writes
+  site/assets/home/draw/index.json      the first day, how many days the calendar runs before it starts again, the questions in all
+  site/assets/home/draw/d/<n>.json      the three questions of the calendar's day n (0 is the first day)
+  site/assets/home/draw.json            the three first asked, which keep their own addresses (/draw/absence/, meals, results)
+  site/assets/home/draw/*.png           share cards: one for the day, one for each of those three. None shows an answer.
+  site/assets/home/draw/beat/<s>.png    the card of a link that says "can you beat this score?", one for each score from 0 to 100
+read by site/assets/draw.js; the pages that carry the cards are functions/draw/[key].js.
+
+The calendar is data/raw/draw_schedule.csv, committed, so that everyone has the same three on the same day and a build never
+changes a day. A question that drops out of the bank is replaced by one the calendar does not use. To draw up a new calendar:
+    python3 scripts/home/draw.py --schedule      (it changes every day's questions: only before the game starts, or for a new run)
+
+Scoring: 100 less the average miss, as a share of z, the miss that scores 0. z is twice the average miss of a flat line, so a flat
+line scores 50; where the pattern itself is nearly flat, z is at least 15% of the scale and a flat line scores more, as it should.
 """
+import csv
 import json
 import os
+import sys
+import zlib
 
+import draw_bank as D
 import findings as F
 
-SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site')
-OUT = os.path.join(SITE, 'assets', 'home', 'draw.json')
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+HOME = os.path.join(ROOT, 'site', 'assets', 'home')
+OUT, PLAN = os.path.join(HOME, 'draw'), os.path.join(ROOT, 'data', 'raw', 'draw_schedule.csv')
+START = '2026-12-13'          # the calendar's day 0; set to the launch day before going live, and never moved after it
+FIRST = ('absence', 'meals', 'results')
+OPEN = ['weekday-S-abs', 'ks4-nor-a8', 'month-P-hol']          # the first day's three
+TOPS = [.4, .8, 1.2, 1.6, 2, 2.4, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 60, 80, 100, 120, 160, 200, 400, 800, 1200, 1600, 2000, 2400, 4000, 6000, 8000]
+HITS = [.01, .02, .05, .1, .2, .5, 1, 2, 3, 5, 10, 20, 50, 100, 200]
+FIXED = {'absence': 16, 'meals': 20}
+WEEK = dict(zip(('Mon', 'Tue', 'Wed', 'Thu', 'Fri'), ('on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday')), **{m[:3]: 'in ' + m for m in F.MONTHS}, **{f'KS{i}': f'at key stage {i}' for i in range(1, 5)})
+NTH = {'2nd': 'in the 2nd group', '3rd': 'in the middle group', '4th': 'in the 4th group'}
+GRADE = {v: k for k, v in D.GSH.items()}
 
 
-def J(*p):
-    return json.load(open(os.path.join(SITE, *p), encoding='utf-8'))
+def show(q, v):
+    return F.n0(v) if q['w'] == 'words' else f"{F.r1(v):.1f}{q['u']}" if q['d'] == 1 else F.p2(v) if q['d'] == 2 else f"{int(v + .5 + 1e-9)}{q['u']}"
+
+
+def place(q, x):
+    if x in GRADE:
+        return ('where the lowest grade is ' if q['k'].startswith('next-') else 'at ') + GRADE[x]
+    if q['e'].startswith('Deprivation'):
+        return {'Least': 'in the least deprived fifth', 'Most': 'in the most deprived fifth'}.get(x) or NTH[x]
+    return {'Fewest': 'in the schools with the fewest', 'Most': 'in those with the most', 'Smallest': 'in the smallest schools', 'Largest': 'in the largest'}.get(x) or NTH.get(x) or WEEK.get(x) or x
+
+
+def listed(t):
+    """on Monday, Tuesday and Wednesday"""
+    w = t[0].split(' ')[0] + ' '
+    if len(t) > 1 and all(x.startswith(w) for x in t):
+        t = t[:1] + [x[len(w):] for x in t[1:]]
+    return ', '.join(t[:-1]) + ' and ' + t[-1] if len(t) > 1 else t[0]
+
+
+def tell(q):
+    """The answer in words, from the figures as they are shown: nothing is called highest that only ties for it."""
+    k, g, x = q['kind'], q['g'], q['x']
+    pts = [(n, v, show(q, v)) for n, v in list(zip(x, q['v']))[g - 1:] if v is not None]
+    a, z, vs = pts[0], pts[-1], [p[1] for p in pts]
+    hi, lo = max(pts, key=lambda p: p[1]), min(pts, key=lambda p: p[1])
+    both = lambda p: listed([place(q, n) for n, _, s in pts if s == p[2]])
+    wide, ends = (hi[1] - lo[1]) / hi[1], abs(z[1] - a[1]) / hi[1]
+    flat = wide <= .05 or (wide <= .08 and ends <= .04)
+    if k == 'time':
+        it = 'The gap' if q['f'] == 'gap' else 'It'
+        when = lambda p: listed([n for n, _, s in pts if s == p[2]])
+        if hi[2] not in (a[2], z[2]):
+            return f"{it} went from {a[2]} in {a[0]} to a high of {hi[2]} in {when(hi)}, and was {z[2]} in {z[0]}."
+        if lo[2] not in (a[2], z[2]):
+            return f"{it} went from {a[2]} in {a[0]} to a low of {lo[2]} in {when(lo)}, and was {z[2]} in {z[0]}."
+        return f"{it} {'was the same at each end, ' + a[2] if a[2] == z[2] else ('rose' if z[1] > a[1] else 'fell') + ' from ' + a[2]} in {a[0]} {'and' if a[2] == z[2] else 'to ' + z[2] + ' in'} {z[0]}."
+    if k == 'spread':
+        unit = '' if 'Attainment' in q['e'] else '%'
+        return f"The largest group is {' and '.join(n + unit for n, _, s in pts if s == hi[2])}, with {hi[2]} of schools."
+    if flat and k != 'time':
+        return f"There is little pattern: it is between {lo[2]} and {hi[2]} throughout."
+    if k == 'week' and sum(p[2] == lo[2] for p in pts) == len(pts) - 1 > 2:
+        return f"It is {hi[2]} {place(q, hi[0])} and {lo[2]} on every other day."
+    if k == 'week':
+        return f"It is highest {both(hi)}, at {hi[2]}, and lowest {both(lo)}, at {lo[2]}."
+    up = z[1] > a[1]
+    ends = f"from {a[2]} {place(q, a[0])} to {z[2]} {place(q, z[0])}"
+    if all(m < n for m, n in zip(vs, vs[1:])) or all(m > n for m, n in zip(vs, vs[1:])):
+        return f"It is {'higher' if up else 'lower'} at every step, {ends}."
+    inside = [p for p in (hi, lo) if p[2] not in (a[2], z[2])]
+    if len(inside) == 2:
+        return f"It goes {ends}. It is highest {both(hi)}, at {hi[2]}, and lowest {both(lo)}, at {lo[2]}."
+    if len(inside) == 1 and abs(z[1] - a[1]) > .15 * hi[1] and min(abs(inside[0][1] - a[1]), abs(inside[0][1] - z[1])) < .07 * hi[1]:
+        return f"It is {'higher' if up else 'lower'} overall, {ends}, though not at every step."
+    if a[2] == z[2] or (hi[2] not in (a[2], z[2]) and lo[2] in (a[2], z[2])):
+        p, w = (hi, 'highest') if hi[2] not in (a[2], z[2]) else (lo, 'lowest')
+        return f"It goes {ends}, and is {w} {both(p)}, at {p[2]}."
+    if lo[2] not in (a[2], z[2]):
+        return f"It goes {ends}, and is lowest {both(lo)}, at {lo[2]}."
+    return f"It is {'higher' if up else 'lower'} overall, {ends}, though not at every step."
+
+
+def finish(q):
+    q = dict(q, v=[None if x is None else round(x, 4) for x in q['v']])
+    drawn = [x for x in q['v'][q['g']:] if x is not None]
+    if q['w'] == 'points':
+        q['top'] = 90
+    else:          # a round number above the answer, by a margin that differs from question to question, so that it gives nothing away
+        need = max(x for x in q['v'] if x is not None) * (1.35, 1.7, 2.1)[zlib.crc32(q['k'].encode()) % 3]
+        q['top'] = FIXED.get(q['k']) or next(t for t in TOPS if t >= need)
+        if q['u'] == '%':
+            q['top'] = min(100, q['top'])
+    base = q['v'][q['g'] - 1]
+    miss = sum(abs(x - base) for x in drawn) / len(drawn)
+    q['z'] = round(max(2 * miss, .15 * q['top']), 4)
+    q['fl'] = round(100 * (1 - miss / q['z']))
+    q['h'] = max(h for h in HITS if h <= max(.01, .035 * q['top']))
+    one = q['w'].replace('points', 'point').replace('notices', 'notice').replace('words', 'word')
+    q['hw'] = 'half a percentage point' if q['h'] == .5 and q['u'] == '%' else f"{q['h']:g} {one if q['h'] == 1 else q['w']}"
+    q['a'] = tell(q)
+    return {k: q[k] for k in ('k', 'q', 'how', 'x', 'v', 'g', 'top', 'u', 'w', 'd', 'e', 'z', 'fl', 'h', 'hw', 'a', 'n', 's', 'l', 'c')}
+
+
+def worth(q):
+    """Left out: a question whose figures, as shown, are all the same, and England among the regions."""
+    return len({show(q, v) for v in q['v'][q['g'] - 1:] if v is not None}) > 1 and q['k'] not in ('region-P-abs-england', 'region-S-pa-england')
+
+
+def schedule(Q):
+    """Each family spread evenly through the calendar, three families a day."""
+    left = [q for q in Q if q['k'] not in OPEN and q['k'] not in FIRST]
+    by = {}
+    for q in sorted(left, key=lambda q: zlib.crc32(q['k'].encode())):
+        by.setdefault(q['f'], []).append(q['k'])
+    fam = {q['k']: q['f'] for q in Q}
+    line = [k for _, k in sorted(((i + (zlib.crc32(f.encode()) % 97) / 97) / len(ks), k) for f, ks in by.items() for i, k in enumerate(ks))]
+    days = [list(OPEN)]
+    while len(line) >= 3:
+        d = []
+        for k in line:
+            if fam[k] not in {fam[x] for x in d} and not (fam[k] in {fam[x] for x in days[-1]} and len({fam[x] for x in line}) > 6):
+                d.append(k)
+            if len(d) == 3:
+                break
+        if len(d) < 3:
+            break
+        for k in d:
+            line.remove(k)
+        days.append(d)
+    with open(PLAN, 'w', encoding='utf-8', newline='\n') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['day', 'q1', 'q2', 'q3'])
+        w.writerows([i] + d for i, d in enumerate(days))
+    print(f'calendar: {len(days)} days; not used: {", ".join(line) or "none"}')
 
 
 def cards(Q):
     """1200 x 630: the question on midnight, and its chart with the line still to be drawn."""
     from PIL import Image, ImageDraw
     import cards as C
-    out = os.path.join(SITE, 'assets', 'home', 'draw')
-    os.makedirs(out, exist_ok=True)
     disp, sans = C.site_meta.fonts()
-    for q in Q:
+    daily = dict(Q[0], k='daily', q='Three patterns a day. Draw each line, then see the real one.')
+    for q in [daily] + Q:
         im = Image.new('RGB', (C.W, C.H), '#FFFFFF')
         d = ImageDraw.Draw(im)
         d.rectangle([0, 0, 560, C.H], fill=C.MIDNIGHT)
         d.rectangle([560, 0, 563, C.H], fill=C.BRASS)
         d.text((44, 50), 'Mark Dalton', font=disp(31), fill=C.IVORY)
-        d.text((44, C.FOOT), 'mrkdltn.com', font=sans(22, 500), fill=C.SLATE, anchor='ls')
+        d.text((44, C.FOOT), 'mrkdltn.com/draw', font=sans(22, 500), fill=C.SLATE, anchor='ls')
         size = 54
         while len(C.site_meta.wrap(d, q['q'], disp(size), 470)) > 6:
             size -= 2
@@ -59,56 +189,74 @@ def cards(Q):
             d.line([(X(i), Y(q['v'][i])) for i in range(a + 1)], fill=C.MIDNIGHT, width=7, joint='curve')
         d.ellipse([X(a) - 11, Y(q['v'][a]) - 11, X(a) + 11, Y(q['v'][a]) + 11], fill=C.MIDNIGHT)
         for i in sorted({0, a, n}):
-            d.text((X(i) + (20 if i == n and not q.get('e') else 0), b + 16), q['x'][i], font=sans(20, 450), fill=C.MUTED, anchor='lt' if i == 0 else 'rt' if i == n else 'mt')
-        d.text(((l + r) / 2, b + 62), q.get('e') or 'Absence in secondary schools, England', font=sans(20, 450), fill=C.MUTED, anchor='mm')
-        im.quantize(64).save(os.path.join(out, q['k'] + '.png'), 'PNG', optimize=True)
+            d.text((X(i) + (20 if i == n and not q['e'] else 0), b + 16), q['x'][i], font=sans(20, 450), fill=C.MUTED, anchor='lt' if i == 0 else 'rt' if i == n else 'mt')
+        d.text(((l + r) / 2, b + 62), q['e'] or 'Absence in secondary schools, England', font=sans(20, 450), fill=C.MUTED, anchor='mm')
+        im.quantize(64).save(os.path.join(OUT, q['k'] + '.png'), 'PNG', optimize=True)
 
 
-def main(ks4):
-    B, T = J('attendance', 'data', 'bench.json'), J('attendance', 'data', 'patterns.json')
-    yr, r1 = F.yr, F.d1
-    E, last = B['bench']['E']['S'], B['fy_last']
-    years = [str(y) for y in range(2013, int(last) + 1)]
-    v = [E[y][0] / 100 if y in E else None for y in years]
-    base, peak = E['2018'][0] / 100, max(E[y][0] / 100 for y in years if y in E and int(y) > 2018)
-    top = next(y for y in years if int(y) > 2018 and y in E and r1(E[y][0] / 100) == r1(peak))          # the first year at that figure, as shown
-    src = f"DfE, Absence rates by school level, {yr(last)}, published {F.day(B['release']['full_year']['published'])}"
-    Q = []
-    assert base < v[-1] < peak, 'draw: the claim about absence since 2018/19 no longer holds'
-    Q.append({'k': 'absence', 'q': 'What has happened to absence in secondary schools since 2018/19?',
-              'how': f'The line shows the share of school sessions missed up to 2018/19. Draw the rest, to {yr(last)}.',
-              'x': [yr(y) for y in years], 'v': v, 'g': years.index('2018') + 1, 'top': 16, 'h': 0.5, 'hw': 'half a percentage point', 'u': '%', 'w': 'percentage points',
-              'a': f'It rose from {r1(base)}% in 2018/19 to {r1(peak)}% in {yr(top)}, and by {yr(last)} had come down only to {r1(v[-1])}%.',
-              'n': 'State-funded secondary schools in England, authorised and unauthorised absence together. A session is half a school day. No figures were published for 2019/20, so your line is not measured there. 2020/21 was a year of partial school closures.',
-              's': src, 'l': '/attendance/patterns/?tab=time', 'c': 'See absence over time'})
-    five = ['Fewest', '2nd', '3rd', '4th', 'Most']
-    g = [r[T['fy'].index(last)][0] / 100 for r in T['gradient']['S']['rate']]
-    assert all(g[i] < g[i + 1] for i in range(4)), 'draw: the claim about absence and free school meals no longer holds'
-    Q.append({'k': 'meals', 'q': 'How does absence change as more of a school’s pupils are eligible for free school meals?',
-              'how': 'Secondary schools are in five equal groups, from the fewest eligible pupils to the most. The first is given. Draw the other four.',
-              'x': five, 'e': 'Pupils eligible for free school meals', 'v': g, 'g': 1, 'top': 20, 'h': 0.5, 'hw': 'half a percentage point', 'u': '%', 'w': 'percentage points',
-              'a': f'It is higher at every step, from {r1(g[0])}% of sessions missed in the schools with the fewest eligible pupils to {r1(g[4])}% in those with the most.',
-              'n': f'State-funded secondary schools in England, {yr(last)}, grouped by their share of eligible pupils today. The figure is for all pupils in each group of schools, not only those eligible. Nothing else is held constant.',
-              's': src, 'l': '/attendance/patterns/?tab=overview', 'c': 'Explore the pattern'})
-    R = sorted((r for r in ks4 if r['a8'] not in ('', None) and r['dis_pct'] not in ('', None)), key=lambda r: (float(r['dis_pct']), r['urn']))
-    a = F.fifths(R, lambda r: float(r['a8']))
-    assert all(a[i] > a[i + 1] for i in range(4)), 'draw: the claim about Attainment 8 no longer holds'
-    Q.append({'k': 'results', 'q': 'How do GCSE results change as more of a school’s pupils are disadvantaged?',
-              'how': 'Secondary schools are in five equal groups, from the fewest disadvantaged pupils to the most. The first is given. Draw Attainment 8 at the typical school in the other four.',
-              'x': five, 'e': 'Disadvantaged pupils', 'v': a, 'g': 1, 'top': 90, 'h': 2, 'hw': 'two points', 'u': '', 'w': 'points',
-              'a': f'Attainment 8 is lower at every step, from {r1(a[0])} at the typical school in the group with the fewest disadvantaged pupils to {r1(a[4])} in the group with the most.',
-              'n': f'{len(R):,} secondary schools in England, 2025/26 provisional; selective schools are included. The typical school is the middle one of its group. Attainment 8 is a score out of 90 for a pupil’s grades across eight GCSE-level slots. Nothing else is held constant.',
-              's': 'DfE, Key stage 4 performance 2025/26 (provisional)', 'l': '/explorer/explore/dis_pct/', 'c': 'Explore every secondary school'})
-    for q in Q:
-        q['v'] = [None if x is None else round(x, 4) for x in q['v']]
-        base = q['v'][q['g'] - 1]
-        miss = [abs(x - base) for x in q['v'][q['g']:] if x is not None]
-        q['z'] = round(2 * sum(miss) / len(miss), 4)
-    json.dump(Q, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
-    cards(Q)
-    print('draw it yourself:', [(q['k'], [None if x is None else round(x, 1) for x in q['v']]) for q in Q])
+def beat_cards():
+    """One card for each score from 0 to 100, for a link that says: can you beat this?"""
+    from PIL import Image, ImageDraw
+    import cards as C
+    disp, sans = C.site_meta.fonts()
+    os.makedirs(os.path.join(OUT, 'beat'), exist_ok=True)
+    for s in range(101):
+        im = Image.new('RGB', (C.W, C.H), C.MIDNIGHT)
+        d = ImageDraw.Draw(im)
+        d.text((64, 60), 'Mark Dalton', font=disp(31), fill=C.IVORY)
+        d.text((64, 232), 'Draw it yourself', font=sans(26, 650), fill=C.BRASS, anchor='ls')
+        d.text((64, 262), 'Can you', font=disp(104), fill=C.IVORY)
+        d.text((64, 372), f'beat {s}?', font=disp(104), fill=C.IVORY)
+        d.text((64, C.FOOT), 'Three patterns in England’s schools, drawn by hand', font=sans(24, 500), fill=C.SLATE, anchor='ls')
+        k, r = 3, 178          # the ring is drawn large and reduced, for a clean edge
+        g = Image.new('RGB', (420 * k, 420 * k), C.MIDNIGHT)
+        e, b = ImageDraw.Draw(g), [(210 - r) * k, (210 - r) * k, (210 + r) * k, (210 + r) * k]
+        e.arc(b, 0, 360, fill='#24364F', width=40 * k)
+        if s:
+            e.arc(b, -90, -90 + 3.6 * s, fill='#C9A24B' if s >= 75 else '#4E9488' if s >= 50 else '#8A94A6', width=40 * k)
+        im.paste(g.resize((420, 420), Image.LANCZOS), (706, 105))
+        d.text((916, 312), str(s), font=disp(150), fill=C.IVORY, anchor='mm')
+        im.quantize(64).save(os.path.join(OUT, 'beat', f'{s}.png'), 'PNG', optimize=True)
+
+
+def save(path, o):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def main(ks4, rc, plan=False):
+    """After findings.main: some questions take their figures from the findings."""
+    Q = [q for q in D.build(ks4, rc) if worth(q)]
+    if plan:
+        schedule(Q)
+    by = {q['k']: finish(q) for q in Q}
+    with open(PLAN, encoding='utf-8') as f:
+        days = [[r['q1'], r['q2'], r['q3']] for r in csv.DictReader(f)]
+    used = {k for d in days for k in d}
+    spare, gone = [k for k in by if k not in used and k not in FIRST], 0
+    os.makedirs(os.path.join(OUT, 'd'), exist_ok=True)
+    for i, d in enumerate(days):
+        for j, k in enumerate(d):
+            if k not in by:
+                gone += 1
+                d[j] = spare.pop(0) if spare else FIRST[gone % 3]
+                print(f'  draw: day {i}: {k} has dropped out of the data; {d[j]} takes its place')
+        save(os.path.join(OUT, 'd', f'{i}.json'), [by[k] for k in d])
+    save(os.path.join(OUT, 'index.json'), {'start': START, 'days': len(days), 'n': len(by)})
+    first = [by[k] for k in FIRST]
+    save(os.path.join(HOME, 'draw.json'), first)
+    cards(first)
+    beat_cards()
+    print(f'draw it yourself: {len(by)} questions, {len(days)} days of three')
+    return by
 
 
 if __name__ == '__main__':
-    j = J('explorer', 'data', 'ks4.json')
-    main([{c: ('' if j['data'][c][i] is None else str(j['data'][c][i])) for c in ('urn', 'a8', 'dis_pct')} for i in range(j['n'])])
+    def cols(p):
+        j = F.J('site/explorer/data/' + p)
+        return [{c: ('' if j['data'][c][i] is None else j['codes'][c][j['data'][c][i]] if c in j['codes'] else str(j['data'][c][i])) for c in j['cols']} for i in range(j['n'])]
+    os.chdir(ROOT)
+    a, b = cols('ks4.json'), cols('rc.json')
+    F.OUT = os.devnull
+    F.main(a, b)
+    main(a, b, '--schedule' in sys.argv)
