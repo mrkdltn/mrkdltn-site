@@ -124,3 +124,26 @@ Primaries launch with three readings: England, the 50 similar schools (open repl
 | `scripts/build_ks2.py` | Called from `build_data.py` on every build: `site/explorer/data/ks2/` shards (`<urn % 128>.json`), `meta.json`, `names.json`; `records()` feeds `build_pages.py` (description, share card) |
 | `scripts/test_ks2.mjs` | Reproduces every figure and decides every reading again |
 | `site/explorer/primary.js`, `primary.css` | The `#ks2` section on school pages |
+
+## 13. Amendment 1: the 2025/26 revised data (written 13 December 2026, before any model is refitted)
+
+Mark's yes of 13 December 2026, to a preview. Branch `ks2-2026`. Where this section differs from sections 1 to 12, this section wins; those are kept as the record of the version built on 2024/25 results.
+
+**Data.** The same three DfE data sets, version 2.0 (schools) and 2.0.1 (local authority and national), published 10 December 2026, covering 2023/24 to 2025/26. 2022/23, and with it the old KS1 stand-in, has left the files. The DfE expects a final update in spring 2027.
+
+**Headline year** 2025/26 revised; **last year** 2024/25. The school information file now gives the size of the previous two year groups, so last year's margin uses last year's own size, and no earlier figure is shown where that year group had fewer than 10 pupils.
+
+**Prior attainment** is the DfE's key stage 1 average points score of the 2025/26 Year 6 itself (assessed by teachers in summer 2022: English and maths equally, English being the mean of reading and writing). It replaces the stand-in with the same published weight, 0.38. The official model uses the KS1 results of pupils then in Years 4 and 5, so the replica is closer to it than before but still not the official list. Missing values are estimated from the other factors and flagged, as before. Stability is the 2025/26 Year 6's. Census factors are unchanged (January 2026). The similar schools will change for most schools.
+
+**Contextual model.** Same form (fractional logit), same factors, with the real KS1 score. Its reading is shown only if all four hold, decided now:
+
+1. the KS1 coefficient is positive;
+2. in five-fold cross-validation the squared correlation of predicted and actual RWM is at least 0.23 (the old model's in-sample 0.18 plus 0.05);
+3. in every tenth of schools by cross-validated prediction, the mean actual RWM is within 2 points of the mean prediction;
+4. every expected value is between 0% and 100%.
+
+If any fails, `KS2_CONTEXT` stays False and the page says the reading was tried and not used. The band rule is unchanged: one binomial standard error at England's RWM for the median year group, scaled by the square root of size.
+
+**Published progress scores** (new; Mark, 13 December). The DfE's KS1-to-KS2 progress scores in reading, writing and maths for 2025/26, exactly as published, with the DfE's 95% confidence interval, beside the share of the year group they cover. England's average is 0. They are worded only by the interval: above the average for pupils with similar starting points (the whole interval above 0), below it, or not clearly different. The file's `progress_measure_description` code (1 to 5) is not used: it gives 5 to schools whose interval includes 0, which does not match the bands in the DfE's technical guide, and the guide's 2026 thresholds had not been confirmed when this was written. No score is shown where the coverage implies fewer than 10 pupils. Progress is not added to the four readings and does not enter the match or the model: it is an outcome.
+
+**Not done.** No pupil-group figure, no list of schools by progress or by gap, no pages for primaries without a report card.
