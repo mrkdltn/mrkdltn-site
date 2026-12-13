@@ -175,7 +175,7 @@
   // ---------- the story ----------
   function story() {
     var s = S, m = M, eng = ID === 'E', K = [], g = 0, ph = { Primary: 'primary', Secondary: 'secondary', Special: 'special' }[s.p], most = Math.max.apply(null, s.n.split(' ').map(function (w) { return w.length; }));
-    var here = eng ? 'England' : 'This school', size = s.n.length > 34 || most > 14 ? 'long' : s.n.length <= 20 && most <= 9 ? 'huge' : '', place = [s.p ? s.p + ' school' : '', s.t].filter(Boolean).join(', ');
+    var here = eng ? 'England' : 'This school', size = s.n.length > 34 || most > 14 ? 'long' : s.n.length <= 20 && most <= 9 ? 'huge' : '', place = [s.p ? s.p + ' school' : '', town(s.t)].filter(Boolean).join(', ');
     K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: place, t: 'What a year, ' + s.n + '.', cls: size, p: 'Make your guesses, then see the real figures. It takes about two minutes.', dots: text('2026', [GOLD, GOLD, GOLD, PINK, WHITE]), cover: 1 });
 
     if (s.a) (function (i) {
@@ -294,10 +294,11 @@
 
   // ---------- choosing a school ----------
   var list = null; function norm(s) { return ' ' + String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function town(t) { t = t || ''; return t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[ -])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }) : t; }          // some are recorded in capitals
   function load() {
     return list || (list = Promise.all([get('/attendance/data/schools.json'), get('/assets/home/oe.json')]).then(function (r) {
       var d = r[0].data, P = { P: 'Primary', S: 'Secondary', X: 'Special' }, row = function (u, n, t, pc, sub) { return { u: u, n: n, s: sub.filter(Boolean).join(', '), nk: norm(n), key: norm(n + ' ' + t) + ' ' + ((pc || '') + ' ' + (pc || '').replace(' ', '')).toLowerCase() }; };
-      return d.urn.map(function (u, i) { return row(u, d.name[i], d.town[i], d.pc[i], [P[d.ph[i]], d.town[i], d.pc[i]]); }).concat(r[1].only.map(function (o) { return row(o[0], o[1], o[2], o[3], [o[2], o[3]]); }));
+      return d.urn.map(function (u, i) { return row(u, d.name[i], d.town[i], d.pc[i], [P[d.ph[i]], town(d.town[i]), d.pc[i]]); }).concat(r[1].only.map(function (o) { return row(o[0], o[1], o[2], o[3], [o[2], o[3]]); }));
     }).catch(function (e) { list = null; throw e; }));
   }
   function find(L, q) {
@@ -306,13 +307,18 @@
   }
   function chooser(x) {
     var f = el('div', 'y-f y-in'), l = el('label', '', 'Pick any school in England'), n = el('input'), r = el('div', 'y-l'); n.type = 'search'; n.id = 'y-find'; l.htmlFor = 'y-find'; n.placeholder = 'School, town or postcode'; n.autocomplete = 'off'; n.setAttribute('enterkeyhint', 'search'); r.hidden = true; f.append(l, n, r); x.append(f);
+    var room = function () {          // inside what can be seen, with a phone's keyboard up: below the box, or above it where there is more room
+      if (r.hidden || !r.isConnected) return; var v = window.visualViewport, top = v ? v.offsetTop : 0, h = v ? v.height : innerHeight, b = n.getBoundingClientRect(), under = top + h - b.bottom - 18, over = b.top - Math.max(top, main.getBoundingClientRect().top) - 12, up = under < 240 && over > under;
+      r.classList.toggle('up', up); r.style.maxHeight = Math.max(120, Math.min(420, up ? over : under)) + 'px';
+    };
+    if (window.visualViewport) visualViewport.onresize = visualViewport.onscroll = room;
     var fail = function () { r.replaceChildren(el('p', '', 'The list of schools did not load. Check the connection and try again.')); r.hidden = false; };
     n.addEventListener('focus', function () { load().catch(function () { /* tried again on typing */ }); });
     n.addEventListener('input', function () {
       var q = n.value; if (q.trim().length < 2) { r.hidden = true; return; }
       load().then(function (L) {
         if (n.value !== q) return; var F = find(L, q); r.replaceChildren.apply(r, F.slice(0, 8).map(function (s) { var b = btn('', s.n, function () { open(String(s.u), 1); }); b.append(el('small', '', s.s)); return b; }));
-        if (!F.length) r.append(el('p', '', 'Nothing matches. Try a town, a postcode or a shorter name.')); if (F.length > 8) r.append(el('p', '', 'First 8 of ' + num(F.length) + '. Add the town to narrow it.')); r.hidden = false; r.scrollTop = 0; say.textContent = F.length + ' schools found';
+        if (!F.length) r.append(el('p', '', 'Nothing matches. Try a town, a postcode or a shorter name.')); if (F.length > 8) r.append(el('p', '', 'First 8 of ' + num(F.length) + '. Add the town to narrow it.')); r.hidden = false; room(); r.scrollTop = 0; say.textContent = F.length + ' schools found';
       }, fail);
     });
     f.addEventListener('keydown', function (e) { var B = [].slice.call(r.querySelectorAll('button')), k = B.indexOf(document.activeElement); if (e.key === 'ArrowDown' && B.length) { e.preventDefault(); B[Math.min(B.length - 1, k + 1)].focus(); } if (e.key === 'ArrowUp' && k >= 0) { e.preventDefault(); (k ? B[k - 1] : n).focus(); } if (e.key === 'Escape') { r.hidden = true; n.focus(); } if (e.key === 'Enter' && e.target === n && B.length) { e.preventDefault(); B[0].click(); } });
