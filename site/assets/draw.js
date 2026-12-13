@@ -71,7 +71,8 @@
     var sofar = function () { return Q.filter(function (q) { return first[q.k] != null; }).length; }, at = Math.max(0, Q.findIndex(function (q) { return D ? first[q.k] == null : q.k === part; }));
     if (sofar() === 3) box.before(res); else box.after(res);
     if (beat != null && D) { var dare = el('p', 'dr-b'); dare.append(el('b', '', 'Someone scored ' + beat + ' on these three.'), sofar() === 3 ? ' You scored ' + mean3(rec) + '.' : ' Make your guesses and see if you can beat it.'); sec.querySelector('.dr-t').after(dare); }
-    head(); ask(at, false); if (sofar() === 3) result();
+    head(); ask(at, false); if (sofar() === 3) result(); else tell();
+    function tell() { window.EGday = D ? { d: D, live: live } : null; document.dispatchEvent(new CustomEvent('eg')); }          // for teams.js
 
     function head() {
       var t = tally(mine); sec.querySelector('.fd-k b').textContent = (!D ? 'Three to try' : live ? 'Today’s three, ' + words(D) : words(D) + ', an earlier day') + (D && t.streak > 1 ? ' · ' + t.streak + '-day streak' : '');
@@ -103,7 +104,7 @@
       if (!live) { var td = el('a', 'btn quiet', 'Play today’s three'); td.href = '/draw/'; a.append(td); } else if (!PAGE) { var al = el('a', 'fd-l', 'Your streak and earlier days'); al.href = '/draw/'; a.append(al); }
       var cm = el('div', 'dr-cm'); if (D) others(cm, x.score);
       n.append(a); if (live) { var w = el('p', 'dr-nx'); n.append(w); clock(w); }
-      res.replaceChildren(ring(x.score), n, g); if (D) res.append(cm); res.className = 'dr-e on';
+      res.replaceChildren(ring(x.score), n, g); if (D) res.append(cm); res.className = 'dr-e on'; tell();
     }
     // how the day's score compares: counted once, if finished on the day, and only looked up after that
     function others(cm, score) {

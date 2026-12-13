@@ -466,6 +466,7 @@ def page():
 <script src="/assets/front.js" defer></script>
 <script src="/assets/finding.js" defer></script>
 <script src="/assets/draw.js" defer></script>
+<script src="/assets/teams.js" defer></script>
 <script src="/assets/day.js" defer></script>
 </body>
 </html>

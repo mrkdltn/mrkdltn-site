@@ -82,6 +82,12 @@
 .mine-ask span{display:block;margin-top:-6px;font-size:15px}
 .mine-stop,.has-mine .mine-ask,.is-picking .mine-ask,.is-picking .try{display:none}.is-picking .mine-stop{display:block}
 button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}button.fr:focus-visible{outline:2px solid #0B1A2E;outline-offset:-2px}
+/* Educated Guess: teams (teams.js) */
+.tm-j{background:#F6F3EC;border-top:3px solid #C9A24B;padding:24px 28px;margin:0 0 30px}.tm-jh{font:400 30px/1.2 var(--display);margin:0 0 8px;overflow-wrap:anywhere}.tm-h,.tm-m{font:400 17px/1.5 var(--sans);color:#33405A;margin:0 0 12px;max-width:40em}.tm-m:empty{margin:0}.tm-n .tm-m{flex:1 1 100%;margin:0;font-weight:600;color:#7A2617}
+.tm-n{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end;margin:14px 0 6px}.tm-f{flex:1 1 260px;max-width:380px;font:600 16px/1.4 var(--sans);color:#0B1A2E}.tm-f span{display:block;font-weight:400;font-size:15px;color:#55627A}.tm-f input{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:48px;padding:10px 12px;border:1px solid #55627A;border-radius:0;background:#fff;color:#0B1A2E;font:400 17px/1.4 var(--sans)}.tm-f input:focus-visible{outline:3px solid #C9A24B;outline-offset:1px}.tm-n .btn{min-height:48px}.tm-n .btn:disabled{opacity:.6}
+.tm-s{margin:6px 0 0}.tm-s summary{font:600 17px/1.4 var(--sans);color:#0B1A2E;padding:11px 0;cursor:pointer;width:max-content}.tm-c{max-width:720px;margin:0 0 30px}.tm-c h3{font:400 26px/1.25 var(--display);margin:20px 0 8px;overflow-wrap:anywhere}.tm-a{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:16px 0 0}
+.tm-t{width:100%;border-collapse:collapse;font:400 17px/1.4 var(--sans);font-variant-numeric:tabular-nums lining-nums}.tm-t th,.tm-t td{text-align:left;padding:11px 10px;border-bottom:1px solid #D8DDE5;font-weight:400}.tm-t thead th{font-size:15px;color:#55627A;border-bottom-color:#55627A}.tm-t tbody th{overflow-wrap:anywhere;width:99%}.tm-t .r{text-align:right;white-space:nowrap}.tm-t .no{color:#55627A}.tm-t .me{background:#F6F3EC}.tm-t .me th,.tm-t .me td{font-weight:600}
+.tm-x{background:none;border:0;padding:10px 0;font:400 16px/1.4 var(--sans);color:#33405A;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}.tm-t .tm-x{font-size:15px;padding:0;margin:-10px 0 -10px 14px}.tm-x[data-sure]{color:#7A2617;font-weight:600}.dr-tm a{color:inherit}
 /* Educated Guess (draw.js) */
 .draw{background:#fff;color:#0B1A2E;border-top:2px solid #C9A24B;--ink:#0B1A2E}
 .draw .wrap{padding-top:34px;padding-bottom:44px}.draw .fd-k{margin-bottom:10px;min-height:45px}
@@ -163,6 +169,7 @@ button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}but
   .stop.wide{display:none}
   .tool-row{padding:16px 0}.tool-row .n{display:none}.lead-one .wcard:not(:first-child) .d{display:none}
   .draw #dr-n{flex:0 0 100%;height:36px}
+  .tm-j{padding:20px 18px}.tm-jh{font-size:27px}.tm-f{flex-basis:100%;max-width:none}.tm-n .btn{width:100%;justify-content:center;text-align:center}.tm-t th,.tm-t td{padding:11px 6px}
   .dr-cm{grid-template-columns:minmax(0,1fr);min-height:192px;align-content:start}.dr-e.on{padding:20px 18px;gap:16px;align-items:start;grid-template-columns:84px minmax(0,1fr)}.dr-e .dr-g,.dr-e .dr-g svg{width:84px;height:84px}.dr-e .dr-g b{font-size:34px}.dr-st{font-size:16px}.dp .wrap{padding-top:28px}.dp h2{font-size:28px}.dp-s{gap:10px}.dp-s div{padding:12px 14px}.dp-s dd{font-size:42px}.dp-l a{min-width:calc(33.3% - 7px)}.dp-in{font-size:18px}
   .draw .wrap{padding-top:22px;padding-bottom:30px}.dr-t{font-size:31px;margin-bottom:18px}.dr-q{font-size:19px}.dr-h,.dr-w{font-size:17px;margin-bottom:12px}.dr-s{gap:16px}.dr-g,.dr-g svg{width:108px;height:108px}.dr-g b{font-size:42px}.dr-v{font-size:27px}.dr{min-height:640px;align-content:start}.dr-a .btn{flex:1 1 100%;justify-content:center}
   .finding .wrap{padding-top:22px;padding-bottom:28px}.fd-k{margin-bottom:12px}.fd-k b{font-size:15px}.fd-d{font-size:17px}.fd-v{font-size:14px}.fd-v th{max-width:128px;min-width:60px;padding-right:10px}.fd-v .fd-x i{height:13px}

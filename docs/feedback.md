@@ -62,3 +62,5 @@ A change made because of a message goes on What's new (`site/explorer/updates/`)
 ## Also in this database
 
 `draw_scores` (live) and `draw_scores_preview` (previews) hold the tally for Educated Guess, written by `functions/api/draw.js`: day, score out of 100 and how many people got it. They are not feedback, hold nothing about anyone and need no triage.
+
+`team_groups`, `team_players` and `team_scores` (with `_preview` for previews) hold the teams of Educated Guess, written by `functions/api/team.js`: team names, nicknames and daily scores. If someone writes to ask for a nickname or a team to be deleted, tell Mark; do not delete or reply without him.
