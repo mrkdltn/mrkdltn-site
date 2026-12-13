@@ -1,8 +1,8 @@
 /* Educated Guess, played as a team: a link, a nickname and the day's table (functions/api/team.js keeps it). No accounts.
    draw.js says which day is being played (the event "eg") and keeps the day's scores in home-draw; this file sends them to the teams
    this browser has joined, kept in home-teams as [{ c: code, t: team, n: nickname, i: id, k: key, v: the last table seen }].
-   On /draw/ it draws the teams and the form to start one, and a joining panel when the address ends #team=<code> (invitations go to
-   /draw/join/, which has its own share card; /draw/ works too). The code stays
+   On /guess/ it draws the teams and the form to start one, and a joining panel when the address ends #<code> (invitations go to
+   /guess/team/, which has its own share card; the first links, /draw/#team=<code>, still work). The code stays
    after the # so that it is never part of an address sent to a server. On the home page it adds one line to the day's result.
    Every name is put on the page as text. */
 (function () {
@@ -35,7 +35,7 @@
   function all() { if (day) read().forEach(refresh); }
 
   function invite(b, t) {
-    var url = location.origin + '/draw/join/#team=' + t.c, text = 'Join my team, ' + t.t + ', on Educated Guess: three patterns in England’s schools, every day.', was = b.textContent;
+    var url = location.origin + '/guess/team/#' + t.c, text = 'Join my team, ' + t.t + ', on Educated Guess: three patterns in England’s schools, every day.', was = b.textContent;
     var copy = function () { var ok = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = was; }, 2500); }, no = function () { prompt('Copy this link', url); }; if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + url).then(ok, no); else no(); };
     if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: text, url: url }).catch(function (e) { if (e.name !== 'AbortError') copy(); }); else copy();
   }
@@ -53,7 +53,7 @@
   }
   var NICK = 'Everyone in the team sees it, with your scores. It need not be your name.';
 
-  // the teams on /draw/
+  // the teams on /guess/
   function table(t, v) {
     var w = el('table', 'tm-t'), c = el('caption', 'vh', t.t + ', ' + (live ? 'today' : 'this day')), h = el('tr'), th = el('thead'), tb = el('tbody');
     ['Place', 'Player', live ? 'Today' : 'This day', 'This week'].forEach(function (x, i) { var e = el('th', i > 1 ? 'r' : '', x); e.scope = 'col'; h.append(e); }); th.append(h);
@@ -81,8 +81,8 @@
     var d = box.querySelector('.tm-s'), t = field('Team name', 30, 'Such as a department, a year team or a group of friends.'), n = field('Your nickname', 20, NICK);
     var f = form([t, n], 'Start the team', function (v) { return ask({ do: 'make', team: v[0], nick: v[1] }); }); f.done = function () { d.open = false; t.input.value = n.input.value = ''; }; d.append(f);
   }
-  function joining() {          // the address ends #team=<code>: someone has been asked to play
-    var c = (location.hash.match(/^#team=([a-z2-9]{12})$/) || [])[1], old = document.querySelector('.tm-j'); if (old) old.remove(); if (!c || !box) return;
+  function joining() {          // the address ends with a team's code: someone has been asked to play
+    var c = (location.hash.match(/^#(?:team=)?([a-z2-9]{12})$/) || [])[1], old = document.querySelector('.tm-j'); if (old) old.remove(); if (!c || !box) return;
     if (read().some(function (t) { return t.c === c; })) { clear(); box.scrollIntoView(); return; }
     var p = el('section', 'tm-j'), h = el('h2', 'tm-jh', 'You have been asked to join a team'), w = el('p', 'tm-h', 'Play the same three questions each day and see who comes closest. There is nothing to sign up for.'); p.append(h, w);
     document.querySelector('#draw .wrap').prepend(p);
@@ -90,15 +90,15 @@
     var f = form([field('Your nickname', 20, NICK)], 'Join the team', function (v) { return ask({ do: 'join', code: c, nick: v[0] }); }); f.done = function () { p.replaceChildren(el('p', 'tm-h', 'You are in. Finish today’s three and your score goes into the table below.')); clear(); }; p.append(f);
     ask({ do: 'look', code: c }).then(function (j) { if (j.ok) h.textContent = 'You have been asked to join ' + j.team; else if (j.status === 404) { h.textContent = 'This team no longer exists'; w.textContent = 'You can still play today’s three, or start a team of your own below.'; f.remove(); } });
   }
-  function clear() { history.replaceState(null, '', (box ? '/draw/' : location.pathname) + location.search); }
+  function clear() { history.replaceState(null, '', (box ? '/guess/' : location.pathname) + location.search); }
 
   // one line in the day's result, on both pages
   function line() {
     var r = document.querySelector('.dr-e.on > div:not([class])'); if (!r || !day) return; var p = r.querySelector('.dr-tm') || el('p', 'dr-st dr-tm'), ts = read(); p.replaceChildren();
     ts.forEach(function (t, i) {
-      var v = views[t.i] || t.v, me = v && v.d === day && v.players && v.players.find(function (x) { return x.me; }), n = me && v.players.filter(function (x) { return x.s != null; }).length; if (i) p.append(el('br')); var a = el('a', '', t.t); a.href = '/draw/#teams'; p.append(a, me && me.s != null ? (n > 1 ? ': ' + nth(place(v.players, me)) + ' of ' + n + (live ? ' so far.' : '.') : ': you are the first to finish.') : '');
+      var v = views[t.i] || t.v, me = v && v.d === day && v.players && v.players.find(function (x) { return x.me; }), n = me && v.players.filter(function (x) { return x.s != null; }).length; if (i) p.append(el('br')); var a = el('a', '', t.t); a.href = '/guess/#teams'; p.append(a, me && me.s != null ? (n > 1 ? ': ' + nth(place(v.players, me)) + ' of ' + n + (live ? ' so far.' : '.') : ': you are the first to finish.') : '');
     });
-    if (!ts.length) { var b = el('a', '', 'Play against your colleagues'); b.href = '/draw/#teams'; p.append(b); }
+    if (!ts.length) { var b = el('a', '', 'Play against your colleagues'); b.href = '/guess/#teams'; p.append(b); }
     if (!p.isConnected) r.querySelector('.dr-a').before(p);
   }
   var asked = '';

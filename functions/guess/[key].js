@@ -1,10 +1,10 @@
-// Pages Function: /draw/<day>/ is the game (site/draw/index.html) opened at one day's three questions, and with ?beat=<score>,
-// from a shared result, its title and card ask whether the reader can beat that score. /draw/<key>/ opens one of the three
-// questions first asked. /draw/join/#team=<code> is an invitation to a team. No title or card shows an answer (scripts/home/draw.py). No bindings. Anything else goes to /draw/.
+// Pages Function: /guess/<day>/ is the game (site/guess/index.html) opened at one day's three questions, and with ?beat=<score>,
+// from a shared result, its title and card ask whether the reader can beat that score. /guess/<key>/ opens one of the three
+// questions first asked. /guess/team/#<code> is an invitation to a team. No title or card shows an answer (scripts/home/draw.py). No bindings. Anything else goes to /guess/.
 async function get({env, request, params}) {
-  const key = String(params.key || ''), here = new URL(request.url), page = new URL('/draw/', here), raw = here.searchParams.get('beat') || '';
+  const key = String(params.key || ''), here = new URL(request.url), page = new URL('/guess/', here), raw = here.searchParams.get('beat') || '';
   const beat = /^\d{1,3}$/.test(raw) ? Math.min(100, Number(raw)) : null;
-  let title, card, alt, url = `https://mrkdltn.com/draw/${key}/`;
+  let title, card, alt, url = `https://mrkdltn.com/guess/${key}/`;
   let text = 'Three patterns in England’s schools. Say what you think happened, then see the real figures and your score out of 100.';
   if (/^\d{4}-\d\d-\d\d$/.test(key) && !Number.isNaN(Date.parse(key))) {
     const when = new Date(key + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', timeZone: 'UTC'});
@@ -12,7 +12,7 @@ async function get({env, request, params}) {
     card = beat == null ? 'daily' : `beat/${beat}`;
     alt = beat == null ? 'Three patterns a day. An empty chart waits for a line to be drawn.' : `Educated Guess. Can you beat ${beat} out of 100?`;
     if (beat != null) { url += `?beat=${beat}`; text = `Someone scored ${beat} out of 100 on three patterns in England’s schools. Make your own guesses.`; }
-  } else if (key === 'join') {          // an invitation to a team: which one is after the #, so it is not known here and not named
+  } else if (key === 'team') {          // an invitation to a team: which one is after the #, so it is not known here and not named
     title = 'Join my team on Educated Guess'; card = 'team'; alt = 'Educated Guess. Join my team. Four bars, the longest first.';
     text = 'Three questions a day about England’s schools. Pick a nickname, make your guesses and see who comes closest.';
   } else {
@@ -33,7 +33,7 @@ async function get({env, request, params}) {
     .on('meta[property="og:url"]', set(url))
     .on('meta[property="og:image"]', set(new URL(`/assets/home/draw/${card}.png`, here).toString()))
     .on('meta[property="og:image:alt"]', set(alt))
-    .on('link[rel="canonical"]', {element(e) { e.setAttribute('href', 'https://mrkdltn.com/draw/'); e.after('<meta name="robots" content="noindex">', {html: true}); }})
+    .on('link[rel="canonical"]', {element(e) { e.setAttribute('href', 'https://mrkdltn.com/guess/'); e.after('<meta name="robots" content="noindex">', {html: true}); }})
     .transform(await env.ASSETS.fetch(page));
 }
 

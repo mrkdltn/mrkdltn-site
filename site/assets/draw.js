@@ -1,10 +1,10 @@
 /* Educated Guess: three national patterns a day. A visitor draws what they think happened, then the real line draws itself
    beside theirs. The questions and figures are written at build by scripts/home/draw.py, and everyone has the same three on the
-   same day, which begins at midnight in the United Kingdom. Used on the home page and on /draw/.
+   same day, which begins at midnight in the United Kingdom. Used on the home page and on /guess/.
    A question is a line to draw, bars to set one by one, or a chart with one value missing (t in the data: line, bars, gap).
    Drawing works with a finger or a mouse; a tap sets one point; and each point is also a slider, for a keyboard or a screen
-   reader. /draw/<date>/ opens an earlier day, with ?beat=<score> from someone's shared result; /draw/<key>/ opens one of the three
-   questions first asked, which count for nothing (functions/draw/[key].js serves both).
+   reader. /guess/<date>/ opens an earlier day, with ?beat=<score> from someone's shared result; /guess/<key>/ opens one of the three
+   questions first asked, which count for nothing (functions/guess/[key].js serves both).
    The score is out of 100 and the first go at each question is the one that counts. A flat line scores 50 unless the pattern is
    itself nearly flat (z in draw.py). The streak is days in a row with all three finished on the day. Scores, lines and the streak
    are kept in this browser (home-draw). One thing is sent: the date and the day's score, once, when all three are finished on the
@@ -16,8 +16,8 @@
   'use strict';
   var sec = document.getElementById('draw'), box = document.getElementById('dr'), num = document.getElementById('dr-n'); if (!box || !window.fetch) return;
   var NS = 'http://www.w3.org/2000/svg', INK = '#0B1A2E', YOU = '#7A5C14', N = 240, calm = matchMedia('(prefers-reduced-motion: reduce)'), args = new URLSearchParams(location.search), PAGE = document.getElementById('dp'),
-    part = (location.pathname.match(/^\/draw\/(?!join\/?$)([\w-]+)\/?$/) || [])[1] || '', beat = /^\d{1,3}$/.test(args.get('beat') || '') ? Math.min(100, +args.get('beat')) : null, KEEP = 'home-draw', MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], SQ = { gold: '\uD83D\uDFE8', verd: '\uD83D\uDFE9', slate: '\u2B1C' };
-  if (!PAGE && args.get('draw')) { location.replace('/draw/' + encodeURIComponent(args.get('draw')) + '/'); return; }
+    part = (location.pathname.match(/^\/guess\/(?!team\/?$)([\w-]+)\/?$/) || [])[1] || '', beat = /^\d{1,3}$/.test(args.get('beat') || '') ? Math.min(100, +args.get('beat')) : null, KEEP = 'home-draw', MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], SQ = { gold: '\uD83D\uDFE8', verd: '\uD83D\uDFE9', slate: '\u2B1C' };
+  if (!PAGE && args.get('draw')) { location.replace('/guess/' + encodeURIComponent(args.get('draw')) + '/'); return; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function sv(t, a, p, x) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; if (p) p.append(e); return e; }
   function button(c, x, f) { var b = el('button', c, x); b.type = 'button'; b.addEventListener('click', f); return b; }
@@ -92,7 +92,7 @@
     }
     function shared() {
       var sc = Math.round((first[Q[0].k] + first[Q[1].k] + first[Q[2].k]) / 3), t = tally(mine);
-      return { score: sc, url: location.origin + (D ? '/draw/' + D + '/?beat=' + sc : '/draw/'), text: 'Educated Guess' + (D ? ', ' + words(D) : '') + '\n' + Q.map(function (q, j) { return squares(j).map(function (x) { return SQ[x]; }).join('') + ' ' + first[q.k]; }).join('\n') + '\n' + sc + ' out of 100' + (live && t.streak > 1 ? ' · ' + t.streak + '-day streak' : '') };
+      return { score: sc, url: location.origin + (D ? '/guess/' + D + '/?beat=' + sc : '/guess/'), text: 'Educated Guess' + (D ? ', ' + words(D) : '') + '\n' + Q.map(function (q, j) { return squares(j).map(function (x) { return SQ[x]; }).join('') + ' ' + first[q.k]; }).join('\n') + '\n' + sc + ' out of 100' + (live && t.streak > 1 ? ' · ' + t.streak + '-day streak' : '') };
     }
     function result() {          // all three done: the score, the squares, the streak, a way to share it, and when the next three come
       var x = shared(), t = tally(mine), g = el('div', 'dr-sq'), n = el('div'), a = el('p', 'dr-a'), hd = el('p', 'dr-v', (D ? (live ? 'Today’s three: ' : words(D) + ': ') : 'All three: ') + x.score + ' out of 100'); hd.tabIndex = -1;
@@ -101,7 +101,7 @@
       if (D) n.append(el('p', 'dr-st', rec && rec.on ? (live ? (t.streak > 1 ? 'A streak of ' + t.streak + ' days' + (t.streak === t.best ? ', your best so far.' : '. Your best is ' + t.best + '.') : 'Day one of a streak. Come back tomorrow to make it two.') : 'Finished on the day.') : 'An earlier day does not count towards your streak.'));
       if (beat != null && D) n.append(el('p', 'dr-st', x.score > beat ? 'You beat the ' + beat + ' you were sent.' : x.score === beat ? 'Level with the ' + beat + ' you were sent.' : 'The ' + beat + ' you were sent still stands.'));
       var sh = button('btn', 'Share my score', function () { share(sh, x); }); a.append(sh);
-      if (!live) { var td = el('a', 'btn quiet', 'Play today’s three'); td.href = '/draw/'; a.append(td); } else if (!PAGE) { var al = el('a', 'fd-l', 'Your streak and earlier days'); al.href = '/draw/'; a.append(al); }
+      if (!live) { var td = el('a', 'btn quiet', 'Play today’s three'); td.href = '/guess/'; a.append(td); } else if (!PAGE) { var al = el('a', 'fd-l', 'Your streak and earlier days'); al.href = '/guess/'; a.append(al); }
       var cm = el('div', 'dr-cm'); if (D) others(cm, x.score);
       n.append(a); if (live) { var w = el('p', 'dr-nx'); n.append(w); clock(w); }
       res.replaceChildren(ring(x.score), n, g); if (D) res.append(cm); res.className = 'dr-e on'; tell();
@@ -122,10 +122,10 @@
       }).catch(function () { if (add) { delete rec.c; keep(mine); } t.textContent = 'The comparison with other players is not available just now.'; });
     }
     function clock(w) { var o = uk(), m = 1440 - (+o.hour * 60 + +o.minute), h = Math.floor(m / 60); m %= 60; w.textContent = 'The next three arrive at midnight, UK time, in ' + (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' ' : '') + (m ? m + (m === 1 ? ' minute' : ' minutes') : '') + '.'; setTimeout(function () { if (w.isConnected) clock(w); }, 30000); }
-    function tables(t) {          // /draw/ only: the streak, the averages and the days before this one
+    function tables(t) {          // /guess/ only: the streak, the averages and the days before this one
       var e = document.getElementById('dp-e'), now = count(today()), list = el('p', 'dp-l'), n = 0;
       document.getElementById('dp-s').replaceChildren.apply(document.getElementById('dp-s'), [[t.streak, 'Streak, in days'], [t.best, 'Best streak'], [t.days, 'Days finished'], [t.mean == null ? '–' : t.mean, 'Average score']].map(function (x) { var d = el('div'); d.append(el('dt', '', x[1]), el('dd', '', x[0])); return d; }));
-      for (var k = now; k >= began && n < 15; k--, n++) { var d = day(k), y = mine.d[d], a = el('a', full(y) ? tone(mean3(y)) : ''); a.href = k === now ? '/draw/' : '/draw/' + d + '/'; if (d === D) a.setAttribute('aria-current', 'true'); a.append(el('span', '', k === now ? 'Today' : words(d).replace(/(\d+ \w{3})\w*/, '$1')), el('b', '', full(y) ? mean3(y) : y ? 'Started' : 'Play')); list.append(a); }
+      for (var k = now; k >= began && n < 15; k--, n++) { var d = day(k), y = mine.d[d], a = el('a', full(y) ? tone(mean3(y)) : ''); a.href = k === now ? '/guess/' : '/guess/' + d + '/'; if (d === D) a.setAttribute('aria-current', 'true'); a.append(el('span', '', k === now ? 'Today' : words(d).replace(/(\d+ \w{3})\w*/, '$1')), el('b', '', full(y) ? mean3(y) : y ? 'Started' : 'Play')); list.append(a); }
       e.hidden = n < 2; e.querySelector('.dp-l').replaceWith(list);
     }
 

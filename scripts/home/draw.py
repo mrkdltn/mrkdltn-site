@@ -3,10 +3,10 @@
 The questions come from draw_bank.py. This file gives each its scale, its scoring and its answer in words, and writes
   site/assets/home/draw/index.json      the first day, how many days the calendar runs before it starts again, the questions in all
   site/assets/home/draw/d/<n>.json      the three questions of the calendar's day n (0 is the first day)
-  site/assets/home/draw.json            the three first asked, which keep their own addresses (/draw/absence/, meals, results)
-  site/assets/home/draw/*.png           share cards: one for the day, one for each of those three. None shows an answer.
+  site/assets/home/draw.json            the three first asked, which keep their own addresses (/guess/absence/, meals, results)
+  site/assets/home/guess/*.png           share cards: one for the day, one for each of those three. None shows an answer.
   site/assets/home/draw/beat/<s>.png    the card of a link that says "can you beat this score?", one for each score from 0 to 100
-read by site/assets/draw.js; the pages that carry the cards are functions/draw/[key].js.
+read by site/assets/draw.js; the pages that carry the cards are functions/guess/[key].js.
 
 The calendar is data/raw/draw_schedule.csv, committed, so that everyone has the same three on the same day and a build never
 changes a day. A question that drops out of the bank is replaced by one the calendar does not use. To draw up a new calendar:
@@ -187,7 +187,7 @@ def cards(Q):
         d.rectangle([0, 0, 560, C.H], fill=C.MIDNIGHT)
         d.rectangle([560, 0, 563, C.H], fill=C.BRASS)
         d.text((44, 50), 'Mark Dalton', font=disp(31), fill=C.IVORY)
-        d.text((44, C.FOOT), 'mrkdltn.com/draw', font=sans(22, 500), fill=C.SLATE, anchor='ls')
+        d.text((44, C.FOOT), 'mrkdltn.com/guess', font=sans(22, 500), fill=C.SLATE, anchor='ls')
         size = 54
         while len(C.site_meta.wrap(d, q['q'], disp(size), 470)) > 6:
             size -= 2

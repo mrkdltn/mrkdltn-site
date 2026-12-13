@@ -66,7 +66,7 @@ PAGES = [
     dict(file='contact/index.html', slug='contact', art='assets/plates/01-corridor.webp', focus=0.5,
          shows='a long school corridor in morning sun, a few pupils far down it seen from behind',
          card_title='Contact', card_sub='Speaking, press, research and anything else'),
-    dict(file='draw/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
+    dict(file='guess/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
          'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
     dict(file='404.html', slug=None,
          description='There is no page at this address on mrkdltn.com. Go to the home page, read the writing '
