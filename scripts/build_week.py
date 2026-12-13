@@ -194,7 +194,7 @@ def chrome(title, desc, canon, lastmod, feed=True):
     head, rest = t.split('<main id="main">', 1)
     foot = rest.split('</main>', 1)[1]
     subs = [
-        (r'<title>[^<]*</title>', f'<title>{e(title)} · Mark Dalton</title>'),
+        (r'<title>[^<]*</title>', f'<title>{e(title)} · mrkdltn.com</title>'),
         (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">'),
         (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{ORIGIN}{canon}">'),
         (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(title)}">'),

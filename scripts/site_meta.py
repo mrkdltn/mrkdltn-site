@@ -68,8 +68,8 @@ PAGES = [
          card_title='Contact', card_sub='Speaking, press, research and anything else'),
     dict(file='guess/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
          'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
-    dict(file='year/index.html', image=('/assets/home/year/card.png', 1200, 630,
-         'What a year. 2026 written in coloured dots. Pick any school in England, guess its year, then see it.')),
+    dict(file='working/index.html', image=('/assets/home/working/card.png', 1200, 630,
+         'Show your working. 2026 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
     dict(file='404.html', slug=None,
          description='There is no page at this address on mrkdltn.com. Go to the home page, read the writing '
                      'or open the Ofsted Explorer.'),
@@ -140,7 +140,7 @@ def head_block(p, h):
     title = meta(h, 'property', 'og:title') or html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))
     desc = p.get('description') or meta(h, 'property', 'og:description') or meta(h, 'name', 'description')
     tags = [('property', 'og:type', p.get('type', 'website')),
-            ('property', 'og:site_name', 'Mark Dalton'),
+            ('property', 'og:site_name', 'mrkdltn.com'),
             ('property', 'og:title', title),
             ('property', 'og:description', desc)]
     if not is404:

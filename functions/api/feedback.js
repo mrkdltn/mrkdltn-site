@@ -10,7 +10,7 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 // With JavaScript off the contact form posts normally, so answer with a plain page rather than JSON.
 const page = (title, text, status = 200) => new Response(
-  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · Mark Dalton</title><link rel="stylesheet" href="/assets/site.css"></head>` +
+  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · mrkdltn.com</title><link rel="stylesheet" href="/assets/site.css"></head>` +
   `<body class="stone"><main id="main" class="wrap"><div class="prose prose-sheet"><h1>${title}</h1><p>${text}</p><p><a href="/contact/">Back to the contact page</a> · <a href="/">Home</a></p></div></main></body></html>`,
   {status, headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
 

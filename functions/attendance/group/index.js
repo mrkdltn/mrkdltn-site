@@ -22,7 +22,7 @@ async function get({env, request}) {
   const set = (v) => ({element(e) { e.setAttribute('content', v); }});
   return new HTMLRewriter()
     .on('head', {element(e) { e.append(`<link rel="preload" href="${file}" as="fetch" crossorigin>`, {html: true}); }})          // the browser asks for the place's figures before any script has run
-    .on('title', {element(e) { e.setInnerContent(title + ' · Attendance Explorer · Mark Dalton'); }})
+    .on('title', {element(e) { e.setInnerContent(title + ' · Attendance Explorer · mrkdltn.com'); }})
     .on('meta[name="description"]', set(desc))
     .on('meta[property="og:title"]', set(title))
     .on('meta[property="og:description"]', set(desc))

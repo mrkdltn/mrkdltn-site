@@ -98,7 +98,7 @@
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop();
     $('gx-kind').innerHTML = kind === 't' ? 'Trusts' : `<a href="/attendance/areas/">Areas</a> · <a href="/attendance/group/?k=${kind}">${KINDS[kind]}</a>`;      // a breadcrumb in place of the row of kinds
     if (window.AXtools) AXtools.setPlace({kind: 'group', id: kind + ':' + id, name: G.name, href: glink(kind, id)});
-    $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · Mark Dalton';
+    $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · mrkdltn.com';
     const by = d3.rollup(G.schools, (v) => v.length, (s) => s[2]);
     $('gx-meta').textContent = (random ? 'Chosen at random to start you off. ' : '') + KIND[kind] + ' · ' + (kind === 'y' ? G.n.toLocaleString('en-GB') + ' schools in ' + count(G.las.length) + (G.las.length === 1 ? ' local authority' : ' local authorities') : '') + ['P', 'S', 'X'].filter((p) => by.get(p)).map((p) => by.get(p) + ' ' + (by.get(p) === 1 ? PH[p].replace(/s$/, '') : PH[p])).join(', ');
     $('gx-period').textContent = 'Absence in the ' + period(L); $('gx-table-p').textContent = period(L);

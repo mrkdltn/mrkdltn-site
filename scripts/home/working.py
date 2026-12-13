@@ -1,8 +1,8 @@
-"""What a Year: any school's 2026 beside the country's, as a story to tap through (site/year/, site/assets/year.js).
+"""Show Your Working: any school's 2026 beside the country's, as a story to tap through (site/working/, site/assets/working.js).
 
-  site/assets/home/year/<urn % 128>.json   {urn: record}, fetched for the one school a visitor has chosen
-  site/assets/home/year/m.json             England, the dates of the releases, and the story for England alone
-  site/assets/home/year/card.png           the share card, which names no school
+  site/assets/home/working/<urn % 128>.json   {urn: record}, fetched for the one school a visitor has chosen
+  site/assets/home/working/m.json             England, the dates of the releases, and the story for England alone
+  site/assets/home/working/card.png           the share card, which names no school
 
 A record: n name, p phase, t town, l local authority,
   a [absence, a year earlier, its similar schools, how many of them, England, how many of them had lower absence], hundredths of a point
@@ -28,9 +28,23 @@ import shutil
 
 import mine as M
 
-OUT = os.path.join(M.SITE, 'assets', 'home', 'year')
+OUT = os.path.join(M.SITE, 'assets', 'home', 'working')
 SHARDS = 128
 KIND = {'P': 'primary', 'S': 'secondary', 'X': 'special'}
+
+
+EDITION = 'Autumn 2026'          # the words of the story belong to this term: a new edition needs new words, not only new data
+WHY = {          # the test each strength has passed, as the page states it; keep in step with the tests below
+    'high': 'At least six in ten similar schools had higher absence, and the gap from the group was 0.3 percentage points or more.',
+    'fell': 'The fall was 0.3 percentage points or more, at a school with at least 50 pupils in both years.',
+    'pafell': 'The fall was bigger than chance would usually give a school of this size (1.96 standard errors).',
+    'pa': 'The gap was bigger than chance would usually give a school of this size (1.96 standard errors).',
+    'nat': 'The gap from England was 0.3 percentage points or more. We use this only when no other absence figure passed its test.',
+    'band': 'The gap was wider than the band the Ofsted Explorer treats as in line. That band is wider for smaller year groups.',
+    'bandyr': 'The rise was wider than the band the Ofsted Explorer treats as in line. That band is wider for smaller year groups.',
+    'long': 'The fall was half a percentage point or more.',
+    'none': 'Here, none did.',
+}
 
 
 def r1(v):
@@ -69,17 +83,17 @@ def absence(s, rec, now, was, E, where, B):
     BOTH = f"the autumn and spring terms of {was[:4]}/{int(was[2:4]) + 1} and {now[:4]}/{int(now[2:4]) + 1}"
     src = f"DfE, Absence by school, {T[4:]}"
     if sim and n >= 10 and high / n >= .6 and r1((sim[0] - h[1]) / 100) >= .3:
-        good.append((2 + high / n, 'a', [f'{high}/{n}', f'{high} of {n} similar schools had higher absence.', f'Here {pc(h[1])} of sessions were missed, against {pc(sim[0])} across those schools, over {T}.', src]))
+        good.append((2 + high / n, 'a', [f'{high}/{n}', f'{high} of {n} similar schools had higher absence.', f'Here {pc(h[1])} of sessions were missed, against {pc(sim[0])} across those schools, over {T}.', src, 'high']))
     if w and min(h[0], w[0]) >= 50 and r1((w[1] - h[1]) / 100) >= .3:
         f = (w[1] - h[1]) / 100
-        good.append((1.6 + min(f, 3) / 2, 'a', [pts(-f), f'Absence fell by {r1(f):.1f} percentage points in a year.', f'From {pc(w[1])} of sessions to {pc(h[1])}, comparing {BOTH}.', src]))
+        good.append((1.6 + min(f, 3) / 2, 'a', [pts(-f), f'Absence fell by {r1(f):.1f} percentage points in a year.', f'From {pc(w[1])} of sessions to {pc(h[1])}, comparing {BOTH}.', src, 'fell']))
     if w and min(h[0], w[0]) >= 50 and w[3] - h[3] > chance((w[3] + h[3]) / 2, h[0], w[0]):
         f = (w[3] - h[3]) / 100
-        good.append((1.9 + min(f, 12) / 10, 'a', [pts(-f), f'Persistent absence fell by {r1(f):.1f} percentage points.', f'{pc(h[3])} of pupils missed a tenth or more of sessions, against {pc(w[3])} a year earlier, comparing {BOTH}.', src]))
+        good.append((1.9 + min(f, 12) / 10, 'a', [pts(-f), f'Persistent absence fell by {r1(f):.1f} percentage points.', f'{pc(h[3])} of pupils missed a tenth or more of sessions, against {pc(w[3])} a year earlier, comparing {BOTH}.', src, 'pafell']))
     if sim and h[0] >= 50 and sim[2] - h[3] > chance(sim[2], h[0]):
-        good.append((1.8, 'a', [pc(h[3]), 'Persistent absence is lower than at similar schools.', f'{pc(h[3])} of pupils missed a tenth or more of sessions, against {pc(sim[2])} across {n} similar schools, over {T}.', src]))
+        good.append((1.8, 'a', [pc(h[3]), 'Persistent absence is lower than at similar schools.', f'{pc(h[3])} of pupils missed a tenth or more of sessions, against {pc(sim[2])} across {n} similar schools, over {T}.', src, 'pa']))
     if not good and h[0] >= 50 and r1((E[s['ph']][now][0] - h[1]) / 100) >= .3:
-        good.append((1.2, 'a', [pc(h[1]), f"Absence is lower than in England’s {KIND[s['ph']]} schools.", f"{pc(h[1])} of sessions were missed, against {pc(E[s['ph']][now][0])} nationally, over {T}.", src]))
+        good.append((1.2, 'a', [pc(h[1]), f"Absence is lower than in England’s {KIND[s['ph']]} schools.", f"{pc(h[1])} of sessions were missed, against {pc(E[s['ph']][now][0])} nationally, over {T}.", src, 'nat']))
     if n >= 10 and 0 < low <= .6 * n:
         ask.append([f"{low} of {n} similar schools had lower absence.", 'Who are they, and what could you swap notes on?' if low > 1 else 'Which one is it, and what could you swap notes on?', 'ax', 'See the similar schools', src])
     elif n >= 10 and low:
@@ -93,9 +107,9 @@ def similar(good, ask, rec, unit, name, src, v, w, sim, h, vals, years, ahead):
     up, d = sum(x > v for x in vals), v - sim
     if d > h:
         beat = sum(x < v for x in vals)
-        good.append((2.4 + d / h / 4, 'r', [pts(d) if unit == '' else fmt(v), f'{name[0]} are above those of similar schools' + (', for the second year running.' if ahead else '.'), f"{fmt(v)} {name[1]} in {years[0]}, against an average of {fmt(sim)}. That is higher than {beat} of the {len(vals)} schools most like it.", src]))
+        good.append((2.4 + d / h / 4, 'r', [pts(d) if unit == '' else fmt(v), f'{name[0]} are above those of similar schools' + (', for the second year running.' if ahead else '.'), f"{fmt(v)} {name[1]} in {years[0]}, against an average of {fmt(sim)}. That is higher than {beat} of the {len(vals)} schools most like it.", src, 'band']))
     if w is not None and v - w > h:
-        good.append((2.2 + (v - w) / h / 4, 'r', [pts(v - w) if unit == '' else f'+{int(v + .5) - int(w + .5)}', f'{name[0]} are up on the year before.', f'{fmt(v)} {name[1]} in {years[0]}, against {fmt(w)} in {years[1]}.', src]))
+        good.append((2.2 + (v - w) / h / 4, 'r', [pts(v - w) if unit == '' else f'+{int(v + .5) - int(w + .5)}', f'{name[0]} are up on the year before.', f'{fmt(v)} {name[1]} in {years[0]}, against {fmt(w)} in {years[1]}.', src, 'bandyr']))
     if 0 < up <= .6 * len(vals):
         ask.append([f"{up} of {len(vals)} similar schools had {'a higher Attainment 8' if unit == '' else 'a higher figure in reading, writing and maths'}.", 'Similar pupils, different answers. Who would you ring first?', 'oe', 'See who they are', src])
     elif up:
@@ -142,7 +156,7 @@ def main(ks4, rc):
             similar(good[u], ask[u], S[u], '', ('GCSE results', 'on Attainment 8'), src, v, w, sim, num(r['ss_h']), vals, ['2025/26', '2024/25'], r['a8_band25'] in ('Above', 'Well above'))
         e, es, eh = num(r['em5']), num(r['em5_ss']), num(r['em5_h'])
         if e is not None and es is not None and eh and e - es > eh:
-            good[u].append((2.0, 'r', [whole(e), 'More pupils gained grade 5 in English and maths than at similar schools.', f'{whole(e)} gained grade 5 or above in both in 2025/26, against {whole(es)} at similar schools.', src]))
+            good[u].append((2.0, 'r', [whole(e), 'More pupils gained grade 5 in English and maths than at similar schools.', f'{whole(e)} gained grade 5 or above in both in 2025/26, against {whole(es)} at similar schools.', src, 'band']))
     # key stage 2
     meta = M.J('explorer', 'data', 'ks2', 'meta.json')
     years = [meta['year'].split()[0], meta['last_year']]
@@ -164,7 +178,7 @@ def main(ks4, rc):
         sub = [(k[a] - k[b], n, k[a], k[b]) for a, b, n in (('rd', 'srd', 'Reading'), ('wr', 'swr', 'Writing'), ('ma', 'sma', 'Maths')) if k.get(a) is not None and k.get(b) is not None]
         if sub and max(sub)[0] > h:
             d, n, a, b = max(sub)
-            good[u].append((2.1, 'r', [whole(a), f'{n} stands out against similar schools.', f'{whole(a)} of pupils met the expected standard in {n.lower()} in {years[0]}, against {whole(b)} at similar schools.', src]))
+            good[u].append((2.1, 'r', [whole(a), f'{n} stands out against similar schools.', f'{whole(a)} of pupils met the expected standard in {n.lower()} in {years[0]}, against {whole(b)} at similar schools.', src, 'band']))
     # report cards
     pub = {}
     for r in M.raw('reports_daily.csv'):
@@ -192,7 +206,7 @@ def main(ks4, rc):
     y1, y0 = str(P['years'][-1]), str(P['years'][-2])
     Y = P['ytd']['E92000001']
     cards = {w: [clear[k], done[k]] for k, w in (('P', 'Primary'), ('S', 'Secondary')) if done[k] >= 30}
-    doc = {'y': {w: [Y[y1][k]['abs'], Y[y0][k]['abs']] for k, w in [('A', 'All')] + list(M.PHASE.items())}, 'to': P['release']['to'], 'ypub': P['release']['published'],
+    doc = {'ed': EDITION, 'why': WHY, 'y': {w: [Y[y1][k]['abs'], Y[y0][k]['abs']] for k, w in [('A', 'All')] + list(M.PHASE.items())}, 'to': P['release']['to'], 'ypub': P['release']['published'],
            'cn': seen, 'ct': max(v[0] for v in pub.values()), 'cc': cards, 'w': [word('cur-now'), word('cur-draft')], 'close': '2027-02-07',
            'E': {'n': 'England', 'p': '', 't': '', 'l': '', 'a': [E['A'][now][0], E['A'][was][0], None, 0, None, 0], 'g': [], 'q': []}}
     long = {k: (E[k]['2022'], E[k][B['fy_last']]) for k in 'PS'}
@@ -200,7 +214,7 @@ def main(ks4, rc):
         a, z = long[k]
         f = (a[2] - z[2]) / 100
         if f >= .5:
-            doc['E']['g'].append([pts(-f), f'Persistent absence in {w} schools has fallen by {r1(f):.1f} percentage points.', f"{pc(z[2])} of pupils missed a tenth or more of sessions in {B['fy_last']}/{int(B['fy_last'][2:]) + 1}, against {pc(a[2])} in 2022/23.", 'DfE, Pupil absence in schools, full years'])
+            doc['E']['g'].append([pts(-f), f'Persistent absence in {w} schools has fallen by {r1(f):.1f} percentage points.', f"{pc(z[2])} of pupils missed a tenth or more of sessions in {B['fy_last']}/{int(B['fy_last'][2:]) + 1}, against {pc(a[2])} in 2022/23.", 'DfE, Pupil absence in schools, full years', 'long'])
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     sh = collections.defaultdict(dict)
@@ -212,7 +226,7 @@ def main(ks4, rc):
         json.dump(v, open(p, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
         size += os.path.getsize(p)
     card()
-    print(f'what a year: {len(S):,} schools, {size // 1024:,} KB; strengths found: ' + ', '.join(f'{k} for {n[k]:,}' for k in sorted(n)))
+    print(f'show your working: {len(S):,} schools, {size // 1024:,} KB; strengths found: ' + ', '.join(f'{k} for {n[k]:,}' for k in sorted(n)))
 
 
 def card():
@@ -231,9 +245,9 @@ def card():
             if mask.getpixel((x, y)) > 120:
                 c = ('#FFC531', '#FFC531', '#FFC531', '#FF7FAE', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]
                 d.ellipse([(x - 7) * k, (y - 7) * k, (x + 7) * k, (y + 7) * k], fill=c)
-    d.text((64 * k, 92 * k), 'What a year.', font=sans(64 * k, 800), fill='#FFFFFF', anchor='ls')
-    d.text((64 * k, 584 * k), 'Pick any school in England. Guess its year, then see it.', font=sans(30 * k, 600), fill='#FFFFFF', anchor='ls')
-    d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/year', font=sans(26 * k, 600), fill='#FFC531', anchor='rs')
+    d.text((64 * k, 92 * k), 'Show your working.', font=sans(64 * k, 800), fill='#FFFFFF', anchor='ls')
+    d.text((64 * k, 584 * k), 'Pick any school in England. Guess, then see the sums.', font=sans(28 * k, 600), fill='#FFFFFF', anchor='ls')
+    d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/working', font=sans(26 * k, 600), fill='#FFC531', anchor='rs')
     im.resize((C.W, C.H), Image.LANCZOS).quantize(128).save(os.path.join(OUT, 'card.png'), optimize=True)
 
 

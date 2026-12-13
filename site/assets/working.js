@@ -1,8 +1,8 @@
-/* What a Year: any school's 2026 beside the country's, as a story to tap through (site/year/, /year/<urn>/).
+/* Show Your Working: any school's 2026 beside the country's, as a story to tap through (site/working/, /working/<urn>/).
    One set of 420 dots runs through all of it and regroups for every card: the year, the sessions of a school year, the similar
    schools, the words of two curriculums, a headline figure, a score. Each regrouping plays once and then stops; nothing loops,
    nothing moves on by itself, and with reduced motion the dots are simply there.
-   Records: scripts/home/year.py. Which school is chosen, what is guessed and what is typed stay in this page; nothing is sent. */
+   Records: scripts/home/working.py. Which school is chosen, what is guessed and what is typed stay in this page; nothing is sent. */
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), nav = $('.y-n'), back = $('#y-back'), next = $('#y-next'), anew = $('#y-new'), bar = $('.y-bar'), say = $('.y-say[role]'), wipe = $('.y-wipe'), cv = $('.y-dots');
@@ -130,8 +130,8 @@
     o = o || {}; var c = cards[at], x = el('div', 'y-x'), d = el('div', 'y-d'); main.className = 'y-c' + (c.over ? ' over' : '');
     if (c.k) x.append(el('p', 'y-k y-in', c.k)); x.append(title(c.t, c.cls)); if (c.p) x.append(el('p', 'y-p y-in', c.p));
     if (c.rows) x.append(table(c.rows)); if (c.extra) c.extra(x); if (c.s) x.append(el('p', 'y-s y-in', c.s));
-    nav.hidden = !S; anew.hidden = !S; back.style.visibility = at ? '' : 'hidden'; next.hidden = at === cards.length - 1; next.textContent = at ? c.ask ? 'Skip' : 'Next' : 'Start'; next.className = 'y-b' + (c.ask ? '' : ' go');
-    main.replaceChildren(x, d); main.scrollTop = 0; paint(c, o.same);
+    nav.hidden = !S; anew.hidden = !S; back.style.visibility = at ? '' : 'hidden'; next.hidden = at === cards.length - 1;  next.textContent = at ? c.ask ? 'Skip' : 'Next' : 'Start'; next.className = 'y-b' + (c.ask ? '' : ' go');
+    how.hidden = !S || !c.w; main.replaceChildren(x, d); main.scrollTop = 0; paint(c, o.same);
     bar.replaceChildren.apply(bar, S ? cards.map(function (q, i) { return el('i', i <= at ? i === at ? 'on now' : 'on' : ''); }) : []);
     say.textContent = (S ? 'Card ' + (at + 1) + ' of ' + cards.length + '. ' : '') + c.t; if (o.focus !== false) main.focus({ preventScroll: true });
     requestAnimationFrame(function () { dotsTo({ burst: c.burst }); });
@@ -154,7 +154,7 @@
   main.addEventListener('click', function (e) {          // anywhere that is not a control: the left third goes back, the rest goes on
     if (!S || Date.now() - swiped < 500 || e.target.closest('button,a,input,label,li') || cards[at].ask || String(getSelection())) return; var b = e.clientX < innerWidth * .3; go(at + (b ? -1 : 1));
   });
-  addEventListener('keydown', function (e) { if (!S || e.target.closest('input') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') { tap = null; go(at + 1); } if (e.key === 'ArrowLeft') { tap = null; go(at - 1); } });
+  addEventListener('keydown', function (e) { if (!S || sheet.open || e.target.closest('input') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') { tap = null; go(at + 1); } if (e.key === 'ArrowLeft') { tap = null; go(at - 1); } });
   main.addEventListener('touchstart', function (e) { sx = e.target.closest('input') ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   main.addEventListener('touchend', function (e) { if (!sx) return; var t = e.changedTouches[0], dx = t.clientX - sx[0]; if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(t.clientY - sx[1])) { swiped = Date.now(); go(at + (dx < 0 ? 1 : -1)); } sx = null; }, { passive: true });
   var rs = 0; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { fit(); dotsTo({ still: true }); }, 120); });
@@ -172,30 +172,43 @@
     };
   }
 
+  function two(v) { return (Math.round(v) / 100).toFixed(2) + '%'; }
+  function ends(v, p) { return v < 0 ? ' → below 0, so 0' : ' → ' + p; }
+  function moved(v) { var q = Math.round(Math.abs(v) * 10 + 1e-9) / 10; return q ? (v > 0 ? 'up ' : 'down ') + q.toFixed(1) + (q === 1 ? ' point' : ' points') : 'no change'; }
+
+  // ---------- the working: a page of squared paper behind every figure ----------
+  var sheet = el('dialog', 'y-sh'), how = btn('y-b sm', 'Show the working', function () { working(); }); how.id = 'y-how'; how.hidden = true; nav.insertBefore(how, next); document.body.append(sheet);
+  function working() {
+    var c = cards[at], l = el('ol'), h = el('h2', '', 'The working'); h.id = 'y-sh-h'; sheet.setAttribute('aria-labelledby', 'y-sh-h'); if (!c.w) return;
+    c.w.forEach(function (r, i) { var li = el('li'); li.style.setProperty('--i', i); li.append(el('span', '', r[0])); if (r[1]) li.append(el('b', '', r[1])); l.append(li); });
+    sheet.replaceChildren(h, l, el('p', '', 'Source: ' + c.s), btn('y-b go sm', 'Close', function () { sheet.close(); })); if (!c.s) sheet.querySelector('p').remove(); sheet.showModal(); sheet.scrollTop = 0;
+  }
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+
   // ---------- the story ----------
   function story() {
     var s = S, m = M, eng = ID === 'E', K = [], g = 0, ph = { Primary: 'primary', Secondary: 'secondary', Special: 'special' }[s.p], most = Math.max.apply(null, s.n.split(' ').map(function (w) { return w.length; }));
-    var here = eng ? 'England' : 'This school', size = s.n.length > 34 || most > 14 ? 'long' : s.n.length <= 20 && most <= 9 ? 'huge' : '', place = [s.p ? s.p + ' school' : '', town(s.t)].filter(Boolean).join(', ');
-    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: place, t: 'What a year, ' + s.n + '.', cls: size, p: 'Make your guesses, then see the real figures. It takes about two minutes.', dots: text('2026', [GOLD, GOLD, GOLD, PINK, WHITE]), cover: 1 });
+    var here = eng ? 'England' : 'This school', size = s.n.length > 34 || most > 14 ? 'long' : '', place = [s.p ? s.p + ' school' : '', town(s.t)].filter(Boolean).join(', ');
+    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: [place, M.ed].filter(Boolean).join(' · '), t: 'Show your working, ' + s.n + '.', cls: size, p: 'Guess first, then see the real figures and how each one was worked out. It takes about two minutes.', dots: text('2026', [GOLD, GOLD, GOLD, PINK, WHITE]), cover: 1 });
 
     if (s.a) (function (i) {
       var v = s.a[0] / 100, top = v > 15 || s.p === 'Special' ? 40 : 20, z = top * .3, near = s.a[2] != null && s.a[3] >= 10;
       var c = { bg: GOLD, ink: INK, hot: VIOLET, k: 'Your first guess', t: eng ? 'How much school did England miss?' : 'How much school was missed here?', p: 'Out of every 100 sessions, over the autumn and spring terms of 2025/26. A session is half a day. Each dot is one in every 400.', ask: 1, dots: sessions(top / 4, INK, WHITE) };
       c.extra = slider({ min: 0, max: top, step: .5, start: top / 4, unit: 'in every 100 missed', label: 'Sessions missed in every 100', fmt: String, move: function (q) { return sessions(q, INK, WHITE); }, lock: function (q) {
-        var p = mark(100 - 100 * Math.abs(q - v) / z, i), miss = one(v); c.ask = 0; c.k = 'You said ' + q + ' in every 100'; c.t = miss + '% of school was missed. ' + (100 - miss).toFixed(1) + '% was not.'; c.p = ''; c.s = 'DfE, Absence by school, autumn and spring terms of 2025/26, published 15 October 2026.' + (near ? ' Similar schools: the ' + s.a[3] + ' most like this one, from the Attendance Explorer.' : ''); c.dots = sessions(v, INK, WHITE); c.extra = pill(verdict(p)); c.img = 1;
+        var p = mark(100 - 100 * Math.abs(q - v) / z, i), miss = one(v); c.ask = 0; c.k = 'You said ' + q + ' in every 100'; c.t = miss + '% of school was missed. ' + (100 - miss).toFixed(1) + '% was not.'; c.p = ''; c.w = [['Add up every session missed and divide by every session there could have been.', 'missed ÷ possible = ' + pc(s.a[0])], near && ['Similar schools: the same sum, with all ' + s.a[3] + ' schools’ sessions added together.', 'missed ÷ possible = ' + pc(s.a[2])], s.a[1] != null && ['The change on a year earlier, taken before rounding.', two(s.a[0]) + ' − ' + two(s.a[1]) + ' → ' + moved((s.a[0] - s.a[1]) / 100)], ['Your score: 100, less your distance from the answer. ' + z + ' or more away scores nothing.', '100 − 100 × ' + Math.abs(q - v).toFixed(2) + ' ÷ ' + z + ends(100 - 100 * Math.abs(q - v) / z, p)]].filter(Boolean); c.s = 'DfE, Absence by school, autumn and spring terms of 2025/26, published 15 October 2026.' + (near ? ' Similar schools: the ' + s.a[3] + ' most like this one, from the Attendance Explorer.' : ''); c.dots = sessions(v, INK, WHITE); c.extra = pill(verdict(p)); c.img = 1;
         c.rows = [[here, s.a[0], pc(s.a[0]), 1], s.a[1] != null && ['A year earlier', s.a[1], pc(s.a[1])], near && ['Similar schools', s.a[2], pc(s.a[2])], !eng && ['England, ' + ph, s.a[4], pc(s.a[4])]].filter(Boolean); show({ same: 1 });
       } }); K.push(c);
     })(g++);
 
     var y = m.y[s.p] || m.y.All, dn = y[1] - y[0];
-    K.push({ bg: INK, ink: WHITE, hot: PINK, k: 'Meanwhile, across England', t: Math.abs(dn) < 5 ? 'Absence this autumn is much as it was a year ago.' : 'Absence this autumn is ' + (dn > 0 ? 'lower' : 'higher') + ' than a year ago.', p: pc(y[0]) + ' of sessions missed in England’s ' + (ph ? ph + ' ' : '') + 'schools up to ' + day(m.to) + ', against ' + pc(y[1]) + ' at the same point last year.', s: 'DfE, Pupil attendance in schools, published ' + day(m.ypub, 1) + '.', dots: text(pc(y[0]), [PINK, PINK, WHITE]), img: 1 });
+    K.push({ bg: INK, ink: WHITE, hot: PINK, k: 'Meanwhile, across England', t: Math.abs(dn) < 5 ? 'Absence this autumn is much as it was a year ago.' : 'Absence this autumn is ' + (dn > 0 ? 'lower' : 'higher') + ' than a year ago.', p: pc(y[0]) + ' of sessions missed in England’s ' + (ph ? ph + ' ' : '') + 'schools up to ' + day(m.to) + ', against ' + pc(y[1]) + ' at the same point last year.', w: [['The DfE adds up every session missed since the start of term and divides by every session possible.', 'missed ÷ possible = ' + pc(y[0])], ['The same sum a year ago, to the same point in the school year.', 'missed ÷ possible = ' + pc(y[1])], ['The difference, taken before rounding.', two(y[0]) + ' − ' + two(y[1]) + ' → ' + moved(-dn / 100)]], s: 'DfE, Pupil attendance in schools, published ' + day(m.ypub, 1) + '.', dots: text(pc(y[0]), [PINK, PINK, WHITE]), img: 1 });
 
     if (s.r) (function () {
       var r = s.r, a8 = r.k === 'a8', f = a8 ? one : function (v) { return Math.round(v) + '%'; }, near = r.d.length >= 30 && r.s != null, src = (a8 ? 'DfE, Key stage 4 performance, 2025/26 (provisional).' : 'DfE, Key stage 2 attainment, ' + r.y[0] + ' (revised), the latest the Ofsted Explorer holds.') + (near ? ' Each dot is one of the ' + r.d.length + ' most similar schools, from the Ofsted Explorer.' : '');
       var d = r.w == null ? 0 : a8 ? Math.round((r.v - r.w) * 10) / 10 : Math.round(r.v) - Math.round(r.w), what = a8 ? 'Attainment 8 adds up each pupil’s grades across eight subjects.' : 'The share of pupils who met the expected standard in reading, writing and maths.';
       var c = { bg: PAPER, ink: INK, hot: VIOLET, k: (a8 ? 'GCSE results, ' : 'Key stage 2 results, ') + r.y[0] };
       var end = function () {
-        c.img = 1; c.t = r.w == null ? f(r.v) + (a8 ? ' on Attainment 8.' : ' met the standard.') : d ? (d > 0 ? 'Up ' : 'Down ') + (a8 ? one(d) : Math.abs(d) + (Math.abs(d) === 1 ? ' point' : ' points')) + ', to ' + f(r.v) + '.' : 'Level, at ' + f(r.v) + '.'; c.p = what; c.s = src;
+        c.img = 1; c.t = r.w == null ? f(r.v) + (a8 ? ' on Attainment 8.' : ' met the standard.') : d ? (d > 0 ? 'Up ' : 'Down ') + (a8 ? one(d) : Math.abs(d) + (Math.abs(d) === 1 ? ' point' : ' points')) + ', to ' + f(r.v) + '.' : 'Level, at ' + f(r.v) + '.'; c.p = what; c.s = src; var under = r.d.filter(function (q) { return q < r.v; }).length; c.w = [[a8 ? 'Attainment 8 is the DfE’s own figure: each pupil’s points across eight subjects, with maths and usually English counting twice, averaged over the year group.' : 'The DfE’s own figure: pupils who met the standard in all three subjects, divided by all pupils in the year group.', f(r.v)], r.w != null && ['The change on ' + r.y[1] + '.', f(r.v) + ' − ' + f(r.w) + ' = ' + (d < 0 ? '−' : '') + (a8 ? one(Math.abs(d)) : Math.abs(d))], near && ['Similar schools: their ' + r.d.length + ' figures added up and divided by ' + r.d.length + '. Each school counts once.', f(r.s)], near && under >= .4 * r.d.length && ['Schools with a lower figure than this one.', under + ' of ' + r.d.length]].filter(Boolean);
         c.rows = [[r.y[0], r.v, f(r.v), 1], r.w != null && [r.y[1], r.w, f(r.w)], near && ['Similar schools', r.s, f(r.s)], ['England', r.e, f(r.e)]].filter(Boolean); c.dots = near ? swarm(r.d, r.v, f, VIOLET, PINK, 'This school') : text(f(r.v), [VIOLET, PINK]);
       };
       if (r.w == null) end(); else (function (i) {
@@ -207,8 +220,8 @@
     })();
 
     var cc = m.cc[s.p], got = s.c;
-    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: 'A new kind of inspection', t: num(m.cn) + ' report cards, and counting.', p: (cc ? 'Of the ' + num(cc[1]) + ' ' + ph + ' schools graded in all six areas, ' + Math.round(100 * cc[0] / cc[1]) + '% were at Expected standard or above in every one.' : 'Ofsted began using its new report cards in November 2025.') + (got || eng ? '' : ' None is listed for this school yet.'), s: 'Ofsted report cards published to ' + day(m.ct, 1) + ', counted by the Ofsted Explorer.', dots: text(num(m.cn), [WHITE, WHITE, GOLD]), img: 1 });
-    if (got) K.push({ bg: INK, ink: WHITE, hot: GOLD, over: 1, k: 'Inspected ' + day(got[0], 1), t: 'This school’s report card.', tiles: got[2], dots: field('#5B7196'), img: 1, s: 'Ofsted report card' + (got[1] ? ', published ' + day(got[1], 1) : '') + '. Grades as published.', extra: function (x) {
+    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: 'A new kind of inspection', t: num(m.cn) + ' report cards, and counting.', p: (cc ? 'Of the ' + num(cc[1]) + ' ' + ph + ' schools graded in all six areas, ' + Math.round(100 * cc[0] / cc[1]) + '% were at Expected standard or above in every one.' : 'Ofsted began using its new report cards in November 2025.') + (got || eng ? '' : ' None is listed for this school yet.'), w: [['Count every school with at least one grade on a new report card.', num(m.cn)], cc && ['Take the ' + ph + ' schools graded in all six areas, and count those at Expected standard or above in every one.', num(cc[0]) + ' ÷ ' + num(cc[1]) + ' = ' + Math.round(100 * cc[0] / cc[1]) + '%']].filter(Boolean), s: 'Ofsted report cards published to ' + day(m.ct, 1) + ', counted by the Ofsted Explorer.', dots: text(num(m.cn), [WHITE, WHITE, GOLD]), img: 1 });
+    if (got) K.push({ bg: INK, ink: WHITE, hot: GOLD, over: 1, k: 'Inspected ' + day(got[0], 1), t: 'This school’s report card.', tiles: got[2], dots: field('#5B7196'), img: 1, w: [['No sum here. These are Ofsted’s grades, copied exactly as published, in Ofsted’s own colours.', '']], s: 'Ofsted report card' + (got[1] ? ', published ' + day(got[1], 1) : '') + '. Grades as published.', extra: function (x) {
       var u = el('ul', 'y-o y-in'), turn = function (li) { var i = li.n, q = got[2][i], n = el('div'); n.append(el('span', '', AREA[i]), el('b', '', GN[q])); n.style.background = GC[q]; n.style.color = GT[q]; li.replaceChildren(n); };
       AREA.forEach(function (a, i) { if (got[2][i] < 0) return; var li = el('li'); li.n = i; li.append(btn('', a, function () { turn(li); say.textContent = a + ': ' + GN[got[2][i]]; var b = u.querySelector('button'); (b || main).focus({ preventScroll: true }); if (!b) p.remove(); })); u.append(li); });
       var p = el('p', 'y-a y-in'); p.append(btn('y-b sm', 'Turn them all', function () { [].forEach.call(u.children, function (li, k) { setTimeout(function () { if (li.querySelector('button')) turn(li); }, calm.matches ? 0 : k * 90); }); p.remove(); main.focus({ preventScroll: true }); })); x.append(u, p);
@@ -217,13 +230,13 @@
     (function (i) {
       var a = m.w[0], b = m.w[1], c = { bg: PINK, ink: INK, hot: GOLD, k: 'The country’s big draft', t: 'Today’s national curriculum takes ' + num(a) + ' words. And the new draft?', cls: 'long', ask: 1, dots: piles(a, a, INK, WHITE, 'Today', 'Your guess') };
       c.extra = slider({ min: 10000, max: 60000, step: 1000, start: Math.round(a / 1000) * 1000, unit: 'words', label: 'Words in the draft', fmt: num, move: function (q) { return piles(a, q, INK, WHITE, 'Today', 'Your guess'); }, lock: function (q) {
-        var p = mark(100 - 100 * Math.abs(q - b) / Math.abs(b - a), i); c.ask = 0; c.k = 'You said ' + num(q); c.t = num(b) + ' words. That is ' + Math.round(100 * (b / a - 1)) + '% more.'; c.cls = ''; c.p = 'The draft national curriculum, against ' + num(a) + ' words today, counting the statutory statements in every subject. Each dot is 200 words.'; c.s = 'DfE draft of 30 November 2026 and the current programmes of study, counted by the Curriculum Explorer.'; c.dots = piles(a, b, INK, WHITE, 'Today', 'The draft'); c.extra = pill(verdict(p)); c.img = 1; show({ same: 1 });
+        var p = mark(100 - 100 * Math.abs(q - b) / Math.abs(b - a), i); c.ask = 0; c.k = 'You said ' + num(q); c.t = num(b) + ' words. That is ' + Math.round(100 * (b / a - 1)) + '% more.'; c.cls = ''; c.p = 'The draft national curriculum, against ' + num(a) + ' words today, counting the statutory statements in every subject. Each dot is 200 words.'; c.s = 'DfE draft of 30 November 2026 and the current programmes of study, counted by the Curriculum Explorer.'; c.dots = piles(a, b, INK, WHITE, 'Today', 'The draft'); c.extra = pill(verdict(p)); c.img = 1; c.w = [['Count the words in every statutory statement, in every subject, in both versions.', num(a) + ' and ' + num(b)], ['Divide the draft by today’s.', num(b) + ' ÷ ' + num(a) + ' = ' + (b / a).toFixed(2)], ['Your score: 100, less your distance from the answer. Guessing no change scores nothing.', '100 − 100 × ' + num(Math.abs(q - b)) + ' ÷ ' + num(b - a) + ends(100 - 100 * Math.abs(q - b) / Math.abs(b - a), p)]]; show({ same: 1 });
       } }); K.push(c);
     })(g++);
 
     var pal = [[GOLD, INK, [INK, INK, INK, VIOLET]], [MINT, INK, [VIOLET]], [VIOLET, WHITE, [GOLD, GOLD, WHITE]]];
-    s.g.forEach(function (q, i) { var c = pal[i]; K.push({ bg: c[0], ink: c[1], hot: PINK, k: eng ? 'Something to build on' : i ? 'And there is more' : 'Something to celebrate', t: q[1], p: q[2], s: q[3] + '.', dots: text(q[0], c[2]), burst: 1, img: 1 }); });
-    if (!eng && !s.g.length) K.push({ bg: GOLD, ink: INK, hot: VIOLET, k: 'Something to celebrate?', t: 'No single figure leaps out this year.', p: 'That tells you about the figures, not the school. No spreadsheet has ever been to a school play.', dots: heart([INK, VIOLET]), burst: 1 });
+    s.g.forEach(function (q, i) { var c = pal[i]; K.push({ bg: c[0], ink: c[1], hot: PINK, k: eng ? 'Something to build on' : i ? 'And there is more' : 'Something to celebrate', t: q[1], p: q[2], s: q[3] + '.', w: [[q[2], q[0]], ['Why it is here. ' + m.why[q[4]], '']], dots: text(q[0], c[2]), burst: 1, img: 1 }); });
+    if (!eng && !s.g.length) K.push({ bg: GOLD, ink: INK, hot: VIOLET, k: 'Something to celebrate?', t: 'No single figure leaps out this time.', p: 'That tells you about the figures, not the school. No spreadsheet has ever been to a school play.', w: [['We tested absence, persistent absence and results, against similar schools and against the year before.', ''], ['A figure had to clear a bar set to allow for small numbers. ' + m.why.none, '']], dots: heart([INK, VIOLET]), burst: 1 });
 
     if (!eng) K.push({ bg: PAPER, ink: INK, hot: PINK, over: 1, k: 'Your turn', t: 'What did the figures miss?', p: 'Choose one, or write your own. It goes on your poster.', s: 'What you write stays on this page and is not sent or saved. Please leave out pupils’ names.', dots: heart([PINK, PINK, VIOLET]), extra: function (x) {
       var w = el('div', 'y-m y-in'), f = el('div', 'y-w y-in'), l = el('label', '', 'Or in your own words'), n = el('input'), lit = function () { [].forEach.call(w.children, function (z) { z.setAttribute('aria-pressed', String(z.textContent === moment.tag)); }); }; n.type = 'text'; n.maxLength = 60; n.id = 'y-own'; l.htmlFor = 'y-own'; n.value = moment.own; n.autocomplete = 'off';
@@ -235,15 +248,15 @@
     if (today() <= m.close) Q.push(['The draft curriculum is open for comment until ' + day(m.close) + '.', 'Read a subject you know beside today’s, then tell the DfE what you think.', '/curriculum/', 'Read the draft']);
     if (!eng && s.a && Q.length < 3) Q.push(['See the longer story.', 'Absence here in every year the DfE has published.', ax + 'tab=time', 'Open its attendance page']);
     if (eng) Q.push(['Find your own school.', 'Every school with published figures has its own page.', '/explorer/', 'Open the Ofsted Explorer']);
-    if (Q.length) K.push({ bg: LILAC, ink: INK, hot: VIOLET, over: 1, k: 'And next year', t: ['', 'A good place to start.', 'Two good places to start.', 'Three good places to start.'][Q.length], dots: text('2027', [VIOLET, VIOLET, WHITE]), extra: function (x) { var u = el('ul', 'y-q y-in'); Q.forEach(function (q) { var li = el('li'), a = el('a', '', q[3]); a.href = q[2]; a.target = '_blank'; a.rel = 'noopener'; a.append(el('span', 'y-say', ' (opens in a new tab)')); li.append(el('b', '', q[0]), el('span', '', q[1]), a); u.append(li); }); x.append(u); } });
+    if (Q.length) K.push({ bg: LILAC, ink: INK, hot: VIOLET, over: 1, k: 'And next term', t: ['', 'A good place to start.', 'Two good places to start.', 'Three good places to start.'][Q.length], dots: text('2027', [VIOLET, VIOLET, WHITE]), extra: function (x) { var u = el('ul', 'y-q y-in'); Q.forEach(function (q) { var li = el('li'), a = el('a', '', q[3]); a.href = q[2]; a.target = '_blank'; a.rel = 'noopener'; a.append(el('span', 'y-say', ' (opens in a new tab)')); li.append(el('b', '', q[0]), el('span', '', q[1]), a); u.append(li); }); x.append(u); } });
 
-    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, over: 1, burst: 1, k: s.n, t: 'What a year.', cls: 'huge', dots: text('2026', [GOLD, GOLD, PINK, WHITE]), extra: end });
+    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, over: 1, burst: 1, k: s.n, t: 'And that’s the working.', dots: text('2026', [GOLD, GOLD, PINK, WHITE]), extra: end });
     cards = K;
   }
   function score() { var v = scores.filter(function (x) { return x != null; }); return v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : null; }
-  function link() { return location.origin + '/year/' + (ID === 'E' ? '' : ID + '/'); }
+  function link() { return location.origin + '/working/' + (ID === 'E' ? '' : ID + '/'); }
   function end(x) {
-    var v = score(), n = scores.filter(function (q) { return q != null; }).length; cards[at].dots = v == null ? text('2026', [GOLD, GOLD, PINK, WHITE]) : ring(v, GOLD, WHITE);
+    var v = score(), got = scores.filter(function (q) { return q != null; }), n = got.length; cards[at].w = v == null ? null : [['Add up your scores and divide by how many guesses you made.', (n > 1 ? '(' + got.join(' + ') + ') ÷ ' + n : got[0]) + ' → ' + v]]; cards[at].dots = v == null ? text('2026', [GOLD, GOLD, PINK, WHITE]) : ring(v, GOLD, WHITE);
     x.append(el('p', 'y-p y-in', v == null ? 'Share it, or try another school.' : 'You scored ' + v + ' out of 100 across ' + ['', 'one guess', 'two guesses', 'three guesses'][n] + '. Can a colleague beat that?'));
     var a = el('div', 'y-a y-in'), li = el('a', 'y-b go', 'Share on LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link()); li.target = '_blank'; li.rel = 'noopener';
     var busy = function (t, f) { var b = btn('y-b sm', t, function () { b.disabled = true; b.textContent = 'Making it…'; setTimeout(function () { Promise.resolve().then(f).then(function (w) { b.textContent = w || t; }, function () { b.textContent = 'That did not work'; }).then(function () { b.disabled = false; }); }, 30); }); return b; };
@@ -253,7 +266,7 @@
   }
 
   // ---------- pictures to keep: 1080 x 1350, the shape LinkedIn shows largest ----------
-  function slug() { return 'what-a-year-' + S.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50); }
+  function slug() { return 'show-your-working-' + S.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50); }
   function wrap(c, t, w) { var L = [], l = ''; String(t).split(' ').forEach(function (q) { var n = l ? l + ' ' + q : q; if (l && c.measureText(n).width > w) { L.push(l); l = q; } else l = n; }); if (l) L.push(l); return L; }
   function even(c, t, w) { var L = wrap(c, t, w), n = L.length, k = w; while (k > w * .5) { k -= 20; var M = wrap(c, t, k); if (M.length > n || M.some(function (l) { return c.measureText(l).width > w; })) break; L = M; } return L; }          // no last word left on a line of its own
   function picture(c) {
@@ -266,12 +279,12 @@
     (c.list || []).forEach(function (q) { y += 20; lines(q, 700, 40, 1.2); });
     if (c.rows) { y += 30; var top = Math.max.apply(null, c.rows.map(function (r) { return r[1]; })) || 1; c.rows.forEach(function (r) { F(r[3] ? 800 : 600, 32); x.fillText(r[0], P, y + 30); x.textAlign = 'right'; x.fillText(r[2], w - P, y + 30); x.textAlign = 'left'; x.globalAlpha = r[3] ? 1 : .42; x.beginPath(); x.roundRect(P + 320, y + 5, Math.max(8, 460 * r[1] / top), 28, 14); x.fill(); x.globalAlpha = 1; y += 54; }); }
     if (c.tiles) { y += 40; c.tiles.filter(function (g) { return g >= 0; }).length; var k = 0; c.tiles.forEach(function (g, i) { if (g < 0) return; var tx = P + (k % 2) * 466, ty = y + Math.floor(k / 2) * 216; k++; x.fillStyle = GC[g]; x.beginPath(); x.roundRect(tx, ty, 454, 202, 26); x.fill(); x.fillStyle = GT[g]; F(600, 30); wrap(x, AREA[i], 400).forEach(function (l, q) { x.fillText(l, tx + 28, ty + 52 + q * 37); }); F(800, 38); x.fillText(GN[g], tx + 28, ty + 170); }); x.fillStyle = c.ink; }
-    F(500, 23); var foot = c.s ? wrap(x, c.s, w - 2 * P) : [], fy = h - 108 - foot.length * 31; foot.forEach(function (l, i) { x.fillText(l, P, fy + 31 * (i + .7)); }); F(750, 31); x.fillText('mrkdltn.com/year', P, h - 56); x.textAlign = 'right'; F(600, 28); x.fillText('Mark Dalton', w - P, h - 56); x.textAlign = 'left';
+    F(500, 23); var foot = c.s ? wrap(x, c.s, w - 2 * P) : [], fy = h - 108 - foot.length * 31; foot.forEach(function (l, i) { x.fillText(l, P, fy + 31 * (i + .7)); }); F(750, 31); x.fillText('mrkdltn.com/working', P, h - 56); x.textAlign = 'right'; F(600, 28); x.fillText(c.t === 'Show your working.' || c.cover ? M.ed : 'Show Your Working · ' + M.ed, w - P, h - 56); x.textAlign = 'left';
     var bh = fy - y - 80; if (c.dots && !c.tiles && bh > 130) { var L = c.dots(w - 2 * P, bh); L.d.forEach(function (d) { x.globalAlpha = d[4] == null ? 1 : d[4]; x.fillStyle = d[3]; x.beginPath(); x.arc(P + d[0], y + 46 + d[1], d[2], 0, 6.2832); x.fill(); }); x.globalAlpha = 1; if (L.l) writeLabels(x, L.l.map(function (l) { return [l[0] + P, l[1] + y + 46, l[2], l[3]]; }), c.ink, 26); }
     return v;
   }
   function poster() {
-    var m = moment.own || moment.tag, G = S.g.slice(0, m ? 2 : 3); return picture({ bg: VIOLET, ink: WHITE, t: 'What a year.', list: G.map(function (q) { return q[1]; }).concat(m ? ['What the figures miss: ' + (moment.own || m.charAt(0).toLowerCase() + m.slice(1)) + (/[.!?]$/.test(m) ? '' : '.')] : []), s: G.map(function (q) { return q[3] + '.'; }).filter(function (q, i, a) { return a.indexOf(q) === i; }).join(' '), dots: text('2026', [GOLD, GOLD, PINK, WHITE]) });
+    var m = moment.own || moment.tag, G = S.g.slice(0, m ? 2 : 3); return picture({ bg: VIOLET, ink: WHITE, t: 'Show your working.', list: G.map(function (q) { return q[1]; }).concat(m ? ['What the figures miss: ' + (moment.own || m.charAt(0).toLowerCase() + m.slice(1)) + (/[.!?]$/.test(m) ? '' : '.')] : []), s: G.map(function (q) { return q[3] + '.'; }).filter(function (q, i, a) { return a.indexOf(q) === i; }).join(' '), dots: text('2026', [GOLD, GOLD, PINK, WHITE]) });
   }
   function blob(c, type, q) { return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error('picture')); }, type, q); }); }
   function save(b, name) {
@@ -325,14 +338,14 @@
     var a = el('div', 'y-a y-in'); a.append(btn('y-b sm', 'Just show me England', function () { open('E', 1); })); x.append(a);
     try { var h = JSON.parse(localStorage.getItem('home-mine') || 'null'); if (h && h.k === 's' && /^\d+$/.test(h.id)) record(String(h.id)).then(function (s) { if (s && a.isConnected) a.prepend(btn('y-b go sm', s.n, function () { open(String(h.id), 1); })); }, function () { /* the search is there */ }); } catch (e) { /* no choice kept */ }
   }
-  function cover(msg) { S = null; ID = ''; cards = [{ bg: VIOLET, ink: WHITE, hot: GOLD, t: 'What a year.', cls: 'huge', p: msg || 'Guess how 2026 went for one school and for the country. Then see the real figures.', dots: text('2026', [GOLD, GOLD, GOLD, PINK, WHITE]), extra: chooser }]; at = 0; document.title = 'What a year: any school’s 2026 · Mark Dalton'; show({ focus: false }); }
-  function record(id) { return get('/assets/home/year/' + (+id % 128) + '.json').then(function (d) { return d[id] || null; }); }
+  function cover(msg) { S = null; ID = ''; cards = [{ bg: VIOLET, ink: WHITE, hot: GOLD, k: M ? M.ed : '', t: 'Show your working.', cls: 'huge', p: msg || 'Pick a school. Guess its figures. Then see the real ones, and how each was worked out.', dots: text('2026', [GOLD, GOLD, GOLD, PINK, WHITE]), extra: chooser }]; at = 0; document.title = 'Show Your Working: any school in England · mrkdltn.com'; show({ focus: false }); }
+  function record(id) { return get('/assets/home/working/' + (+id % 128) + '.json').then(function (d) { return d[id] || null; }); }
   function open(id, add) {
-    return (id === 'E' ? Promise.resolve(M.E) : record(id)).then(function (s) { if (!s) return cover('That school is not in the figures. Try another.'); S = s; ID = id; at = 0; scores = []; moment = { tag: '', own: '' }; story(); if (add) history.pushState({ id: id }, '', id === 'E' ? '/year/' : '/year/' + id + '/'); document.title = 'What a year: ' + s.n + ' · Mark Dalton'; show(); }, function () { cover('That did not load. Check the connection and try again.'); });
+    return (id === 'E' ? Promise.resolve(M.E) : record(id)).then(function (s) { if (!s) return cover('That school is not in the figures. Try another.'); S = s; ID = id; at = 0; scores = []; moment = { tag: '', own: '' }; story(); if (add) history.pushState({ id: id }, '', id === 'E' ? '/working/' : '/working/' + id + '/'); document.title = 'Show Your Working: ' + s.n + ' · mrkdltn.com'; show(); }, function () { cover('That did not load. Check the connection and try again.'); });
   }
-  function route(st) { var u = (location.pathname.match(/^\/year\/(\d+)\/?$/) || [])[1] || (st && st.id); return u ? open(u) : cover(); }
-  anew.addEventListener('click', function () { history.pushState({}, '', '/year/'); cover(); });
+  function route(st) { var u = (location.pathname.match(/^\/working\/(\d+)\/?$/) || [])[1] || (st && st.id); return u ? open(u) : cover(); }
+  anew.addEventListener('click', function () { history.pushState({}, '', '/working/'); cover(); });
   addEventListener('popstate', function (e) { route(e.state); });
   fit(); var fonts = document.fonts && document.fonts.load ? Promise.all(['900 20px "Hanken Grotesk"', '700 14px "Hanken Grotesk"'].map(function (f) { return document.fonts.load(f); })).catch(function () { /* the fallback will do */ }) : Promise.resolve();
-  Promise.all([get('/assets/home/year/m.json'), fonts]).then(function (r) { M = r[0]; route(null); }, function () { main.append(el('p', 'y-p', 'This did not load. Check the connection and open the page again.')); });
+  Promise.all([get('/assets/home/working/m.json'), fonts]).then(function (r) { M = r[0]; route(null); }, function () { main.append(el('p', 'y-p', 'This did not load. Check the connection and open the page again.')); });
 })();

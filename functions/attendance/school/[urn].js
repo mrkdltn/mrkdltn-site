@@ -20,7 +20,7 @@ async function get({params, env, request}) {
   const set = (v) => ({element(e) { e.setAttribute('content', v); }});
   return new HTMLRewriter()
     .on('head', {element(e) { e.append([file, /^E\d{8}$/.test(s.la) ? `/attendance/data/bench/${s.la}.json` : null].filter(Boolean).map((f) => `<link rel="preload" href="${f}" as="fetch" crossorigin>`).join(''), {html: true}); }})          // the browser asks for the school's figures before any script has run
-    .on('title', {element(e) { e.setInnerContent(title + ' · Mark Dalton'); }})
+    .on('title', {element(e) { e.setInnerContent(title + ' · mrkdltn.com'); }})
     .on('meta[name="description"]', set(desc))
     .on('meta[property="og:title"]', set(`${s.n}: attendance`))
     .on('meta[property="og:description"]', set(desc))

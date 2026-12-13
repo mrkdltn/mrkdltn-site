@@ -203,6 +203,6 @@
   const today = new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
   fetch('/explorer/data/build.json').then((r) => (r.ok ? r.json() : null)).then((b) => {
     const built = b && b.built ? new Date(b.built).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : null;
-    if (cite) { cite.replaceChildren('Dalton, M. (2026) ', el('i', '', 'Ofsted Explorer'), ' [online tool]' + (built ? ', data built ' + built : '') + '. Available at: https://mrkdltn.com/explorer/ (Accessed: ' + today + ').'); } }).catch(() => {});
+    if (cite) { cite.replaceChildren('mrkdltn.com (2026) ', el('i', '', 'Ofsted Explorer'), ' [online tool]' + (built ? ', data built ' + built : '') + '. Available at: https://mrkdltn.com/explorer/ (Accessed: ' + today + ').'); } }).catch(() => {});
   if (copy && cite) copy.addEventListener('click', () => { const t = cite.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy citation'; }, 1800); }).catch(() => {}); });
 })();

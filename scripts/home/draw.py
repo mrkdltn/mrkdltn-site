@@ -189,14 +189,13 @@ def cards(Q):
         d = ImageDraw.Draw(im)
         d.rectangle([0, 0, 560, C.H], fill=C.MIDNIGHT)
         d.rectangle([560, 0, 563, C.H], fill=C.BRASS)
-        d.text((44, 50), 'Mark Dalton', font=disp(31), fill=C.IVORY)
+        d.text((44, 50), 'Educated Guess', font=disp(34), fill=C.IVORY)
         d.text((44, C.FOOT), 'mrkdltn.com/guess', font=sans(22, 500), fill=C.SLATE, anchor='ls')
         size = 54
         while len(C.site_meta.wrap(d, q['q'], disp(size), 470)) > 6:
             size -= 2
         lines = C.site_meta.wrap(d, q['q'], disp(size), 470)
         y = 330 - len(lines) * size * 0.58
-        d.text((44, y - 34), 'Educated Guess', font=sans(24, 650), fill=C.BRASS, anchor='ls')
         for ln in lines:
             d.text((44, y), ln, font=disp(size), fill=C.IVORY)
             y += size * 1.16
@@ -226,7 +225,7 @@ def beat_cards():
     for s in range(101):
         im = Image.new('RGB', (C.W, C.H), C.MIDNIGHT)
         d = ImageDraw.Draw(im)
-        d.text((64, 60), 'Mark Dalton', font=disp(31), fill=C.IVORY)
+        d.text((64, 60), 'mrkdltn.com', font=disp(31), fill=C.IVORY)
         d.text((64, 232), 'Educated Guess', font=sans(26, 650), fill=C.BRASS, anchor='ls')
         d.text((64, 262), 'Can you', font=disp(104), fill=C.IVORY)
         d.text((64, 372), f'beat {s}?', font=disp(104), fill=C.IVORY)
@@ -250,7 +249,7 @@ def team_card():
     disp, sans = C.site_meta.fonts()
     im = Image.new('RGB', (C.W, C.H), C.MIDNIGHT)
     d = ImageDraw.Draw(im)
-    d.text((64, 60), 'Mark Dalton', font=disp(31), fill=C.IVORY)
+    d.text((64, 60), 'mrkdltn.com', font=disp(31), fill=C.IVORY)
     d.text((64, 232), 'Educated Guess', font=sans(26, 650), fill=C.BRASS, anchor='ls')
     d.text((64, 262), 'Join my', font=disp(104), fill=C.IVORY)
     d.text((64, 372), 'team', font=disp(104), fill=C.IVORY)

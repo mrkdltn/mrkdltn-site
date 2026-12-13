@@ -314,7 +314,7 @@
     const link = $('cc-draft-link');
     link.href = `https://nationalcurriculum.uk/subjects/${slug}/by-keystage/${path}`;
     link.textContent = `Read ${st.part ? partName().toLowerCase().replace('english', 'English') : subjIn()} in the draft ↗`;
-    document.title = `${subjName()}, ${ksLabel()} · Curriculum Explorer · Mark Dalton`;
+    document.title = `${subjName()}, ${ksLabel()} · Curriculum Explorer · mrkdltn.com`;
   }
 
   /* ---------- overview ---------- */

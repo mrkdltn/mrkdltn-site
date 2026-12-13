@@ -32,7 +32,7 @@
       + `<div class="fb-row fb-hp" aria-hidden="true"><label for="${id}-web">Leave this empty</label><input id="${id}-web" name="website" tabindex="-1" autocomplete="off"></div>`
       + `<div class="fb-row"><label class="fb-chk"><input type="checkbox" id="${id}-consent"> I&rsquo;d like a reply. Keep my email address for that.</label>`
       + `<input type="email" id="${id}-email" name="email" placeholder="Email address (optional)" aria-label="Email address, optional, only if you would like a reply" autocomplete="email" disabled></div>`
-      + `<p class="fb-note">Messages are stored privately on this site&rsquo;s hosting and read only by Mark Dalton, to improve the ${esc(tool)}. The address of the page you were viewing, with the choices on screen, is attached. Your email, if you give it, is used only to reply and is deleted within 12 months. Please do not include details about individual pupils or staff.</p>`
+      + `<p class="fb-note">Messages are stored privately on this site&rsquo;s hosting and read only by the person who runs this site, to improve the ${esc(tool)}. The address of the page you were viewing, with the choices on screen, is attached. Your email, if you give it, is used only to reply and is deleted within 12 months. Please do not include details about individual pupils or staff.</p>`
       + `<p class="fb-act"><button type="submit" class="fb-send">Send</button> <span class="fb-status" role="status" aria-live="polite"></span></p>`
       + `</form>`;
     const f = sec.querySelector('form'), consent = f.querySelector(`#${id}-consent`), email = f.querySelector(`#${id}-email`), status = f.querySelector('.fb-status'), btn = f.querySelector('.fb-send');

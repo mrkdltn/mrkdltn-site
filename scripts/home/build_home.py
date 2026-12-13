@@ -458,7 +458,7 @@ def page():
   </div>
 </section>
 <footer class="site-foot"><div class="wrap">
-  <span>© 2026 Mark Dalton. Views are my own.</span>
+  <span>© 2026 mrkdltn.com. Views are my own.</span>
   <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/curriculum/">Curriculum Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
 </div></footer>
 </div>

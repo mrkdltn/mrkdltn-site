@@ -42,8 +42,7 @@ def draw(f, disp, sans):
         while d.textlength(f['b'], font=disp(size)) > PANEL - 84:
             size -= 4
         d.text((42, H // 2 - 8), f['b'], font=disp(size), fill=IVORY, anchor='lm')
-    d.text((44, 50), 'Mark Dalton', font=disp(31), fill=IVORY)
-    d.text((44, FOOT), 'mrkdltn.com', font=sans(22, 500), fill=SLATE, anchor='ls')
+    d.text((44, 50), 'mrkdltn.com', font=disp(31), fill=IVORY)
     # the sentence, its context, its bars and the source. The context often carries a caveat, so the type gives way
     # before the context does; only where nothing fits is it left to the page.
     src = wrap(f"{f['n']}. Source: {f['s']}.", sans(17, 450))

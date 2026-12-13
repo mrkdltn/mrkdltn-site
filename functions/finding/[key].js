@@ -15,7 +15,7 @@ async function get({env, request, params}) {
   const set = (v) => ({element(e) { e.setAttribute('content', v); }});
   const text = (v) => ({element(e) { e.setInnerContent(v); }});
   const res = new HTMLRewriter()
-    .on('title', text(`${f.t.replace(/\.$/, '')} · Mark Dalton`))
+    .on('title', text(`${f.t.replace(/\.$/, '')} · mrkdltn.com`))
     .on('meta[name="description"]', set(f.d))
     .on('meta[property="og:title"]', set(f.t))
     .on('meta[property="og:description"]', set(`${f.d} Source: ${f.s}.`))
