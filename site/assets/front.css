@@ -196,3 +196,7 @@ button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}but
   .stop:not(.hero) .frame{height:min(104vw,70svh)}
 }
 @media print{.field,.find,.fd-a{display:none}}
+/* Educated Guess on a home screen (app.js). In the app the site's header gives way to the game */
+.ph-o{font:400 18px/1.6 var(--serif-text);margin:20px 0 0;padding-left:1.4em;max-width:38em}.ph-o li{margin:0 0 10px;padding-left:4px}.ph-o b{font-family:var(--sans);font-weight:600;font-size:17px}#ph-w{outline:0}#ph-w .dp-p{margin-top:16px}#ph-b>.btn{margin-top:6px}.dp #ph{scroll-margin-top:16px}.ph-f{margin-top:12px;max-width:30em}.ph-f .btn{margin-top:14px}
+.ph-s{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;background:#F6F3EC;padding:18px 20px;margin:16px 0 34px}.ph-s img{border-radius:12px;flex:none}.ph-s p{margin:0;font:400 17px/1.45 var(--sans);flex:1 1 200px;color:#0B1A2E}.ph-s p:last-child{flex:0 1 auto;display:flex;gap:18px;align-items:center}
+.app .site-head,.app .skip{display:none}.app .article-band.dp-h{padding-top:env(safe-area-inset-top)}.app .article-band.dp-h .article-head{padding-top:22px}.app body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overscroll-behavior-y:contain}
