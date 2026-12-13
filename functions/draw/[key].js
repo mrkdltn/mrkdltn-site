@@ -1,6 +1,6 @@
 // Pages Function: /draw/<day>/ is the game (site/draw/index.html) opened at one day's three questions, and with ?beat=<score>,
 // from a shared result, its title and card ask whether the reader can beat that score. /draw/<key>/ opens one of the three
-// questions first asked. No title or card shows an answer (scripts/home/draw.py). No bindings. Anything else goes to /draw/.
+// questions first asked. /draw/join/#team=<code> is an invitation to a team. No title or card shows an answer (scripts/home/draw.py). No bindings. Anything else goes to /draw/.
 async function get({env, request, params}) {
   const key = String(params.key || ''), here = new URL(request.url), page = new URL('/draw/', here), raw = here.searchParams.get('beat') || '';
   const beat = /^\d{1,3}$/.test(raw) ? Math.min(100, Number(raw)) : null;
@@ -12,6 +12,9 @@ async function get({env, request, params}) {
     card = beat == null ? 'daily' : `beat/${beat}`;
     alt = beat == null ? 'Three patterns a day. An empty chart waits for a line to be drawn.' : `Educated Guess. Can you beat ${beat} out of 100?`;
     if (beat != null) { url += `?beat=${beat}`; text = `Someone scored ${beat} out of 100 on three patterns in England’s schools. Make your own guesses.`; }
+  } else if (key === 'join') {          // an invitation to a team: which one is after the #, so it is not known here and not named
+    title = 'Join my team on Educated Guess'; card = 'team'; alt = 'Educated Guess. Join my team. Four bars, the longest first.';
+    text = 'Three questions a day about England’s schools. Pick a nickname, make your guesses and see who comes closest.';
   } else {
     let q = null;
     try {

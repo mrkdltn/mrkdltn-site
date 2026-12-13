@@ -16,7 +16,7 @@
   'use strict';
   var sec = document.getElementById('draw'), box = document.getElementById('dr'), num = document.getElementById('dr-n'); if (!box || !window.fetch) return;
   var NS = 'http://www.w3.org/2000/svg', INK = '#0B1A2E', YOU = '#7A5C14', N = 240, calm = matchMedia('(prefers-reduced-motion: reduce)'), args = new URLSearchParams(location.search), PAGE = document.getElementById('dp'),
-    part = (location.pathname.match(/^\/draw\/([\w-]+)\/?$/) || [])[1] || '', beat = /^\d{1,3}$/.test(args.get('beat') || '') ? Math.min(100, +args.get('beat')) : null, KEEP = 'home-draw', MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], SQ = { gold: '\uD83D\uDFE8', verd: '\uD83D\uDFE9', slate: '\u2B1C' };
+    part = (location.pathname.match(/^\/draw\/(?!join\/?$)([\w-]+)\/?$/) || [])[1] || '', beat = /^\d{1,3}$/.test(args.get('beat') || '') ? Math.min(100, +args.get('beat')) : null, KEEP = 'home-draw', MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], SQ = { gold: '\uD83D\uDFE8', verd: '\uD83D\uDFE9', slate: '\u2B1C' };
   if (!PAGE && args.get('draw')) { location.replace('/draw/' + encodeURIComponent(args.get('draw')) + '/'); return; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function sv(t, a, p, x) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; if (p) p.append(e); return e; }

@@ -1,7 +1,8 @@
 /* Educated Guess, played as a team: a link, a nickname and the day's table (functions/api/team.js keeps it). No accounts.
    draw.js says which day is being played (the event "eg") and keeps the day's scores in home-draw; this file sends them to the teams
    this browser has joined, kept in home-teams as [{ c: code, t: team, n: nickname, i: id, k: key, v: the last table seen }].
-   On /draw/ it draws the teams and the form to start one, and a joining panel when the address ends #team=<code>. The code stays
+   On /draw/ it draws the teams and the form to start one, and a joining panel when the address ends #team=<code> (invitations go to
+   /draw/join/, which has its own share card; /draw/ works too). The code stays
    after the # so that it is never part of an address sent to a server. On the home page it adds one line to the day's result.
    Every name is put on the page as text. */
 (function () {
@@ -34,7 +35,7 @@
   function all() { if (day) read().forEach(refresh); }
 
   function invite(b, t) {
-    var url = location.origin + '/draw/#team=' + t.c, text = 'Join my team, ' + t.t + ', on Educated Guess: three patterns in England’s schools, every day.', was = b.textContent;
+    var url = location.origin + '/draw/join/#team=' + t.c, text = 'Join my team, ' + t.t + ', on Educated Guess: three patterns in England’s schools, every day.', was = b.textContent;
     var copy = function () { var ok = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = was; }, 2500); }, no = function () { prompt('Copy this link', url); }; if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + url).then(ok, no); else no(); };
     if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: text, url: url }).catch(function (e) { if (e.name !== 'AbortError') copy(); }); else copy();
   }
@@ -89,7 +90,7 @@
     var f = form([field('Your nickname', 20, NICK)], 'Join the team', function (v) { return ask({ do: 'join', code: c, nick: v[0] }); }); f.done = function () { p.replaceChildren(el('p', 'tm-h', 'You are in. Finish today’s three and your score goes into the table below.')); clear(); }; p.append(f);
     ask({ do: 'look', code: c }).then(function (j) { if (j.ok) h.textContent = 'You have been asked to join ' + j.team; else if (j.status === 404) { h.textContent = 'This team no longer exists'; w.textContent = 'You can still play today’s three, or start a team of your own below.'; f.remove(); } });
   }
-  function clear() { history.replaceState(null, '', location.pathname + location.search); }
+  function clear() { history.replaceState(null, '', (box ? '/draw/' : location.pathname) + location.search); }
 
   // one line in the day's result, on both pages
   function line() {

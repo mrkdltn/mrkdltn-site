@@ -239,6 +239,27 @@ def beat_cards():
         im.quantize(64).save(os.path.join(OUT, 'beat', f'{s}.png'), 'PNG', optimize=True)
 
 
+def team_card():
+    """The card for an invitation to a team. It names no team: the server never sees which one it is, and a name typed by a
+    visitor never goes on a card. The table is a drawing and gives no scores."""
+    from PIL import Image, ImageDraw
+    import cards as C
+    disp, sans = C.site_meta.fonts()
+    im = Image.new('RGB', (C.W, C.H), C.MIDNIGHT)
+    d = ImageDraw.Draw(im)
+    d.text((64, 60), 'Mark Dalton', font=disp(31), fill=C.IVORY)
+    d.text((64, 232), 'Educated Guess', font=sans(26, 650), fill=C.BRASS, anchor='ls')
+    d.text((64, 262), 'Join my', font=disp(104), fill=C.IVORY)
+    d.text((64, 372), 'team', font=disp(104), fill=C.IVORY)
+    d.text((64, C.FOOT), 'Three questions a day about England’s schools. Who comes closest?', font=sans(24, 500), fill=C.SLATE, anchor='ls')
+    for i, (w, c) in enumerate(((440, '#C9A24B'), (372, '#4E9488'), (318, '#4E9488'), (214, '#8A94A6'))):
+        y = 132 + 92 * i
+        d.text((646, y + 28), str(i + 1), font=disp(46), fill=C.IVORY, anchor='mm')
+        d.rectangle([690, y, 690 + 446, y + 56], fill='#24364F')
+        d.rectangle([690, y, 690 + w, y + 56], fill=c)
+    im.quantize(64).save(os.path.join(OUT, 'team.png'), 'PNG', optimize=True)
+
+
 def save(path, o):
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
@@ -267,6 +288,7 @@ def main(ks4, rc, plan=False):
     save(os.path.join(HOME, 'draw.json'), first)
     cards(first)
     beat_cards()
+    team_card()
     print(f'educated guess: {len(by)} questions, {len(days)} days of three')
     return by
 
