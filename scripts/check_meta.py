@@ -110,6 +110,10 @@ def finding_problems():
             with Image.open(card) as im:
                 if im.size != (1200, 630):
                     probs.append(f'finding card is {im.size}: {k}')
+    with open(os.path.join(home, 'draw.json'), encoding='utf-8') as f:
+        for q in json.load(f):
+            if not os.path.exists(os.path.join(home, 'draw', q['k'] + '.png')):
+                probs.append(f"drawing question without a share card: {q['k']}")
     return probs
 
 
