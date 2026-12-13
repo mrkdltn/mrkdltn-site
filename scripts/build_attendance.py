@@ -265,7 +265,7 @@ def share_card(pulse, eng, cur, last):
         dt = datetime.date.fromisoformat(iso); wk, dow = (dt - base).days // 7, dt.weekday()
         d.rectangle([x0 + wk * cw, y0 + dow * cw, x0 + wk * cw + cw - 4, y0 + dow * cw + cw - 4], fill=VERD if v < y['abs'] else RUST)
     d.line([(M, H - 54), (W - M, H - 54)], fill=BRASS, width=2)
-    d.text((M, H - 42), 'Every local authority, school, trust, constituency and ward. Source: Department for Education.', font=sans(20), fill=MUTED)
+    d.text((M, H - 42), 'Every school, local authority, county, constituency and ward. Source: DfE.', font=sans(20), fill=MUTED)
     d.text((W - M, H - 42), 'mrkdltn.com/attendance', font=sans(20, 600), fill=INK, anchor='ra')
     im.save(os.path.join(OUT, 'card.png'), optimize=True)
 

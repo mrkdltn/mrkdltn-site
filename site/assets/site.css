@@ -140,3 +140,5 @@ body.explorer .oe-hero #pick .oe-btn{display:inline-flex;align-items:center;just
 /* with four tools the short labels start at 1020 px, and About and LinkedIn leave the header below 800 px (both stay on the page and in the footer) */
 @media (max-width:1020px){.nav .nav-long{display:none}}
 @media (max-width:800px){.nav a[href$="#about"],.site-head .nav .nav-li{display:none}}
+/* printed or saved as a PDF, a page is headed by the address */
+@media print{.site-head .brand{font-size:0!important}.site-head .brand::after{content:"mrkdltn.com";font-size:20px}}

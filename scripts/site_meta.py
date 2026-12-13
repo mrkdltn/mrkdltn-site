@@ -37,8 +37,8 @@ EXPLORER_IMG = ('/writing/ofsted-report-cards/img/explorer-card.png', 1600, 900,
 
 # file (under site/), card slug, illustration (under site/), what the illustration shows, card fields, type, dates
 PAGES = [
-    dict(file='index.html', slug='home', dots='assets/home/dots.json', card_title='Mark Dalton',
-         alt='Mark Dalton. Writing and open tools on schools in England. Behind the words, every secondary school in England as a dot, '
+    dict(file='index.html', slug='home', dots='assets/home/dots.json', card_title='mrkdltn.com',
+         alt='mrkdltn.com. Writing and open tools on schools in England. Behind the words, every secondary school in England as a dot, '
              'placed by its Attainment 8 and that of the 50 schools most like it, coloured by Ofsted achievement grade.'),
     dict(file='writing/index.html', slug='writing', art='assets/plates/03-book.webp', focus=0.5,
          shows='an open exercise book with blank ruled pages on a desk in late-morning light',
@@ -273,9 +273,7 @@ def render(p, h, f):
     y = H - band
     d.rectangle([0, y, W, y + 3], fill=BRASS)
     y += 40
-    d.text((M, y), p.get('kicker', 'MARK DALTON'), font=sans(20, 650), fill=MUTED)
-    t = 'mrkdltn.com'
-    d.text((W - M - d.textlength(t, font=sans(20, 450)), y), t, font=sans(20, 450), fill=MUTED)
+    d.text((M, y), 'mrkdltn.com', font=sans(20, 600), fill=MUTED)
     y += 26 + 22
     for ln in lines:
         d.text((M, y), ln, font=font, fill=INK)
@@ -304,13 +302,12 @@ def render_dots(p, f):
     im = im.resize((W, H), Image.LANCZOS)
     d = ImageDraw.Draw(im)
     M = 64
-    d.text((M, 150), 'Mark Dalton', font=disp(84), fill=INK)
+    d.text((M, 150), 'mrkdltn.com', font=disp(84), fill=INK)
     d.rectangle([M, 272, M + 72, 275], fill=BRASS)
     y = 306
     for ln in ('Writing and open tools', 'on schools in England'):
         d.text((M, y), ln, font=sans(32, 450), fill=INK)
         y += 43
-    d.text((M, H - 64 - 24), 'mrkdltn.com', font=sans(24, 450), fill=MUTED)
     return im
 
 
