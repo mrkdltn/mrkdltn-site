@@ -2,8 +2,8 @@
 """Build the Attendance Explorer's data from data/raw/attendance (see scripts/fetch_attendance.py).
 
 Outputs (site/attendance/data/):
-  pulse.json        release details, areas, the hex layout, England day by day, and every area week by week
-  area/<code>.json  one area day by day (regions and local authorities), fetched when that area is chosen
+  pulse.json        release details, areas, the hex layout, England day by day, England week by week, and every area's year so far and latest week
+  area/<code>.json  one area day by day and week by week (regions and local authorities), fetched when that area is chosen
 
 Rates are percentages of possible sessions, held as hundredths of a point (integers; null where withheld).
 A day is withheld where the area had under 80% of its usual possible sessions, and a week where it had
@@ -95,13 +95,17 @@ def weekly(series, weeks):
         for i, x in enumerate(v):
             s[i] += x
     base = usual(w)
-    out = {k: [] for k in ('abs', 'auth', 'unauth')}
+    out = {'abs': []}          # the pages draw overall absence only
     for m in weeks:
         v = w.get(m)
         ok = keep(v, base, MIN_SESSIONS * 5, USUAL_WEEK)
-        for i, k in enumerate(('abs', 'auth', 'unauth')):
-            out[k].append(rate(v[i + 1], v[0]) if ok else None)
+        out['abs'].append(rate(v[1], v[0]) if ok else None)
     return out
+
+
+def latest_week(w):
+    """[index of the week, overall absence] for the last week with a figure, or None."""
+    return next(([i, v] for i, v in reversed(list(enumerate(w['abs']))) if v is not None), None)
 
 
 def rates_of(s):
@@ -190,16 +194,21 @@ def main():
              'areas': [{'c': a['code'], 'n': a['name'], 'l': a['level'], 'r': a['region']} for a in areas],
              'hex': json.load(open(os.path.join(RAW, 'la_hex.json'))),
              'days': {str(y): days[y] for y in years}, 'weeks': {str(y): weeks[y] for y in years},
-             'england': {}, 'weekly': {}, 'ytd': {}}
+             'england': {}, 'weekly': {}, 'latest': {}, 'ytd': {}}
     for y in years:
         pulse['england'][str(y)] = {p: daily(data[y][eng].get(p, {}), days[y]) for p in PH}
     n = 0
     for a in areas:
         c = a['code']
-        pulse['weekly'][c] = {str(y): {p: weekly(data[y].get(c, {}).get(p, {}), weeks[y]) for p in PH} for y in years}
+        # An area's weeks go in its own file, beside its days: pulse.json is fetched whole by every page that says how the
+        # year is going, and with all 163 areas' weeks in it a slow phone waited about four seconds for it.
+        wk = {str(y): {p: weekly(data[y].get(c, {}).get(p, {}), weeks[y]) for p in PH} for y in years}
+        pulse['latest'][c] = {p: latest_week(wk[str(cur)][p]) for p in PH}
+        if c == eng:
+            pulse['weekly'][c] = wk
         pulse['ytd'][c] = {str(y): {p: to_date(data[y].get(c, {}).get(p, {}), same_point(y)) for p in PH} for y in years}
         if c != eng:
-            one = {'code': c, 'name': a['name'],
+            one = {'code': c, 'name': a['name'], 'weekly': wk,
                    'daily': {str(y): {p: daily(data[y].get(c, {}).get(p, {}), days[y]) for p in PH} for y in years}}
             json.dump(one, open(os.path.join(OUT, 'area', c + '.json'), 'w'), separators=(',', ':'))
             n += 1
