@@ -125,4 +125,6 @@ def main(ks4, rc):
     figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
             **week_figures(rc), **attendance_figures(), **curriculum_figures()}
     stamp(figs)
+    import year          # after the stamp: it reads the curriculum figures from the page
+    year.main(ks4, rc)
     print('home page:', json.dumps({k: v for k, v in figs.items() if k != 'find'}, ensure_ascii=False))
