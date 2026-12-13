@@ -32,7 +32,7 @@ MEAN = {'abs': ('absence', 'the share of school sessions missed', SES),
 COL = {'abs': 0, 'unauth': 1, 'pa': 2, 'sev': 4}
 PCT, PP = '%', 'percentage points'
 ALONE = 'Nothing else is held constant.'
-BACK = 'Today’s schools, followed back through earlier years.'
+BACK = 'Schools in the DfE’s latest release, followed back through earlier years.'
 GAP = 'No figures were published for 2019/20, so your line is not measured there. 2020/21 was a year of partial school closures.'
 A8 = 'Attainment 8 is a score out of 90 for a pupil’s grades across eight GCSE-level slots.'
 K4SRC = 'DfE, Key stage 4 performance 2025/26 (provisional), published 28 October 2026'
@@ -159,7 +159,7 @@ def by_intake(B, T, two):
             for m, n, dn in (('abs', 'missed', 'poss'), ('pa', 'pa_n', 'enrol')):
                 v = fifths(o, lambda us: 100 * sum(int(A[u][n] or 0) for u in us) / sum(int(A[u][dn] or 0) for u in us))
                 add(f"ctx-{p}-{f.replace('_pct', '')}-{m}", 'intake', f'How does {MEAN[m][0]} in {PH[p]} schools change {q}?', f'{cap(PH[p])} schools are in five equal groups, by {b}. The first is given: {MEAN[m][1]}. Draw the other four.', [a, '2nd', '3rd', '4th', z], v,
-                    two + CENSUS, U, 'Plot it yourself', f'State-funded {PH[p]} schools in England that are open today, autumn and spring terms of 2025/26. The figure is for all pupils in each group of schools. {SES} {ALONE}', e=e)
+                    two + CENSUS, U, 'Plot it yourself', f'State-funded {PH[p]} schools in England in the DfE’s latest release, autumn and spring terms of 2025/26. The figure is for all pupils in each group of schools. {SES} {ALONE}', e=e)
     return {p: [A[u] for u in A if ph[u] == p] for p in 'PS'}
 
 
@@ -174,7 +174,7 @@ def spread(A, two, ks4):
             f'{len(vals):,} {note} Each band runs from its first figure to just below its second.', e=e, kind='spread')
     T = '/attendance/patterns/?tab=time'
     for p, ca, cp in (('P', (3, 4, 5, 6, 7), (5, 10, 15, 20, 25)), ('S', (5, 6, 7, 8, 9, 10), (10, 15, 20, 25, 30, 35))):
-        where = f'state-funded {PH[p]} schools in England that are open today, autumn and spring terms of 2025/26.'
+        where = f'state-funded {PH[p]} schools in England in the DfE’s latest release, autumn and spring terms of 2025/26.'
         bands(f'spread-{p}-abs', f'How are {PH[p]} schools spread by absence?', '% of sessions missed', [100 * int(r['missed']) / int(r['poss']) for r in A[p] if int(r['poss'] or 0)], ca, '%', two, T, 'See how schools spread', where)
         bands(f'spread-{p}-pa', f'How are {PH[p]} schools spread by persistent absence?', '% of pupils persistently absent', [100 * int(r['pa_n'] or 0) / int(r['enrol']) for r in A[p]], cp, '%', two, T, 'See how schools spread',
               where + ' A pupil is persistently absent who misses a tenth or more of sessions.')
@@ -276,7 +276,7 @@ def missing(B, T, G, ks4, two):
     j, full = T['fy'].index(last), f"DfE, Absence rates by school level, {yr(last)}, published {day(B['release']['full_year']['published'])}"
     for p, m, miss in (('S', 'pa', 'London'), ('S', 'sev', 'London'), ('S', 'abs', 'London'), ('P', 'pa', 'South West')):
         gap(f'{p}-{m}-{slug(miss)}', f'What is {MEAN[m][0]} in {PH[p]} schools in {F.rn(miss)}?', f'The other regions are shown: {MEAN[m][1]}, {yr(last)}. Set the bar for {F.rn(miss)}.', [(n, r[j][COL[m]] / 100) for n, r in T['regions'][p].items() if n != 'England'], miss, full,
-            '/attendance/patterns/?tab=regions', 'Compare the regions', f'State-funded {PH[p]} schools open today. {SES}')
+            '/attendance/patterns/?tab=regions', 'Compare the regions', f'State-funded {PH[p]} schools in the DfE’s latest release. {SES}')
     for m, miss, w, u, gw, note in (('a8', 'London', 'Attainment 8', '', 'points', A8), ('em5', 'London', 'the share of pupils with grade 5 or above in English and maths', PCT, PP, ''), ('dis_a8', 'London', 'Attainment 8 for disadvantaged pupils', '', 'points', A8),
                                     ('eal_school', 'London', 'the share of pupils with a first language other than English', PCT, PP, '')):
         D = collections.defaultdict(list)
@@ -297,7 +297,7 @@ def missing(B, T, G, ks4, two):
     O = [(x['name'], x['stages']['all']['dw']) for x in C['subjects'] if x['key'] != 'rshe']
     for miss in ('Science', 'Music', 'Physical education'):
         gap('words-' + slug(miss), f'How long is the draft national curriculum for {miss[0].lower() + miss[1:]}?', 'Each bar is the number of words in a subject’s statutory statements, all key stages together. Set the one that is missing.', O, miss, f"Draft national curriculum (2028), version {I['draft']['release']} of {day(I['draft']['commit_date'])}",
-            f"/curriculum/?s={slug(miss)}", 'Open it in the Curriculum Explorer', 'Some subjects are not taught at every key stage. Drama is counted with English, and food and nutrition with design and technology. Relationships, sex and health education is left out.', u='', w='words', d=0)
+            f"/curriculum/?s={slug(miss)}", 'Open it in the Curriculum Explorer', 'Some subjects are not taught at every key stage. Vocabulary lists and phonics are left out, and a statement shared by the three sciences is counted once. Drama is counted with English, and food and nutrition with design and technology. Relationships, sex and health education is left out.', u='', w='words', d=0)
     per, y = G['release'], G['periods'][-1]
     who = {'fsm': 'Free school meals', 'nfsm': 'No free school meals', 'sen': 'SEN support', 'ehcp': 'EHC plan', 'nosen': 'No identified SEN'}
     say_ = {'fsm': 'pupils eligible for free school meals', 'ehcp': 'pupils with an education, health and care plan'}

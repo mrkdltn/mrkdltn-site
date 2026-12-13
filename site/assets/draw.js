@@ -7,7 +7,9 @@
    questions first asked, which count for nothing (functions/draw/[key].js serves both).
    The score is out of 100 and the first go at each question is the one that counts. A flat line scores 50 unless the pattern is
    itself nearly flat (z in draw.py). The streak is days in a row with all three finished on the day. Scores, lines and the streak
-   are kept in this browser only (home-draw) and nothing is sent. A shared result never gives an answer away.
+   are kept in this browser (home-draw). One thing is sent: the date and the day's score, once, when all three are finished on the
+   day, so that a player can be told how they compare (functions/api/draw.js keeps a tally and nothing about anyone). A shared
+   result never gives an answer away.
    The colours are the score's own: brass, verdigris and slate, never a grade colour and never red. The ring, the gold marks and
    the burst play once; with reduced motion they are simply there. */
 (function () {
@@ -99,8 +101,24 @@
       if (beat != null && D) n.append(el('p', 'dr-st', x.score > beat ? 'You beat the ' + beat + ' you were sent.' : x.score === beat ? 'Level with the ' + beat + ' you were sent.' : 'The ' + beat + ' you were sent still stands.'));
       var sh = button('btn', 'Share my score', function () { share(sh, x); }); a.append(sh);
       if (!live) { var td = el('a', 'btn quiet', 'Play today’s three'); td.href = '/draw/'; a.append(td); } else if (!PAGE) { var al = el('a', 'fd-l', 'Your streak and earlier days'); al.href = '/draw/'; a.append(al); }
+      var cm = el('div', 'dr-cm'); if (D) others(cm, x.score);
       n.append(a); if (live) { var w = el('p', 'dr-nx'); n.append(w); clock(w); }
-      res.replaceChildren(ring(x.score), n, g); res.className = 'dr-e on';
+      res.replaceChildren(ring(x.score), n, g); if (D) res.append(cm); res.className = 'dr-e on';
+    }
+    // how the day's score compares: counted once, if finished on the day, and only looked up after that
+    function others(cm, score) {
+      var add = rec && rec.on && !rec.c, day = words(D), t = el('p', 'dr-st', 'Comparing your score with everyone else\u2019s.'); cm.append(t);
+      if (add) { rec.c = 1; keep(mine); }
+      var ask = function (post) { return fetch('/api/draw' + (post ? '' : '?d=' + D + '&s=' + score), post ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ d: D, s: score }) } : {}).then(function (a) { if (a.status === 409) return ask(false); if (!a.ok) throw 0; return a.json(); }); };
+      ask(add).then(function (o) {
+        if (!o.ok) throw 0;
+        var rest = o.n - (rec && rec.c ? 1 : 0), pc = Math.floor(100 * o.below / rest), b = o.bands || [], mine = Math.min(9, Math.floor(score / 10)), top = Math.max.apply(null, b.concat(1)), bars = el('div', 'dr-cb');
+        t.textContent = o.few ? (live ? 'You are one of the first to play today. ' : '') + 'A comparison with other players shows once ' + o.few + ' people have finished ' + (live ? 'today\u2019s three.' : 'the three for ' + day + ' on the day.')
+          : (o.below === rest ? 'You scored higher than everyone else who has played. ' : pc >= 1 ? 'You scored higher than ' + pc + '% of the other ' + rest.toLocaleString('en-GB') + ' people who played' + (live ? ' today' : ' on the day') + '. ' : '') + 'The average ' + (live ? 'so far is ' : 'was ') + o.mean + (pc >= 1 ? '.' : ', from ' + o.n.toLocaleString('en-GB') + ' players.');
+        for (var k = 0; k < 10; k++) { var c = el('i', k === mine ? 'me' : ''); c.style.height = Math.max(k === mine ? 6 : 2, 56 * (b[k] || 0) / top) + 'px'; bars.append(c); }
+        bars.setAttribute('aria-hidden', 'true'); var ax = el('p', 'dr-cx'); ax.setAttribute('aria-hidden', 'true'); ax.append(el('span', '', '0'), el('span', '', o.few ? 'Your score is marked in gold' : 'Everyone\u2019s scores, yours in gold'), el('span', '', '100'));
+        var fig = el('div'); fig.append(bars, ax); cm.append(fig);
+      }).catch(function () { if (add) { delete rec.c; keep(mine); } t.textContent = 'The comparison with other players is not available just now.'; });
     }
     function clock(w) { var o = uk(), m = 1440 - (+o.hour * 60 + +o.minute), h = Math.floor(m / 60); m %= 60; w.textContent = 'The next three arrive at midnight, UK time, in ' + (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' ' : '') + (m ? m + (m === 1 ? ' minute' : ' minutes') : '') + '.'; setTimeout(function () { if (w.isConnected) clock(w); }, 30000); }
     function tables(t) {          // /draw/ only: the streak, the averages and the days before this one

@@ -58,3 +58,7 @@ Messages sent before 10 December 2026 from the Curriculum Explorer came through 
    ```
 
 A change made because of a message goes on What's new (`site/explorer/updates/`), which the form points to.
+
+## Also in this database
+
+`draw_scores` (live) and `draw_scores_preview` (previews) hold the tally for Draw it yourself, written by `functions/api/draw.js`: day, score out of 100 and how many people got it. They are not feedback, hold nothing about anyone and need no triage.
