@@ -238,8 +238,11 @@
 
       // drawing
       var down = null;
+      // a swipe here is never a flick of the page: otherwise the browser can swallow a tap that follows quickly
+      if (!gap) hold.addEventListener('touchstart', function (e) { if (down && e.cancelable) e.preventDefault(); }, { passive: false });
+      hold.addEventListener('touchmove', function (e) { if (down && down.moved && e.cancelable) e.preventDefault(); }, { passive: false });
       hold.addEventListener('pointerdown', function (e) {
-        if (shown || e.button > 0) return; var p = where(e); if (bars ? !gap && near(p.x) == null : p.x < G.x(from) + 4) return; e.preventDefault(); hold.setPointerCapture(e.pointerId); down = { x: p.x, y: p.y, s: null, moved: false };
+        if (shown || e.button > 0) return; var p = where(e); if (bars ? !gap && (p.x < G.l || p.x > G.r) : p.x < G.x(from) + 4) return; e.preventDefault(); hold.setPointerCapture(e.pointerId); down = { x: p.x, y: p.y, s: null, moved: false };
       });
       hold.addEventListener('pointermove', function (e) {
         if (!down) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (c) {
