@@ -4,10 +4,10 @@
   const host = document.getElementById('ax-places'); if (!host || !window.AXtools) return;
   const pc = (v) => (v == null ? '' : (Math.round(v / 10) / 10).toFixed(1) + '%');
   let bench = null; const get = (u) => fetch(u).then((r) => r.json()), cache = new Map(), once = (u) => { if (!cache.has(u)) cache.set(u, get(u)); return cache.get(u); };
-  const SH = {t: 16, c: 16, w: 64, y: 1, a: 8}, PH = {P: 'primary', S: 'secondary', X: 'special'};
+  const SH = {t: 16, c: 0, w: 64, y: 0, a: 0}, PH = {P: 'primary', S: 'secondary', X: 'special'};
   const figure = (p) => once('/attendance/data/bench.json').then((B) => { bench = B;
     if (p.kind === 'school') return once(`/attendance/data/sch/${(+p.id) % B.shards}.json`).then((j) => { const s = j[p.id], v = s && s.h[B.latest]; return v ? {t: `${pc(v[1])} overall absence`, per: B.latest, v: pc(v[1])} : null; });
-    if (p.kind === 'group') { const [k, id] = String(p.id).split(/:(.*)/); const sh = [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k];
+    if (p.kind === 'group') { const [k, id] = String(p.id).split(/:(.*)/); const sh = SH[k] ? [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k] : '-' + encodeURIComponent(id);          /* the same rule is in group.js */
       return once(`/attendance/data/grp/${k}${sh}.json`).then((j) => { const g = j[id]; if (!g) return ''; const ph = ['S', 'P', 'X'].find((x) => g.bench[x] && g.bench[x][B.latest]); return ph ? {t: `${pc(g.bench[ph][B.latest][0])} in its ${PH[ph]} schools`, per: B.latest + ph, v: pc(g.bench[ph][B.latest][0])} : null; }); }
     return once('/attendance/data/pulse.json').then((P) => { const y = String(P.years[P.years.length - 1]), v = P.ytd[p.id] && P.ytd[p.id][y] && P.ytd[p.id][y].A; return v ? {t: `${pc(v.abs)} so far this year`, per: P.release.published, v: pc(v.abs)} : null; });
   }).catch(() => null);

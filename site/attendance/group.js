@@ -1,6 +1,7 @@
 /* Attendance Explorer: a trust or a parliamentary constituency, built from the DfE's school-level absence statistics.
-   Data: bench.json (England by phase and period), grp/<kind><shard>.json (one group: pooled rates and its schools),
-   grp/<kind>_all.json (every constituency, or every trust with pooled figures, for the map and the funnel).
+   Data: core.json (England by phase and period, from bench.json), grp/<kind>-<id>.json (one place: pooled rates and its schools;
+   wards share files, grp/w<shard>.json), grp/<kind>_all.json (every constituency, or every trust with pooled figures, for the
+   map and the funnel). The page draws as soon as the first two arrive; the rest follows.
    Pooled values per period: [overall, unauthorised, persistent absence, schools]; rates in hundredths of a point.
    A school row: [urn, name, phase, town, enrolments, overall, persistent absence]. Nothing animates. */
 (function () {
@@ -10,7 +11,7 @@
   // b: index in a pooled value; s: in a school row; o: in an overview row [schools, pupils, overall, unauthorised, persistent]
   // Severe absence (half or more of sessions missed) is pooled for areas, trusts and phases only: never for a single school.
   const MEAS = {abs: {b: 0, s: 5, o: 2, n: 'overall absence'}, pa: {b: 2, s: 6, o: 4, n: 'persistent absence'}, sev: {b: 4, s: null, o: 11, n: 'severe absence'}};
-  const KIND = {t: 'Trust', c: 'Parliamentary constituency', w: 'Ward', y: 'Ceremonial county', a: 'Local authority'}, KINDS = {t: 'Trusts', c: 'Constituencies', w: 'Wards', y: 'Counties', a: 'Local authorities'}, SH = {t: 16, c: 16, w: 64, y: 1, a: 8};
+  const KIND = {t: 'Trust', c: 'Parliamentary constituency', w: 'Ward', y: 'Ceremonial county', a: 'Local authority'}, KINDS = {t: 'Trusts', c: 'Constituencies', w: 'Wards', y: 'Counties', a: 'Local authorities'}, SH = {t: 16, c: 0, w: 64, y: 0, a: 0};          // how many files a kind's places share; 0: each has its own
   const $ = (id) => document.getElementById(id);
   const pc = (v, dp) => (v == null ? '–' : (dp == null ? Math.round(v / 10) / 10 : v / 100).toFixed(dp == null ? 1 : dp) + '%');      // shown figures round hundredths to tenths, the same way differences do
   // a difference between two rates is the difference of the figures as shown (tenths), in hundredths
@@ -65,7 +66,9 @@
   // links to other places keep the schools, measure and view chosen here
   const glink = (k, i) => AXsearch.ghref(k, i) + (phase ? '&phase=' + phase : '') + (meas !== 'abs' ? '&m=' + meas : '') + (view !== 'now' ? '&v=' + view : '') + (pgOn() && (k === 'a' || k === 'y') ? '&g=' + pgsel : '');
   const KINDA = {t: 'a trust', c: 'a constituency', w: 'a ward', y: 'a county', a: 'a local authority'};
-  const recs = new Map(), rec = (k, i) => { const u = `/attendance/data/grp/${k}${[...i].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k]}.json`; if (!recs.has(u)) recs.set(u, d3.json(u)); return recs.get(u).then((j) => j[i] || null); };
+  const recs = new Map(), once = (u) => { if (!recs.has(u)) recs.set(u, d3.json(u)); return recs.get(u); };
+  const recUrl = (k, i) => `/attendance/data/grp/${k}${SH[k] ? [...i].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k] : '-' + encodeURIComponent(i)}.json`;          // the same rule is in places.js, the page function and build_attendance.py
+  const rec = (k, i) => once(recUrl(k, i)).then((j) => j[i] || null, (e) => { if (/^404/.test(e.message)) return null; throw e; });          // no such file: no such place
   const eng = (ph, p) => (B.bench.E[ph] && B.bench.E[ph][p]) || null;
   const mine = (p) => (G.bench[phase] && G.bench[phase][p]) || null;
   const of = () => (kind === 't' ? 'of ' + G.name : 'in ' + G.name);
@@ -460,9 +463,10 @@
     head(); compare(); groups(); strip(); laMap(); hist(); over(); table(); X.refresh();
   }
 
-  d3.json('/attendance/data/bench.json').then((j) => {
+  { const q = new URLSearchParams(location.search), k = q.get('k'), i = q.get('id'); if (k !== 't' && k in SH && i) rec(k, i).catch(() => {}); }          // the place's file is asked for at once, beside England's figures
+  d3.json('/attendance/data/core.json').then((j) => {
     B = j; const q = new URLSearchParams(location.search); if (q.get('k') === 't') { location.replace('/attendance/'); return; }          // trust pages are not published
-    kind = SH[q.get('k')] ? q.get('k') : 'c'; id = q.get('id') || '';
+    kind = q.get('k') in SH ? q.get('k') : 'c'; id = q.get('id') || '';
     AXsearch($('gx-q'), $('gx-list'), AXsearch.go, true, null, kind);
     $('gx-another').addEventListener('click', () => { location.href = '/attendance/group/?k=' + kind; });
     // which part of the Explorer this is: trusts stand apart; every other kind is an area
@@ -471,12 +475,9 @@
     // with no place chosen, open on one of that kind picked at random
     const pick = (list) => { random = true; id = list[Math.floor(Math.random() * list.length)]; };
     const start = id ? Promise.resolve() : kind === 'w' ? d3.json('/attendance/data/groups.json').then((g) => pick(g.data.id.filter((x, i) => g.data.k[i] === 'w' && g.data.n[i] >= 6)))
-      : d3.json(`/attendance/data/grp/${kind}_all.json`).then((all) => pick(all.filter((r) => (r.P && r.P[0] >= 3) || (r.S && r.S[0] >= 3)).map((r) => r.id)));      // only places with a pooled figure
-    return start.then(() => { const shard = [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[kind];
-      return d3.json(`/attendance/data/grp/${kind}${shard}.json`); }).then((sh) => { G = sh[id];
-      const extra = !G ? null : kind === 'w' ? (G.lad ? d3.json(`/attendance/data/geo/${G.lad}.json`).catch(() => null) : null) : d3.json(`/attendance/data/grp/${kind}_all.json`);
-      return Promise.all([sh, extra]); }).then(([sh, all]) => { if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No area or trust matches that address. Search for it by name below.'; return; }
-      ALL = all; const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
+      : once(`/attendance/data/grp/${kind}_all.json`).then((all) => pick(all.filter((r) => (r.P && r.P[0] >= 3) || (r.S && r.S[0] >= 3)).map((r) => r.id)));      // only places with a pooled figure
+    return start.then(() => rec(kind, id)).then((g) => { G = g; if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No area or trust matches that address. Search for it by name below.'; return; }
+      const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
       const pupils = (p) => d3.sum(G.schools.filter((s) => s[2] === p), (s) => s[4] || 0);
       phase = phases.includes(q.get('phase')) ? q.get('phase') : phases.slice().sort((a, b) => pupils(b) - pupils(a))[0] || null; if (MEAS[q.get('m')]) meas = q.get('m');
       $('gx-phase').innerHTML = phases.map((p) => `<button type="button" data-p="${p}">${PH1[p]}</button>`).join(''); $('gx-phase-f').hidden = phases.length < 2; $('gx-meas-f').hidden = false;
@@ -491,6 +492,9 @@
         $('gx-pgs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pgsel = b.dataset.g; draw(); } });
         d3.json('/attendance/data/pg.json').then((j) => { PGE = j; draw(); }); }
       mountBars(); $('gx-body').hidden = false; draw();
+      // every other place of this kind, for the map and the faint marks: the largest file, so the page does not wait for it
+      const others = kind === 'w' ? (G.lad ? `/attendance/data/geo/${G.lad}.json` : null) : `/attendance/data/grp/${kind}_all.json`;
+      if (others) once(others).then((all) => { ALL = all; groups(); over(); X.refresh(); }).catch((e) => console.warn('The other places could not be loaded', e));
       let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); addEventListener('ax-redraw', draw);
     });
   }).catch((e) => { console.error(e); $('gx-meta').textContent = 'The data could not be loaded. Please try again shortly.'; });

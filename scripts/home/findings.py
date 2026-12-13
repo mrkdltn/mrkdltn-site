@@ -398,7 +398,7 @@ def places(B, G, two):
     gsrc = f"DfE, {G['release']['title']}, 2025/26, published {day(G['release']['published'])}"
     d, L = 'site/attendance/data/grp/', {}
     for f in sorted(os.listdir(d)):
-        if re.fullmatch(r'[ay]\d+\.json', f):
+        if re.fullmatch(r'[ay]-.+\.json', f):
             L.update({(f[0], k): v for k, v in J(d + f).items()})
     for p in 'PS':
         A = {c: v for (k, c), v in L.items() if k == 'a' and size[(c, p)] >= 10 and all(v['bench'].get(p, {}).get(q) for q in ('2025AS', '2024AS'))}
