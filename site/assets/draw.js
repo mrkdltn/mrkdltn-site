@@ -140,14 +140,19 @@
       var say = function (v) { return (q.w === 'words' ? Math.round(v).toLocaleString('en-GB') : fix(v, q.d)) + q.u; }, si = function (j) { return Math.round(N * (j - from) / (last - from)); }, got = function (j) { return bars ? set[j] : raw[si(j)]; }, hit = function (j) { return got(j) != null && Math.abs(got(j) - q.v[j]) <= q.h; };
       chips();
       var L = el('div', 'dr-l'), R = el('div', 'dr-r'), h = el('h3', 'dr-q', q.q), out = el('div', 'dr-o'), acts = el('p', 'dr-a'), hold = el('div', 'dr-c'); h.tabIndex = -1; out.setAttribute('aria-live', 'polite');
-      var how = el('p', 'dr-h', q.how);
+      var how = el('p', 'dr-h', q.how), sum = el('p', 'dr-u'); sum.id = 'dr-u';
+      // bars that make a whole: a running total, as a guide and not a rule
+      function total() {
+        var t = Math.round(q.v.reduce(function (a, v, j) { var u = want.indexOf(j) < 0 ? v : got(j); return a + (u || 0); }, 0)), all = want.every(function (j) { return got(j) != null; }), b = el('b', t === 100 && all ? 'ok' : '', t + '%');
+        sum.replaceChildren(all ? 'Your bars add up to ' : 'The bars should add up to 100%. So far: ', b, t > 100 ? ', which is ' + (t - 100) + ' over.' : all && t < 100 ? ', which is ' + (100 - t) + ' short of 100.' : '.');
+      }
       var go = button('btn', gap ? 'Show me the answer' : bars ? 'Show me the real bars' : 'Show me the real line', reveal), clr = button('fd-l', 'Start again', function () { ask(at, true, true); }); go.disabled = true; clr.hidden = true;
-      acts.append(go, clr); L.append(h, how); R.append(hold); box.replaceChildren(L, R, out, acts);          // the result and the buttons follow the chart, for the keyboard and on a phone
+      acts.append(go, clr); L.append(h, how); if (q.all) L.append(sum); R.append(hold); box.replaceChildren(L, R, out, acts);          // the result and the buttons follow the chart, for the keyboard and on a phone
 
       // the sliders sit behind the chart: they are what a keyboard or a screen reader uses, and focus shows as a ring on the point
       var keys = el('div', 'dr-k'); keys.setAttribute('role', 'group'); keys.setAttribute('aria-label', bars ? 'Your bars, one by one. Use the arrow keys to set each one.' : 'Your line, point by point. Use the arrow keys to set each one.');
       want.forEach(function (j) {
-        var r = el('input'); r.type = 'range'; r.min = 0; r.max = q.top; r.step = step; r.value = raw[0]; r.setAttribute('aria-label', q.x[j] + (q.e ? ' (' + q.e.toLowerCase() + ')' : '')); r.setAttribute('aria-valuetext', 'not drawn yet');
+        var r = el('input'); r.type = 'range'; r.min = 0; r.max = q.top; r.step = step; r.value = raw[0]; r.setAttribute('aria-label', q.x[j] + (q.e ? ' (' + q.e.toLowerCase() + ')' : '')); r.setAttribute('aria-valuetext', 'not drawn yet'); if (q.all) r.setAttribute('aria-describedby', 'dr-u');
         r.addEventListener('input', function () { point(j, +r.value); paint(); });
         r.addEventListener('focus', function () { if (got(j) == null) { r.value = bars ? raw[0] : raw[end]; } hold.dataset.f = j; paint(); }); r.addEventListener('blur', function () { delete hold.dataset.f; paint(); });
         slide[j] = r; keys.append(r);
@@ -209,7 +214,7 @@
         var s = sv('svg', { width: G.w, height: G.h, 'aria-hidden': 'true', focusable: 'false' }), t;
         if (gap) { drawRows(s, anim); return swap(s); }
         for (t = 0; t <= 4; t++) { var v = q.top * t / 4; if (q.top === 90) { v = [0, 20, 40, 60, 80][t]; } sv('line', { x1: G.l, x2: G.r, y1: G.y(v), y2: G.y(v), stroke: t ? '#D8DDE5' : '#55627A' }, s); sv('text', { x: G.l - 8, y: G.y(v) + 5, 'text-anchor': 'end', class: 'ax' }, s, (+v.toFixed(3)).toLocaleString('en-GB') + q.u); }
-        if (bars) { drawBars(s, anim); return swap(s); }
+        if (bars) { if (q.all && !shown) total(); drawBars(s, anim); return swap(s); }
         var wide = (G.r - G.l) / last, most = q.x.reduce(function (m, n) { return Math.max(m, n.length); }, 0), thin = q.e && wide < most * 7.2 + 4;
         q.x.forEach(function (n, j) { if (thin && j % 2 !== last % 2) return; if (!q.e && j === 0 && from && G.x(from) - G.x(0) < 84) return; if (!q.e && !(j === 0 || j === from || j === last) && (G.w < 860 || G.x(1) - G.x(0) < 54)) return; sv('text', { x: G.x(j), y: G.b + 22, 'text-anchor': j === last && !q.e ? 'end' : j ? 'middle' : 'start', dx: j === last && !q.e ? 24 : j ? 0 : q.e ? -10 : -14, class: 'ax' }, s, n); });
         if (q.e) sv('text', { x: (G.l + G.r) / 2, y: G.b + 46, 'text-anchor': 'middle', class: 'ax' }, s, q.e);
@@ -266,7 +271,7 @@
       }
 
       function reveal(old) {          // old: a line this browser remembers, shown again without the show
-        old = old === true; if (end < N) return; shown = true; how.remove(); delete hold.dataset.f; paint(!old);
+        old = old === true; if (end < N) return; shown = true; how.remove(); sum.remove(); delete hold.dataset.f; paint(!old);
         var off = want.map(function (j) { return got(j) - q.v[j]; }), mean = off.reduce(function (a, b) { return a + Math.abs(b); }, 0) / off.length, lean = off.reduce(function (a, b) { return a + b; }, 0) / off.length;
         var score = Math.max(0, Math.round(100 * (1 - mean / q.z))), again = !old && first[q.k] != null, best = !again && !old && Object.keys(first).length && Object.keys(first).every(function (k) { return first[k] < score; }), hits = want.filter(hit), move = !calm.matches && !old, dp = q.w === 'words' ? 0 : q.d === 2 ? 2 : 1, m = dp ? fix(mean, dp) : Math.round(mean).toLocaleString('en-GB');
         if (old) score = first[q.k]; if (!again && !old) { first[q.k] = score; lines[q.k] = want.map(got); store(at, score, lines[q.k]); head(); if (sofar() === 3) result(); } chips(); var all = sofar() === 3;

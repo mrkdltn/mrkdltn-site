@@ -138,7 +138,10 @@ def finish(q):
         q['how'] = q['how'].replace('Draw the share of schools in each', 'Set the share of schools in each').replace('Draw the', 'Set the')
     if gap:
         q['base'] = round(base, 4)
-    return {k: q[k] for k in ('k', 'q', 'how', 'x', 'v', 'g', 'top', 'u', 'w', 'd', 'e', 'z', 'fl', 'h', 'hw', 'a', 'n', 's', 'l', 'c', 't', 'm', 'base') if k in q}
+    if q['f'] == 'spread':          # every school is in one band, so the bars make a whole and the page keeps a running total
+        assert abs(sum(q['v']) - 100) < .1, q['k']
+        q['all'] = 1
+    return {k: q[k] for k in ('k', 'q', 'how', 'x', 'v', 'g', 'top', 'u', 'w', 'd', 'e', 'z', 'fl', 'h', 'hw', 'a', 'n', 's', 'l', 'c', 't', 'm', 'base', 'all') if k in q}
 
 
 def worth(q):
