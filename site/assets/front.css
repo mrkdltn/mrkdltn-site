@@ -82,6 +82,19 @@
 .mine-ask span{display:block;margin-top:-6px;font-size:15px}
 .mine-stop,.has-mine .mine-ask,.is-picking .mine-ask,.is-picking .try{display:none}.is-picking .mine-stop{display:block}
 button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}button.fr:focus-visible{outline:2px solid #0B1A2E;outline-offset:-2px}
+/* draw it yourself (draw.js) */
+.draw{background:#fff;color:#0B1A2E;border-top:2px solid #C9A24B;--ink:#0B1A2E}
+.draw .wrap{padding-top:34px;padding-bottom:44px}.draw .fd-k{margin-bottom:10px}
+.dr-t{font:400 clamp(32px,3.6vw,48px)/1.12 var(--display);margin:0 0 26px;text-wrap:balance}
+.dr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto 1fr;gap:0 56px;align-items:start;min-height:440px}.dr-r{grid-column:2;grid-row:1/4}.dr-c{scroll-margin-top:90px}
+.dr-q{font:600 21px/1.35 var(--sans);margin:0 0 10px;outline:0;text-wrap:balance}.dr-h,.dr-w{font:400 18px/1.55 var(--serif-text);color:#33405A;margin:0 0 18px}.dr-w{color:#0B1A2E}
+.dr-s{margin:0 0 14px;font:400 16.5px/1.45 var(--sans);color:#33405A}.dr-s b{display:block;font:400 84px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums;color:#0B1A2E;margin:0 0 6px}
+.dr-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0}.dr-a button{cursor:pointer}.dr-a .btn:disabled{opacity:1;background:#E4E7EC;border-color:#E4E7EC;color:#55627A;cursor:default}
+.dr-c{position:relative;min-height:400px;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}.dr-c svg{position:relative;display:block;overflow:visible}
+.dr-c text{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums}.dr-c .ax{font-size:14px;fill:#55627A}.dr-c .lab{font-size:16px;font-weight:600;fill:#0B1A2E;paint-order:stroke;stroke:#fff;stroke-width:5px}.dr-c .hint{font-size:16px;font-weight:600;fill:#7A5C14}
+.dr-k{position:absolute;left:44px;top:40%;width:60%;height:24px;opacity:0;pointer-events:none;overflow:hidden}.dr-k input{display:block;width:100%;height:24px}
+.dr-y{display:flex;gap:22px;font:400 15px/1.4 var(--sans);color:#33405A;margin:8px 0 0 44px}.dr-y i{display:inline-block;width:26px;border-top:4px solid #0B1A2E;margin-right:8px;vertical-align:4px}.dr-y .dot{border-top:4px dotted #7A5C14}
+.draw a:focus-visible,.draw button:focus-visible{outline:2px solid #0B1A2E;outline-offset:3px}
 /* this week: three figures on one sheet, divided by rules */
 .week{background:#fff;border-top:1px solid #D8DDE5}
 .week .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -114,6 +127,7 @@ button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}but
 .day-head{padding-bottom:36px}.day-head .sec-h{margin-bottom:0}
 @media(max-width:900px){
   .mn-cs,.mn-cs[data-n]{grid-template-columns:1fr;gap:26px}
+  .dr{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.dr-r{grid-column:1;grid-row:auto}.dr-c{min-height:0}
   .fd{grid-template-columns:1fr;gap:14px;min-height:0}.fd-b{font-size:84px}.fd-b.long{font-size:56px}
   .week .wrap{grid-template-columns:1fr}
   .wk,.wk:last-child{padding:20px 0;border-left:0;border-top:1px solid #D8DDE5;display:grid;grid-template-columns:minmax(118px,auto) minmax(0,1fr);gap:0 18px;align-items:center}
@@ -131,6 +145,7 @@ button.fr{width:100%;background:none;border:0;text-align:left;cursor:pointer}but
   .mine .wrap{padding-top:16px;padding-bottom:24px}.mn-n{padding:12px 16px;font-size:16px;margin-bottom:22px}.mn-b{display:grid;grid-template-columns:minmax(104px,auto) minmax(0,1fr);gap:0 16px;align-items:center}.mn-b b{font-size:50px;margin:0}.mn-b span{font-size:16px}.mn-v th{min-width:118px}
   .stop.wide{display:none}
   .tool-row{padding:16px 0}.tool-row .n{display:none}.lead-one .wcard:not(:first-child) .d{display:none}
+  .draw .wrap{padding-top:22px;padding-bottom:30px}.dr-t{font-size:31px;margin-bottom:18px}.dr-q{font-size:19px}.dr-h,.dr-w{font-size:17px;margin-bottom:12px}.dr-s b{font-size:64px}.dr{min-height:640px;align-content:start}.dr-a .btn{flex:1 1 100%;justify-content:center}
   .finding .wrap{padding-top:22px;padding-bottom:28px}.fd-k{margin-bottom:12px}.fd-k b{font-size:15px}.fd-d{font-size:17px}.fd-v{font-size:14px}.fd-v th{max-width:128px;min-width:60px;padding-right:10px}.fd-v .fd-x i{height:13px}
   .fd-a .btn{flex:1 1 100%;justify-content:center;text-align:center}.fd-l{padding:11px 0;margin-right:10px}
   .front-in{padding-top:22px}

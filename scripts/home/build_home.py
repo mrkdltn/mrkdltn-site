@@ -315,6 +315,16 @@ def finding():
 </div></section>""" % (HM('find-n'), HM('find'))
 
 
+def draw():
+    """Draw it yourself: guess a national pattern, then see the real line (scripts/home/draw.py, site/assets/draw.js)."""
+    return """<section class="draw" id="draw" aria-labelledby="dr-h"><div class="wrap">
+  <p class="fd-k"><b>Draw it yourself</b><span id="dr-n">Three questions</span></p>
+  <h2 class="dr-t" id="dr-h">Draw what you think happened. Then see what did.</h2>
+  <div class="dr" id="dr"></div>
+  <noscript><style>.draw{display:none}</style></noscript>
+</div></section>"""
+
+
 def week():
     return """<section class="week" id="week"><div class="wrap">
   <h2 class="vh">This week</h2>
@@ -416,7 +426,7 @@ def page():
 <main id="main">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
     stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
-    body = mine() + '\n' + hero() + '\n' + finding() + '\n' + week() + '\n' + '''<div class="paper">
+    body = mine() + '\n' + hero() + '\n' + finding() + '\n' + week() + '\n' + draw() + '\n' + '''<div class="paper">
 <section class="wrap block" id="tools">
   <h2 class="sec-h">Ask a question of the data.</h2>
   <div class="tool-rows">
@@ -455,6 +465,7 @@ def page():
 </main>
 <script src="/assets/front.js" defer></script>
 <script src="/assets/finding.js" defer></script>
+<script src="/assets/draw.js" defer></script>
 <script src="/assets/day.js" defer></script>
 </body>
 </html>

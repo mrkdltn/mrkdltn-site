@@ -120,6 +120,8 @@ def main(ks4, rc):
     cards.main()
     import mine
     mine.main(ks4, rc)
+    import draw
+    draw.main(ks4)
     figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
             **week_figures(rc), **attendance_figures(), **curriculum_figures()}
     stamp(figs)
