@@ -90,7 +90,7 @@ Cloudflare Pages project `mrkdltn-site`: build command `python3 scripts/build_da
 - A new table column shifts the phone `nth-child` hiding rules: recheck which columns phones show.
 - Pages Function bindings take effect only on the next deployment: bind first, then push.
 
-After a production push, check the live site, then add an entry to the What's new page (`site/explorer/updates/`) and tell Mark what changed.
+After a production push, check the live site, then add an entry to the What's new page (`site/explorer/updates/`) and tell Mark what changed. What's new has three parts (rewritten 13 Dec at Mark's request: "reflect changes, not just draft stuff"): Added, Improved and Corrected (wrong figures and changed readings, with the old and new numbers), newest first in each. Write for a reader who was not here: what they can now do or what now reads differently, in two or three sentences, with the date and the tool. No stages of work, no "first version", no times of day. When a change builds on or replaces one already listed, rewrite that entry and its date instead of adding another.
 
 ## Models, briefly
 
