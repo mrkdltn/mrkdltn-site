@@ -6,7 +6,7 @@
 window.MINE = (function () {
   'use strict';
   var box = document.getElementById('mine'); if (!box) return null;
-  var KEY = 'home-mine', VISIT = 6 * 36e5, root = document.documentElement, q = new URLSearchParams(location.search);
+  var KEY = 'home-mine', SHAPE = 1, VISIT = 6 * 36e5, root = document.documentElement, q = new URLSearchParams(location.search);
   var demo = (q.get('show') || '').match(/^([sa]):(\w+)$/), sinceDemo = demo && /^\d{4}-\d\d-\d\d$/.test(q.get('since') || '') && q.get('since');   // an example, kept nowhere: /?show=s:<urn>&since=<date>
   var GN = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement'], GC = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02'];
   var AREA = ['Achievement', 'Curriculum and teaching', 'Inclusion', 'Attendance and behaviour', 'Personal development and wellbeing', 'Leadership and governance'];
@@ -102,7 +102,7 @@ window.MINE = (function () {
       id = String(id);
       return fetchFor(k, id).then(function (d) {
         demo = null; sinceDemo = false; if (/[?&]show=/.test(location.search)) history.replaceState(null, '', '/');
-        save({ k: k, id: id, d: d, last: Date.now(), cur: snap(d), prev: null }); api.stop(); draw(d, null);
+        save({ v: SHAPE, k: k, id: id, d: d, last: Date.now(), cur: snap(d), prev: null }); api.stop(); draw(d, null);
         scrollTo(0, 0); document.getElementById('mine-h').focus({ preventScroll: true });
       });
     },
@@ -111,6 +111,7 @@ window.MINE = (function () {
   if (demo) { fetchFor(demo[1], demo[2]).then(function (d) { draw(d, sinceDemo ? { s: asAt(d, sinceDemo), t: Date.parse(sinceDemo + 'T12:00:00') } : null); }).catch(function () { demo = null; }); return api; }
   var o = read(); if (!o) return api;
   var now = Date.now(); if (now - (o.last || 0) > VISIT && o.cur) o.prev = { s: o.cur, t: o.last };          // a new visit: what was last shown becomes the mark to measure from
+  if (o.v !== SHAPE) { o.v = SHAPE; delete o.d; }          // kept by an older version of this file: keep the choice, fetch the figures again (raise SHAPE when a record changes shape)
   o.last = now; save(o);
   try { if (o.d) draw(o.d, o.prev); } catch (e) { hide(); }
   fetchFor(o.k, o.id).then(function (d) { var same = JSON.stringify(d) === JSON.stringify(o.d); o.d = d; o.cur = snap(d); save(o); if (!same || box.hidden) draw(d, o.prev); })
