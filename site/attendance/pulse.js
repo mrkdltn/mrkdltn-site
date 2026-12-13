@@ -1,5 +1,5 @@
 /* Attendance Explorer: the pulse (national, regional and local authority, from the DfE's in-year data).
-   Data: /attendance/data/pulse.json (England by day, every area by week) and area/<code>.json (one area by day).
+   Data: /attendance/data/pulse.json (England by day and week, every area's year so far and latest week) and area/<code>.json (one area by day and week).
    Rates arrive as hundredths of a percentage point; null means withheld. Nothing animates. */
 (function () {
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', UNLIT = '#E3E6EB', GRID = '#EEF1F5', LAST = '#A9B2C1';
@@ -51,9 +51,10 @@
     if (state.area !== P.areas[0].c) p.set('area', state.area); if (state.phase !== 'A') p.set('phase', state.phase);
     const s = p.toString(); history.replaceState(null, '', location.pathname + location.search + (s ? '#' + s : '')); };          // the search part holds the open tab
 
-  const daily = (code) => {
-    if (code === P.areas[0].c) return Promise.resolve(P.england);
-    if (!areaCache.has(code)) areaCache.set(code, d3.json('/attendance/data/area/' + code + '.json').then((j) => j.daily));
+  // one area's days and weeks: England's come with pulse.json, every other area has a file of its own
+  const areaFile = (code) => {
+    if (P && code === P.areas[0].c) return Promise.resolve({daily: P.england, weekly: P.weekly[code]});
+    if (!areaCache.has(code)) { const f = d3.json('/attendance/data/area/' + code + '.json'); f.catch(() => areaCache.delete(code)); areaCache.set(code, f); }          // a failed fetch is tried again next time
     return areaCache.get(code);
   };
   // weeks of the school year line up across years by counting from the Monday of the week holding 1 September
@@ -70,7 +71,7 @@
     if (window.AXready) AXready();
     const a = byCode.get(state.area), eng = P.areas[0].c, ph = state.phase;
     const y = P.ytd[a.c][cur][ph], yl = P.ytd[a.c][prev] && P.ytd[a.c][prev][ph], e = P.ytd[eng][cur][ph];
-    const w = P.weekly[a.c][cur][ph].abs; let li = w.length - 1; while (li >= 0 && w[li] == null) li--;
+    const [li, lw] = P.latest[a.c][ph] || [-1, null];          // the latest week with a figure
     const first = P.days[cur][0], last = P.days[cur][P.days[cur].length - 1];
     $('ax-name').textContent = a.n + (ph === 'A' ? '' : ': ' + PHASE[ph]);
     document.body.dataset.axTitle = a.n + ': absence in ' + PHASE[ph];   // the title on saved images
@@ -89,7 +90,7 @@
     if (a.l === 'la' && window.AXsearch) el.innerHTML += `<span class="ax-more-link"><a href="${AXsearch.ghref('a', a.c)}">Schools, pupil groups and comparisons for ${a.n}</a></span>`;
     const k = [
       ['Overall absence since September', pc(y.abs), yl ? 'same point last year ' + pc(yl.abs) : ''],
-      ['Latest week, from ' + (li >= 0 ? fmtD(P.weeks[cur][li], {day: 'numeric', month: 'short'}) : ''), li >= 0 ? pc(w[li]) : '–', a.l !== 'national' ? 'England ' + pc(P.weekly[eng][cur][ph].abs[li]) : ''],
+      ['Latest week, from ' + (li >= 0 ? fmtD(P.weeks[cur][li], {day: 'numeric', month: 'short'}) : ''), li >= 0 ? pc(lw) : '–', a.l !== 'national' && li >= 0 ? 'England ' + pc(P.weekly[eng][cur][ph].abs[li]) : ''],
       ['Authorised absence', pc(y.auth), 'of which illness ' + pc(y.ill)],
       ['Unauthorised absence', pc(y.unauth), 'of which holiday ' + pc((y.x || y).hol_u, 2)],
     ];
@@ -130,10 +131,11 @@
   }
 
   // ---- week by week
-  function weeks() {
+  function weeks(mine) {          // the weeks of the area on screen; England's are always to hand
     const el = $('ax-weeks'), ph = state.phase, a = byCode.get(state.area), eng = P.areas[0].c, W = width(el), H = Math.round(Math.min(340, W * 0.72));
     const m = {t: 12, r: 14, b: 30, l: 40}, s = svg(el, W, H, 'Overall absence each week, this year and last');
-    const ser = (code, y) => (P.weekly[code][y] ? P.weeks[y].map((iso, i) => ({x: Math.round((Date.parse(iso + 'T00:00:00Z') - base(y)) / 6048e5), v: P.weekly[code][y][ph].abs[i], iso})) : []);
+    const of = (code) => (code === eng ? P.weekly[eng] : mine);
+    const ser = (code, y) => (of(code)[y] ? P.weeks[y].map((iso, i) => ({x: Math.round((Date.parse(iso + 'T00:00:00Z') - base(y)) / 6048e5), v: of(code)[y][ph].abs[i], iso})) : []);
     const lines = [{d: ser(a.c, prev), c: LAST, w: 2, n: ay(prev)}];
     if (a.c !== eng) lines.push({d: ser(eng, cur), c: MUTED, w: 2, n: 'England ' + ay(cur)});
     lines.push({d: ser(a.c, cur), c: INK, w: 3, n: ay(cur)});
@@ -257,12 +259,13 @@
   function draw() {
     writeHash();
     document.querySelectorAll('#ax-phase button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === state.phase)));
-    head(); weeks(); reasons(); hex(); change();
+    head(); reasons(); hex(); change();
     const t = ++token;
-    daily(state.area).then((D) => { if (t === token) { ribbon(D); dow(D); } })
-      .catch(() => { $('ax-ribbon').textContent = 'The daily figures for this area could not be loaded. Please try again.'; });
+    areaFile(state.area).then((F) => { if (t === token) { ribbon(F.daily); weeks(F.weekly); dow(F.daily); } })
+      .catch(() => { if (t !== token) return; ['ax-ribbon', 'ax-weeks', 'ax-dow'].forEach((id) => { put(id, null); $(id).textContent = 'The figures for this area could not be loaded. Please try again.'; }); });
   }
 
+  { const c = new URLSearchParams(location.hash.slice(1)).get('area'); if (/^E(0|12)\d+$/.test(c)) areaFile(c); }          // a shared link names its area: fetch both files at once
   d3.json('/attendance/data/pulse.json').then((j) => {
     P = j; cur = String(P.years[P.years.length - 1]); prev = P.years.length > 1 ? String(P.years[P.years.length - 2]) : null;
     P.areas.forEach((a) => byCode.set(a.c, a)); state.area = P.areas[0].c; readHash();
