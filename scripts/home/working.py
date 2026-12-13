@@ -250,6 +250,24 @@ def card():
     d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/working', font=sans(26 * k, 600), fill='#FFC531', anchor='rs')
     im.resize((C.W, C.H), Image.LANCZOS).quantize(128).save(os.path.join(OUT, 'card.png'), optimize=True)
 
+    door()
+
+
+def door():
+    """The same dots as a small drawing, for the way in on the home page."""
+    from PIL import Image, ImageDraw
+    import cards as C
+    _, sans = C.site_meta.fonts()
+    mask = Image.new('L', (1040, 360), 0)
+    ImageDraw.Draw(mask).text((520, 180), '2026', font=sans(455, 900), fill=255, anchor='mm')
+    col = collections.defaultdict(str)
+    for j, y in enumerate(range(9, 360, 17)):
+        for i, x in enumerate(range(9, 1040, 17)):
+            if mask.getpixel((x, y)) > 120:
+                col[('#FFC531', '#FFC531', '#FFC531', '#FF7FAE', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]] += f'M{x} {y}h0'
+    with open(os.path.join(OUT, 'dots.svg'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" fill="none" stroke-width="14" stroke-linecap="round">' + ''.join(f'<path stroke="{c}" d="{d}"/>' for c, d in col.items()) + '</svg>')
+
 
 if __name__ == '__main__':
     def cols(p):

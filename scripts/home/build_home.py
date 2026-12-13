@@ -317,7 +317,13 @@ def finding():
 
 def draw():
     """Educated Guess: guess a national pattern, then see the real line (scripts/home/draw.py, site/assets/draw.js)."""
-    return """<section class="draw" id="draw" aria-labelledby="dr-h"><div class="wrap">
+    return """<section class="door" aria-labelledby="door-h"><div class="wrap">
+  <div><h2 id="door-h">Show Your Working</h2>
+    <p>Pick any school in England. Guess its figures, see the real ones, then see the sums behind them.</p>
+    <p class="door-a"><a href="/working/">Pick a school</a><span>Autumn 2026. About two minutes.</span></p></div>
+  <img src="/assets/home/working/dots.svg" width="1040" height="360" alt="" loading="lazy">
+</div></section>
+<section class="draw" id="draw" aria-labelledby="dr-h"><div class="wrap">
   <p class="fd-k"><b>Three a day</b><span id="dr-n">Three questions</span></p>
   <h2 class="dr-t" id="dr-h">Educated Guess: what do you think happened?</h2>
   <div class="dr" id="dr"></div>
