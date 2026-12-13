@@ -3,7 +3,7 @@
 (function () {
   const host = document.getElementById('ax-places'); if (!host || !window.AXtools) return;
   const pc = (v) => (v == null ? '' : (Math.round(v / 10) / 10).toFixed(1) + '%');
-  let bench = null; const get = (u) => fetch(u).then((r) => r.json()), cache = new Map(), once = (u) => { if (!cache.has(u)) cache.set(u, get(u)); return cache.get(u); };
+  let bench = null; const get = (u) => fetch(u).then((r) => r.json()), cache = new Map(window.AXcore ? [['/attendance/data/core.json', window.AXcore]] : []), once = (u) => { if (!cache.has(u)) cache.set(u, get(u)); return cache.get(u); };
   const SH = {t: 16, c: 0, w: 64, y: 0, a: 0}, PH = {P: 'primary', S: 'secondary', X: 'special'};
   const figure = (p) => once('/attendance/data/core.json').then((B) => { bench = B;
     if (p.kind === 'school') return once(`/attendance/data/sch/${(+p.id) % B.shards}.json`).then((j) => { const s = j[p.id], v = s && s.h[B.latest]; return v ? {t: `${pc(v[1])} overall absence`, per: B.latest, v: pc(v[1])} : null; });
@@ -38,5 +38,5 @@
     if (html && !(old && old.dataset.k === html)) { const d = document.createElement('p'); d.className = 'ax-places-cmp'; d.dataset.k = html; d.innerHTML = html; host.insertBefore(d, host.querySelector('.ax-places-when')); }
   };
   new MutationObserver(() => setTimeout(decorate, 50)).observe(host, {childList: true, subtree: false});
-  setTimeout(decorate, 400);
+  if (window.AXcore) decorate(); else setTimeout(decorate, 400);
 })();

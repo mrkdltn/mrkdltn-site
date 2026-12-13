@@ -431,7 +431,7 @@
       .catch((e) => { console.error(e); $('sx-meta').textContent = 'The school data could not be loaded. Please try again shortly.'; });
   }
 
-  d3.json('/attendance/data/core.json').then((j) => {
+  (window.AXcore = d3.json('/attendance/data/core.json')).then((j) => {          // shared with places.js, whose line on how fresh the figures are must be in place before the page shows
     B = j; mountBars(); const u = AXsearch.urn(); if (window.AXtools && $('ax-places')) AXtools.renderPins($('ax-places'));
     vs = (new URLSearchParams(location.hash.slice(1)).get('vs') || '').split(',').filter((x) => /^\d{5,7}$/.test(x)).slice(0, 4);
     AXsearch($('sx-q'), $('sx-list'), (r) => { if (r.kind) { AXsearch.go(r); return; } open(r.urn, true); scrollTo({top: 0}); }, true);
