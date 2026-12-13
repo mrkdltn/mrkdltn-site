@@ -1,12 +1,12 @@
 {
  "method": "docs/analysis-plans/primary-results-plan.md",
  "k": 50,
- "n": 14433,
+ "n": 14471,
  "excluded": {
-  "not mainstream": 824,
-  "no RWM figure": 527,
-  "cohort under 10": 558,
-  "no census context": 66
+  "not mainstream": 822,
+  "no RWM figure": 502,
+  "cohort under 10": 564,
+  "no census context": 4
  },
  "factors": [
   "ks1",
@@ -18,7 +18,7 @@
   "pupils"
  ],
  "labels": {
-  "ks1": "KS1-based starting point (2022/23 Year 6)",
+  "ks1": "Key stage 1 average points (Year 6)",
   "fsm": "Free school meals % (whole school)",
   "sen": "SEN support %",
   "stab": "Non-mobile % (Year 6)",
@@ -48,64 +48,83 @@
  },
  "stats": {
   "ks1": {
-   "mean": 104.55511384819539,
-   "sd": 1.7080346998034777
+   "mean": 7.415741828484562,
+   "sd": 0.4891817923311134
   },
   "fsm": {
-   "mean": 25.12416683988081,
-   "sd": 15.82898552926527
+   "mean": 25.101948725036248,
+   "sd": 15.815069194206746
   },
   "sen": {
-   "mean": 15.841280399085521,
-   "sd": 6.310754298242993
+   "mean": 15.836901388984938,
+   "sd": 6.287510544716095
   },
   "stab": {
-   "mean": 92.17737130187764,
-   "sd": 7.107270846263839
+   "mean": 92.6611153341165,
+   "sd": 6.71367267608098
   },
   "ehc": {
-   "mean": 4.202265641238842,
-   "sd": 3.0575233435290636
+   "mean": 4.184140695183485,
+   "sd": 2.9868515166795397
   },
   "eal": {
-   "mean": 20.076858587958167,
-   "sd": 21.41927455013128
+   "mean": 20.115506875820596,
+   "sd": 21.423116805768508
   },
   "pupils": {
-   "mean": 301.3200997713573,
-   "sd": 194.38816351984903
+   "mean": 302.0792619722203,
+   "sd": 194.56707850092906
   }
  },
  "ks1": {
-  "published": 14153,
-  "estimated": 280,
-  "r2_estimate": 0.208
+  "published": 14471,
+  "estimated": 0,
+  "r2_estimate": 0.29
  },
- "stab_imputed": 53,
- "carried_to_successor": 528,
+ "stab_imputed": 19,
+ "carried_to_successor": 94,
  "ctx": {
   "form": "logit",
   "on": "standardised factors",
   "coef": [
-   0.5552805797875044,
-   0.11628564063886884,
-   -0.09925342485746713,
-   -0.07430321166683795,
-   0.06560052179378852,
-   -0.0750362101888851,
-   0.08943229711149984,
-   0.04053391796435635
+   0.611888486927433,
+   0.29112733146912173,
+   -0.03195085938426345,
+   -0.0505693800419617,
+   0.05527085189207948,
+   -0.0500085757368107,
+   0.10194054839003126,
+   0.02395472575765538
   ],
-  "pseudo_r2": 0.178,
-  "min": 13.82,
-  "max": 82.69,
-  "resid_sd": 13.56
+  "pseudo_r2": 0.306,
+  "min": 20.86,
+  "max": 88.24,
+  "resid_sd": 12.15,
+  "cv_r2": 0.306,
+  "tenths": [
+   1.95,
+   0.14,
+   -1.02,
+   -0.81,
+   -0.72,
+   -0.81,
+   -0.4,
+   -0.39,
+   -0.11,
+   2.17
+  ],
+  "tests": {
+   "ks1_coef_positive": true,
+   "cv_r2_at_least_0.23": true,
+   "tenths_within_2_points": false,
+   "within_0_100": true
+  }
  },
  "band": {
-  "national_rwm": 62.0,
+  "national_rwm": 63.0,
   "median_cohort": 34.0,
-  "base": 8.32,
-  "year_to_year_sd": 9.29
+  "base": 8.28,
+  "year_to_year_sd": 8.96
  },
- "ss_r2": 0.177
+ "ss_r2": 0.301
 }

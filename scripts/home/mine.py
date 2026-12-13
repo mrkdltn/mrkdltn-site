@@ -67,7 +67,7 @@ def main(ks4, rc):
     for p in glob.glob(os.path.join(SITE, 'explorer', 'data', 'ks2', '[0-9]*.json')):
         for u, k in json.load(open(p, encoding='utf-8')).items():
             if u in S and k.get('r') is not None and 'r' not in S[u]:
-                S[u]['r'] = ['rwm', k['r'], (k.get('ss') or [None])[0], meta['national']['r'], k.get('r24')]
+                S[u]['r'] = ['rwm', k['r'], (k.get('ss') or [None])[0], meta['national']['r'], k.get('r25')]
     total, recent = collections.Counter(), collections.defaultdict(collections.Counter)
     last = max(v[0] for v in pub.values())
     since = (dt.date.fromisoformat(last) - dt.timedelta(days=120)).isoformat()

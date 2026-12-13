@@ -213,7 +213,7 @@ def card(r, nat_mean, fonts):
             d.text((x, ry), lab, font=sans(21, 450), fill=MUTED)
             d.text((x + 260, ry), v, font=sans(21, 650), fill=INK)
             ry += 33
-        d.text((x, ry + 6), f"Expected standard, 2024/25, {k2['n']} pupils", font=sans(17, 450), fill=MUTED)
+        d.text((x, ry + 6), f"Expected standard, 2025/26, {k2['n']} pupils", font=sans(17, 450), fill=MUTED)
         d.line([(M, H - 64), (W - M, H - 64)], fill=LINE, width=1)
         d.text((M, H - 46), 'Built from public DfE and Ofsted data. A reading of the data, not a judgement on the school.',
                font=sans(17, 450), fill=MUTED)

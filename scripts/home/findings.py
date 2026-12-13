@@ -604,7 +604,7 @@ def results(ks4):
 def primary():
     g = lambda r, k: float(r[k]) if re.fullmatch(r'-?\d+(\.\d+)?', r.get(k) or '') else None
     S = [r for r in rows('data/raw/ks2/ks2_schools.csv') if (g(r, 'telig') or 0) >= 11]
-    src, U, c = 'DfE, Key stage 2 attainment 2024/25 (revised), state-funded schools with 11 or more Year 6 pupils', '/explorer/', 'Find a primary school'
+    src, U, c = 'DfE, Key stage 2 attainment 2025/26 (revised), state-funded schools with 11 or more Year 6 pupils', '/explorer/', 'Find a primary school'
     std = 'the expected standard in reading, writing and maths'
     v = sorted(g(r, 'rwm') for r in S if g(r, 'rwm') is not None)
     q = [('A quarter are below', v[len(v) // 4]), ('Typical school', med(v)), ('A quarter are above', v[3 * len(v) // 4])]
@@ -615,8 +615,8 @@ def primary():
     for a, b in (('read', 'mat'), ('read', 'writ'), ('mat', 'writ')):
         n = sum(g(r, a) > g(r, b) for r in B)
         add(f'ks2-{a}-{b}', 'primary', OFS, p0(100 * n / len(B)), f'In {p0(100 * n / len(B))} of primary schools, more pupils meet the expected standard in {T[a]} than in {T[b]}.', f'{n0(n)} of {n0(len(B))} schools; in {p0(100 * sum(g(r, a) < g(r, b) for r in B) / len(B))} it is the other way round and in the rest the two are equal. In the typical school it is {p0(M[a])} for {T[a]} and {p0(M[b])} for {T[b]}.', src, U, c, bars([(cap(T[k]), M[k]) for k in (a, b)], p0, cap(T[a])))
-    d = [abs(g(r, 'rwm') - g(r, 'rwm_24')) for r in S if g(r, 'rwm') is not None and g(r, 'rwm_24') is not None and g(r, 'telig') >= 25]
-    add('ks2-swing', 'primary', OFS, f'{med(d):.0f} pts', f'A typical primary school’s key stage 2 result moves by {med(d):.0f} percentage points from one year to the next.', f'Up or down, 2023/24 to 2024/25, across {n0(len(d))} schools with 25 or more Year 6 pupils, on {std}.', src, U, c)
+    d = [abs(g(r, 'rwm') - g(r, 'rwm_25')) for r in S if g(r, 'rwm') is not None and g(r, 'rwm_25') is not None and min(g(r, 'telig'), g(r, 'telig_25') or 0) >= 25]
+    add('ks2-swing', 'primary', OFS, f'{med(d):.0f} pts', f'A typical primary school’s key stage 2 result moves by {med(d):.0f} percentage points from one year to the next.', f'Up or down, 2024/25 to 2025/26, across {n0(len(d))} schools with 25 or more Year 6 pupils in both years, on {std}.', src, U, c)
     cx = {r['ks2_urn'] or r['urn']: r for r in rows('data/raw/ks2/ks2_model.csv')}          # a school that became an academy has a new number: join on the one its results carry
     for k, w in (('fsm', 'pupils eligible for free school meals'), ('sen', 'pupils on SEN support')):
         o = sorted((float(cx[r['urn']][k]), r['urn'], g(r, 'rwm')) for r in S if r['urn'] in cx and cx[r['urn']][k] and g(r, 'rwm') is not None)
