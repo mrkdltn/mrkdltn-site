@@ -1,6 +1,6 @@
 /* Attendance Explorer: patterns across all schools.
    Data: patterns.json (free school meal groups, yearly counts of schools by band of absence, regions, the match weights), dist_<phase>.json (every school),
-   bench.json (periods and sources). Pooled values are [overall, unauthorised, persistent]; rates in hundredths of a point. */
+   core.json (periods and sources). Pooled values are [overall, unauthorised, persistent]; rates in hundredths of a point. */
 (function () {
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB';
   // five groups in order, one navy ramp: these are categories, not readings, so they take no green or rust
@@ -267,7 +267,7 @@
     const t = ++token; getDist(phase).then((D) => { if (t === token) scatter(D); });
   }
 
-  Promise.all([d3.json('/attendance/data/bench.json'), d3.json('/attendance/data/patterns.json')]).then(([b, p]) => {
+  Promise.all([d3.json('/attendance/data/core.json'), d3.json('/attendance/data/patterns.json')]).then(([b, p]) => {
     B = b; P = p; const q = new URLSearchParams(location.hash.slice(1)); if (PH[q.get('phase')]) phase = q.get('phase'); if (MI[q.get('m')] != null) meas = q.get('m'); if (XN[q.get('x')]) xf = q.get('x'); if (q.get('rv') === 'chg') rview = 'chg';
     $('px-x').value = xf; $('px-x').addEventListener('change', () => { xf = $('px-x').value; draw(); });
     $('px-phase').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) { phase = k.dataset.p; draw(); } });

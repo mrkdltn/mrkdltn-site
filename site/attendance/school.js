@@ -1,5 +1,5 @@
 /* Attendance Explorer: one school, from the DfE's termly and full-year absence statistics.
-   Data: bench.json (England and local authority by phase and period), sch/<urn % shards>.json (one school's history),
+   Data: core.json (England by phase and period), bench/<la>.json (the same for the school's local authority), sch/<urn % shards>.json (one school's history),
    dist_<phase>.json (every school of the phase, newest period). Rates are hundredths of a percentage point.
    A school's values per period: [enrolments, overall, unauthorised, persistent absence, illness, unauthorised holiday];
    benchmarks: [overall, unauthorised, persistent absence]. Nothing animates. */
@@ -37,6 +37,8 @@
   let B, S, urn, meas = 'abs', vs = [], dist = null, random = false;
   const shards = new Map(), dists = new Map();
   const school = (u) => { const k = (+u) % B.shards; if (!shards.has(k)) shards.set(k, d3.json('/attendance/data/sch/' + k + '.json')); return shards.get(k).then((j) => j[u] || null); };
+  // the school's local authority, for comparison: its figures join England's in B
+  const las = new Map(), withLa = (s) => { if (!las.has(s.la)) { const f = d3.json('/attendance/data/bench/' + s.la + '.json').then((j) => { B.bench[s.la] = j.bench; if (j.kinds) B.kinds[s.la] = j.kinds; }); f.catch(() => las.delete(s.la)); las.set(s.la, f); } return las.get(s.la).then(() => s); };
   const getDist = (ph) => { if (!dists.has(ph)) dists.set(ph, d3.json('/attendance/data/dist_' + ph + '.json')); return dists.get(ph); };
   const bench = (area, ph, p) => (B.bench[area] && B.bench[area][ph] && B.bench[area][ph][p]) || null;
 
@@ -420,15 +422,16 @@
   function more() { if (!S) return; kindsCard(); amongCard(); simTable(); resultsCard(); rankCard(); extras(); }
   function go() { random = false; const h = vs.length ? '#vs=' + vs.join(',') : ''; history.replaceState(null, '', AXsearch.href(urn, h)); stamp(); draw(); }
   function open(u, push) {
-    school(u).then((s) => { if (!s) { $('sx-name').textContent = 'School not found'; $('sx-meta').textContent = 'No school with that number is in the newest release. It may have closed or changed. Search for it by name below.'; $('sx-body').hidden = true; return; }
+    school(u).then((s) => s && withLa(s)).then((s) => { if (!s) { $('sx-name').textContent = 'School not found'; $('sx-meta').textContent = 'No school with that number is in the newest release. It may have closed or changed. Search for it by name below.'; $('sx-body').hidden = true; return; }
       urn = String(u); S = s; if (push) random = false;
       // the address always names the school on screen, so a copied link opens the same school for the next person
       if (!push) history.replaceState(null, '', AXsearch.href(urn, vs.length ? '#vs=' + vs.join(',') : '')); vs = vs.filter((x) => x !== urn); $('sx-body').hidden = false; dist = null;
       if (push) history.pushState(null, '', AXsearch.href(urn, vs.length ? '#vs=' + vs.join(',') : ''));
-      stamp(); draw(); getDist(S.ph).then((d) => { if (urn === String(u)) { dist = d; position(); changed(); more(); } }); });
+      stamp(); draw(); getDist(S.ph).then((d) => { if (urn === String(u)) { dist = d; position(); changed(); more(); } }); })
+      .catch((e) => { console.error(e); $('sx-meta').textContent = 'The school data could not be loaded. Please try again shortly.'; });
   }
 
-  d3.json('/attendance/data/bench.json').then((j) => {
+  (window.AXcore = d3.json('/attendance/data/core.json')).then((j) => {          // shared with places.js, whose line on how fresh the figures are must be in place before the page shows
     B = j; mountBars(); const u = AXsearch.urn(); if (window.AXtools && $('ax-places')) AXtools.renderPins($('ax-places'));
     vs = (new URLSearchParams(location.hash.slice(1)).get('vs') || '').split(',').filter((x) => /^\d{5,7}$/.test(x)).slice(0, 4);
     AXsearch($('sx-q'), $('sx-list'), (r) => { if (r.kind) { AXsearch.go(r); return; } open(r.urn, true); scrollTo({top: 0}); }, true);
@@ -441,7 +444,7 @@
     $('sx-simt-more').addEventListener('click', () => { simAll = !simAll; simTable(); });
     addEventListener('popstate', () => { const p = AXsearch.urn(); if (p) open(p, false); });
     // with no school chosen, open on a secondary picked at random, as the Ofsted Explorer does; the address stays unchanged until someone chooses
-    const another = () => getDist('S').then((d) => { random = true; vs = []; open(d.urn[Math.floor(Math.random() * d.urn.length)], false); });
+    const another = () => d3.json('/attendance/data/open.json').then((l) => { random = true; vs = []; open(l[Math.floor(Math.random() * l.length)], false); });          // every secondary school's number and nothing else
     $('sx-another').addEventListener('click', another);
     if (u) open(u, false); else another();
   }).catch((e) => { console.error(e); $('sx-meta').textContent = 'The school data could not be loaded. Please try again shortly.'; });

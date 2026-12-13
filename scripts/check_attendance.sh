@@ -31,6 +31,10 @@ for f in glob.glob('site/attendance/data/sch/*.json'):
     for r in json.load(open(f)).values():
         if r['ph'] in n:
             n[r['ph']][0] += 1; n[r['ph']][1] += bool(r.get('sim') and r.get('nn'))
+import re
+a, b = re.search(r'const SHARDS = (\d+)', open('functions/attendance/school/[urn].js', encoding='utf-8').read()).group(1), str(json.load(open('site/attendance/data/core.json'))['shards'])
+if a != b:
+    print('the school page function looks in', a, 'files and the build writes', b); sys.exit(1)
 bad = [ph for ph, (a, b) in n.items() if b < 0.95 * a]
 print('similar schools:', {ph: f'{b} of {a}' for ph, (a, b) in n.items()})
 sys.exit(1 if bad else 0)
