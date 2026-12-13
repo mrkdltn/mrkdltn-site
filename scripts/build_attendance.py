@@ -271,7 +271,7 @@ def share_card(pulse, eng, cur, last):
 
 
 # ---------------------------------------------------------------- schools (termly and full-year census statistics)
-SHARDS = 64
+SHARDS = 512          # about 45 schools a file; must match SHARDS in functions/attendance/school/[urn].js
 MIN_ENROL = 10          # no rate is shown for a school with fewer than 10 enrolments
 SCOLS = ['enrol', 'abs', 'unauth', 'pa', 'ill', 'hol_u']
 OFSTED = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement']
@@ -499,9 +499,15 @@ def schools():
     json.dump({'release': release, 'periods': periods, 'fy': fy, 'latest': latest, 'fy_last': fy_last, 'base': base, 'shards': SHARDS,
                'min_enrol': MIN_ENROL, 'cols': SCOLS, 'la_names': {c: names.get(c, c) for c in las}, 'bench': bench, 'kinds': kin},
               open(os.path.join(OUT, 'bench.json'), 'w'), separators=(',', ':'))
-    # what an area's page needs of that file: England's figures and the dates, without the 153 local authorities'
-    json.dump({'release': release, 'periods': periods, 'fy': fy, 'latest': latest, 'fy_last': fy_last, 'base': base, 'bench': {'E': bench['E']}},
+    # what a page needs of that file to start: England's figures and the dates. A local authority's own are in bench/<la>.json,
+    # fetched for the school on screen; bench.json itself is only read by the home page's build (scripts/home)
+    json.dump({'release': release, 'periods': periods, 'fy': fy, 'latest': latest, 'fy_last': fy_last, 'base': base, 'shards': SHARDS,
+               'la_names': {c: names.get(c, c) for c in las}, 'min_enrol': MIN_ENROL, 'bench': {'E': bench['E']}, 'kinds': {'E': kin['E']}},
               open(os.path.join(OUT, 'core.json'), 'w'), separators=(',', ':'))
+    os.makedirs(os.path.join(OUT, 'bench'), exist_ok=True)
+    for c in las:
+        json.dump({'bench': bench.get(c, {}), 'kinds': kin.get(c)}, open(os.path.join(OUT, 'bench', c + '.json'), 'w'), separators=(',', ':'))
+    json.dump(dist['S']['urn'], open(os.path.join(OUT, 'open.json'), 'w'), separators=(',', ':'))          # the schools the front door can open on
     withheld = sum(1 for u in current if not shown(rows[u][latest]))
     print(f'attendance schools: {len(current)} schools in {SHARDS} shards; {withheld} withheld (under {MIN_ENROL} enrolments); '
           f"{sum(1 for sh in shards for r in sh.values() if 'join' in r)} with a predecessor's history joined; "
