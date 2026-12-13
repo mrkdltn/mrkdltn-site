@@ -8,7 +8,8 @@ Each question is worked out from the data at every build, answer included, so no
 
 A question: k key, f family, q question, how what to draw, x labels, v values, g points given, u unit, w the unit of a gap,
 d decimals, e what the foot shows, n note, s source, l link, c its words, kind how the answer is told (draw.py, which also adds
-the scale and the scoring).
+the scale and the scoring). Families in BARS are drawn as bars to be set one by one. A question of kind 'gap' is a list of places,
+groups or subjects in alphabetical order with one figure, m, left out to be guessed; the order must never hint at it.
 """
 import collections
 import datetime
@@ -20,6 +21,7 @@ import findings as F
 med, yr, day, rows, J = statistics.median, F.yr, F.day, F.rows, F.J
 PH, ENG = {'P': 'primary', 'S': 'secondary', 'X': 'special'}, F.ENG
 Q = []
+BARS = {'spread', 'grades', 'cards', 'words', 'curriculum'}
 SES = 'A session is half a school day.'
 MEAN = {'abs': ('absence', 'the share of school sessions missed', SES),
         'unauth': ('unauthorised absence', 'the share of school sessions missed without leave', SES + ' Unauthorised absence is absence the school has not given leave for.'),
@@ -248,7 +250,7 @@ def asked_next():
     for f in F.F:
         if f['k'].startswith('next-grade-') and len(f['v']) == 4:
             t = f['k'][11:]
-            add('next-' + t.replace('_', '-'), 'words', f'How often are schools asked to work on {F.NEXT[t]}, by the lowest grade on their report card?', 'The point is schools whose lowest grade is Strong standard: the share of their reports where it comes up in the next steps. Draw the other three.',
+            add('next-' + t.replace('_', '-'), 'words', f'How often are schools asked to work on {F.NEXT[t]}, by the lowest grade on their report card?', 'The first bar is schools whose lowest grade is Strong standard: the share of their reports where it comes up in the next steps. Draw the other three.',
                 [GSH[r[0]] for r in f['v']], [r[1] for r in f['v']], f['s'], f['u'], f['c'], 'Counts reports with at least one next step. Reports with a lower lowest grade carry more next steps, so most themes come up more often. Themes are found by published lists of words, so a few will be missed or counted loosely.', d=0, e='Lowest grade on the report card')
 
 
@@ -260,8 +262,49 @@ def curriculum():
         if s['key'] == 'rshe' or len(ks) < 3:
             continue
         nm = s['name'] if s['name'] == 'English' else s['name'][0].lower() + s['name'][1:]
-        add(f"words-{s['key']}", 'curriculum', f'How long is the draft national curriculum for {nm} at each key stage?', f"The point is key stage 1: the number of words in its statutory statements. Draw the other {'three' if len(ks) == 4 else 'two'}.", ['KS' + k[2] for k in ks], [s['stages'][k]['dw'] for k in ks], src,
+        add(f"words-{s['key']}", 'curriculum', f'How long is the draft national curriculum for {nm} at each key stage?', f"The first bar is key stage 1: the number of words in its statutory statements. Draw the other {'three' if len(ks) == 4 else 'two'}.", ['KS' + k[2] for k in ks], [s['stages'][k]['dw'] for k in ks], src,
             f"/curriculum/?s={s['key']}", f'Open {nm} in the Curriculum Explorer', 'Words in the draft’s statutory statements. Key stages differ in length: two years, four, three and two.' + {'english': ' Drama is counted with English at key stage 3.', 'design-and-technology': ' Food and nutrition is counted with design and technology.'}.get(s['key'], ''), u='', w='words', d=0, e='Key stage', kind='week')
+
+
+def missing(B, T, G, ks4, two):
+    """Guess the missing value: every bar is there but one."""
+    def gap(k, q, how, rows_, miss, src, link, cta, note, **kw):
+        o = sorted(rows_, key=lambda z: z[0].lower())
+        add('gap1-' + k, 'missing', q, how, [x for x, _ in o], [v for _, v in o], src, link, cta, note, kind='gap', **kw)
+        Q[-1]['m'] = [x for x, _ in o].index(miss)
+    last = B['fy_last']
+    j, full = T['fy'].index(last), f"DfE, Absence rates by school level, {yr(last)}, published {day(B['release']['full_year']['published'])}"
+    for p, m, miss in (('S', 'pa', 'London'), ('S', 'sev', 'London'), ('S', 'abs', 'London'), ('P', 'pa', 'South West')):
+        gap(f'{p}-{m}-{slug(miss)}', f'What is {MEAN[m][0]} in {PH[p]} schools in {F.rn(miss)}?', f'The other regions are shown: {MEAN[m][1]}, {yr(last)}. Set the bar for {F.rn(miss)}.', [(n, r[j][COL[m]] / 100) for n, r in T['regions'][p].items() if n != 'England'], miss, full,
+            '/attendance/patterns/?tab=regions', 'Compare the regions', f'State-funded {PH[p]} schools open today. {SES}')
+    for m, miss, w, u, gw, note in (('a8', 'London', 'Attainment 8', '', 'points', A8), ('em5', 'London', 'the share of pupils with grade 5 or above in English and maths', PCT, PP, ''), ('dis_a8', 'London', 'Attainment 8 for disadvantaged pupils', '', 'points', A8),
+                                    ('eal_school', 'London', 'the share of pupils with a first language other than English', PCT, PP, '')):
+        D = collections.defaultdict(list)
+        for x in ks4:
+            if x['region'] and num(x, m) is not None:
+                D[x['region']].append(num(x, m))
+        gap(f"ks4-{m.replace('_', '')}-{slug(miss)}", f'What is {w} at the typical secondary school in {F.rn(miss)}?', f'The other regions are shown. Set the bar for {F.rn(miss)}.', [(n, med(v)) for n, v in D.items()], miss, K4SRC, '/explorer/explore/' + {'em5': 'em5/', 'dis_a8': 'dis_a8/'}.get(m, ''),
+            'Explore every secondary school', f'{sum(map(len, D.values())):,} secondary schools, 2025/26 provisional; selective schools are included. The typical school is the middle one of its region. {note}'.strip(), u=u, w=gw)
+    L = J('site/explorer/verbatim/data/language.json')
+    ok = [v['theme'] for v in L['themes']['validation'] if not v['warn'] and v['theme'] in F.NEXT]
+    val = {t[3]: 100 * t[6] for t in L['themes']['rows'] if tuple(t[:3]) == ('all reports', 'All phases', 'All') and isinstance(t[6], float)}
+    S = {'teaching_quality': 'Teaching', 'assessment': 'Checking and gaps', 'foundational': 'Reading, writing, number', 'send': 'SEND', 'disadvantage': 'Disadvantaged pupils', 'attendance': 'Attendance', 'behaviour': 'Behaviour', 'leadership': 'Leadership', 'staff_development': 'Staff training', 'parents_partnerships': 'Parents and partners'}
+    for miss in ('teaching_quality', 'attendance', 'behaviour'):
+        if miss in ok:
+            gap('next-' + miss.replace('_', '-'), f'How often are schools asked to work on {F.NEXT[miss]}?', 'Each bar is the share of report cards whose next steps mention a theme. Set the one that is missing.', [(S[k], val[k]) for k in ok], S[miss],
+                f"Ofsted, {F.n0(L['summary']['reports'])} report cards published to {day(L['summary']['cutoff'])}; the Explorer’s own count", '/explorer/verbatim/#nextsteps', 'See what schools are asked to do next', 'Counts reports with at least one next step. Themes are found by published lists of words, so a few will be missed or counted loosely.', d=0)
+    C, I = J('site/curriculum/data/change.json'), J('site/curriculum/data/index.json')
+    O = [(x['name'], x['stages']['all']['dw']) for x in C['subjects'] if x['key'] != 'rshe']
+    for miss in ('Science', 'Music', 'Physical education'):
+        gap('words-' + slug(miss), f'How long is the draft national curriculum for {miss[0].lower() + miss[1:]}?', 'Each bar is the number of words in a subject’s statutory statements, all key stages together. Set the one that is missing.', O, miss, f"Draft national curriculum (2028), version {I['draft']['release']} of {day(I['draft']['commit_date'])}",
+            f"/curriculum/?s={slug(miss)}", 'Open it in the Curriculum Explorer', 'Some subjects are not taught at every key stage. Drama is counted with English, and food and nutrition with design and technology. Relationships, sex and health education is left out.', u='', w='words', d=0)
+    per, y = G['release'], G['periods'][-1]
+    who = {'fsm': 'Free school meals', 'nfsm': 'No free school meals', 'sen': 'SEN support', 'ehcp': 'EHC plan', 'nosen': 'No identified SEN'}
+    say_ = {'fsm': 'pupils eligible for free school meals', 'ehcp': 'pupils with an education, health and care plan'}
+    for p in 'PS':
+        for k in say_:
+            gap(f'group-{p}-{k}', f'What is persistent absence among {say_[k]} in {PH[p]} schools?', f"The other groups are shown: {MEAN['pa'][1]}, {yr(y[:4])}. Set the one that is missing.", [(n, G['england'][p][g][y][1] / 100) for g, n in who.items()], who[k],
+                f"DfE, {per['title']}, {per['release'][-7:]}, published {day(per['published'])}", f'/attendance/group/?k=a&id=E08000025&tab=pupils&g={k}&phase={p}', 'See pupil groups, with Birmingham as an example', f'England, autumn and spring terms. A pupil can be in more than one group. {SES}')
 
 
 def fines():
@@ -289,5 +332,6 @@ def build(ks4, rc):
     grades(rc, ks4, T, two)
     asked_next()
     curriculum()
+    missing(B, T, G, ks4, two)
     fines()
     return Q

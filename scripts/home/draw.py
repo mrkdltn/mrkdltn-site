@@ -13,7 +13,8 @@ changes a day. A question that drops out of the bank is replaced by one the cale
     python3 scripts/home/draw.py --schedule      (it changes every day's questions: only before the game starts, or for a new run)
 
 Scoring: 100 less the average miss, as a share of z, the miss that scores 0. z is twice the average miss of a flat line, so a flat
-line scores 50; where the pattern itself is nearly flat, z is at least 15% of the scale and a flat line scores more, as it should.
+line scores 50; where the pattern itself is nearly flat, z is at least 15% of the scale and a flat line scores more, as it should. With one value missing, the average of the others takes
+the place of the flat line, and z is at least the spread of the figures.
 """
 import csv
 import json
@@ -29,8 +30,8 @@ HOME = os.path.join(ROOT, 'site', 'assets', 'home')
 OUT, PLAN = os.path.join(HOME, 'draw'), os.path.join(ROOT, 'data', 'raw', 'draw_schedule.csv')
 START = '2026-12-13'          # the calendar's day 0; set to the launch day before going live, and never moved after it
 FIRST = ('absence', 'meals', 'results')
-OPEN = ['weekday-S-abs', 'ks4-nor-a8', 'month-P-hol']          # the first day's three
-TOPS = [.4, .8, 1.2, 1.6, 2, 2.4, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 60, 80, 100, 120, 160, 200, 400, 800, 1200, 1600, 2000, 2400, 4000, 6000, 8000]
+OPEN = ['weekday-S-abs', 'spread-a8', 'gap1-S-pa-london']          # the first day's three
+TOPS = [.4, .8, 1.2, 1.6, 2, 2.4, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 60, 80, 100, 120, 160, 200, 400, 800, 1200, 1600, 2000, 2400, 4000, 6000, 8000, 12000, 16000, 20000]
 HITS = [.01, .02, .05, .1, .2, .5, 1, 2, 3, 5, 10, 20, 50, 100, 200]
 FIXED = {'absence': 16, 'meals': 20}
 WEEK = dict(zip(('Mon', 'Tue', 'Wed', 'Thu', 'Fri'), ('on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday')), **{m[:3]: 'in ' + m for m in F.MONTHS}, **{f'KS{i}': f'at key stage {i}' for i in range(1, 5)})
@@ -61,6 +62,12 @@ def listed(t):
 def tell(q):
     """The answer in words, from the figures as they are shown: nothing is called highest that only ties for it."""
     k, g, x = q['kind'], q['g'], q['x']
+    if k == 'gap':
+        i, s = q['m'], [show(q, v) for v in q['v']]
+        up, down, tie = sum(v > q['v'][i] and t != s[i] for v, t in zip(q['v'], s)), sum(v < q['v'][i] and t != s[i] for v, t in zip(q['v'], s)), s.count(s[i]) - 1
+        nth = lambda n: {1: '', 2: '2nd ', 3: '3rd '}.get(n, f'{n}th ')
+        rank = f"the {nth(up + 1)}highest" if up <= down else f"the {nth(down + 1)}lowest"
+        return f"It is {s[i]}{' words' if q['w'] == 'words' else ''}, {'equal to ' if tie else ''}{rank} of the {len(s)} shown."
     pts = [(n, v, show(q, v)) for n, v in list(zip(x, q['v']))[g - 1:] if v is not None]
     a, z, vs = pts[0], pts[-1], [p[1] for p in pts]
     hi, lo = max(pts, key=lambda p: p[1]), min(pts, key=lambda p: p[1])
@@ -104,22 +111,34 @@ def tell(q):
 def finish(q):
     q = dict(q, v=[None if x is None else round(x, 4) for x in q['v']])
     drawn = [x for x in q['v'][q['g']:] if x is not None]
-    if q['w'] == 'points':
+    if q['w'] == 'points' and q['kind'] != 'gap':
         q['top'] = 90
     else:          # a round number above the answer, by a margin that differs from question to question, so that it gives nothing away
         need = max(x for x in q['v'] if x is not None) * (1.35, 1.7, 2.1)[zlib.crc32(q['k'].encode()) % 3]
         q['top'] = FIXED.get(q['k']) or next(t for t in TOPS if t >= need)
         if q['u'] == '%':
             q['top'] = min(100, q['top'])
-    base = q['v'][q['g'] - 1]
+        if q['w'] == 'points':
+            q['top'] = min(90, q['top'])
+    gap = q['kind'] == 'gap'
+    if gap:
+        rest = [x for i, x in enumerate(q['v']) if i != q['m']]
+        drawn, base, wide = [q['v'][q['m']]], sum(rest) / len(rest), max(q['v']) - min(q['v'])
+    else:
+        base, wide = q['v'][q['g'] - 1], .15 * q['top']
     miss = sum(abs(x - base) for x in drawn) / len(drawn)
-    q['z'] = round(max(2 * miss, .15 * q['top']), 4)
+    q['z'] = round(max(2 * miss, wide), 4)
     q['fl'] = round(100 * (1 - miss / q['z']))
-    q['h'] = max(h for h in HITS if h <= max(.01, .035 * q['top']))
+    q['h'] = max(h for h in HITS if h <= max(.01, .15 * q['z'] if gap else .035 * q['top']))
     one = q['w'].replace('points', 'point').replace('notices', 'notice').replace('words', 'word')
     q['hw'] = 'half a percentage point' if q['h'] == .5 and q['u'] == '%' else f"{q['h']:g} {one if q['h'] == 1 else q['w']}"
     q['a'] = tell(q)
-    return {k: q[k] for k in ('k', 'q', 'how', 'x', 'v', 'g', 'top', 'u', 'w', 'd', 'e', 'z', 'fl', 'h', 'hw', 'a', 'n', 's', 'l', 'c')}
+    q['t'] = 'gap' if gap else 'bars' if q['f'] in D.BARS else 'line'
+    if q['t'] == 'bars':
+        q['how'] = q['how'].replace('Draw the share of schools in each', 'Set the share of schools in each').replace('Draw the', 'Set the')
+    if gap:
+        q['base'] = round(base, 4)
+    return {k: q[k] for k in ('k', 'q', 'how', 'x', 'v', 'g', 'top', 'u', 'w', 'd', 'e', 'z', 'fl', 'h', 'hw', 'a', 'n', 's', 'l', 'c', 't', 'm', 'base') if k in q}
 
 
 def worth(q):
@@ -134,12 +153,13 @@ def schedule(Q):
     for q in sorted(left, key=lambda q: zlib.crc32(q['k'].encode())):
         by.setdefault(q['f'], []).append(q['k'])
     fam = {q['k']: q['f'] for q in Q}
+    look = {q['k']: 'gap' if q['kind'] == 'gap' else 'bars' if q['f'] in D.BARS else k for k, q in ((q['k'], q) for q in Q)}          # at most one of each a day, and any number of lines
     line = [k for _, k in sorted(((i + (zlib.crc32(f.encode()) % 97) / 97) / len(ks), k) for f, ks in by.items() for i, k in enumerate(ks))]
     days = [list(OPEN)]
     while len(line) >= 3:
         d = []
         for k in line:
-            if fam[k] not in {fam[x] for x in d} and not (fam[k] in {fam[x] for x in days[-1]} and len({fam[x] for x in line}) > 6):
+            if look[k] not in {look[x] for x in d} and fam[k] not in {fam[x] for x in d} and not (fam[k] in {fam[x] for x in days[-1]} and len({fam[x] for x in line}) > 6):
                 d.append(k)
             if len(d) == 3:
                 break

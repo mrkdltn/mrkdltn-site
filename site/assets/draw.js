@@ -1,6 +1,7 @@
 /* Draw it yourself: three national patterns a day. A visitor draws what they think happened, then the real line draws itself
    beside theirs. The questions and figures are written at build by scripts/home/draw.py, and everyone has the same three on the
    same day, which begins at midnight in the United Kingdom. Used on the home page and on /draw/.
+   A question is a line to draw, bars to set one by one, or a chart with one value missing (t in the data: line, bars, gap).
    Drawing works with a finger or a mouse; a tap sets one point; and each point is also a slider, for a keyboard or a screen
    reader. /draw/<date>/ opens an earlier day, with ?beat=<score> from someone's shared result; /draw/<key>/ opens one of the three
    questions first asked, which count for nothing (functions/draw/[key].js serves both).
@@ -38,6 +39,7 @@
     return { streak: last != null && now - last <= 1 && now >= last ? run : 0, best: best, days: ds.length, mean: ds.length ? Math.round(ds.reduce(function (t, d) { return t + mean3(m.d[d]); }, 0) / ds.length) : null };
   }
 
+  function asks(q) { var w = []; if (q.t === 'gap') return [q.m]; for (var j = q.g; j < q.v.length; j++) if (q.v[j] != null) w.push(j); return w; }          // the points a visitor sets
   function tone(s) { return s >= 75 ? 'gold' : s >= 50 ? 'verd' : 'slate'; }
   function word(s) { return s >= 90 ? 'Spot on.' : s >= 75 ? 'Very close.' : s >= 60 ? 'Good eye.' : s > 50 ? 'Better than a flat line.' : s === 50 ? 'Level with a flat line.' : s >= 25 ? 'Not this time.' : 'This one caught you out.'; }
   function ring(s, wait) {          // the number counts up as the ring fills
@@ -82,7 +84,7 @@
     }
     // a square for each point drawn: how near it was, and nothing of what the answer is
     function squares(j) {
-      var q = Q[j], p = lines[q.k], w = q.v.filter(function (v, k) { return k >= q.g && v != null; }); if (!p || p.length !== w.length) return [tone(first[q.k])];
+      var q = Q[j], p = lines[q.k], w = asks(q).map(function (k) { return q.v[k]; }); if (!p || p.length !== w.length) return [tone(first[q.k])];
       return w.map(function (v, k) { return tone(100 * (1 - Math.abs(p[k] - v) / q.z)); });
     }
     function shared() {
@@ -113,34 +115,35 @@
       num.replaceChildren(nav);
     }
     function ask(i, focus, fresh) {          // fresh: draw it again, though it has been answered
-      at = i; var q = Q[i], last = q.v.length - 1, from = q.g - 1, want = [], raw = new Array(N + 1), end = 0, shown = false, slide = {}, G = {};
-      for (var j = q.g; j <= last; j++) if (q.v[j] != null) want.push(j);
-      raw[0] = q.v[from];
+      at = i; var q = Q[i], last = q.v.length - 1, from = q.g - 1, gap = q.t === 'gap', bars = gap || q.t === 'bars', set = {}, want = asks(q), raw = new Array(N + 1), end = 0, shown = false, slide = {}, G = {};
+      raw[0] = gap ? q.base : q.v[from];
       var pw = Math.pow(10, Math.floor(Math.log10(q.top / 80))), step = +(pw * [5, 2, 1].filter(function (x) { return pw * x <= q.top / 80 + 1e-9; })[0]).toFixed(4);
-      var say = function (v) { return (q.w === 'words' ? Math.round(v).toLocaleString('en-GB') : fix(v, q.d)) + q.u; }, si = function (j) { return Math.round(N * (j - from) / (last - from)); }, got = function (j) { return raw[si(j)]; }, hit = function (j) { return got(j) != null && Math.abs(got(j) - q.v[j]) <= q.h; };
+      var say = function (v) { return (q.w === 'words' ? Math.round(v).toLocaleString('en-GB') : fix(v, q.d)) + q.u; }, si = function (j) { return Math.round(N * (j - from) / (last - from)); }, got = function (j) { return bars ? set[j] : raw[si(j)]; }, hit = function (j) { return got(j) != null && Math.abs(got(j) - q.v[j]) <= q.h; };
       chips();
       var L = el('div', 'dr-l'), R = el('div', 'dr-r'), h = el('h3', 'dr-q', q.q), out = el('div', 'dr-o'), acts = el('p', 'dr-a'), hold = el('div', 'dr-c'); h.tabIndex = -1; out.setAttribute('aria-live', 'polite');
       var how = el('p', 'dr-h', q.how);
-      var go = button('btn', 'Show me the real line', reveal), clr = button('fd-l', 'Start again', function () { ask(at, true, true); }); go.disabled = true; clr.hidden = true;
+      var go = button('btn', gap ? 'Show me the answer' : bars ? 'Show me the real bars' : 'Show me the real line', reveal), clr = button('fd-l', 'Start again', function () { ask(at, true, true); }); go.disabled = true; clr.hidden = true;
       acts.append(go, clr); L.append(h, how); R.append(hold); box.replaceChildren(L, R, out, acts);          // the result and the buttons follow the chart, for the keyboard and on a phone
 
       // the sliders sit behind the chart: they are what a keyboard or a screen reader uses, and focus shows as a ring on the point
-      var keys = el('div', 'dr-k'); keys.setAttribute('role', 'group'); keys.setAttribute('aria-label', 'Your line, point by point. Use the arrow keys to set each one.');
+      var keys = el('div', 'dr-k'); keys.setAttribute('role', 'group'); keys.setAttribute('aria-label', bars ? 'Your bars, one by one. Use the arrow keys to set each one.' : 'Your line, point by point. Use the arrow keys to set each one.');
       want.forEach(function (j) {
-        var r = el('input'); r.type = 'range'; r.min = 0; r.max = q.top; r.step = step; r.value = q.v[from]; r.setAttribute('aria-label', q.x[j] + (q.e ? ' (' + q.e.toLowerCase() + ')' : '')); r.setAttribute('aria-valuetext', 'not drawn yet');
+        var r = el('input'); r.type = 'range'; r.min = 0; r.max = q.top; r.step = step; r.value = raw[0]; r.setAttribute('aria-label', q.x[j] + (q.e ? ' (' + q.e.toLowerCase() + ')' : '')); r.setAttribute('aria-valuetext', 'not drawn yet');
         r.addEventListener('input', function () { point(j, +r.value); paint(); });
-        r.addEventListener('focus', function () { if (got(j) == null) { r.value = raw[end]; } hold.dataset.f = j; paint(); }); r.addEventListener('blur', function () { delete hold.dataset.f; paint(); });
+        r.addEventListener('focus', function () { if (got(j) == null) { r.value = bars ? raw[0] : raw[end]; } hold.dataset.f = j; paint(); }); r.addEventListener('blur', function () { delete hold.dataset.f; paint(); });
         slide[j] = r; keys.append(r);
       });
       hold.append(keys);
 
       function size() {
         var w = hold.clientWidth, small = w < 520; G = { w: w, h: small ? 320 : 400, l: 44, r: w - (small ? 30 : 34), t: 14, b: (small ? 320 : 400) - (q.e ? 58 : 36), small: small };
-        G.x = function (j) { return G.l + (G.r - G.l) * j / last; }; G.y = function (v) { return G.b - (G.b - G.t) * v / q.top; }; G.sx = function (s) { return G.x(from + (last - from) * s / N); };
+        if (gap) { G.l = small ? 128 : 230; G.r = w - 58; G.row = small ? 35 : 40; G.h = G.row * (last + 1) + 8; }
+        G.x = function (j) { return G.l + (G.r - G.l) * (bars ? (j + 0.5) / (last + 1) : j / last); }; G.y = function (v) { return G.b - (G.b - G.t) * v / q.top; }; G.sx = function (s) { return G.x(from + (last - from) * s / N); };
       }
       // a point set alone joins straight to its neighbours, or to the end of the line if it lies beyond it
       function join(a, b) { for (var k = a + 1; k < b; k++) raw[k] = raw[a] + (raw[b] - raw[a]) * (k - a) / (b - a); }
       function point(j, v) {
+        if (bars) { set[j] = v; end = want.every(function (k) { return set[k] != null; }) ? N : 1; return; }
         var s = si(j), a, b; if (s > end) { raw[s] = v; join(end, s); end = s; return; }
         a = si(j - 1); b = Math.min(end, j < last ? si(j + 1) : s); if (want.indexOf(j - 1) < 0 && j - 1 > from) a = si(j - 2); raw[s] = v; join(a, s); if (b > s) join(s, b);
       }
@@ -148,9 +151,46 @@
       function runs(a, b) {          // the real line, broken where no figure was published
         var p = '', pen = false; for (var k = a; k <= b; k++) { if (q.v[k] == null) { pen = false; continue; } p += (pen ? 'L' : 'M') + G.x(k).toFixed(1) + ' ' + G.y(q.v[k]).toFixed(1); pen = true; } return p;
       }
+      // bars: the given ones in ink, a visitor's own in pale brass, and afterwards the real ones beside an outline of the guess, gold where it was near
+      function grow(r, across, wait) { if (calm.matches || !r.animate) return; r.style.transformBox = 'fill-box'; r.style.transformOrigin = across ? '0 50%' : '50% 100%'; r.animate([{ transform: across ? 'scaleX(0)' : 'scaleY(0)' }, { transform: 'none' }], { duration: 900, delay: wait, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }); }
+      function drawBars(s, anim) {
+        var bw = (G.r - G.l) / (last + 1), w = Math.min(bw * 0.72, 92), most = q.x.reduce(function (m, n) { return Math.max(m, n.length); }, 0), fits = bw >= 40;
+        q.x.forEach(function (n, j) { if (last > 5 && bw < 36 && j % 2 !== last % 2) return; sv('text', { x: G.x(j), y: G.b + 22, 'text-anchor': 'middle', class: 'ax' + (bw < most * 7.2 + 4 ? ' sm' : '') }, s, n); });
+        if (q.e) sv('text', { x: (G.l + G.r) / 2, y: G.b + 46, 'text-anchor': 'middle', class: 'ax' }, s, q.e);
+        q.v.forEach(function (v, j) {
+          var x = G.x(j) - w / 2, mine = want.indexOf(j) >= 0, u = got(j), bar = function (v, a) { a.x = x; a.width = w; a.y = G.y(v); a.height = Math.max(0, G.b - G.y(v)); return sv('rect', a, s); };
+          if (!mine) { bar(v, { fill: INK }); lab(G.x(j), G.y(v) - 8, say(v)); return; }
+          if (!shown) {
+            sv('rect', { x: x, y: G.t, width: w, height: G.b - G.t, fill: '#F6F3EC' }, s);
+            if (u == null) { sv('text', { x: G.x(j), y: G.b - 14, 'text-anchor': 'middle', class: 'hint' }, s, '?'); return; }
+            bar(u, { fill: '#E3C987' }); sv('rect', { x: x, y: G.y(u) - 3, width: w, height: 6, fill: YOU }, s); lab(G.x(j), G.y(u) - 10, say(u)); return;
+          }
+          var b = bar(v, { fill: hit(j) ? '#C9A24B' : INK }); if (anim) grow(b, false, 120 * (j - from));
+          if (u != null) sv('rect', { x: x - 3, y: G.y(u), width: w + 6, height: Math.max(0, G.b - G.y(u)), fill: 'none', stroke: YOU, 'stroke-width': 2, 'stroke-dasharray': '4 4' }, s);
+        });
+        if (shown) want.forEach(function (j) { lab(G.x(j), G.y(Math.max(q.v[j], got(j) == null ? 0 : got(j))) - 8, say(q.v[j])); });
+        function lab(x, y, t) { if (fits || t.length <= 4) sv('text', { x: x, y: y, 'text-anchor': 'middle', class: 'lab' + (bw < 52 ? ' sm' : '') }, s, t.length * 8 > bw && q.u ? t.replace(q.u, '') : t); }
+      }
+      function drawRows(s, anim) {
+        var X = function (v) { return G.l + (G.r - G.l) * v / q.top; };
+        q.x.forEach(function (n, j) {
+          var y = 4 + G.row * j, h = G.row - 10, mid = y + h / 2 + 5, mine = j === q.m, u = got(j), v = q.v[j]; sv('text', { x: G.l - 10, y: mid, 'text-anchor': 'end', class: mine ? 'lab' : 'ax', 'font-size': 14 }, s, G.small && n.length > 17 ? n.replace('Yorkshire and The Humber', 'Yorks & Humber').replace('No free school meals', 'No free meals').replace('Reading, writing, number', 'Basics').replace('Design and technology', 'Design & tech').replace('Physical education', 'PE').replace('No identified SEN', 'No SEN').replace('Disadvantaged pupils', 'Disadvantaged').replace('Parents and partners', 'Parents') : n);
+          var row = function (v, f) { return sv('rect', { x: G.l, y: y, width: Math.max(0, X(v) - G.l), height: h, fill: f }, s); };
+          if (!mine) { row(v, '#8A94A6'); sv('text', { x: X(v) + 8, y: mid, class: 'ax' }, s, say(v)); return; }
+          if (!shown) {
+            sv('rect', { x: G.l, y: y, width: G.r - G.l, height: h, fill: '#F6F3EC', stroke: '#C9A24B', 'stroke-dasharray': '4 4' }, s);
+            if (u == null) { sv('text', { x: (G.l + G.r) / 2, y: mid, 'text-anchor': 'middle', class: 'hint' }, s, G.small ? 'Drag to guess' : 'Drag along here to guess'); return; }
+            row(u, '#E3C987'); sv('rect', { x: X(u) - 3, y: y - 3, width: 6, height: h + 6, fill: YOU }, s); sv('text', { x: X(u) + 10, y: mid, class: 'lab' }, s, say(u)); return;
+          }
+          var b = row(v, hit(j) ? '#C9A24B' : INK); if (anim) grow(b, true, 200); if (u != null) sv('rect', { x: X(u) - 2, y: y - 4, width: 4, height: h + 8, fill: YOU }, s);
+          sv('text', { x: Math.max(X(v), u == null ? 0 : X(u)) + 10, y: mid, class: 'lab' }, s, say(v));
+        });
+      }
       function paint(anim) {
         var s = sv('svg', { width: G.w, height: G.h, 'aria-hidden': 'true', focusable: 'false' }), t;
+        if (gap) { drawRows(s, anim); return swap(s); }
         for (t = 0; t <= 4; t++) { var v = q.top * t / 4; if (q.top === 90) { v = [0, 20, 40, 60, 80][t]; } sv('line', { x1: G.l, x2: G.r, y1: G.y(v), y2: G.y(v), stroke: t ? '#D8DDE5' : '#55627A' }, s); sv('text', { x: G.l - 8, y: G.y(v) + 5, 'text-anchor': 'end', class: 'ax' }, s, (+v.toFixed(3)).toLocaleString('en-GB') + q.u); }
+        if (bars) { drawBars(s, anim); return swap(s); }
         var wide = (G.r - G.l) / last, most = q.x.reduce(function (m, n) { return Math.max(m, n.length); }, 0), thin = q.e && wide < most * 7.2 + 4;
         q.x.forEach(function (n, j) { if (thin && j % 2 !== last % 2) return; if (!q.e && j === 0 && from && G.x(from) - G.x(0) < 84) return; if (!q.e && !(j === 0 || j === from || j === last) && (G.w < 860 || G.x(1) - G.x(0) < 54)) return; sv('text', { x: G.x(j), y: G.b + 22, 'text-anchor': j === last && !q.e ? 'end' : j ? 'middle' : 'start', dx: j === last && !q.e ? 24 : j ? 0 : q.e ? -10 : -14, class: 'ax' }, s, n); });
         if (q.e) sv('text', { x: (G.l + G.r) / 2, y: G.b + 46, 'text-anchor': 'middle', class: 'ax' }, s, q.e);
@@ -170,6 +210,9 @@
             requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; ln.style.strokeDashoffset = 0; g.style.transition = 'opacity .3s 1.3s'; g.style.opacity = 1; }); });
           }
         }
+        swap(s);
+      }
+      function swap(s) {
         var old = hold.querySelector('svg'); if (old) old.replaceWith(s); else hold.append(s);
         want.forEach(function (j) { if (got(j) != null) { slide[j].value = got(j); slide[j].setAttribute('aria-valuetext', say(got(j))); } });
         if (!shown) { go.disabled = end < N; clr.hidden = !end; }
@@ -178,17 +221,21 @@
       // drawing
       var down = null;
       hold.addEventListener('pointerdown', function (e) {
-        if (shown || e.button > 0) return; var p = where(e); if (p.x < G.x(from) + 4) return; e.preventDefault(); hold.setPointerCapture(e.pointerId); down = { x: p.x, y: p.y, s: null, moved: false };
+        if (shown || e.button > 0) return; var p = where(e); if (bars ? !gap && near(p.x) == null : p.x < G.x(from) + 4) return; e.preventDefault(); hold.setPointerCapture(e.pointerId); down = { x: p.x, y: p.y, s: null, moved: false };
       });
       hold.addEventListener('pointermove', function (e) {
         if (!down) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (c) {
           var p = where(c); if (!down.moved && Math.hypot(p.x - down.x, p.y - down.y) < 6) return;
+          if (gap && !down.moved && Math.abs(p.x - down.x) < 1.5 * Math.abs(p.y - down.y)) return;          // up and down is the page being scrolled
+          if (bars) { var o = down.at || down, n = gap ? 1 : Math.max(1, Math.ceil(Math.abs(p.x - o.x) / 8)); if (!down.moved) lift(down); for (var i = 1; i <= n; i++) lift({ x: o.x + (p.x - o.x) * i / n, y: o.y + (p.y - o.y) * i / n }); down.moved = true; down.at = p; return; }          // a quick sweep misses none
           if (!down.moved) { down.moved = true; put(sample(down.x), val(down.y)); }
           put(sample(p.x), val(p.y));
         }); if (down.moved) paint();
       });
-      hold.addEventListener('pointerup', function (e) { if (!down) return; if (!down.moved) { var p = where(e), n = want.reduce(function (a, b) { return Math.abs(G.x(b) - p.x) < Math.abs(G.x(a) - p.x) ? b : a; }); point(n, val(p.y)); } else if (N - end <= N * 0.04) { var z = raw[end]; for (var k = end + 1; k <= N; k++) raw[k] = z; end = N; } down = null; paint(); });
+      hold.addEventListener('pointerup', function (e) { if (!down) return; if (bars) { if (!down.moved) lift(where(e)); } else if (!down.moved) { var p = where(e), n = want.reduce(function (a, b) { return Math.abs(G.x(b) - p.x) < Math.abs(G.x(a) - p.x) ? b : a; }); point(n, val(p.y)); } else if (N - end <= N * 0.04) { var z = raw[end]; for (var k = end + 1; k <= N; k++) raw[k] = z; end = N; } down = null; paint(); });
       hold.addEventListener('pointercancel', function () { down = null; });
+      function near(x) { var j = Math.floor((x - G.l) / (G.r - G.l) * (last + 1)); return want.indexOf(j) >= 0 ? j : null; }
+      function lift(p) { if (gap) point(q.m, Math.max(0, Math.min(q.top, q.top * (p.x - G.l) / (G.r - G.l)))); else { var j = near(p.x); if (j != null) point(j, val(p.y)); } }          // one sweep across sets every bar it passes
       function where(e) { var b = hold.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
       function sample(x) { return Math.max(1, Math.min(N, Math.round(N * (x - G.x(from)) / (G.r - G.x(from))))); }
       function val(y) { return Math.max(0, Math.min(q.top, q.top * (G.b - y) / (G.b - G.t))); }
@@ -203,21 +250,22 @@
         if (old) score = first[q.k]; if (!again && !old) { first[q.k] = score; lines[q.k] = want.map(got); store(at, score, lines[q.k]); head(); if (sofar() === 3) result(); } chips(); var all = sofar() === 3;
         var p = el('div', 'dr-s'), say2 = el('div');
         say2.append(el('p', 'dr-v', word(score) + (best && score >= 50 ? ' Your best so far.' : '')),
-          el('p', 'dr-m', (hits.length ? (hits.length === want.length ? 'Every point' : hits.length + ' of ' + want.length + ' points') + ' within ' + q.hw + ' of the real line, marked in gold. ' : '') + 'On average you were ' + m + ' ' + (+m === 1 ? q.w.replace(/^(notice|word|point)s/, '$1').replace('percentage points', 'percentage point') : q.w) + ' out' + (mean > q.h && Math.abs(lean) > 0.7 * mean ? ', and drew it ' + (lean > 0 ? 'higher' : 'lower') + ' than it is.' : '.') + (again ? ' Your first go, ' + first[q.k] + ', is the one that counts.' : '')));
+          el('p', 'dr-m', (hits.length ? (hits.length === want.length ? 'Every point' : hits.length + ' of ' + want.length + ' points').replace('points', bars ? 'bars' : 'points').replace('Every point', gap ? 'Your guess is' : bars ? 'Every bar' : 'Every point') + ' within ' + q.hw + (gap ? '. ' : bars ? ' of the real one, marked in gold. ' : ' of the real line, marked in gold. ') : '') + (gap ? 'You were ' : 'On average you were ') + m + ' ' + (+m === 1 ? q.w.replace(/^(notice|word|point)s/, '$1').replace('percentage points', 'percentage point') : q.w) + ' out' + (mean > q.h && Math.abs(lean) > 0.7 * mean ? (bars ? ', and guessed ' : ', and drew it ') + (lean > 0 ? 'higher' : 'lower') + ' than it is.' : '.') + (again ? ' Your first go, ' + first[q.k] + ', is the one that counts.' : '')));
         p.append(ring(score, move ? 1300 : null), say2);
-        if (move && score >= 75) burst(hold, (hits.length ? hits : want).map(function (j) { return [G.x(j), G.y(q.v[j])]; }), score >= 90 ? 64 : 36, 1350);
-        var t = el('table', 'vh'), c = el('caption', '', 'Your line beside the real one'), b = el('tbody'), hd = el('tr'); ['', 'Yours', 'Real'].forEach(function (x) { var d = el(x ? 'th' : 'td', '', x); if (x) d.scope = 'col'; hd.append(d); }); b.append(hd);
+        if (move && score >= 75) burst(hold, (hits.length ? hits : want).map(function (j) { return gap ? [G.l + (G.r - G.l) * q.v[j] / q.top, G.row * j] : [G.x(j), G.y(q.v[j])]; }), score >= 90 ? 64 : 36, 1350);
+        var t = el('table', 'vh'), c = el('caption', '', bars ? 'Your guess beside the real figure' : 'Your line beside the real one'), b = el('tbody'), hd = el('tr'); ['', 'Yours', 'Real'].forEach(function (x) { var d = el(x ? 'th' : 'td', '', x); if (x) d.scope = 'col'; hd.append(d); }); b.append(hd);
         want.forEach(function (j) { var r = el('tr'), d = el('th', '', q.x[j]); d.scope = 'row'; r.append(d, el('td', '', say(got(j))), el('td', '', say(q.v[j]))); b.append(r); }); t.append(c, b);
         out.replaceChildren(p, el('p', 'dr-w', q.a));
-        out.append(el('p', 'fd-s', q.n + ' A flat line would score ' + q.fl + '. Source: ' + q.s + '.')); R.append(key(), t);
+        out.append(el('p', 'fd-s', q.n + (gap ? ' Guessing the average of the others would score ' : bars ? ' Setting every bar level with the first would score ' : ' A flat line would score ') + q.fl + '. Source: ' + q.s + '.')); R.append(key(), t);
         var a = el('a', 'btn quiet', q.c); a.href = q.l; var left = Q.map(function (x, k) { return k; }).filter(function (k) { return first[Q[k].k] == null; }), to = left.filter(function (k) { return k > at; })[0]; if (to == null) to = left[0];
         var nx = all ? button('btn', 'See your result', function () { res.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); res.querySelector('.dr-v').focus({ preventScroll: true }); }) : button('btn', 'Next question', function () { ask(to, true); }), re = button('fd-l', 'Draw it again', function () { ask(at, true, true); });
         if (all && old) acts.replaceChildren(a, re); else acts.replaceChildren(nx, a, re); keys.remove(); if (old) return; h.focus({ preventScroll: true });
         if (!G.small) return; var y = hold.getBoundingClientRect(); if (y.top < 0 || y.bottom > innerHeight) hold.scrollIntoView({ block: 'start' });
       }
-      function key() { var k = el('p', 'dr-y'); [[YOU, 'Your line', 'dot'], [INK, 'The real line', '']].forEach(function (x) { var s = el('span'), n = el('i', x[2]); s.append(n, x[1]); k.append(s); }); return k; }
+      function key() { var k = el('p', 'dr-y'); (gap ? [[YOU, 'Your guess', ''], [INK, 'The real figure', '']] : bars ? [[YOU, 'Your bars', 'dot'], [INK, 'The real bars', '']] : [[YOU, 'Your line', 'dot'], [INK, 'The real line', '']]).forEach(function (x) { var s = el('span'), n = el('i', x[2]); if (!x[2]) n.style.borderColor = x[0]; s.append(n, x[1]); k.append(s); }); return k; }
 
-      size(); var back = !fresh && first[q.k] != null && lines[q.k];
+      hold.classList.toggle('rows', gap); size(); var back = !fresh && first[q.k] != null && lines[q.k];
+      if (gap) hold.style.minHeight = G.h + 'px';
       if (back && back.length === want.length) { want.forEach(function (j, k) { point(j, back[k]); }); reveal(true); } else paint();
       if (ask.ro) ask.ro.disconnect(); ask.ro = window.ResizeObserver && new ResizeObserver(function () { if (hold.clientWidth && hold.clientWidth !== G.w) { size(); paint(); } }); if (ask.ro) ask.ro.observe(hold);
       if (focus) { h.focus({ preventScroll: true }); var y = sec.getBoundingClientRect().top; if (y < 0) scrollTo(0, scrollY + y - 12); }
