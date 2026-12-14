@@ -3,7 +3,7 @@
 //   node scripts/test_know.mjs        (after a build)
 import fs from 'node:fs';
 import vm from 'node:vm';
-const dir = 'site/assets/home/know/', node = () => ({addEventListener() {}, append() {}, replaceChildren() {}, setAttribute() {}, style: {}, dataset: {}, focus() {}});
+const dir = 'site/assets/home/know/', node = () => ({addEventListener() {}, append() {}, replaceChildren() {}, setAttribute() {}, style: {}, dataset: {}, classList: {remove() {}}, focus() {}});
 const win = {EGplay() {}}, ctx = vm.createContext({window: win, document: {getElementById: node, createElement: node}, location: {search: '', hash: '', origin: ''}, history: {}, localStorage: {getItem: () => null, setItem() {}}, addEventListener() {}, scrollTo() {}, URLSearchParams, fetch: () => new Promise(() => {}), console});
 vm.runInContext(fs.readFileSync('site/assets/know.js', 'utf8'), ctx);
 const m = JSON.parse(fs.readFileSync(dir + 'm.json', 'utf8')), n = {}, fl = {}, bad = [], long = {};
