@@ -33,7 +33,7 @@
       how: 'Set the share of pupils ' + listed(at.map(function (j) { return ['eligible for free school meals', 'with a first language other than English (EAL)', 'receiving SEN support'][j]; })) + ', as counted in January 2026.',
       x: at.map(function (j) { return ['Free meals', 'EAL', 'SEN support'][j]; }), v: v, ref: ['England', E], fn: 'Giving England’s figures',
       a: listed(at.map(function (j, k) { return pc(s.c[j]) + (k ? '' : ' of pupils') + [' were eligible for free school meals', ' had a first language other than English', ' received SEN support'][j]; })) + '.',
-      n: 'England here is the ' + KIND[s.p] + ' schools in the same census taken together.' + (at.length < 3 ? ' A group is left out where it, or the rest of the school, is under ten pupils, or no figure was published.' : ''), s: M.s.c, l: '/attendance/school/' + U + '/', c: 'See its attendance page' },
+      n: 'England here means all ' + KIND[s.p] + ' schools in the same census, taken together.' + (at.length < 3 ? ' A group is left out where it, or the rest of the school, is under ten pupils, or no figure was published.' : ''), s: M.s.c, l: '/attendance/school/' + U + '/', c: 'See its attendance page' },
       mean(v.map(function (x, j) { return Math.abs(x - E[j]); })), 15), 3);
   }
   function years(s) {
@@ -45,16 +45,16 @@
     var when = function (p) { return listed(pts.filter(function (o) { return r1(o[1]) === r1(p[1]); }).map(function (o) { return o[0]; })); }, out = function (p) { return r1(p[1]) !== r1(a[1]) && r1(p[1]) !== r1(z[1]); };
     var via = function (p, w) { return 'It went from ' + pc(a[1]) + ' in ' + a[0] + ' to a ' + w + ' of ' + pc(p[1]) + ' in ' + when(p) + ', and was ' + pc(z[1]) + ' in ' + z[0] + '.'; };
     var q = { k: 'years', t: 'line', g: g + 1, x: x, v: v, ref: ['England', E], top: top('years', v.concat(E), 100), u: '%', w: 'percentage points', d: 1, e: '', q: 'What has happened to this school’s absence since ' + a[0] + '?',
-      how: 'In ' + a[0] + ', ' + pc(a[1]) + ' of sessions were missed. Draw the rest, to ' + z[0] + '.',
+      how: 'In ' + a[0] + ', ' + pc(a[1]) + ' of sessions (half-days) were missed. Draw the rest, to ' + z[0] + '.',
       a: out(hi) ? via(hi, 'high') : out(lo) ? via(lo, 'low') : r1(a[1]) === r1(z[1]) ? 'It was ' + pc(a[1]) + ' in both ' + a[0] + ' and ' + z[0] + '.' : 'It ' + (z[1] > a[1] ? 'rose' : 'fell') + ' from ' + pc(a[1]) + ' in ' + a[0] + ' to ' + pc(z[1]) + ' in ' + z[0] + '.',
-      n: 'England here is every state-funded ' + KIND[s.p] + ' school. A session is half a school day.' + (x.indexOf('2019/20') >= 0 ? ' No figures were published for 2019/20, so your line is not measured there.' : '') + (x.indexOf('2020/21') >= 0 ? ' 2020/21 was a year of partial school closures.' : ''),
+      n: 'England here means every state-funded ' + KIND[s.p] + ' school.' + (x.indexOf('2019/20') >= 0 ? ' No figures were published for 2019/20, so your line is not measured there.' : '') + (x.indexOf('2020/21') >= 0 ? ' 2020/21 was a year of partial school closures.' : ''),
       s: M.s.h, l: '/attendance/school/' + U + '/?tab=time', c: 'See its absence over time' };
     return near(score(q, mean(pts.slice(1).map(function (p) { return Math.abs(p[1] - a[1]); })), 0.15 * q.top), 0.035 * q.top);
   }
   // how many similar schools were on one side of this one
   function place(k, b, words) {
     var n = b[2], v = b[0], same = n - v - b[1], q = Object.assign({ k: k, t: 'place', m: 0, g: 0, v: [v], x: ['Similar schools'], top: n, base: 0, u: '', w: 'schools', d: 0, e: '', fn: 'Guessing half of them' }, words);
-    q.a = (v === n ? 'All ' + n : v ? v + ' of the ' + n : 'None of the ' + n) + ' had ' + words.one + (v === n ? '.' : (same ? ', ' : ' and ') + (b[1] || 'none') + ' had ' + words.two + (same ? ' and ' + same + ' had the same.' : '.'));
+    q.a = b[1] === n ? 'None of the ' + n + ' had ' + words.one + '. All of them had ' + words.two + '.' : (v === n ? 'All ' + n : v ? v + ' of the ' + n : 'None of the ' + n) + ' had ' + words.one + (v === n ? '.' : (same ? ', ' : ' and ') + (b[1] || 'none') + ' had ' + words.two + (same ? ' and ' + same + ' had the same.' : '.'));
     q.z = Math.max(2 * Math.abs(v - n / 2), n / 2); q.fl = Math.round(100 * (1 - Math.abs(v - n / 2) / q.z)); q.h = n >= 40 ? 2 : 1; q.hw = q.h === 2 ? '2 schools' : '1 school'; return q;
   }
   function row(k, rows, v, o) {          // this school's figure is the one missing
@@ -66,7 +66,7 @@
     var Q = [], la = M.la[s.l], two = M.two, kind = KIND[s.p];
     if (s.c) Q.push(pupils(s));
     if (s.h) Q.push(years(s));
-    if (s.a) Q.push(place('near', s.a, { q: 'How many similar schools had higher absence than this one?', how: 'Here are the ' + s.a[2] + ' schools most like it. Light up as many as you think missed a larger share of sessions, over the ' + two + '.', one: 'higher absence', two: 'lower',
+    if (s.a) Q.push(place('near', s.a, { q: 'How many similar schools had higher absence than this one?', how: 'Here are the ' + s.a[2] + ' schools most like it. Light up as many as you think missed a larger share of sessions over the ' + two + '.', one: 'higher absence', two: 'lower',
       n: 'Similar schools are those whose pupils are most alike on paper, such as in free school meals, special educational needs and language.', s: M.s.a, l: '/attendance/school/' + U + '/?tab=similar', c: 'See who they are' }));
     if (s.r) Q.push(row('gcse', [['England', s.r[2]], ['Local authority', s.r[3]], ['Similar schools', s.r[1]]], s.r[0], { most: 90, u: '', w: 'points', q: 'What was this school’s Attainment 8 in 2025/26?', how: 'Attainment 8 adds up each pupil’s GCSE grades across eight subjects. Drag along the empty row.',
       a: 'It was ' + r1(s.r[0]) + '. Its similar schools averaged ' + r1(s.r[1]) + ', and England’s figure was ' + r1(s.r[2]) + '.', n: '2025/26 results are provisional.' + (s.r[3] != null && la ? ' The local authority is ' + la[0] + '.' : ''), s: M.s.r, l: '/explorer/school/' + U + '/', c: 'See its results' }));
@@ -81,8 +81,8 @@
       Q.push(place('beside', s.b, { q: 'How many similar schools had lower results than this one?', how: 'Light up as many of these ' + s.b[2] + ' as you think had ' + what + (s.r ? '' : ' in reading, writing and maths together') + ' in 2025/26.', one: what, two: 'a higher one',
         n: 'These are its similar schools on the Ofsted Explorer' + (s.r ? ', where results for 2025/26 are provisional.' : ', matched on earlier results as well as on pupils, so they are not the same list as for absence.'), s: s.r ? M.s.r : M.s.k, l: '/explorer/school/' + U + '/', c: 'See who they are' }));
     }
-    if (Q.length < 5 && s.q) Q.splice(Math.min(2, Q.length), 0, row('often', [['England', M.E[s.p].q], ['Local authority', la && la[1][s.p]], ['Similar schools', s.q[1]]], s.q[0], { most: 100, u: '%', w: 'percentage points', q: 'What share of this school’s pupils were persistently absent?', how: 'That means missing a tenth or more of their sessions, over the ' + two + '. Drag along the empty row.',
-      a: 'It was ' + pc(s.q[0]) + ', against ' + pc(M.E[s.p].q) + ' in England’s ' + kind + ' schools.', n: la && la[1][s.p] != null ? 'The local authority is ' + la[0] + ', and its figure is for ' + kind + ' schools.' : 'England here is every state-funded ' + kind + ' school.', s: M.s.a, l: '/attendance/school/' + U + '/', c: 'See its attendance page' }));
+    if (Q.length < 5 && s.q) Q.splice(Math.min(2, Q.length), 0, row('often', [['England', M.E[s.p].q], ['Local authority', la && la[1][s.p]], ['Similar schools', s.q[1]]], s.q[0], { most: 100, u: '%', w: 'percentage points', q: 'What share of this school’s pupils were persistently absent?', how: 'That means missing a tenth or more of their sessions over the ' + two + '. Drag along the empty row.',
+      a: 'It was ' + pc(s.q[0]) + ', against ' + pc(M.E[s.p].q) + ' in England’s ' + kind + ' schools.', n: la && la[1][s.p] != null ? 'The local authority is ' + la[0] + ', and its figure is for ' + kind + ' schools.' : 'England here means every state-funded ' + kind + ' school.', s: M.s.a, l: '/attendance/school/' + U + '/', c: 'See its attendance page' }));
     return Q;
   }
   window.EGknow = function (m, u, s) { var a = M, b = U; M = m; U = String(u); try { return questions(s); } finally { M = a; U = b; } };          // for scripts/test_know.mjs, which reads every school's questions
