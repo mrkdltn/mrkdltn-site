@@ -24,7 +24,8 @@
   function mix(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   // the end of the scale: a round number above every figure, by a margin that differs, so that it gives nothing away
   function top(k, vals, most) { var n = Math.max.apply(null, vals.filter(function (v) { return v != null; })) * [1.35, 1.7, 2.1][mix(U + k) % 3]; return Math.min(most, TOPS.filter(function (t) { return t >= n; })[0] || most); }
-  // how close earns what: guessing the plain thing (a flat line, England's figures, half) scores 50, or more where it is nearly right
+  // how close earns what: guessing the plain thing (a flat line, England's figures, half) scores 50, or more where it is nearly right.
+  // With bars, being 25 points out on average scores 0 (more where England is further off): at 15, a fair guess too often scored nothing
   function score(q, miss, least) { q.z = Math.max(2 * miss, least); q.fl = Math.round(100 * (1 - miss / q.z)); return q; }
   function near(q, h) { q.h = HITS.filter(function (x) { return x <= Math.max(0.1, h); }).pop(); q.hw = q.h === 0.5 && q.u === '%' ? 'half a percentage point' : q.h + ' ' + (q.h === 1 ? q.w.replace(/points$/, 'point') : q.w); return q; }
   function pupils(s) {
@@ -34,7 +35,7 @@
       x: at.map(function (j) { return ['Free meals', 'EAL', 'SEN support'][j]; }), v: v, ref: ['England', E], fn: 'Giving England’s figures',
       a: listed(at.map(function (j, k) { return pc(s.c[j]) + (k ? '' : ' of pupils') + [' were eligible for free school meals', ' had a first language other than English', ' received SEN support'][j]; })) + '.',
       n: 'England here means all ' + KIND[s.p] + ' schools in the same census, taken together.' + (at.length < 3 ? ' A group is left out where it, or the rest of the school, is under ten pupils, or no figure was published.' : ''), s: M.s.c, l: '/attendance/school/' + U + '/', c: 'See its attendance page' },
-      mean(v.map(function (x, j) { return Math.abs(x - E[j]); })), 15), 3);
+      mean(v.map(function (x, j) { return Math.abs(x - E[j]); })), 25), 3);
   }
   function years(s) {
     var h = s.h, f = h.findIndex(function (v) { return v != null; }), l = h.length - 1; while (h[l] == null) l--;
@@ -74,7 +75,7 @@
       var v = s.k, E = M.k;
       Q.push(near(score({ k: 'ks2', t: 'bars', g: 0, base: 50, top: 100, x: ['Reading', 'Writing', 'Maths'], v: v, ref: ['England', E], u: '%', w: 'percentage points', d: 0, e: '', fn: 'Giving England’s figures', q: 'How many pupils met the expected standard at the end of Year 6?',
         how: 'Set the share of pupils who met it in each subject in ' + M.ky + '.', a: v[0] + '% met the expected standard in reading, ' + v[1] + '% in writing and ' + v[2] + '% in maths.', n: 'One year group’s results, which can move a good deal from year to year in a small school.', s: M.s.k, l: '/explorer/school/' + U + '/', c: 'See its results' },
-        mean(v.map(function (x, j) { return Math.abs(x - E[j]); })), 15), 3));
+        mean(v.map(function (x, j) { return Math.abs(x - E[j]); })), 25), 3));
     }
     if (s.b) {
       var what = s.r ? 'a lower Attainment 8' : 'a lower share at the expected standard';
@@ -160,6 +161,6 @@
     if (again) { scrollTo(0, 0); n.focus({ preventScroll: true }); } again = true;
   }
   document.getElementById('kn-x').addEventListener('click', leave);
-  function open() { var u = (location.hash.match(/^#(\d{5,7})$/) || [])[1]; if (u) play(u); else choose(); }
-  addEventListener('popstate', open); open();
+  function open() { var u = (location.hash.match(/^#(\d{5,7})$/) || [])[1]; return u ? play(u) : choose(); }
+  addEventListener('popstate', open); var how = document.getElementById('kn-how'), show = function () { if (how) how.classList.remove('wait'); }; Promise.resolve(open()).then(show, show);          // the rest of the page waits, so that nothing jumps
 })();
