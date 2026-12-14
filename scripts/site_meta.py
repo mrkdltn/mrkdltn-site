@@ -68,6 +68,8 @@ PAGES = [
          card_title='Contact', card_sub='Speaking, press, research and anything else'),
     dict(file='guess/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
          'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
+    dict(file='guess/school/index.html', image=('/assets/home/draw/school.png', 1200, 630,
+         'Educated Guess: How well do you know your school? A hundred dots, one of them gold.')),
     dict(file='working/index.html', image=('/assets/home/working/card.png', 1200, 630,
          'Show your working. 2026 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
     dict(file='404.html', slug=None,
