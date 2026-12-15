@@ -3,6 +3,7 @@
     python3 scripts/home/app_icon.py        by hand, only if the icon changes; the files are committed
 
 Writes site/assets/app/: icon-180.png (iPhone), icon-192.png, icon-512.png and mask-512.png (Android, which crops to its own shape).
+"How well do you know your school?" has its own set, school-*.png: the hundred dots of its share card with one in brass (know.py).
 """
 import os
 
@@ -38,7 +39,22 @@ def icon(size, k=1.0):
     return im.resize((size, size), Image.LANCZOS)
 
 
+def dots(size, k=1.0):
+    """The share card's grid (know.py cards()): ten by ten, the 44th dot brass, the rest a shade above midnight."""
+    n = size * 4
+    im = Image.new('RGB', (n, n), '#0B1A2E')
+    d = ImageDraw.Draw(im)
+    span = .80 * k                       # the grid's width, as a share of the icon
+    step, r = n * span / 10, n * span / 10 * 16 / 44
+    o = n * (1 - span) / 2
+    for i in range(100):
+        x, y = o + step * (i % 10 + .5), o + step * (i // 10 + .5)
+        d.ellipse((x - r, y - r, x + r, y + r), fill='#C9A24B' if i == 43 else '#24364F')
+    return im.resize((size, size), Image.LANCZOS)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for name, size, k in (('icon-180', 180, 1), ('icon-192', 192, 1), ('icon-512', 512, 1), ('mask-512', 512, .76)):
         icon(size, k).save(os.path.join(OUT, name + '.png'), optimize=True)
+        dots(size, k).save(os.path.join(OUT, name.replace('icon', 'school').replace('mask', 'school-mask') + '.png'), optimize=True)
