@@ -1,4 +1,4 @@
-"""Show Your Working: any school's 2026 beside the country's, as a story to tap through (site/working/, site/assets/working.js).
+"""Show Your Working: any school's published figures beside the country's, as a story to tap through (site/working/, site/assets/working.js).
 
   site/assets/home/working/<urn % 128>.json   {urn: record}, fetched for the one school a visitor has chosen
   site/assets/home/working/m.json             England, the dates of the releases, and the story for England alone
@@ -6,13 +6,18 @@
 
 A record: n name, p phase, t town, l local authority,
   a [absence, a year earlier, its similar schools, how many of them, England, how many of them had lower absence], hundredths of a point
-  r {k measure, v, w last year, s similar schools, e England, y [years], d [each similar school's figure]}
+  w [free school meals, English as an additional language, special educational needs], % of pupils; -1 where that is fewer than 10 pupils
+  h overall absence in each full school year of m.json's `fy`, hundredths of a point, None where there is none (six years or more, or not written)
+  r {k measure, v, w last year, s similar schools, e England, y [years], d [each similar school's figure],
+     b key stage 2 only: [this school, its similar schools, England] for reading, writing and maths}
   c [inspection date, publication date or '', [six grades as numbers]]
   g up to three strengths [figure, title, sentence, source]
   q up to two questions to look into next [title, sentence, link, link text, source]
 
 Rules. A strength is written only when its test passes on unrounded figures, and the tests allow for small numbers: results and
-persistent absence must clear the band that chance alone would give a group of that size. Nothing is written for a school whose
+persistent absence must clear the band that chance alone would give a group of that size. A strength never rests on being better than
+England alone: that test (dropped 19 December 2026) was passed by 26-28% of the schools with the fewest pupils on free school meals and
+almost none of those with the most, and was the whole reason the latter were likelier to be told that nothing stood out. Nothing is written for a school whose
 figures show none; the page says so and asks the visitor instead. A question never says a school should have done better: it says
 how many similar schools had a lower or higher figure (not where most of them did) and links to them. Ofsted's grades are shown as published, with no comment,
 and are never used as a strength or a question. Rates only; nothing for fewer than 10 pupils; no cause is given for anything.
@@ -23,7 +28,6 @@ import datetime as dt
 import glob
 import json
 import os
-import re
 import shutil
 
 import mine as M
@@ -33,13 +37,13 @@ SHARDS = 128
 KIND = {'P': 'primary', 'S': 'secondary', 'X': 'special'}
 
 
-EDITION = 'Autumn 2026'          # the words of the story belong to this term: a new edition needs new words, not only new data
+EDITION = 'Spring 2027'          # the words of the story belong to this term: a new edition needs new words, not only new data
 WHY = {          # the test each strength has passed, as the page states it; keep in step with the tests below
     'high': 'At least six in ten similar schools had higher absence, and the gap from the group was 0.3 percentage points or more.',
     'fell': 'The fall was 0.3 percentage points or more, at a school with at least 50 pupils in both years.',
     'pafell': 'The fall was bigger than chance would usually give a school of this size (1.96 standard errors).',
     'pa': 'The gap was bigger than chance would usually give a school of this size (1.96 standard errors).',
-    'nat': 'The gap from England was 0.3 percentage points or more. We use this only when no other absence figure passed its test.',
+    'faster': 'The fall was bigger than England’s by more than chance would usually give a school of this size (1.96 standard errors).',
     'band': 'The gap was wider than the band the Ofsted Explorer treats as in line. That band is wider for smaller year groups.',
     'bandyr': 'The rise was wider than the band the Ofsted Explorer treats as in line. That band is wider for smaller year groups.',
     'long': 'The fall was half a percentage point or more.',
@@ -70,6 +74,10 @@ def chance(p, *ns):
     return 19600 * sum(q * (1 - q) / n for n in ns) ** .5
 
 
+def fy(y):
+    return f'{y}/{int(y[2:]) + 1}'
+
+
 def absence(s, rec, now, was, E, where, B):
     h, w, m = s['h'].get(now), s['h'].get(was), B['min_enrol']
     if not h or h[0] < m:
@@ -92,8 +100,18 @@ def absence(s, rec, now, was, E, where, B):
         good.append((1.9 + min(f, 12) / 10, 'a', [pts(-f), f'Persistent absence fell by {r1(f):.1f} percentage points.', f'{pc(h[3])} of pupils missed a tenth or more of sessions, against {pc(w[3])} a year earlier, comparing {BOTH}.', src, 'pafell']))
     if sim and h[0] >= 50 and sim[2] - h[3] > chance(sim[2], h[0]):
         good.append((1.8, 'a', [pc(h[3]), 'Persistent absence is lower than at similar schools.', f'{pc(h[3])} of pupils missed a tenth or more of sessions, against {pc(sim[2])} across {n} similar schools, over {T}.', src, 'pa']))
-    if not good and h[0] >= 50 and r1((E[s['ph']][now][0] - h[1]) / 100) >= .3:
-        good.append((1.2, 'a', [pc(h[1]), f"Absence is lower than in England’s {KIND[s['ph']]} schools.", f"{pc(h[1])} of sessions were missed, against {pc(E[s['ph']][now][0])} nationally, over {T}.", src, 'nat']))
+    y0, y1 = '2022', B['fy_last']
+    a, z = s['h'].get(y0), s['h'].get(y1)
+    if a and z and min(a[0], z[0]) >= 50:
+        f, e = a[3] - z[3], E[s['ph']][y0][2] - E[s['ph']][y1][2]
+        if f > 0 and f - e > chance((a[3] + z[3]) / 2, a[0], z[0]):
+            good.append((1.7, 'a', [pts(-f / 100), 'Persistent absence has fallen faster than in England.', f"From {pc(a[3])} of pupils in {fy(y0)} to {pc(z[3])} in {fy(y1)}, a fall of {r1(f / 100):.1f} points. Across England’s {KIND[s['ph']]} schools it was {r1(e / 100):.1f}.", 'DfE, Pupil absence in schools, full years', 'faster']))
+    long = [(s['h'].get(y) or [0, None])[1] if (s['h'].get(y) or [0])[0] >= m else None for y in B['fy']]
+    if sum(v is not None for v in long) >= 6 and long[-1] is not None:
+        rec['h'] = long
+    c = s.get('ctx')
+    if c and None not in c[:4] and c[4] >= 50:
+        rec['w'] = [v if v * c[4] / 100 >= 9.5 else -1 for v in (c[0], c[1], round(c[2] + c[3], 1))]
     if n >= 10 and 0 < low <= .6 * n:
         ask.append([f"{low} of {n} similar schools had lower absence.", 'Who are they, and what could you swap notes on?' if low > 1 else 'Which one is it, and what could you swap notes on?', 'ax', 'See the similar schools', src])
     elif n >= 10 and low:
@@ -169,6 +187,8 @@ def main(ks4, rc):
             continue
         vals, ss = [x[1] for x in k.get('nn') or [] if x[1] is not None], k.get('ss')
         S[u]['r'] = {'k': 'rwm', 'v': k['r'], 'w': k.get('r24'), 's': ss[0] if ss else None, 'e': meta['national']['r'], 'y': years, 'd': vals}
+        if None not in [k.get(x) for x in ('rd', 'wr', 'ma', 'srd', 'swr', 'sma')]:
+            S[u]['r']['b'] = [[k[x], k['s' + x], meta['national'][x]] for x in ('rd', 'wr', 'ma')]
         row = [x for x in k.get('R') or [] if x[0] == '50 similar schools']
         if not ss or not row or len(vals) < 30:
             continue
@@ -201,14 +221,16 @@ def main(ks4, rc):
         s['g'], s['q'] = pick(good[u]), ask[u][:2]
         n[len(s['g'])] += 1
     # England
-    home = open(os.path.join(M.SITE, 'index.html'), encoding='utf-8').read()
-    word = lambda k: int(re.search(rf'<!--hm:{k}-->([\d,]+)<!--', home).group(1).replace(',', ''))
+    who = {}          # every school of the phase in the same file, pooled
+    for k, w in M.PHASE.items():
+        C = [s['ctx'] for s in where.values() if s['ph'] == k and s.get('ctx') and None not in s['ctx'][:4]]
+        who[w] = [round(sum(f(c) * c[4] for c in C) / sum(c[4] for c in C), 2) for f in (lambda c: c[0], lambda c: c[1], lambda c: c[2] + c[3])]
     y1, y0 = str(P['years'][-1]), str(P['years'][-2])
     Y = P['ytd']['E92000001']
     cards = {w: [clear[k], done[k]] for k, w in (('P', 'Primary'), ('S', 'Secondary')) if done[k] >= 30}
     doc = {'ed': EDITION, 'why': WHY, 'y': {w: [Y[y1][k]['abs'], Y[y0][k]['abs']] for k, w in [('A', 'All')] + list(M.PHASE.items())}, 'to': P['release']['to'], 'ypub': P['release']['published'],
-           'cn': seen, 'ct': max(v[0] for v in pub.values()), 'cc': cards, 'w': [word('cur-now'), word('cur-draft')], 'close': '2027-02-07',
-           'E': {'n': 'England', 'p': '', 't': '', 'l': '', 'a': [E['A'][now][0], E['A'][was][0], None, 0, None, 0], 'g': [], 'q': []}}
+           'cn': seen, 'ct': max(v[0] for v in pub.values()), 'cc': cards, 'who': who, 'fy': B['fy'], 'fe': {w: [E[k][y][0] for y in B['fy']] for k, w in M.PHASE.items()}, 'close': '2027-02-07',
+           'E': {'n': 'England', 'p': '', 't': '', 'l': '', 'h': [E['A'][y][0] for y in B['fy']], 'a': [E['A'][now][0], E['A'][was][0], None, 0, None, 0], 'g': [], 'q': []}}
     long = {k: (E[k]['2022'], E[k][B['fy_last']]) for k in 'PS'}
     for k, w in (('S', 'secondary'), ('P', 'primary')):
         a, z = long[k]
@@ -230,7 +252,7 @@ def main(ks4, rc):
 
 
 def card():
-    """1200 x 630: 2026 written in dots, the way the story opens"""
+    """1200 x 630: the edition's year written in dots, the way the story opens"""
     from PIL import Image, ImageDraw
     import cards as C
     _, sans = C.site_meta.fonts()
@@ -238,7 +260,7 @@ def card():
     im = Image.new('RGB', (C.W * k, C.H * k), '#5A35E8')
     d = ImageDraw.Draw(im)
     mask = Image.new('L', (C.W, C.H), 0)
-    ImageDraw.Draw(mask).text((600, 316), '2026', font=sans(470, 900), fill=255, anchor='mm')
+    ImageDraw.Draw(mask).text((600, 316), EDITION[-4:], font=sans(470, 900), fill=255, anchor='mm')
     step = 17
     for j, y in enumerate(range(20, C.H, step)):
         for i, x in enumerate(range(20, C.W, step)):
@@ -259,7 +281,7 @@ def door():
     import cards as C
     _, sans = C.site_meta.fonts()
     mask = Image.new('L', (1040, 360), 0)
-    ImageDraw.Draw(mask).text((520, 180), '2026', font=sans(455, 900), fill=255, anchor='mm')
+    ImageDraw.Draw(mask).text((520, 180), EDITION[-4:], font=sans(455, 900), fill=255, anchor='mm')
     col = collections.defaultdict(str)
     for j, y in enumerate(range(9, 360, 17)):
         for i, x in enumerate(range(9, 1040, 17)):
