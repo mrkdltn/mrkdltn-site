@@ -37,7 +37,7 @@ SHARDS = 128
 KIND = {'P': 'primary', 'S': 'secondary', 'X': 'special'}
 
 
-EDITION = 'Spring 2027'          # the words of the story belong to this term: a new edition needs new words, not only new data
+EDITION = 'Autumn 2026'          # the words of the story belong to this term: a new edition needs new words, not only new data
 WHY = {          # the test each strength has passed, as the page states it; keep in step with the tests below
     'high': 'At least six in ten similar schools had higher absence, and the gap from the group was 0.3 percentage points or more.',
     'fell': 'The fall was 0.3 percentage points or more, at a school with at least 50 pupils in both years.',
