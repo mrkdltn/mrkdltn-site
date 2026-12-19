@@ -90,6 +90,11 @@
       for (var i = 0; i < 400; i++) { var m = i >= 400 - miss; d.push([x0 + s * (i % c + .5), y0 + s * (Math.floor(i / c) + .5), s * .39, m ? gone : ink]); } return { d: d };
     };
   }
+  function parts(P) {          // 400 dots shared out between destinations, in order
+    return function (w, h) {
+      var L = sessions(0, INK, INK)(w, h), tot = P.reduce(function (a, q) { return a + q[0]; }, 0), k = 0, upto = 0; L.d.forEach(function (d, i) { while (k < P.length - 1 && i >= Math.round(400 * (upto + P[k][0]) / tot)) { upto += P[k][0]; k++; } d[3] = P[k][1]; }); return L;
+    };
+  }
   function swarm(vals, own, fmt, col, hot, name) {          // each similar school at its own figure, and this one among them
     return function (w, h) {
       var all = own == null ? vals : vals.concat(own), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), r = Math.min(13, Math.max(6, Math.min(w / 36, h / 16))), L = r * 2.6, X = function (v) { return L + (w - 2 * L) * (v - lo) / ((hi - lo) || 1); }, mid = h * .5, d = [], put = [], me = null;
@@ -272,6 +277,17 @@
       })(g++);
     })();
 
+    if (s.d) (function (i) {
+      var N = ['Further education college', 'School sixth form', 'Sixth-form college', 'Apprenticeship', 'Work', 'Other education'], D = s.d, say = function (q) { return q[0].length === 1 && q[0][0] < 6 ? N[q[0][0]] : 'All other outcomes'; }, pct = function (v) { return Math.round(v) + '%'; }, one3 = D.filter(function (q) { return say(q) !== 'All other outcomes'; }), top = one3[0], level = one3.filter(function (q) { return Math.round(q[1]) === Math.round(top[1]); });
+      var ART = ['a further education college', 'a school sixth form', 'a sixth-form college'], opts = [0, 1, 2], C = [VIOLET, PINK, WHITE, GOLD, '#5B7196', INK], c = { bg: MINT, ink: INK, hot: VIOLET, k: 'After Year 11', cls: 'long', t: 'Where did most go next?', p: 'These pupils finished Year 11 here in summer 2024. Which was the most common next step?', ask: 1, dots: text('?', [VIOLET, INK]) };
+      c.extra = function (x) { var a = el('div', 'y-a y-in'); opts.forEach(function (o) { a.append(btn('y-b go', N[o], function () {
+        var ok = level.some(function (q) { return q[0][0] === o; }); mark(ok ? 100 : 0, i); c.ask = 0; c.img = 1; c.burst = ok; c.k = 'After Year 11, summer 2024';
+        c.t = level.length > 1 ? 'Level at the top, at ' + pct(top[1]) + ' each.' : pct(top[1]) + ' went to ' + (ART[top[0][0]] || N[top[0][0]].toLowerCase()) + '.'; c.p = 'What pupils did for at least six months in 2024/25. England’s mainstream schools are in brackets.';
+        c.rows = D.map(function (q) { return [say(q), q[1], pct(q[1]) + ' (' + pct(q[2]) + ')', say(q) !== 'All other outcomes']; }); c.extra = pill(ok ? 'You called it: 100 out of 100' : 'Not this time: you said ' + N[o].toLowerCase()); c.dots = parts(D.map(function (q, k) { return [q[1], C[k % C.length]]; }));
+        c.w = [['The DfE’s own figures: pupils in each destination for six months or more, divided by all who finished Year 11.', pct(top[1]) + ' for the largest'], ['Any group of fewer than 10 pupils is put into “all other outcomes”, which also holds pupils with no lasting destination on record. It is joined by another group where it would still be too small.', ''], ['England: the same sum across every state-funded mainstream school in the file, added together.', pct(top[2])]]; c.s = 'DfE, Key stage 4 destination measures, 2024/25, published 15 October 2026. Each dot is one in 400.'; show({ same: 1 });
+      })); }); x.append(a); }; K.push(c);
+    })(g++);
+
     var cc = m.cc[s.p], got = s.c;
     if (!got) K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: 'A new kind of inspection', t: num(m.cn) + ' report cards, and counting.', p: (cc ? 'Of the ' + num(cc[1]) + ' ' + ph + ' schools graded in all six areas, ' + Math.round(100 * cc[0] / cc[1]) + '% were at Expected standard or above in every one.' : 'Ofsted began using its new report cards in November 2025.') + (got || eng ? '' : ' None is listed for this school yet.'), w: [['Count every school with at least one grade on a new report card.', num(m.cn)], cc && ['Take the ' + ph + ' schools graded in all six areas, and count those at Expected standard or above in every one.', num(cc[0]) + ' ÷ ' + num(cc[1]) + ' = ' + Math.round(100 * cc[0] / cc[1]) + '%']].filter(Boolean), s: 'Ofsted report cards published to ' + day(m.ct, 1) + ', counted by the Ofsted Explorer.', dots: text(num(m.cn), [WHITE, WHITE, GOLD]), img: 1 });
     if (got) K.push({ bg: INK, ink: WHITE, hot: GOLD, over: 1, k: 'Inspected ' + day(got[0], 1), t: 'This school’s report card.', p: 'One of ' + num(m.cn) + ' published to ' + day(m.ct) + '.', tiles: got[2], dots: field('#5B7196'), img: 1, w: [['No sum here. These are Ofsted’s grades, copied exactly as published, in Ofsted’s own colours.', '']], s: 'Ofsted report card' + (got[1] ? ', published ' + day(got[1], 1) : '') + '. Grades as published.', extra: function (x) {
@@ -304,7 +320,7 @@
   function link() { return location.origin + '/working/' + (ID === 'E' ? '' : ID + '/'); }
   function end(x) {
     var v = score(), got = scores.filter(function (q) { return q != null; }), n = got.length; cards[at].w = v == null ? null : [['Add up your scores and divide by how many guesses you made.', (n > 1 ? '(' + got.join(' + ') + ') ÷ ' + n : got[0]) + ' → ' + v]]; cards[at].dots = v == null ? text(yr(), [GOLD, GOLD, PINK, WHITE]) : ring(v, GOLD, WHITE);
-    x.append(el('p', 'y-p y-in', v == null ? 'Share it, or try another school.' : 'You scored ' + v + ' out of 100 across ' + ['', 'one guess', 'two guesses', 'three guesses'][n] + '. Can a colleague beat that?'));
+    x.append(el('p', 'y-p y-in', v == null ? 'Share it, or try another school.' : 'You scored ' + v + ' out of 100 across ' + ['', 'one guess', 'two guesses', 'three guesses', 'four guesses'][n] + '. Can a colleague beat that?'));
     var a = el('div', 'y-a y-in'), li = el('a', 'y-b go', 'Share on LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link()); li.target = '_blank'; li.rel = 'noopener';
     var busy = function (t, f) { var b = btn('y-b sm', t, function () { b.disabled = true; b.textContent = 'Making it…'; setTimeout(function () { Promise.resolve().then(f).then(function (w) { b.textContent = w || t; }, function () { b.textContent = 'That did not work'; }).then(function () { b.disabled = false; }); }, 30); }); return b; };
     a.append(li, busy('Save the poster', function () { return blob(poster(), 'image/png').then(function (b) { return save(b, slug() + '-poster.png'); }); }), busy('Save as slides (PDF)', slides), btn('y-b sm', 'Copy the link', function (e) { var b = e.currentTarget; navigator.clipboard.writeText(link()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = link(); }); })); x.append(a);
