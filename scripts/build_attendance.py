@@ -386,6 +386,22 @@ def schools():
         ks4 = list(csv.DictReader(open(os.path.join(RAW, '..', 'ks4_model_v3.csv'), encoding='utf-8')))
         ofs = {r['urn']: r['nn'].split() for r in ks4 if r.get('nn')}
         a8 = {r['urn']: float(r['a8']) for r in ks4 if r.get('a8') not in ('', None)}      # Attainment 8, as the Ofsted Explorer shows it
+    # Primary schools take the Ofsted Explorer's 50 too since it added them (data/raw/ks2, 13 December 2026), with the
+    # share meeting the expected standard in reading, writing and maths as their result (Mark, 20 December 2026).
+    k2nn, rwm = {}, {}
+    if mod and os.path.exists(os.path.join(RAW, '..', 'ks2', 'ks2_model.csv')):
+        k2nn = {r['urn']: r['nn'].split() for r in csv.DictReader(open(os.path.join(RAW, '..', 'ks2', 'ks2_model.csv'), encoding='utf-8')) if r.get('nn')}
+        def num(v):
+            try:
+                return float(v)
+            except (TypeError, ValueError):
+                return None                                 # suppressed or missing in the DfE file
+        rwm = {r['urn']: num(r.get('rwm')) for r in csv.DictReader(open(os.path.join(RAW, '..', 'ks2', 'ks2_schools.csv'), encoding='utf-8'))}
+        rwm = {u: v for u, v in rwm.items() if v is not None}
+    # which schools have a page on the Ofsted Explorer (build_pages.py has already run, see build_data.py)
+    oepages = set()
+    for f in glob.glob('site/explorer/data/pages/*.json'):
+        oepages |= set(json.load(open(f)))
 
     current = sorted((u for u in rows if latest in rows[u] or fy_last in rows[u]), key=int)
     current = [u for u in current if latest in rows[u]]            # the newest release defines who is listed
@@ -394,7 +410,7 @@ def schools():
     shards = [dict() for _ in range(SHARDS)]
     las = sorted({meta[u]['la'] for u in current})
     index = {k: [] for k in ('urn', 'name', 'town', 'pc', 'la', 'ph')}
-    dist = {ph: {k: [] for k in ('urn', 'la', 'enrol', 'abs', 'pa', 'chg', 'fsm', 'eal', 'sen', 'ehcp', 'abs1', 'a8', 'e', 'n', 'lng', 'lat')} for ph in 'PSX'}
+    dist = {ph: {k: [] for k in ('urn', 'la', 'enrol', 'abs', 'pa', 'chg', 'fsm', 'eal', 'sen', 'ehcp', 'abs1', 'a8', 'rwm', 'e', 'n', 'lng', 'lat')} for ph in 'PSX'}
     geo = {}
     if os.path.exists(os.path.join(RAW, 'school_geo.csv')):      # scripts/fetch_attendance_geo.py: British National Grid, units of 100 m
         geo = {r['urn']: (int(r['e']), int(r['n'])) for r in csv.DictReader(open(os.path.join(RAW, 'school_geo.csv'), encoding='utf-8'))}
@@ -441,8 +457,14 @@ def schools():
         if u in ctx:
             rec['ctx'] = ctx[u]
         if u in mod and h.get(latest):
-            linked = m['phase'] == 'S' and u in ofs
-            nn = [x for x in (ofs[u] if linked else mod[u]['nn'].split()) if latest in rows.get(x, {})]
+            lists = ofs if m['phase'] == 'S' else k2nn if m['phase'] == 'P' else {}
+            linked = u in lists
+            nn = [x for x in (lists[u] if linked else mod[u]['nn'].split()) if latest in rows.get(x, {})]
+            if linked:          # a primary's 50 can include middle or all-through schools, whose absence takes in older pupils:
+                same = [x for x in nn if meta.get(x, {}).get('phase') == m['phase']]     # kept to the school's own phase, so
+                if len(same) < len(nn):                                                  # every tab uses one group (ninth pass)
+                    rec['ofsx'] = len(nn) - len(same)
+                nn = same
             if linked:
                 rec['ofs'] = 1
             rec['nn'] = [int(x) for x in nn]
@@ -466,7 +488,7 @@ def schools():
             ss = pool.sev([rows[x][latest] for x in nn])      # the group's severe absence, never the school's own
             if ss is not None:
                 rec['simsev'] = ss
-        if u in ofs:
+        if u in oepages:
             rec['oe'] = 1                                      # the school has a page on the Ofsted Explorer
         shards[int(u) % SHARDS][u] = rec
         for k, v in (('urn', int(u)), ('name', m['name']), ('town', m['town']), ('pc', m['postcode']), ('la', las.index(m['la'])), ('ph', m['phase'])):
@@ -478,7 +500,7 @@ def schools():
             d['urn'].append(int(u)); d['la'].append(las.index(m['la'])); d['enrol'].append(now[0]); d['abs'].append(now[1]); d['pa'].append(now[3])
             d['chg'].append(a[1] - b[1] if a and b else None)
             y1 = h.get(prev_as)
-            d['abs1'].append(y1[1] if y1 else None); d['a8'].append(a8.get(u))
+            d['abs1'].append(y1[1] if y1 else None); d['a8'].append(a8.get(u)); d['rwm'].append(rwm.get(u))
             g = geo.get(u); ll = en_to_lonlat(g[0] * 100, g[1] * 100) if g else (None, None)
             d['e'].append(g[0] if g else None); d['n'].append(g[1] if g else None); d['lng'].append(ll[0]); d['lat'].append(ll[1])
             c = ctx.get(u, [None] * 6)
@@ -487,11 +509,11 @@ def schools():
     for i, sh in enumerate(shards):
         json.dump(sh, open(os.path.join(out, f'{i}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     # Ofsted Explorer schools with no attendance page, so its Attendance button is not offered for them
-    if ofs:
-        gone = sorted(int(u) for u in ofs if u not in set(current))
-        os.makedirs('site/explorer/data', exist_ok=True)
+    if oepages:
+        cur = set(current)
+        gone = sorted(int(u) for u in oepages if u not in cur)
         json.dump(gone, open('site/explorer/data/noatt.json', 'w'), separators=(',', ':'))
-        print(f'attendance: {len(gone)} Ofsted Explorer secondary schools have no attendance page')
+        print(f'attendance: {len(gone)} of the Ofsted Explorer\'s {len(oepages)} schools have no attendance page')
     json.dump({'n': len(current), 'las': las, 'data': index}, open(os.path.join(OUT, 'schools.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     for ph, d in dist.items():
         json.dump(d, open(os.path.join(OUT, f'dist_{ph}.json'), 'w'), separators=(',', ':'))
