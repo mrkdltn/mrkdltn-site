@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schools · Places Explorer · mrkdltn.com</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Places, pupils and applications at any state-funded primary or secondary school in England: how many named it first, how many places it offered, and what its local authority forecasts. From the DfE's published statistics.">
+<link rel="canonical" href="https://mrkdltn.com/places/school/">
+<meta property="og:title" content="Schools · Places Explorer">
+<meta property="og:description" content="Places, pupils and applications at any state-funded school in England, beside its local authority and England. Free, and built from public data.">
+<meta property="og:url" content="https://mrkdltn.com/places/school/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrkdltn.com/places/data/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Places Explorer: unfilled primary places in England, with a chart of primary places and pupils since 2009/10.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/attendance/tools.css">
+<link rel="stylesheet" href="/assets/chartbar.css">
+<link rel="stylesheet" href="/places/places.css">
+<link rel="preload" href="/places/data/core.json" as="fetch" crossorigin>
+</head>
+<body class="explorer" data-ax-source="Source: Department for Education, School capacity; Primary and secondary school applications and offers. A reading of the data, not a judgement on the school.">
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+</div></header>
+
+<div class="ax-hero"><div class="ax-hero-in">
+  <header class="ax-top">
+    <p class="ax-label"><a href="/places/">Places Explorer</a> · Schools</p>
+    <h1 id="pl-name">Find a school</h1>
+    <p class="ax-date" id="pl-meta">Places, pupils and applications at every state-funded primary and secondary school in England, from the DfE’s statistics.</p>
+    <nav class="ax-switch" id="pl-switch" aria-label="This school in" hidden><span aria-current="page">Places</span><a id="pl-switch-a" href="/attendance/">Attendance</a></nav>
+    <p class="ax-date" id="pl-hint" hidden>This school was chosen at random to start you off. Search below for any school.</p>
+    <div class="ax-head-row"><button type="button" class="ax-btn" id="pl-another">Show me another school</button></div>
+  </header>
+  <div class="ax-hero-search">
+    <label class="ax-field ax-find"><span>Find a school</span>
+      <input id="pl-q" class="ax-select" type="search" autocomplete="off" spellcheck="false" placeholder="Name, town or postcode" role="combobox" aria-expanded="false" aria-controls="pl-list" aria-autocomplete="list">
+      <ul id="pl-list" class="ax-pop" role="listbox" hidden></ul></label>
+  </div>
+</div></div>
+<nav class="ax-secnav noprint" aria-label="Sections" data-carry="#pl-name"><div class="in" id="ax-secnav"></div></nav>
+<main class="ax">
+  <p class="ax-card pl-missing" id="pl-missing" hidden></p>
+  <div id="pl-body" hidden>
+  <section data-nav="Summary" class="ax-card">
+    <h2 id="pl-head"></h2>
+    <p class="ax-reading" id="pl-reading"></p>
+    <div class="ax-kpis" id="pl-kpis"></div>
+    <p class="ax-sub ax-keep" id="pl-small" hidden></p>
+    <p class="ax-sub ax-keep" id="pl-cmp"></p>
+  </section>
+
+  <section data-nav="Applications" class="ax-card" id="pl-apps-c">
+    <h2>Applications year by year</h2>
+    <p class="ax-sub">For each year of entry since 2014: the places the school offered on national offer day, how many applicants named it as their first preference, and how many of those were offered a place here.</p>
+    <div id="pl-apps" class="ax-chart"></div>
+    <p class="ax-reading" id="pl-apps-r"></p>
+  </section>
+
+  <section data-nav="Places and pupils" class="ax-card" id="pl-cap-c">
+    <h2>Places and pupils</h2>
+    <p class="ax-sub">The school’s places (the capacity of its buildings) and its pupils on roll in May of each school year since 2009/10. No figures were collected for 2019/20.</p>
+    <div id="pl-cap" class="ax-chart"></div>
+    <p class="ax-reading" id="pl-cap-r"></p>
+  </section>
+
+  <section data-nav="Forecast" class="ax-card" id="pl-fc-c">
+    <h2>What the local authority forecasts</h2>
+    <p class="ax-sub" id="pl-fc-s"></p>
+    <div id="pl-fc" class="ax-chart"></div>
+    <p class="ax-reading" id="pl-fc-r"></p>
+  </section>
+
+  <section data-nav="Nearby" class="ax-card" id="pl-near-c">
+    <h2>Schools near here</h2>
+    <p class="ax-sub ax-keep" id="pl-near-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table" id="pl-near"></table></div>
+  </section>
+  </div>
+
+  <section data-nav="Method" class="ax-card ax-method">
+    <h2>How this page works</h2>
+    <p><b>Places and pupils.</b> Places are the school’s net capacity, a measure of its buildings set by its local authority, as reported in the DfE’s School Capacity survey. Pupils on roll are from the May school census of the same year. Unfilled places are places less pupils, where that is above zero; pupils over capacity are pupils less places, where that is above zero. A school on split sites is reported site by site; the page adds the sites together, working out unfilled places site by site as the DfE does. All-through and middle schools are reported by the DfE in each phase they teach; the page shows the phase in which the school admits pupils.</p>
+    <p><b>Applications and offers.</b> Each family applies through its home local authority, naming several schools in order of preference. “Named it first” counts applicants who put the school as their first preference; “offered to first choices” counts those of them who were offered a place at it. Places offered are the offers the school made on national offer day (1 March for secondary schools, 16 April for primary schools, or the next working day), not its final intake after waiting lists, late applications and appeals. Reception is the entry year for primary schools, Year 7 for most secondary schools and Year 9 for upper schools. Where a second site or stream is reported under the school’s number, the two are added together.</p>
+    <p><b>Local authority and England.</b> Each is the total for all its schools of the same phase on this page. For applications it is a total over schools, counting applicants where they applied, so it is not the DfE’s published rate for each local authority, which counts applicants where they live. Offers in the DfE’s file that are not tied to a school number (new schools, some second sites, schools in Wales and pooled special schools) are in England’s published totals but on no school’s page.</p>
+    <p><b>Forecasts.</b> Every local authority forecasts its own pupil numbers each year for groups of nearby schools it plans places for, called planning areas, and reports them to the DfE. The forecasts on this page are those, unchanged: the local authority’s, not the DfE’s and not ours. Primary forecasts run five years ahead and secondary forecasts seven. No forecast is made for a single school.</p>
+    <p><b>Small numbers.</b> For a year in which a school offered fewer than 10 places, the page gives the places offered but not how many named it or how many first choices were offered a place.</p>
+    <p><b>Schools near here.</b> The ten schools of the same phase nearest to the school in a straight line, from the easting and northing in Get Information about Schools, listed alphabetically after the school itself. They are listed for comparison and are not ranked.</p>
+    <p><b>Schools that changed.</b> Each school’s figures are those recorded under its present school number. A school that became an academy or merged starts again under its new number; earlier years under the old number are not yet joined.</p>
+    <p><b>Not a judgement.</b> How many families name a school reflects where they live, the school’s size and admissions rules, and much else besides. The page states the figures and claims no cause. No school is ranked by how many families choose it.</p>
+    <p><b>Source.</b> Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/school-capacity">School capacity</a>: <span id="pl-src-c"></span>; <a href="https://explore-education-statistics.service.gov.uk/find-statistics/primary-and-secondary-school-applications-and-offers">Primary and secondary school applications and offers</a>: <span id="pl-src-o"></span>. School details from Get Information about Schools. Official statistics. Open Government Licence v3.0.</p>
+  </section>
+</main>
+
+<footer class="site-foot noprint"><div class="wrap">
+  <span>© 2026 mrkdltn.com. Built from public DfE data. Views are my own.</span>
+  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+</div></footer>
+<div class="ax-tip" id="ax-tip" role="status" hidden></div>
+<script>window.AXsearchIndex = '/places/data/schools.json'; window.AXsearchGroups = null;</script>
+<script src="/assets/d3.min.js"></script>
+<script src="/attendance/tools.js"></script>
+<script src="/assets/chartbar.js"></script>
+<script src="/attendance/tabs.js"></script>
+<script src="/attendance/chrome.js"></script>
+<script src="/attendance/search.js"></script>
+<script src="/places/places.js"></script>
+<script src="/assets/carry.js"></script>
+</body>
+</html>

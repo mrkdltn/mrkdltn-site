@@ -301,7 +301,7 @@
       add: (id, name, o) => { if (!window.MDchart) return; const at = get(o.host || o.from || id), card = at.closest('.ax-card'), h2 = card.querySelector('h2');
         const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep};
         if (o.from) Object.assign(cfg, {host: get(o.after) || at.parentNode, from: at, data: o.data, before: o.before});
-        else Object.assign(cfg, {host: at, redraw: o.still ? null : () => dispatchEvent(new Event('ax-redraw')), images: {PNG: () => { card.dataset.axSource = 'Source: ' + o.source() + ' ' + page.say; return savePng(card, {scope: get(o.scope), sub: o.sub && o.sub()}); }}});
+        else Object.assign(cfg, {host: at, redraw: o.still ? null : () => dispatchEvent(new Event('ax-redraw')), images: {PNG: () => { card.dataset.axSource = 'Source: ' + o.source() + ' ' + page.say; return savePng(card, {scope: get(o.scope), sub: o.sub && o.sub(), brand: page.brand}); }}});          // brand: another tool's name on the image (Places Explorer)
         all[id] = window.MDchart.mount(cfg); },
       put: (id, fn) => { if (all[id]) all[id].set(fn); },
       refresh: () => Object.values(all).forEach((b) => b && b.refresh())};

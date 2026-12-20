@@ -1,0 +1,8 @@
+/* Places Explorer: what it adds to attendance.css (20 December 2026). Ink and slate; no colour carries a verdict. */
+.ax-hero-in{display:flow-root}          /* no section menu above the title here, so its top margin must not fall out of the hero */
+.pl-missing{font-family:var(--sans,"Hanken Grotesk",sans-serif)}
+#pl-near tr.me th,#pl-near tr.me td{font-weight:600}
+#pl-near th a{color:inherit}
+#pl-near td.n,#pl-near th.n{text-align:right;white-space:nowrap}
+/* phones: the school, places offered and first preferences; the rest in the table view and CSV */
+@media (max-width:600px){#pl-near th:nth-child(2),#pl-near td:nth-child(2),#pl-near th:nth-child(3),#pl-near td:nth-child(3),#pl-near th:nth-child(5),#pl-near td:nth-child(5){display:none}}

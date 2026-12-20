@@ -1,6 +1,6 @@
 # Places Explorer: plan (for Mark's decision)
 
-Written 20 December 2026, after Mark chose "Rolls and admissions" as the next tool. Data recon in `docs/places-data-note.md`. Nothing is built; this is a plan for a yes, a no or changes. Every rule in `CLAUDE.md` wins over anything here.
+Written 20 December 2026, after Mark chose "Rolls and admissions" as the next tool. Data recon in `docs/places-data-note.md`. **Mark said "Yes, as recommended" on 20 December 2026**: a new tool at `/places/`; rules 1 to 7 as written; preview in February, live before 1 March 2027 on his Go; appeals in a second round. Every rule in `CLAUDE.md` wins over anything here.
 
 ## The question it answers
 

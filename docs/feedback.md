@@ -11,6 +11,7 @@ Every page of the three tools ends with the same form, drawn by `site/assets/fee
 | Ofsted Explorer | `site/explorer/index.html` (and so every school page built from it) | The page's address and the school on screen (`urn`, from `site/explorer/feedback.js`) |
 | Attendance Explorer | Added after the Method card by `site/attendance/chrome.js` on every page | The page's address with its choices (`k=`, `id=`, `tab=`), and the school's URN on a school page |
 | Curriculum Explorer | Written into each of its four pages (`/curriculum/`, `languages/`, `gcse/`, `threads/`) | The page's address with its choices (`s=`, `ks=`, `lg=` and so on) |
+| Places Explorer (preview) | Added by `site/attendance/chrome.js`, which names the tool from the address | The page's address (the school's URN is in it) |
 
 Same heading, same four choices (A suggestion or feature, Something looks wrong, A question about the data, Something else), same privacy note naming the tool, same optional email kept only with consent. To change the wording, change `feedback.js` once. The contact page (`/contact/`) is separate: it posts to the same endpoint as kind `contact`.
 
@@ -29,6 +30,7 @@ No IP addresses are stored.
 | `/explorer/` | Ofsted Explorer |
 | `/attendance/` | Attendance Explorer |
 | `/curriculum/` | Curriculum Explorer |
+| `/places/` | Places Explorer |
 | kind `contact` | Contact form (not a tool) |
 
 Messages sent before 10 December 2026 from the Curriculum Explorer came through the contact form, because the tool had only a link to it.
@@ -43,6 +45,7 @@ Messages sent before 10 December 2026 from the Curriculum Explorer came through 
                WHEN page LIKE '/explorer/%' THEN 'Ofsted Explorer'
                WHEN page LIKE '/attendance/%' THEN 'Attendance Explorer'
                WHEN page LIKE '/curriculum/%' THEN 'Curriculum Explorer'
+               WHEN page LIKE '/places/%' THEN 'Places Explorer'
                ELSE 'Other' END AS tool,
           type, page, urn, message, email IS NOT NULL AS wants_reply
    FROM feedback WHERE status = 'new' ORDER BY tool, created;

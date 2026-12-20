@@ -110,7 +110,7 @@
 (function () {
   const method = document.querySelector('main.ax .ax-method'); if (!method || document.documentElement.classList.contains('ax-brief')) return;
   const s = document.createElement('section'); s.className = 'ax-card'; s.dataset.nav = 'Feedback'; s.id = 'feedback';
-  s.dataset.tool = 'Attendance Explorer'; s.dataset.ask = 'which place, which chart, what you expected to see';
+  s.dataset.tool = /^\/places\//.test(location.pathname) ? 'Places Explorer' : 'Attendance Explorer'; s.dataset.ask = 'which place, which chart, what you expected to see';          // the Places Explorer uses these pages' scripts
   method.after(s);
   if (window.MDfeedback) { MDfeedback.mount(s); return; }
   const js = document.createElement('script'); js.src = '/assets/feedback.js'; document.body.appendChild(js);

@@ -1,0 +1,440 @@
+{
+"capacity": {
+"2024": {
+"P": {
+"school_places": 4951383,
+"pupils_on_roll_count": 4283709,
+"unfilled_places_count": 684991,
+"pupils_over_capacity_count": 17732
+},
+"S": {
+"school_places": 4115847,
+"pupils_on_roll_count": 3632400,
+"unfilled_places_count": 512454,
+"pupils_over_capacity_count": 29007
+}
+},
+"2023": {
+"P": {
+"school_places": 4950124,
+"pupils_on_roll_count": 4359535,
+"unfilled_places_count": 611326,
+"pupils_over_capacity_count": 20737
+},
+"S": {
+"school_places": 4052248,
+"pupils_on_roll_count": 3637050,
+"unfilled_places_count": 452186,
+"pupils_over_capacity_count": 36988
+}
+},
+"2022": {
+"P": {
+"school_places": 4949245,
+"pupils_on_roll_count": 4393178,
+"unfilled_places_count": 577647,
+"pupils_over_capacity_count": 21580
+},
+"S": {
+"school_places": 4028801,
+"pupils_on_roll_count": 3600575,
+"unfilled_places_count": 465262,
+"pupils_over_capacity_count": 37036
+}
+},
+"2021": {
+"P": {
+"school_places": 4947667,
+"pupils_on_roll_count": 4401109,
+"unfilled_places_count": 569024,
+"pupils_over_capacity_count": 22466
+},
+"S": {
+"school_places": 4004954,
+"pupils_on_roll_count": 3539725,
+"unfilled_places_count": 501964,
+"pupils_over_capacity_count": 36735
+}
+},
+"2020": {
+"P": {
+"school_places": 4943111,
+"pupils_on_roll_count": 4403235,
+"unfilled_places_count": 560716,
+"pupils_over_capacity_count": 20930
+},
+"S": {
+"school_places": 3962856,
+"pupils_on_roll_count": 3469500,
+"unfilled_places_count": 528746,
+"pupils_over_capacity_count": 35438
+}
+},
+"2019": {
+"P": {
+"school_places": null,
+"pupils_on_roll_count": null,
+"unfilled_places_count": null,
+"pupils_over_capacity_count": null
+},
+"S": {
+"school_places": null,
+"pupils_on_roll_count": null,
+"unfilled_places_count": null,
+"pupils_over_capacity_count": null
+}
+},
+"2018": {
+"P": {
+"school_places": 4896469,
+"pupils_on_roll_count": 4439571,
+"unfilled_places_count": 482335,
+"pupils_over_capacity_count": 25481
+},
+"S": {
+"school_places": 3897512,
+"pupils_on_roll_count": 3301023,
+"unfilled_places_count": 621308,
+"pupils_over_capacity_count": 24915
+}
+},
+"2017": {
+"P": {
+"school_places": 4863329,
+"pupils_on_roll_count": 4423856,
+"unfilled_places_count": 466824,
+"pupils_over_capacity_count": 27441
+},
+"S": {
+"school_places": 3848042,
+"pupils_on_roll_count": 3230941,
+"unfilled_places_count": 639167,
+"pupils_over_capacity_count": 22162
+}
+},
+"2016": {
+"P": {
+"school_places": 4804157,
+"pupils_on_roll_count": 4381270,
+"unfilled_places_count": 452791,
+"pupils_over_capacity_count": 29974
+},
+"S": {
+"school_places": 3811284,
+"pupils_on_roll_count": 3197519,
+"unfilled_places_count": 637936,
+"pupils_over_capacity_count": 24171
+}
+},
+"2015": {
+"P": {
+"school_places": 4737900,
+"pupils_on_roll_count": 4307008,
+"unfilled_places_count": 461065,
+"pupils_over_capacity_count": 30173
+},
+"S": {
+"school_places": 3787836,
+"pupils_on_roll_count": 3171447,
+"unfilled_places_count": 636462,
+"pupils_over_capacity_count": 20073
+}
+},
+"2014": {
+"P": {
+"school_places": 4633934,
+"pupils_on_roll_count": 4210503,
+"unfilled_places_count": 453970,
+"pupils_over_capacity_count": 30539
+},
+"S": {
+"school_places": 3755545,
+"pupils_on_roll_count": 3163191,
+"unfilled_places_count": 612144,
+"pupils_over_capacity_count": 19790
+}
+},
+"2013": {
+"P": {
+"school_places": 4528023,
+"pupils_on_roll_count": 4111660,
+"unfilled_places_count": 447100,
+"pupils_over_capacity_count": 30737
+},
+"S": {
+"school_places": 3711807,
+"pupils_on_roll_count": 3167115,
+"unfilled_places_count": 563672,
+"pupils_over_capacity_count": 18980
+}
+},
+"2012": {
+"P": {
+"school_places": 4416208,
+"pupils_on_roll_count": 4011425,
+"unfilled_places_count": 435059,
+"pupils_over_capacity_count": 30276
+},
+"S": {
+"school_places": 3637301,
+"pupils_on_roll_count": 3191472,
+"unfilled_places_count": 469441,
+"pupils_over_capacity_count": 23612
+}
+},
+"2011": {
+"P": {
+"school_places": 4313770,
+"pupils_on_roll_count": 3912538,
+"unfilled_places_count": 432726,
+"pupils_over_capacity_count": 31494
+},
+"S": {
+"school_places": 3600793,
+"pupils_on_roll_count": 3225543,
+"unfilled_places_count": 406019,
+"pupils_over_capacity_count": 30769
+}
+},
+"2010": {
+"P": {
+"school_places": 4253301,
+"pupils_on_roll_count": 3845738,
+"unfilled_places_count": 444408,
+"pupils_over_capacity_count": 36845
+},
+"S": {
+"school_places": 3608971,
+"pupils_on_roll_count": 3252983,
+"unfilled_places_count": 396244,
+"pupils_over_capacity_count": 40256
+}
+},
+"2009": {
+"P": {
+"school_places": 4225315,
+"pupils_on_roll_count": 3808952,
+"unfilled_places_count": 458040,
+"pupils_over_capacity_count": 41677
+},
+"S": {
+"school_places": 3563118,
+"pupils_on_roll_count": 3263405,
+"unfilled_places_count": 355254,
+"pupils_over_capacity_count": 55541
+}
+}
+},
+"offers": {
+"2026": {
+"P": {
+"first_preference_offers": 500512,
+"applications_received": 541547,
+"admission_numbers": 673785
+},
+"S": {
+"first_preference_offers": 493003,
+"applications_received": 589747,
+"admission_numbers": 650300
+}
+},
+"2025": {
+"P": {
+"first_preference_offers": 509344,
+"applications_received": 550270,
+"admission_numbers": 683507
+},
+"S": {
+"first_preference_offers": 499170,
+"applications_received": 597670,
+"admission_numbers": 651810
+}
+},
+"2024": {
+"P": {
+"first_preference_offers": 517620,
+"applications_received": 555643,
+"admission_numbers": 692447
+},
+"S": {
+"first_preference_offers": 505477,
+"applications_received": 609576,
+"admission_numbers": 654934
+}
+},
+"2023": {
+"P": {
+"first_preference_offers": 525917,
+"applications_received": 568560,
+"admission_numbers": 699336
+},
+"S": {
+"first_preference_offers": 511958,
+"applications_received": 619991,
+"admission_numbers": 655911
+}
+},
+"2022": {
+"P": {
+"first_preference_offers": 531179,
+"applications_received": 576147,
+"admission_numbers": 704378
+},
+"S": {
+"first_preference_offers": 511226,
+"applications_received": 614059,
+"admission_numbers": 653490
+}
+},
+"2021": {
+"P": {
+"first_preference_offers": 533014,
+"applications_received": 580771,
+"admission_numbers": 709911
+},
+"S": {
+"first_preference_offers": 490965,
+"applications_received": 605206,
+"admission_numbers": 647164
+}
+},
+"2020": {
+"P": {
+"first_preference_offers": 552286,
+"applications_received": 612146,
+"admission_numbers": 710778
+},
+"S": {
+"first_preference_offers": 493291,
+"applications_received": 600352,
+"admission_numbers": 644962
+}
+},
+"2019": {
+"P": {
+"first_preference_offers": 551826,
+"applications_received": 608957,
+"admission_numbers": 713090
+},
+"S": {
+"first_preference_offers": 488931,
+"applications_received": 604496,
+"admission_numbers": 644395
+}
+},
+"2018": {
+"P": {
+"first_preference_offers": 553309,
+"applications_received": 608180,
+"admission_numbers": 712196
+},
+"S": {
+"first_preference_offers": 478470,
+"applications_received": 582761,
+"admission_numbers": 630712
+}
+},
+"2017": {
+"P": {
+"first_preference_offers": 558411,
+"applications_received": 620330,
+"admission_numbers": 709548
+},
+"S": {
+"first_preference_offers": 469587,
+"applications_received": 562487,
+"admission_numbers": 622516
+}
+},
+"2016": {
+"P": {
+"first_preference_offers": 566836,
+"applications_received": 641572,
+"admission_numbers": 709143
+},
+"S": {
+"first_preference_offers": 460836,
+"applications_received": 548006,
+"admission_numbers": 613394
+}
+},
+"2015": {
+"P": {
+"first_preference_offers": 558366,
+"applications_received": 636279,
+"admission_numbers": 700352
+},
+"S": {
+"first_preference_offers": 449308,
+"applications_received": 533314,
+"admission_numbers": 607928
+}
+},
+"2014": {
+"P": {
+"first_preference_offers": 546538,
+"applications_received": 623526,
+"admission_numbers": 689175
+},
+"S": {
+"first_preference_offers": 444108,
+"applications_received": 521274,
+"admission_numbers": 600903
+}
+}
+},
+"no_urn": {
+"2026": {
+"R": 1055,
+"7": 1387
+},
+"2025": {
+"R": 1369,
+"7": 1820
+},
+"2024": {
+"R": 277,
+"7": 352
+},
+"2023": {
+"7": 346,
+"R": 63
+},
+"2022": {
+"R": 300,
+"7": 360
+},
+"2021": {
+"7": 864,
+"R": 306
+},
+"2020": {
+"7": 451,
+"R": 251
+},
+"2019": {
+"R": 448,
+"7": 652
+},
+"2018": {
+"7": 1265,
+"R": 296
+},
+"2017": {
+"R": 142,
+"7": 726
+},
+"2016": {
+"7": 917,
+"R": 171
+},
+"2015": {
+"R": 135,
+"7": 1335
+},
+"2014": {
+"R": 165,
+"7": 612
+}
+}
+}

@@ -478,6 +478,8 @@ def main():
     import build_attendance   # the Attendance Explorer's data (site/attendance/data)
     build_attendance.main()
     build_attendance.schools()
+    import build_places       # the Places Explorer's data (site/places/data; preview only until Mark's Go)
+    build_places.main()
     # Verbatim: how Ofsted writes report cards (/explorer/verbatim/): figures and search shards from committed tables
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'language'))
     import build_page as language_page

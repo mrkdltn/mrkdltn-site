@@ -1,0 +1,24 @@
+{
+ "capacity": {
+  "release": "Academic year 2024/25",
+  "published": "2026-03-19",
+  "next": "2027-03",
+  "slug": "2024-25",
+  "title": "School capacity",
+  "files": [
+   "Capacity - school",
+   "Local authority pupil forecasts - national, regional, local authority, planning area"
+  ]
+ },
+ "offers": {
+  "release": "Academic year 2026/27",
+  "published": "2026-06-18",
+  "next": "2027-06",
+  "slug": "2026-27",
+  "title": "Primary and secondary school applications and offers",
+  "files": [
+   "School level secondary and primary applications and offers 2026"
+  ],
+  "file": "AppsandOffers_2026_SchoolLevel29062026.csv"
+ }
+}

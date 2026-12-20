@@ -2,7 +2,8 @@
    AXsearch(input, list, onPick) attaches a typeahead; the index (schools.json) loads on first focus. */
 (function () {
   let idx = null, grp = [], loading = null;
-  const load = () => loading || (loading = Promise.all([fetch('/attendance/data/schools.json').then((r) => r.json()), fetch('/attendance/data/groups.json').then((r) => r.json()).catch(() => null)]).then(([j, g]) => {
+  // another tool may set window.AXsearchIndex (its own list of schools) and window.AXsearchGroups (null: schools only)
+  const load = () => loading || (loading = Promise.all([fetch(window.AXsearchIndex || '/attendance/data/schools.json').then((r) => r.json()), window.AXsearchGroups === null ? Promise.resolve(null) : fetch(window.AXsearchGroups || '/attendance/data/groups.json').then((r) => r.json()).catch(() => null)]).then(([j, g]) => {
     if (g) grp = g.data.id.map((id, i) => ({kind: g.data.k[i], id, name: g.data.name[i], n: g.data.n[i], key: ' ' + g.data.name[i].toLowerCase().replace(/[^a-z0-9 ]+/g, ' ')}));
     const d = j.data; idx = d.urn.map((u, i) => ({urn: u, name: d.name[i], town: d.town[i], pc: d.pc[i], ph: d.ph[i],
       key: ' ' + (d.name[i] + ' ' + d.town[i]).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ') + ' ' + (d.pc[i] + ' ' + d.pc[i].replace(' ', '')).toLowerCase()})); return idx; }));
