@@ -56,5 +56,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/raw/attendance/pulse_*.csv data/raw/attendance/pulse_release.json data/raw/attendance/areas.csv
           git commit -m "Attendance: in-year data to $(python3 -c "import json;print(json.load(open('data/raw/attendance/pulse_release.json'))['to'])")"
+          # the check build rewrites tracked pages (the home page carries this year's figure), which would stop the
+          # pull below: only the data is committed, and Cloudflare rebuilds the pages from it, so the rest is dropped
+          git checkout -- .
           git pull --rebase
           git push
