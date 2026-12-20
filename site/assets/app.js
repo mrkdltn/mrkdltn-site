@@ -53,7 +53,7 @@
     // an icon added from one day's page, or from someone's result, opens today's three all the same
     var began; try { began = sessionStorage.getItem('app'); sessionStorage.setItem('app', '1'); } catch (e) { began = '1'; }
     if (!began && !document.referrer && /^\/guess\/\d{4}-/.test(location.pathname)) { location.replace('/guess/'); return; }
-  } else if (!ios) { var l = el('link'); l.rel = 'manifest'; l.href = '/assets/app/guess.webmanifest'; document.head.append(l); }
+  } else if (!ios) { var l = el('link'); l.rel = 'manifest'; l.href = /^\/guess\/school\//.test(location.pathname) ? '/assets/app/school.webmanifest' : '/assets/app/guess.webmanifest'; document.head.append(l); }
   if (!sec) return;
 
   function copy(b, text, said) { var was = b.textContent, no = function () { prompt('Copy this', text); }; if (!navigator.clipboard) return no(); navigator.clipboard.writeText(text).then(function () { b.textContent = said || 'Copied'; setTimeout(function () { b.textContent = was; }, 3000); }, no); }
