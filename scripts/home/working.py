@@ -10,6 +10,7 @@ A record: n name, p phase, t town, l local authority,
   h overall absence in each full school year of m.json's `fy`, hundredths of a point, None where there is none (six years or more, or not written)
   r {k measure, v, w last year, s similar schools, e England, y [years], d [each similar school's figure],
      b key stage 2 only: [this school, its similar schools, England] for reading, writing and maths}
+  d where its Year 11 went: [[destinations merged, %, England %], ...], largest first, 0-5 as named in working.js
   c [inspection date, publication date or '', [six grades as numbers]]
   g up to three strengths [figure, title, sentence, source]
   q up to two questions to look into next [title, sentence, link, link text, source]
@@ -28,6 +29,7 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import shutil
 
 import mine as M
@@ -134,6 +136,12 @@ def similar(good, ask, rec, unit, name, src, v, w, sim, h, vals, years, ahead):
         ask.append([f"Somewhere in these {len(vals)} similar schools is a phone call worth making about results.", 'Similar pupils, different answers. Who would you ring first?', 'oe', 'See who they are', src])
 
 
+def leavers():
+    """{urn: [[destinations, %, England %], ...]}, already put together by the rule of 10 in scripts/fetch_ks4_destinations.py"""
+    p = os.path.join(M.ROOT, 'data', 'raw', 'ks4_destinations.csv')
+    return {r['urn']: json.loads(r['groups']) for r in M.raw('ks4_destinations.csv')} if os.path.exists(p) else {}
+
+
 def pick(good):
     """the strongest three, at most two about the same thing, in order"""
     out, n = [], collections.Counter()
@@ -175,6 +183,12 @@ def main(ks4, rc):
         e, es, eh = num(r['em5']), num(r['em5_ss']), num(r['em5_h'])
         if e is not None and es is not None and eh and e - es > eh:
             good[u].append((2.0, 'r', [whole(e), 'More pupils gained grade 5 in English and maths than at similar schools.', f'{whole(e)} gained grade 5 or above in both in 2025/26, against {whole(es)} at similar schools.', src, 'band']))
+    # after Year 11
+    went, before = leavers(), {r['urn']: r['pred'] for r in M.raw('attendance', 'schools.csv')}
+    for u, s in S.items():
+        d = went.get(u) or went.get(before.get(u))
+        if d and s['p'] == 'Secondary':
+            s['d'] = d
     # key stage 2
     meta = M.J('explorer', 'data', 'ks2', 'meta.json')
     years = [meta['year'].split()[0], meta['last_year']]
