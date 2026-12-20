@@ -480,15 +480,18 @@
       const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
       const pupils = (p) => d3.sum(G.schools.filter((s) => s[2] === p), (s) => s[4] || 0);
       phase = phases.includes(q.get('phase')) ? q.get('phase') : phases.slice().sort((a, b) => pupils(b) - pupils(a))[0] || null; if (MEAS[q.get('m')]) meas = q.get('m');
-      $('gx-phase').innerHTML = phases.map((p) => `<button type="button" data-p="${p}">${PH1[p]}</button>`).join(''); $('gx-phase-f').hidden = phases.length < 2; $('gx-meas-f').hidden = false;
+      $('gx-phase').innerHTML = phases.map((p) => `<button type="button" data-p="${p}">${PH1[p]}</button>`).join(''); $('gx-phase-f').hidden = phases.length < 2; $('gx-meas-f').hidden = !phases.length;
+      { const note = $('gx-note'), asked = q.get('phase'); note.hidden = true;          /* say so when the page cannot show what was asked, in place of silently showing something else */
+        if (!phases.length) { note.innerHTML = `There are fewer than three schools of any one kind here, so no figure is given for the place as a whole. ${G.schools.length === 1 ? `<a href="${AXsearch.href(G.schools[0][0])}">See ${esc(G.schools[0][1])}’s own page</a>.` : 'Each school’s own page has its figures.'}`; note.hidden = false; }
+        else if (asked && PH[asked] && !phases.includes(asked)) { note.textContent = `It has fewer than three ${PH[asked]} with figures, so this page shows its ${PH[phase]}.`; note.hidden = false; } }
       $('gx-phase').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { phase = b.dataset.p; draw(); } });
       $('gx-meas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { meas = b.dataset.m; draw(); } });
-      $('gx-view-f').hidden = false; if (VIEW[q.get('v')]) view = q.get('v');
+      $('gx-view-f').hidden = !phases.length; if (VIEW[q.get('v')]) view = q.get('v');
       $('gx-view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; draw(); } });
       AXsearch($('gx-q2'), $('gx-list2'), (r) => { if (r.id === id || VS.some((o) => o.id === r.id) || VS.length >= 4) return; rec(kind, r.id).then((g) => { if (g) { VS.push({id: r.id, g}); random = false; draw(); } }); }, true, kind);
       const want = (q.get('vs') || '').split(',').filter((x) => x && x !== id).slice(0, 4);
       Promise.all(want.map((x) => rec(kind, x).then((g) => (g ? {id: x, g} : null)))).then((o) => { VS = o.filter(Boolean); if (VS.length) draw(); });
-      if (G.pg) { $('gx-pg-f').hidden = false; if (PGL[q.get('g')]) pgsel = q.get('g');
+      if (G.pg && phases.length) { $('gx-pg-f').hidden = false; if (PGL[q.get('g')]) pgsel = q.get('g');
         $('gx-pgs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pgsel = b.dataset.g; draw(); } });
         d3.json('/attendance/data/pg.json').then((j) => { PGE = j; draw(); }); }
       mountBars(); $('gx-body').hidden = false; draw();

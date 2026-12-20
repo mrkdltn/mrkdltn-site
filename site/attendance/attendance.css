@@ -413,3 +413,4 @@ html:not(.ax-ready):has(main.ax:not(.cc)) :is(main.ax, .ax-secnav, .ax-hero-sear
 @media print{html :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:visible!important}}
 /* the Areas page's day-by-day calendar arrives after the rest (its own file): hold its place, about its drawn height at every width */
 .ax #ax-ribbon:empty{min-height:330px}
+@media (max-width:480px){#ax-name{font-size:23px}}          /* the place name matches every other section heading on phones (23 px) */

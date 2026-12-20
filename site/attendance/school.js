@@ -126,7 +126,7 @@
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(S.n)}, ${pc(mine)}`, `<i style="background:${MUTED};width:3px;height:14px"></i>The comparison`, `<i style="background:${AXc.VERD}"></i>Lower absence here`, `<i style="background:${AXc.RUST}"></i>Higher absence here`]);
     const gs = gap(mine, S.sim[M.b]);
     put('sx-read', () => ({cols: [{t: 'School or comparison'}, PCT(cap(M.n)), PTS('This school, compared with it')], rows: [{me: true, cells: [S.n, r1(mine), null]}].concat(rows.map((r) => ({cells: [r[0], r1(r[1]), g1(mine, r[1])]})))}));
-    $('sx-read-r').innerHTML = `Across the ${S.nn.length} schools most like it, ${M.n} was <b>${pc(S.sim[M.b])}</b>. The school’s ${pc(mine)} was ` + (gs === 0 ? 'the same.' : `<b>${pts(gs)}</b> points ${gs < 0 ? 'lower' : 'higher'}.`);
+    $('sx-read-r').innerHTML = `Across the ${S.nn.length} schools most like it, ${M.n} was <b>${pc(S.sim[M.b])}</b>. The school’s ${pc(mine)} was ` + (gs === 0 ? 'the same.' : `<b>${pts(gs)}</b> points ${gs < 0 ? 'lower' : 'higher'}.`) + (meas === 'pa' ? (() => { const r = paReading(); return r ? ' ' + r.text : ''; })() : '');
     { const sv = [[`England’s ${PH[S.ph]}`, e && e[4]], [`${B.la_names[S.la] || 'its local authority'}’s`, l && l[4]], [`its ${S.nn.length} similar schools`, S.simsev]].filter((r) => r[1] != null), el2 = $('sx-sev'); el2.hidden = !sv.length;
       el2.innerHTML = sv.length ? `<b>Severe absence</b>, the share of pupils who missed half or more of their sessions, is never shown for a single school. Across ${joinAnd(sv.map((r, k) => (k ? 'across ' : '') + `${r[0]}${k ? '' : ' it was'} <b>${pc(r[1])}</b>`))}.` : ''; }
     const c = S.ctx; $('sx-ctx').textContent = c ? `Its circumstances in the January 2026 census: ${c[4].toLocaleString('en-GB')} pupils; ${c[0].toFixed(1)}% eligible for free school meals; ${c[2].toFixed(1)}% with SEN support; ${c[3].toFixed(1)}% with an education, health and care plan; ${c[1].toFixed(1)}% with a first language other than English; ${c[5] ? 'rural' : 'urban'}.` : '';
@@ -415,9 +415,23 @@
     el.hidden = false;
   }
 
+  /* A reading word for persistent absence against the similar schools, on the rule the Ofsted Explorer uses for results:
+     Above or Below when the gap is beyond chance for a school of this size (1.96 standard errors of a proportion at the
+     school's own rate), Well above or Well below when it is also larger than the spread between the similar schools.
+     Persistent absence only: no pupil-level spread is published for sessions missed, so overall absence gets no word. */
+  function paReading() {
+    const now = S && S.h[B.latest]; if (!now || !S.sim || S.sim[2] == null) return null;
+    const p = now[3] / 10000, n = now[0]; if (!(p > 0 && p < 1) || n < 30) return null;
+    const half = 196 * Math.sqrt(p * (1 - p) / n), g = (now[3] - S.sim[2]) / 100;
+    let sd = null; if (dist && S.nn) { const ix = new Map(dist.urn.map((u, i) => [u, i])), v = S.nn.map((u) => ix.get(u)).filter((i) => i != null && dist.pa[i] != null).map((i) => dist.pa[i] / 100); if (v.length >= 10) sd = d3.deviation(v); }
+    const beyond = Math.abs(g) > half, well = beyond && sd != null && Math.abs(g) > sd;
+    const word = !beyond ? 'Close to' : (well ? 'Well ' : '') + (g > 0 ? (well ? 'above' : 'Above') : (well ? 'below' : 'Below'));
+    return {word, text: `On the rule the Ofsted Explorer uses for results, persistent absence here reads as <b>${word}</b> its ${S.nn.length} similar schools` + (beyond ? ` (${g > 0 ? 'higher' : 'lower'} persistent absence)` : '') + '.'};
+  }
+
   function extras() { if (!S) return; const b = $('sx-brief'), h = AXsearch.href(urn); b.href = h + (h.includes('?') ? '&' : '?') + 'brief=governor&show=' + encodeURIComponent('Summary,Three ways,Among similar,Rank');
     const now = S.h[B.latest], one = $('sx-one'); one.hidden = !(now && now[0]); if (now && now[0]) one.innerHTML = `<b>How much one pupil moves the figure.</b> With ${now[0].toLocaleString('en-GB')} pupils on roll, one pupil more or fewer who is persistently absent moves persistent absence by <b>${(100 / now[0]).toFixed(now[0] < 1000 ? 1 : 2)}</b> points, and one pupil who missed every session would add the same to overall absence. A gap smaller than a few pupils’ worth is not a firm difference.` + (() => { const p = now[3] / 10000, n = now[0]; if (!(p > 0 && p < 1) || n < 30 || !S.sim || S.sim[2] == null) return ''; const half = 196 * Math.sqrt(p * (1 - p) / n), g = Math.abs(now[3] - S.sim[2]) / 100;
-      return ` <b>By chance alone</b>, a school of this size with persistent absence of ${pc(now[3])} would be expected to vary by about <b>${half.toFixed(1)}</b> points either way from one group of pupils to the next (19 times in 20). Its gap of ${pts(gap(now[3], S.sim[2]))} points from its similar schools is ${g > half ? 'larger than that' : 'within that, so it could be chance'}.`; })();
+      return ` <b>By chance alone</b>, a school of this size with persistent absence of ${pc(now[3])} would be expected to vary by about <b>${half.toFixed(1)}</b> points either way from one group of pupils to the next (19 times in 20). Its gap of ${pts(gap(now[3], S.sim[2]))} points from its similar schools is ${g > half ? 'larger than that' : 'within that, so it could be chance'}.` + (() => { const r = paReading(); return r ? ' ' + r.text : ''; })(); })();
     clockLine(); mapCard(); nearCard(); whatIf(); movedCard(); }
   function more() { if (!S) return; kindsCard(); amongCard(); simTable(); resultsCard(); rankCard(); extras(); }
   function go() { random = false; const h = vs.length ? '#vs=' + vs.join(',') : ''; history.replaceState(null, '', AXsearch.href(urn, h)); stamp(); draw(); }
