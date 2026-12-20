@@ -346,18 +346,6 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
              'beneath.' + (f' The region of {n_(unknown)} {"school" if unknown == 1 else "schools"} is not yet known.' if unknown else '') + '</p>')
     h.append(f'<div class="wk-fig">{V.region_svg(reg_w, reg_t, unknown)}</div>')
 
-    # sign up
-    if current:
-        h.append('<section class="wk-sign" id="sign-up" aria-labelledby="wk-sign-h"><h2 id="wk-sign-h">Every Monday, by email</h2>'
-                 '<p>The week&rsquo;s report cards in one short email: the number, the grades and where they were, with a link to the whole week. '
-                 'No school is judged, and you can stop it with one click.</p>'
-                 '<form id="wk-form" novalidate><label for="wk-email">Email address</label>'
-                 '<span class="wk-in"><input type="email" id="wk-email" name="email" autocomplete="email" required>'
-                 '<button type="submit" class="btn">Sign up</button></span>'
-                 '<p class="wk-fine">Your address is used for this email and nothing else. '
-                 f'<a href="{BASE}email/">See last week&rsquo;s email</a>.</p>'
-                 '<p id="wk-form-status" role="status" aria-live="polite"></p></form></section>')
-
     # the schools
     h.append(f'<h2 id="schools">The week&rsquo;s schools</h2>')
     h.append(f'<p class="wk-lead">Every school with a report card published this week, in alphabetical order. '
@@ -431,67 +419,6 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
     return ''.join(h) + foot, dict(week=wk.isoformat(), total=total, partial=partial, head=head_line, url=url, last=last.isoformat())
 
 
-# ---------- the weekly email ----------
-
-def email(wk, by_week, allrecs, today):
-    """The email for one complete week, as a page that shows exactly what is sent: tables and inline styles, which
-    every mail program reads, two pictures, and the same counts and small-number rules as the week page."""
-    a, b = wk, wk + dt.timedelta(days=6)
-    recs = by_week[wk]
-    to_date = [r for r in allrecs if D(r['pub']) <= b]
-    wa, wp = counts(recs)
-    total = len(recs)
-    url = f'{ORIGIN}{BASE}{wk.isoformat()}/'
-    d = os.path.join(OUT, 'email')
-    os.makedirs(d, exist_ok=True)
-    main_areas = [(c, lab) for c, lab in AREAS if c not in ('g_sg', 'g_ey', 'g_p16') and wa[c]]
-    V.grades_png(os.path.join(d, 'grades.png'), [(lab, wa[c]) for c, lab in main_areas])
-    phases = [f'{n_(wp[p])} {PHASE_WORD.get(p, p.lower())}' for p in PHASES if wp.get(p)]
-    reg = {}
-    for r in recs:
-        if r['region']:
-            reg[r['region']] = reg.get(r['region'], 0) + 1
-    top3 = sorted(reg.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
-    sg = wa['g_sg']
-    sg_line = ('Safeguarding was met in every one.' if not sg.get('Not met') else
-               f'Safeguarding was not met in {V_count(sg["Not met"])}.')
-    F = "font-family:Georgia,'Times New Roman',serif"
-    S = "font-family:'Helvetica Neue',Arial,sans-serif"
-    pre = f'{n_(total)} report cards in the week of {span(a, b)}. {words_list(phases)}.'
-    rows_reg = ''.join(f'<tr><td style="{S};font-size:15px;color:#0B1A2E;padding:6px 0;border-bottom:1px solid #E3E0D8">{e(k)}</td>'
-                       f'<td style="{S};font-size:15px;color:#0B1A2E;padding:6px 0;border-bottom:1px solid #E3E0D8;text-align:right">{n_(v)}</td></tr>'
-                       for k, v in top3)
-    body = f"""<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Report cards, week of {e(span(a, b))} · mrkdltn.com</title></head>
-<body style="margin:0;padding:0;background:#F1EEE7">
-<div style="display:none;max-height:0;overflow:hidden">{e(pre)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1EEE7"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF">
-<tr><td style="background:#0B1A2E;padding:22px 28px;border-bottom:3px solid #C9A24B">
-<span style="{S};font-size:15px;font-weight:bold;color:#F5F1E8">The week in report cards</span>
-<span style="{S};font-size:13px;color:#A8B5C8;float:right;padding-top:1px">Monday {e(day(b + dt.timedelta(days=1)))}</span></td></tr>
-<tr><td><a href="{url}"><img src="{url}card.png" width="600" alt="{e(n_(total))} report cards published in the week of {e(span(a, b))}" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
-<tr><td style="padding:28px 28px 8px">
-<p style="{F};font-size:21px;line-height:1.45;color:#0B1A2E;margin:0 0 14px">Ofsted published {n_(total)} report cards for state-funded schools in the week of {e(span(a, b))}: {e(words_list(phases))}. {e(sg_line)}</p>
-<p style="{F};font-size:17px;line-height:1.5;color:#33405A;margin:0 0 6px">That makes {n_(len(to_date))} published since the first, in {min(D(r['pub']) for r in allrecs).strftime('%B %Y')}.</p>
-</td></tr>
-<tr><td style="padding:18px 28px 0"><p style="{S};font-size:16px;font-weight:bold;color:#0B1A2E;margin:0 0 4px">The week&rsquo;s grades, area by area</p>
-<p style="{S};font-size:14px;line-height:1.45;color:#55627A;margin:0 0 10px">Counts across England. Where a grade had fewer than 10 schools it is striped together with any count withheld beside it.</p>
-<img src="{url.replace(f'{wk.isoformat()}/', 'email/')}grades.png" width="544" alt="This week&rsquo;s grades for each evaluation area" style="display:block;width:100%;height:auto;border:0"></td></tr>
-<tr><td style="padding:22px 28px 0"><p style="{S};font-size:16px;font-weight:bold;color:#0B1A2E;margin:0 0 6px">Most report cards this week</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rows_reg}</table></td></tr>
-<tr><td style="padding:26px 28px 30px" align="left"><a href="{url}" style="{S};font-size:16px;font-weight:bold;color:#FFFFFF;background:#0B1A2E;text-decoration:none;padding:13px 22px;display:inline-block">See the whole week</a>
-<p style="{S};font-size:14px;line-height:1.5;color:#55627A;margin:16px 0 0">Every school in the week, with links to its page in the Ofsted Explorer, where its grades sit beside its results and context.</p></td></tr>
-<tr><td style="padding:18px 28px 26px;border-top:1px solid #E3E0D8">
-<p style="{S};font-size:12.5px;line-height:1.55;color:#55627A;margin:0">Counts of published grades from Ofsted&rsquo;s reports, read each morning, and its management information. They are not a judgement on any school. Independent of Ofsted.<br>
-You signed up for this at mrkdltn.com. <a href="{ORIGIN}{BASE}" style="color:#55627A">Stop these emails</a> with one click.</p></td></tr>
-</table></td></tr></table></body></html>
-"""
-    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(body)
-
-
 # ---------- feed ----------
 
 def feed(items, built):
@@ -559,9 +486,6 @@ def main(rc=None, raw=RAW, today=None):
             end = w + dt.timedelta(days=6)
             items.append(dict(info, title=f'Report cards published {span(w, end)}',
                               updated=(end + dt.timedelta(days=1)).isoformat() + 'T00:00:00Z'))
-    done = [w for w in weeks if today > w + dt.timedelta(days=6)]
-    if done:
-        email(done[-1], by_week, recs, today)
     items.reverse()
     with open(os.path.join(OUT, 'feed.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(feed(items, today.isoformat() + 'T00:00:00Z'))

@@ -131,9 +131,6 @@ def check(path, sizes):
     for k, v in TAG.findall(h):
         tags.setdefault(k, v)
     desc = tags.get('description', '')
-    if rel == 'explorer/week/email/index.html':
-        # the weekly email shown exactly as it is sent (build_week.py): no site head, but never in search
-        return [] if '<meta name="robots" content="noindex">' in h else ['the weekly email page is not noindex']
     if FEED not in h:
         return ['no feed link in the head']
     if rel == '404.html':

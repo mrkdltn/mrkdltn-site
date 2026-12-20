@@ -70,25 +70,12 @@
 .wk-more[open] summary{margin-bottom:8px}
 .wk-tiles{display:block;width:100%;max-width:412px;height:auto}
 .wk-tiles .rn{font:600 14px var(--sans)}.wk-tiles .rv{font:400 38px var(--display)}.wk-tiles .rt{font:400 12.5px var(--sans)}
-.wk-sign{background:#0B1A2E;color:#F5F1E8;margin:2.2em -40px 0;padding:30px 40px 26px;border-top:3px solid #C9A24B}
-.wk .wk-sign h2{color:#F5F1E8;margin:0 0 .3em}
-.wk-sign p{font:400 16.5px/1.5 var(--sans);color:#D6DCE5;margin:0 0 14px;max-width:38em}
-.wk-sign label{display:block;font:600 14.5px var(--sans);margin:0 0 6px}
-.wk-in{display:flex;gap:10px;max-width:520px}
-.wk-in input{flex:1;min-width:0;height:48px;box-sizing:border-box;padding:0 14px;font:400 17px var(--sans);border:1px solid #A8B5C8;border-radius:2px;background:#fff;color:#0B1A2E}
-.wk-sign .btn{background:#C9A24B;border-color:#C9A24B;color:#0B1A2E;height:48px}
-.wk-sign .wk-fine{font-size:14px;color:#A8B5C8;margin:10px 0 0}
-.wk-sign .wk-fine a{color:#F5F1E8}
-#wk-form-status{font:500 15.5px/1.45 var(--sans);color:#F5F1E8;margin:10px 0 0;min-height:1em}
 .wk-card{margin:0 0 12px}.wk-card img{display:block;width:100%;max-width:600px;height:auto;border:1px solid var(--line)}
 @media (max-width:700px){
   .wk-gas{grid-template-columns:1fr}
   .wk-row{grid-template-columns:5.6em 1fr}
-  .wk-sign{margin:2em -16px 0;padding:24px 16px 20px}
-  .wk-in{flex-direction:column}
   .wk-cols text.m{font-size:22px}.wk-cols text.v{font-size:28px}
 }
-@media print{.wk-sign{display:none}}
 .wk-bar{height:34px}.wk-bar .s{font-size:19px}   /* large text: white on Ofsted's blue and green needs it for contrast */
 .wk-cols-s,.wk-s-only{display:none}
 .wk-sg{margin-top:26px}

@@ -1,5 +1,5 @@
 """Pictures for the week pages (build_week.py): drawn as SVG at build, so they need no script, and as PNG for the
-Monday card and the weekly email.
+Monday card.
 
 Rules, as on the rest of the week pages (CLAUDE.md rule 3): counts only, no school singled out. A grade with 1 to 9
 schools in a week is never drawn at its own width: those grades, and any count withheld beside them so a small one
@@ -193,7 +193,7 @@ def region_svg(this, todate, unknown):
     return ''.join(out)
 
 
-# ---------- PNG: the Monday card and the email's picture ----------
+# ---------- PNG: the Monday card ----------
 
 def _fonts():
     import sys
@@ -234,66 +234,3 @@ def card_png(path, total, when, weeks, by_week, wk, partial):
     d.line([(x0 * k, (yb + 1) * k), (x1 * k, (yb + 1) * k)], fill='#4A5B74', width=2 * k)
     d.text((x0 * k, (yb + 40) * k), 'Report cards each week, last 20 weeks', font=sans(22 * k, 500), fill=SLATE, anchor='ls')
     im.resize((W, H), Image.LANCZOS).quantize(96).save(path, 'PNG', optimize=True)
-
-
-def grades_png(path, rows):
-    """The email's picture of the grades: for each area, this week's bar, with the small counts striped together.
-    rows: [(label, {grade: n})]. Drawn 1200 wide to be shown at about 550, so its text is set large."""
-    from PIL import Image, ImageDraw
-    disp, sans = _fonts()
-    W, k = 1200, 2
-    rh, bh = 132, 60
-    keys = GRADES + ['Fewer than 10, or withheld']
-    H = 30 + rh * len(rows) + 150
-    im = Image.new('RGB', (W * k, H * k), '#FFFFFF')
-    d = ImageDraw.Draw(im)
-    X0, X1 = 20, W - 20
-    y = 20
-    for label, cells in rows:
-        t = sum(cells.get(g, 0) for g in GRADES)
-        d.text((X0 * k, (y + 34) * k), label, font=sans(36 * k, 650), fill=MIDNIGHT, anchor='ls')
-        d.text((X1 * k, (y + 34) * k), f'{n_(t)} schools', font=sans(30 * k, 450), fill=MUTED, anchor='rs')
-        top = y + 48
-        x = X0
-        hid = hidden(cells)
-        rest = 0
-        for g in GRADES:
-            v = cells.get(g, 0)
-            if not v:
-                continue
-            if g in hid:
-                rest += v
-                continue
-            wdt = (X1 - X0) * v / t
-            d.rectangle([x * k, top * k, (x + wdt) * k, (top + bh) * k], fill=COLOUR[g])
-            if wdt >= 70:
-                d.text(((x + wdt / 2) * k, (top + bh / 2) * k), n_(v), font=sans(34 * k, 700),
-                       fill=MIDNIGHT if g in DARK_TEXT else '#FFFFFF', anchor='mm')
-            x += wdt
-        if rest:
-            wdt = (X1 - X0) * rest / t
-            sw, sh = max(1, int(round((X1 - x) * k))), bh * k
-            seg = Image.new('RGB', (sw, sh), '#E8EBF0')
-            sd = ImageDraw.Draw(seg)
-            for sx in range(-sh, sw, 22):
-                sd.line([(sx, sh), (sx + sh, 0)], fill='#9AA4B4', width=5)
-            im.paste(seg, (int(round(x * k)), top * k))
-        y += rh
-    # the key, on as many lines as it needs
-    lx, ly, f = X0, y + 34, sans(28 * k, 450)
-    for g in keys:
-        wdt = 34 + d.textlength(g, font=f) / k + 30
-        if lx + wdt > X1 + 30:
-            lx, ly = X0, ly + 48
-        if g in COLOUR:
-            d.rectangle([lx * k, (ly - 24) * k, (lx + 24) * k, ly * k], fill=COLOUR[g])
-        else:
-            seg = Image.new('RGB', (24 * k, 24 * k), '#E8EBF0')
-            sd = ImageDraw.Draw(seg)
-            for sx in range(-48 * k, 24 * k, 16):
-                sd.line([(sx, 24 * k), (sx + 24 * k, 0)], fill='#9AA4B4', width=4)
-            im.paste(seg, (int(lx * k), int((ly - 24) * k)))
-        d.text(((lx + 34) * k, ly * k), g, font=f, fill='#33405A', anchor='ls')
-        lx += wdt
-    im = im.crop((0, 0, W * k, int((ly + 30) * k)))
-    im.resize((W, im.height // k), Image.LANCZOS).save(path, 'PNG', optimize=True)
