@@ -460,6 +460,11 @@ def schools():
             lists = ofs if m['phase'] == 'S' else k2nn if m['phase'] == 'P' else {}
             linked = u in lists
             nn = [x for x in (lists[u] if linked else mod[u]['nn'].split()) if latest in rows.get(x, {})]
+            if linked:          # a primary's 50 can include middle or all-through schools, whose absence takes in older pupils:
+                same = [x for x in nn if meta.get(x, {}).get('phase') == m['phase']]     # kept to the school's own phase, so
+                if len(same) < len(nn):                                                  # every tab uses one group (ninth pass)
+                    rec['ofsx'] = len(nn) - len(same)
+                nn = same
             if linked:
                 rec['ofs'] = 1
             rec['nn'] = [int(x) for x in nn]
