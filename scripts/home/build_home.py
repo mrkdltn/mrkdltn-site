@@ -320,7 +320,7 @@ def draw():
     return """<section class="door" aria-labelledby="door-h"><div class="wrap">
   <div><h2 id="door-h">Show Your Working</h2>
     <p>Pick any school in England. Guess its figures, see the real ones, then see the sums behind them.</p>
-    <p class="door-a"><a href="/working/">Pick a school</a><span>Autumn 2026. About two minutes.</span></p></div>
+    <p class="door-a"><a href="/working/">Pick a school</a><span>Spring 2027. About two minutes.</span></p></div>
   <img src="/assets/home/working/dots.svg" width="1040" height="360" alt="" loading="lazy">
 </div></section>
 <section class="draw" id="draw" aria-labelledby="dr-h"><div class="wrap">

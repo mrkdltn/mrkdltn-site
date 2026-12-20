@@ -310,12 +310,12 @@
     if (today() <= m.close) Q.push(['The draft curriculum is open for comment until ' + day(m.close) + '.', 'Read a subject you know beside today’s, then tell the DfE what you think.', '/curriculum/', 'Read the draft']);
     if (!eng && s.a && Q.length < 3) Q.push(['See the longer story.', 'Absence here in every year the DfE has published.', ax + 'tab=time', 'Open its attendance page']);
     if (eng) Q.push(['Find your own school.', 'Every school with published figures has its own page.', '/explorer/', 'Open the Ofsted Explorer']);
-    if (Q.length) K.push({ bg: LILAC, ink: INK, hot: VIOLET, over: 1, k: 'And next term', t: ['', 'A good place to start.', 'Two good places to start.', 'Three good places to start.'][Q.length], dots: text('NEXT', [VIOLET, VIOLET, WHITE]), extra: function (x) { var u = el('ul', 'y-q y-in'); Q.forEach(function (q) { var li = el('li'), a = el('a', '', q[3]); a.href = q[2]; a.target = '_blank'; a.rel = 'noopener'; a.append(el('span', 'y-say', ' (opens in a new tab)')); li.append(el('b', '', q[0]), el('span', '', q[1]), a); u.append(li); }); x.append(u); } });
+    if (Q.length) K.push({ bg: LILAC, ink: INK, hot: VIOLET, over: 1, k: 'And this term', t: ['', 'A good place to start.', 'Two good places to start.', 'Three good places to start.'][Q.length], dots: text('NEXT', [VIOLET, VIOLET, WHITE]), extra: function (x) { var u = el('ul', 'y-q y-in'); Q.forEach(function (q) { var li = el('li'), a = el('a', '', q[3]); a.href = q[2]; a.target = '_blank'; a.rel = 'noopener'; a.append(el('span', 'y-say', ' (opens in a new tab)')); li.append(el('b', '', q[0]), el('span', '', q[1]), a); u.append(li); }); x.append(u); } });
 
     K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, over: 1, burst: 1, k: s.n, t: 'And that’s the working.', dots: text(yr(), [GOLD, GOLD, PINK, WHITE]), extra: end });
     cards = K;
   }
-  function yr() { return M ? M.ed.slice(-4) : '2026'; }
+  function yr() { return M ? M.ed.slice(-4) : '2027'; }
   function score() { var v = scores.filter(function (x) { return x != null; }); return v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : null; }
   function link() { return location.origin + '/working/' + (ID === 'E' ? '' : ID + '/'); }
   function end(x) {
