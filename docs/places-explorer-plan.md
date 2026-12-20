@@ -70,7 +70,7 @@ Mark asked on 20 December to "develop everything to be ready for March 1". Built
 
 ### Before going live (each needs Mark's Go)
 
-1. **The site header.** Five tools do not fit beside Writing, About, Contact and LinkedIn on a phone. Options: add "Places" to the header with the shorter phone labels the other tools use; or leave the header and link from the home page's tools and the other tools' pages.
+1. **The site header: decided (Mark, 20 Dec: "Add to header").** Built on the branch: "Places Explorer" after Curriculum in every header (31 files and `build_home.py`), "Places" below 1,020 px. To fit six links at 375 px the phone row is 13 px with 8 px between links, and from 481 to 640 px the name now sits on its own line above the links, as it already did below 480 px (end of `site/assets/site.css`). Checked at 375 to 1,900 px with no sideways scroll; at 320 px the row scrolls inside itself, as the CSS already allowed. It goes live with the tool, not before.
 2. **Lift `noindex`** from `site/places/school/index.html` and `site/places/area/index.html` (the two copies follow at build); `site_meta.py` then lists `/places/` and `/places/england/` in the sitemap.
 3. **What's new**, under Added (draft): "Places Explorer (1 March 2027). For any state-funded primary or secondary school in England: its places and pupils since 2009/10, how many families named it first and how many were offered it since 2014, and its local authority's forecast for the area. The same for every local authority, planning area, constituency and region, with maps. No school is ranked by demand."
 4. **The home page:** a line for the tool among "the tools as questions" ("Is there a place for my child, and will there be?").
