@@ -16,3 +16,14 @@
     }
   });
 })();
+// Sign up for the Monday email. Until a sender is chosen the form keeps nothing and says so (data-endpoint empty).
+(function () {
+  var f = document.getElementById('wk-form'), st = document.getElementById('wk-form-status'), box = document.getElementById('wk-email');
+  if (!f || !st || !box) return;
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = box.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { st.textContent = 'Please enter an email address, such as name@example.org.'; box.focus(); return; }
+    st.textContent = 'Thank you. Sign-up is not open yet, so your address has not been kept or sent anywhere.';
+  });
+})();
