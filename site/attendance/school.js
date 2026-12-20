@@ -130,7 +130,7 @@
     { const sv = [[`England’s ${PH[S.ph]}`, e && e[4]], [`${B.la_names[S.la] || 'its local authority'}’s`, l && l[4]], [`its ${S.nn.length} similar schools`, S.simsev]].filter((r) => r[1] != null), el2 = $('sx-sev'); el2.hidden = !sv.length;
       el2.innerHTML = sv.length ? `<b>Severe absence</b>, the share of pupils who missed half or more of their sessions, is never shown for a single school. Across ${joinAnd(sv.map((r, k) => (k ? 'across ' : '') + `${r[0]}${k ? '' : ' it was'} <b>${pc(r[1])}</b>`))}.` : ''; }
     const c = S.ctx; $('sx-ctx').textContent = c ? `Its circumstances in the January 2026 census: ${c[4].toLocaleString('en-GB')} pupils; ${c[0].toFixed(1)}% eligible for free school meals; ${c[2].toFixed(1)}% with SEN support; ${c[3].toFixed(1)}% with an education, health and care plan; ${c[1].toFixed(1)}% with a first language other than English; ${c[5] ? 'rural' : 'urban'}.` : '';
-        $('sx-sim-o').innerHTML = S.ofs ? `These are the school’s similar schools on the <a href="/explorer/school/${urn}/">Ofsted Explorer</a>, where the same schools are the comparison for its results.` : S.ph === 'S' ? 'The Ofsted Explorer has no similar schools for this school, so these are matched here on its circumstances.' : 'Matched here on the school’s circumstances. The Ofsted Explorer does not yet cover primary schools.';
+        $('sx-sim-o').innerHTML = S.ofs ? (S.oe ? `These are the school’s similar schools on the <a href="/explorer/school/${urn}/">Ofsted Explorer</a>, where the same schools are the comparison for its results.` : 'These are the 50 similar schools the Ofsted Explorer’s model gives this school, matched on its pupils’ earlier attainment and circumstances. The school has no page there yet, because it has no report card.') : S.ph === 'X' ? '' : 'The Ofsted Explorer has no similar schools for this school, so these are matched here on its circumstances.';
   }
 
   // histogram of a distribution with this school marked and its local authority's schools as ticks beneath
@@ -270,7 +270,7 @@
 
   // the similar schools one by one, from the same file as the national picture
   const simRows = () => { if (!dist || !S.nn) return null; const ix = new Map(dist.urn.map((u, i) => [u, i]));
-    return S.nn.concat([+urn]).map((u) => { const i = ix.get(u); return i == null ? null : {urn: u, me: u === +urn, abs: dist.abs[i], pa: dist.pa[i], yr: dist.abs1 && dist.abs1[i] != null ? gap(dist.abs[i], dist.abs1[i]) : null, a8: dist.a8 ? dist.a8[i] : null}; }).filter(Boolean); };
+    return S.nn.concat([+urn]).map((u) => { const i = ix.get(u); return i == null ? null : {urn: u, me: u === +urn, abs: dist.abs[i], pa: dist.pa[i], yr: dist.abs1 && dist.abs1[i] != null ? gap(dist.abs[i], dist.abs1[i]) : null, a8: dist.a8 ? dist.a8[i] : null, res: S.ph === 'P' ? (dist.rwm ? dist.rwm[i] : null) : (dist.a8 ? dist.a8[i] : null)}; }).filter(Boolean); };
 
   function amongCard() {
     const card = $('sx-among-c'), el = $('sx-among'), M = MEAS[meas], R = simRows(); card.hidden = !S.nn || !S.sim; if (card.hidden || !R || !shownEl(card)) return;
@@ -310,21 +310,21 @@
   }
 
   function resultsCard() {
-    const card = $('sx-res-c'), el = $('sx-res'), R = simRows(), me = R && R.find((r) => r.me), oth = R ? R.filter((r) => !r.me && r.a8 != null && r.abs != null) : [];
-    card.hidden = !(S.ofs && R && me && me.a8 != null && me.abs != null && oth.length >= 10); if (card.hidden || !shownEl(card)) return;
+    const RL = S.ph === 'P' ? {n: 'reading, writing and maths', N: 'Reading, writing and maths at the expected standard', ax: 'Reading, writing and maths', f: (v) => Math.round(v) + '%', d: 0} : {n: 'Attainment 8', N: 'Attainment 8', ax: 'Attainment 8', f: (v) => v.toFixed(1), d: 1}, card = $('sx-res-c'), el = $('sx-res'), R = simRows(), me = R && R.find((r) => r.me), oth = R ? R.filter((r) => !r.me && r.res != null && r.abs != null) : [];
+    card.hidden = !(S.ofs && R && me && me.res != null && me.abs != null && oth.length >= 10); if (card.hidden || !shownEl(card)) return;
     const W = width(el), H = Math.round(Math.min(420, Math.max(280, W * 0.5))), m = {t: 14, r: 16, b: 42, l: 46}, all = oth.concat([me]);
-    const x = d3.scaleLinear(d3.extent(all, (r) => r.abs), [m.l + 10, W - m.r - 10]).nice(5), y = d3.scaleLinear(d3.extent(all, (r) => r.a8), [H - m.b - 8, m.t + 8]).nice(5), sv = svg(el, W, H, 'Overall absence against Attainment 8 at the school and its similar schools');
+    const x = d3.scaleLinear(d3.extent(all, (r) => r.abs), [m.l + 10, W - m.r - 10]).nice(5), y = d3.scaleLinear(d3.extent(all, (r) => r.res), [H - m.b - 8, m.t + 8]).nice(5), sv = svg(el, W, H, 'Overall absence against ' + RL.n + ' at the school and its similar schools');
     x.ticks(W < 560 ? 4 : 7).forEach((t) => { sv.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', GRID); sv.append('text').attr('x', x(t)).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((t / 100) + '%'); });
     y.ticks(5).forEach((t) => { sv.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', GRID); sv.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t); });
     sv.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Overall absence, ' + period(B.latest));
-    sv.append('text').attr('x', m.l - 38).attr('y', m.t + 2).text('Attainment 8');
-    sv.append('line').attr('x1', x(me.abs)).attr('x2', x(me.abs)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', SOFT); sv.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(me.a8)).attr('y2', y(me.a8)).attr('stroke', SOFT);
-    tipOn(sv.append('g').selectAll('circle').data(oth).join('circle').attr('cx', (r) => x(r.abs)).attr('cy', (r) => y(r.a8)).attr('r', W < 560 ? 5 : 6).attr('fill', SOFT).attr('stroke', MUTED).attr('stroke-width', 0.6), (r) => `<b>${esc(names && names.get(r.urn) ? names.get(r.urn).name : 'A similar school')}</b><br>Overall absence ${pc(r.abs)}<br>Attainment 8 ${r.a8.toFixed(1)}`);
-    sv.append('path').attr('d', d3.symbol(d3.symbolDiamond, 160)()).attr('transform', `translate(${x(me.abs)},${y(me.a8)})`).attr('fill', INK);
+    sv.append('text').attr('x', m.l - 38).attr('y', m.t + 2).text(RL.ax);
+    sv.append('line').attr('x1', x(me.abs)).attr('x2', x(me.abs)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', SOFT); sv.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(me.res)).attr('y2', y(me.res)).attr('stroke', SOFT);
+    tipOn(sv.append('g').selectAll('circle').data(oth).join('circle').attr('cx', (r) => x(r.abs)).attr('cy', (r) => y(r.res)).attr('r', W < 560 ? 5 : 6).attr('fill', SOFT).attr('stroke', MUTED).attr('stroke-width', 0.6), (r) => `<b>${esc(names && names.get(r.urn) ? names.get(r.urn).name : 'A similar school')}</b><br>Overall absence ${pc(r.abs)}<br>${RL.ax} ${RL.f(r.res)}`);
+    sv.append('path').attr('d', d3.symbol(d3.symbolDiamond, 160)()).attr('transform', `translate(${x(me.abs)},${y(me.res)})`).attr('fill', INK);
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(S.n)}`, `<i style="background:${SOFT};border-radius:50%;width:10px"></i>Each similar school`]);
-    put('sx-res', () => ({cols: [{t: 'School'}, PCT('Overall absence'), {t: 'Attainment 8', d: 1}], rows: oth.concat([me]).sort((a, b) => a.abs - b.abs).map((r) => ({me: r.me, cells: [r.me ? S.n : nameOf(r.urn), r1(r.abs), r.a8]})), note: 'In order of overall absence, lowest first.'}));
-    const q = (fa, fb) => oth.filter((r) => fa(gap(r.abs, me.abs)) && fb(r.a8 - me.a8)).length, lowHigh = q((g) => g < 0, (d) => d > 0), highLow = q((g) => g > 0, (d) => d < 0);
-    $('sx-res-r').innerHTML = `${esc(S.n)} had overall absence of <b>${pc(me.abs)}</b> and Attainment 8 of <b>${me.a8.toFixed(1)}</b>. Of the ${oth.length} similar schools with both figures, <b>${lowHigh}</b> had lower absence and higher Attainment 8, and <b>${highLow}</b> had higher absence and lower Attainment 8. <a href="/explorer/school/${urn}/">See its results in the Ofsted Explorer</a>.`;
+    put('sx-res', () => ({cols: [{t: 'School'}, PCT('Overall absence'), {t: RL.N, d: RL.d}], rows: oth.concat([me]).sort((a, b) => a.abs - b.abs).map((r) => ({me: r.me, cells: [r.me ? S.n : nameOf(r.urn), r1(r.abs), r.res]})), note: 'In order of overall absence, lowest first.'}));
+    const q = (fa, fb) => oth.filter((r) => fa(gap(r.abs, me.abs)) && fb(r.res - me.res)).length, lowHigh = q((g) => g < 0, (d) => d > 0), highLow = q((g) => g > 0, (d) => d < 0);
+    $('sx-res-r').innerHTML = `${esc(S.n)} had overall absence of <b>${pc(me.abs)}</b>` + (RL.n === 'Attainment 8' ? ` and Attainment 8 of <b>${RL.f(me.res)}</b>.` : `, and <b>${RL.f(me.res)}</b> of its pupils met the expected standard in reading, writing and maths.`) + ` Of the ${oth.length} similar schools with both figures, <b>${lowHigh}</b> had lower absence and a higher ${RL.n === 'Attainment 8' ? 'Attainment 8' : 'share meeting it'}, and <b>${highLow}</b> had higher absence and a lower one.` + (S.oe ? ` <a href="/explorer/school/${urn}/">See its results in the Ofsted Explorer</a>.` : '');
     if (!names) getNames();
   }
 
