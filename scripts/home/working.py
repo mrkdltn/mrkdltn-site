@@ -10,7 +10,7 @@ A record: n name, p phase, t town, l local authority,
   h overall absence in each full school year of m.json's `fy`, hundredths of a point, None where there is none (six years or more, or not written)
   r {k measure, v, w last year, s similar schools, e England, y [years], d [each similar school's figure],
      b key stage 2 only: [this school, its similar schools, England] for reading, writing and maths}
-  d where its Year 11 went: [[destinations merged, %, England %], ...], largest first; see leavers()
+  d where its Year 11 went: [[destinations merged, %, England %], ...], largest first, 0-5 as named in working.js
   c [inspection date, publication date or '', [six grades as numbers]]
   g up to three strengths [figure, title, sentence, source]
   q up to two questions to look into next [title, sentence, link, link text, source]
@@ -136,34 +136,10 @@ def similar(good, ask, rec, unit, name, src, v, w, sim, h, vals, years, ahead):
         ask.append([f"Somewhere in these {len(vals)} similar schools is a phone call worth making about results.", 'Similar pupils, different answers. Who would you ring first?', 'oe', 'See who they are', src])
 
 
-DEST = ['fe', 'ssf', 'sfc', 'appren', 'all_work', 'other_edu', 'all_notsust', 'all_unknown']          # as working.js names them
-
-
 def leavers():
-    """{urn: [[indexes into DEST, %, England %], ...]}. No figure stands for fewer than 10 pupils, and none can be worked out by
-    taking the rest from 100: everything small is put together, with the smallest of the others if that is still under 10."""
+    """{urn: [[destinations, %, England %], ...]}, already put together by the rule of 10 in scripts/fetch_ks4_destinations.py"""
     p = os.path.join(M.ROOT, 'data', 'raw', 'ks4_destinations.csv')
-    if not os.path.exists(p):
-        return {}
-    R = {r['urn']: r for r in M.raw('ks4_destinations.csv') if r['type'] == 'State-funded mainstream schools'}
-    R = {u: (int(r['cohort']), [M.num(r[k]) for k in DEST]) for u, r in R.items() if r['cohort'].isdigit() and all(re.fullmatch(r'[\d.]+', r[k]) for k in DEST)}
-    pupils = sum(n for n, _ in R.values())
-    eng = [sum(n * v[i] for n, v in R.values()) / pupils for i in range(len(DEST))] if pupils else []
-    out = {}
-    for u, (n, v) in R.items():
-        if n < 30 or abs(sum(v) - 100) > 1:
-            continue
-        count = [n * x / 100 for x in v]
-        big = sorted((i for i in range(6) if count[i] >= 9.5), key=lambda i: -v[i])
-        rest = [i for i in range(len(DEST)) if i not in big]
-        while big and 0 < round(sum(count[i] for i in rest)) < 10:
-            rest.append(big.pop())
-        if len(big) < 2:
-            continue
-        out[u] = [[[i], round(v[i], 1), round(eng[i], 1)] for i in big]
-        if sum(count[i] for i in rest) >= 9.5:
-            out[u].append([sorted(rest), round(sum(v[i] for i in rest), 1), round(sum(eng[i] for i in rest), 1)])
-    return out
+    return {r['urn']: json.loads(r['groups']) for r in M.raw('ks4_destinations.csv')} if os.path.exists(p) else {}
 
 
 def pick(good):
