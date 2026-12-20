@@ -1,0 +1,130 @@
+{
+ "method": "docs/analysis-plans/primary-results-plan.md",
+ "k": 50,
+ "n": 14471,
+ "excluded": {
+  "not mainstream": 822,
+  "no RWM figure": 502,
+  "cohort under 10": 564,
+  "no census context": 4
+ },
+ "factors": [
+  "ks1",
+  "fsm",
+  "sen",
+  "stab",
+  "ehc",
+  "eal",
+  "pupils"
+ ],
+ "labels": {
+  "ks1": "Key stage 1 average points (Year 6)",
+  "fsm": "Free school meals % (whole school)",
+  "sen": "SEN support %",
+  "stab": "Non-mobile % (Year 6)",
+  "ehc": "EHC plan %",
+  "eal": "EAL %",
+  "pupils": "Pupils on roll"
+ },
+ "official_weights": {
+  "ks1": 0.38,
+  "pupils": 0.02,
+  "stab": 0.06,
+  "fsm": 0.13,
+  "idaci": 0.07,
+  "polar4": 0.17,
+  "ehc": 0.04,
+  "sen": 0.09,
+  "eal": 0.04
+ },
+ "weights": {
+  "ks1": 0.5,
+  "fsm": 0.17105263157894737,
+  "sen": 0.11842105263157894,
+  "stab": 0.07894736842105263,
+  "ehc": 0.05263157894736842,
+  "eal": 0.05263157894736842,
+  "pupils": 0.02631578947368421
+ },
+ "stats": {
+  "ks1": {
+   "mean": 7.415741828484562,
+   "sd": 0.4891817923311134
+  },
+  "fsm": {
+   "mean": 25.101948725036248,
+   "sd": 15.815069194206746
+  },
+  "sen": {
+   "mean": 15.836901388984938,
+   "sd": 6.287510544716095
+  },
+  "stab": {
+   "mean": 92.6611153341165,
+   "sd": 6.71367267608098
+  },
+  "ehc": {
+   "mean": 4.184140695183485,
+   "sd": 2.9868515166795397
+  },
+  "eal": {
+   "mean": 20.115506875820596,
+   "sd": 21.423116805768508
+  },
+  "pupils": {
+   "mean": 302.0792619722203,
+   "sd": 194.56707850092906
+  }
+ },
+ "ks1": {
+  "published": 14471,
+  "estimated": 0,
+  "r2_estimate": 0.29
+ },
+ "stab_imputed": 19,
+ "carried_to_successor": 94,
+ "ctx": {
+  "form": "logit",
+  "on": "standardised factors",
+  "coef": [
+   0.611888486927433,
+   0.29112733146912173,
+   -0.03195085938426345,
+   -0.0505693800419617,
+   0.05527085189207948,
+   -0.0500085757368107,
+   0.10194054839003126,
+   0.02395472575765538
+  ],
+  "pseudo_r2": 0.306,
+  "min": 20.86,
+  "max": 88.24,
+  "resid_sd": 12.15,
+  "cv_r2": 0.306,
+  "tenths": [
+   1.95,
+   0.14,
+   -1.02,
+   -0.81,
+   -0.72,
+   -0.81,
+   -0.4,
+   -0.39,
+   -0.11,
+   2.17
+  ],
+  "tests": {
+   "ks1_coef_positive": true,
+   "cv_r2_at_least_0.23": true,
+   "tenths_within_2_points": false,
+   "within_0_100": true
+  }
+ },
+ "band": {
+  "national_rwm": 63.0,
+  "median_cohort": 34.0,
+  "base": 8.28,
+  "year_to_year_sd": 8.96
+ },
+ "ss_r2": 0.301
+}

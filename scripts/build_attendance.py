@@ -2,8 +2,8 @@
 """Build the Attendance Explorer's data from data/raw/attendance (see scripts/fetch_attendance.py).
 
 Outputs (site/attendance/data/):
-  pulse.json        release details, areas, the hex layout, England day by day, and every area week by week
-  area/<code>.json  one area day by day (regions and local authorities), fetched when that area is chosen
+  pulse.json        release details, areas, the hex layout, England day by day, England week by week, and every area's year so far and latest week
+  area/<code>.json  one area day by day and week by week (regions and local authorities), fetched when that area is chosen
 
 Rates are percentages of possible sessions, held as hundredths of a point (integers; null where withheld).
 A day is withheld where the area had under 80% of its usual possible sessions, and a week where it had
@@ -95,13 +95,17 @@ def weekly(series, weeks):
         for i, x in enumerate(v):
             s[i] += x
     base = usual(w)
-    out = {k: [] for k in ('abs', 'auth', 'unauth')}
+    out = {'abs': []}          # the pages draw overall absence only
     for m in weeks:
         v = w.get(m)
         ok = keep(v, base, MIN_SESSIONS * 5, USUAL_WEEK)
-        for i, k in enumerate(('abs', 'auth', 'unauth')):
-            out[k].append(rate(v[i + 1], v[0]) if ok else None)
+        out['abs'].append(rate(v[1], v[0]) if ok else None)
     return out
+
+
+def latest_week(w):
+    """[index of the week, overall absence] for the last week with a figure, or None."""
+    return next(([i, v] for i, v in reversed(list(enumerate(w['abs']))) if v is not None), None)
 
 
 def rates_of(s):
@@ -190,16 +194,21 @@ def main():
              'areas': [{'c': a['code'], 'n': a['name'], 'l': a['level'], 'r': a['region']} for a in areas],
              'hex': json.load(open(os.path.join(RAW, 'la_hex.json'))),
              'days': {str(y): days[y] for y in years}, 'weeks': {str(y): weeks[y] for y in years},
-             'england': {}, 'weekly': {}, 'ytd': {}}
+             'england': {}, 'weekly': {}, 'latest': {}, 'ytd': {}}
     for y in years:
         pulse['england'][str(y)] = {p: daily(data[y][eng].get(p, {}), days[y]) for p in PH}
     n = 0
     for a in areas:
         c = a['code']
-        pulse['weekly'][c] = {str(y): {p: weekly(data[y].get(c, {}).get(p, {}), weeks[y]) for p in PH} for y in years}
+        # An area's weeks go in its own file, beside its days: pulse.json is fetched whole by every page that says how the
+        # year is going, and with all 163 areas' weeks in it a slow phone waited about four seconds for it.
+        wk = {str(y): {p: weekly(data[y].get(c, {}).get(p, {}), weeks[y]) for p in PH} for y in years}
+        pulse['latest'][c] = {p: latest_week(wk[str(cur)][p]) for p in PH}
+        if c == eng:
+            pulse['weekly'][c] = wk
         pulse['ytd'][c] = {str(y): {p: to_date(data[y].get(c, {}).get(p, {}), same_point(y)) for p in PH} for y in years}
         if c != eng:
-            one = {'code': c, 'name': a['name'],
+            one = {'code': c, 'name': a['name'], 'weekly': wk,
                    'daily': {str(y): {p: daily(data[y].get(c, {}).get(p, {}), days[y]) for p in PH} for y in years}}
             json.dump(one, open(os.path.join(OUT, 'area', c + '.json'), 'w'), separators=(',', ':'))
             n += 1
@@ -256,13 +265,13 @@ def share_card(pulse, eng, cur, last):
         dt = datetime.date.fromisoformat(iso); wk, dow = (dt - base).days // 7, dt.weekday()
         d.rectangle([x0 + wk * cw, y0 + dow * cw, x0 + wk * cw + cw - 4, y0 + dow * cw + cw - 4], fill=VERD if v < y['abs'] else RUST)
     d.line([(M, H - 54), (W - M, H - 54)], fill=BRASS, width=2)
-    d.text((M, H - 42), 'Every local authority, school, trust, constituency and ward. Source: Department for Education.', font=sans(20), fill=MUTED)
+    d.text((M, H - 42), 'Every school, local authority, county, constituency and ward. Source: DfE.', font=sans(20), fill=MUTED)
     d.text((W - M, H - 42), 'mrkdltn.com/attendance', font=sans(20, 600), fill=INK, anchor='ra')
     im.save(os.path.join(OUT, 'card.png'), optimize=True)
 
 
 # ---------------------------------------------------------------- schools (termly and full-year census statistics)
-SHARDS = 64
+SHARDS = 512          # about 45 schools a file; must match SHARDS in functions/attendance/school/[urn].js
 MIN_ENROL = 10          # no rate is shown for a school with fewer than 10 enrolments
 SCOLS = ['enrol', 'abs', 'unauth', 'pa', 'ill', 'hol_u']
 OFSTED = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement']
@@ -490,6 +499,15 @@ def schools():
     json.dump({'release': release, 'periods': periods, 'fy': fy, 'latest': latest, 'fy_last': fy_last, 'base': base, 'shards': SHARDS,
                'min_enrol': MIN_ENROL, 'cols': SCOLS, 'la_names': {c: names.get(c, c) for c in las}, 'bench': bench, 'kinds': kin},
               open(os.path.join(OUT, 'bench.json'), 'w'), separators=(',', ':'))
+    # what a page needs of that file to start: England's figures and the dates. A local authority's own are in bench/<la>.json,
+    # fetched for the school on screen; bench.json itself is only read by the home page's build (scripts/home)
+    json.dump({'release': release, 'periods': periods, 'fy': fy, 'latest': latest, 'fy_last': fy_last, 'base': base, 'shards': SHARDS,
+               'la_names': {c: names.get(c, c) for c in las}, 'min_enrol': MIN_ENROL, 'bench': {'E': bench['E']}, 'kinds': {'E': kin['E']}},
+              open(os.path.join(OUT, 'core.json'), 'w'), separators=(',', ':'))
+    os.makedirs(os.path.join(OUT, 'bench'), exist_ok=True)
+    for c in las:
+        json.dump({'bench': bench.get(c, {}), 'kinds': kin.get(c)}, open(os.path.join(OUT, 'bench', c + '.json'), 'w'), separators=(',', ':'))
+    json.dump(dist['S']['urn'], open(os.path.join(OUT, 'open.json'), 'w'), separators=(',', ':'))          # the schools the front door can open on
     withheld = sum(1 for u in current if not shown(rows[u][latest]))
     print(f'attendance schools: {len(current)} schools in {SHARDS} shards; {withheld} withheld (under {MIN_ENROL} enrolments); '
           f"{sum(1 for sh in shards for r in sh.values() if 'join' in r)} with a predecessor's history joined; "
@@ -593,7 +611,7 @@ def tidy(name):
     return ' '.join(out)
 
 
-G_KIND_SHARDS = {'t': 16, 'c': 16, 'w': 64, 'y': 1, 'a': 8}
+G_KIND_SHARDS = {'t': 16, 'c': 0, 'w': 64, 'y': 0, 'a': 0}          # how many files a kind's places share; 0: a file for each place, so a page fetches only its own. The same rule is in group.js, places.js and functions/attendance/group/index.js
 # Trusts are built but not published: Mark decided on 26 November 2026 that the trust pages should not go live at all.
 # With this False no trust is grouped, so no trust page, search entry or data file is written. Do not set it True without him.
 TRUSTS_LIVE = False
@@ -660,12 +678,12 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
                     (('a', m['la']) if m['la'] in county else None), (('y', slug(county[m['la']])) if m['la'] in county else None)):
             if key:
                 then.setdefault(key, []).append(u)
-    shards = {k: [dict() for _ in range(n)] for k, n in G_KIND_SHARDS.items()}
+    shards = {k: {} for k in G_KIND_SHARDS}
     index = {k: [] for k in ('k', 'id', 'name', 'n')}
     overview = {k: [] for k in G_KIND_SHARDS}
     ward_val = {}
     hist = {u: raw_history(u)[0] for u in current}
-    key = lambda kind, g: sum(ord(c) for c in g) % G_KIND_SHARDS[kind]
+    key = lambda kind, g: str(sum(ord(c) for c in g) % G_KIND_SHARDS[kind]) if G_KIND_SHARDS[kind] else '-' + g
     for (kind, gid), us in sorted(members.items()):
         if kind == 't' and len(us) < 2:
             continue
@@ -722,7 +740,7 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
             v = shown(rows[u].get(latest))
             rec['schools'].append([int(u), meta[u]['name'], meta[u]['phase'], meta[u]['town']] + (v[:2] + [v[3]] if v else [None, None, None])
                                   + ([meta[u].get('trust_joined', '')[:7] or None, tidy(meta[u]['trust_before']) if meta[u].get('trust_before') else None] if kind == 't' else []))
-        shards[kind][key(kind, gid)][gid] = rec
+        shards[kind].setdefault(key(kind, gid), {})[gid] = rec
         for k, v in (('k', kind), ('id', gid), ('name', name), ('n', len(us))):
             index[k].append(v)
         if kind != 'w' and (kind != 't' or big):
@@ -733,12 +751,12 @@ def groups_build(current, meta, rows, raw_history, shown, pool, periods, latest,
             overview[kind].append(row)
     out = os.path.join(OUT, 'grp')
     os.makedirs(out, exist_ok=True)
+    for f in glob.glob(os.path.join(out, '*.json')):          # clear an earlier build's files, trusts among them
+        os.remove(f)
     for kind in G_KIND_SHARDS:
-        if kind == 't' and not TRUSTS_LIVE:          # and clear any trust files left by an earlier build
-            for f in glob.glob(os.path.join(out, 't[0-9]*.json')) + glob.glob(os.path.join(out, 't_all.json')):
-                os.remove(f)
+        if kind == 't' and not TRUSTS_LIVE:
             continue
-        for i, sh in enumerate(shards[kind]):
+        for i, sh in shards[kind].items():
             json.dump(sh, open(os.path.join(out, f'{kind}{i}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
         json.dump(overview[kind], open(os.path.join(out, f'{kind}_all.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     # ward maps: one file per district, each ward with its outline and its primary schools' pooled rate where shown

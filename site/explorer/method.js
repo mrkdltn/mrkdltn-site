@@ -28,7 +28,12 @@
   // model.json, loaded once; figures drawn before it arrives are drawn again when it does
   let M = null; const pending = new Map();
   const later = (name) => { pending.set(name, () => dash.draw(name)); };
-  fetch('/explorer/data/model.json').then((r) => (r.ok ? r.json() : null)).then((m) => { M = m; pending.forEach((f) => f()); pending.clear(); }).catch(() => {});
+  // the similar-schools margins and their calibration check (Readings tab), from the build's fit (calibrate() in build_data.py)
+  const margins = () => { const c = M && M.margins; if (!c || !c.fit || !c.fit.a8 || !c.fit.em5) return; const A = c.fit.a8, E = c.fit.em5;
+    const P = (x) => (100 * x).toFixed(1).replace(/\.0$/, '') + '%', g = (x) => x.toFixed(1), rng = (f) => { const v = Object.values(f.beyond_by_cohort || {}).map((b) => b.beyond); return v.length ? P(Math.min(...v)) + ' to ' + P(Math.max(...v)) : ''; };
+    const fit = document.getElementById('oe-mfit'); if (fit) fit.textContent = 'For Attainment 8 the fitted spread is ' + g(A.sigma) + ' points per pupil (the pupil-level figure used before was 14.2), with a constant of ' + g(A.tau) + ', which gives ±' + g(A.margin_at_180) + ' points for a cohort of 180; for English and maths 5+ it is ' + g(E.sigma) + ' percentage points per pupil with a constant of ' + g(E.tau) + ', ±' + g(E.margin_at_180) + ' for 180.';
+    const mv = document.getElementById('oe-mmove'); if (mv) mv.textContent = 'With the old pupil-level margins, ' + P(A.beyond_old_margins) + ' of the ' + d3.format(',')(A.schools) + ' schools with results in both years saw their Attainment 8 gap to the same 50 similar schools move between 2024/25 and 2025/26 by more than the two years\' margins together allowed, and ' + P(E.beyond_old_margins) + ' for English and maths 5+, where 5% would be expected. With the calibrated margins the figures are ' + P(A.beyond_new_margins) + ' and ' + P(E.beyond_new_margins) + ', and across five bands of cohort size they run from ' + rng(A) + ' for Attainment 8 and ' + rng(E) + ' for English and maths, so small and large cohorts are treated alike.'; };
+  fetch('/explorer/data/model.json').then((r) => (r.ok ? r.json() : null)).then((m) => { M = m; margins(); pending.forEach((f) => f()); pending.clear(); }).catch(() => {});
   const used = () => (M ? ORDER.filter((k) => k !== 'polar4') : []);
   const z = (r, k) => (+r[k] - M.stats[k].mean) / M.stats[k].sd;
   const dist = (a, b) => used().reduce((s, k) => s + M.weights[k] * (z(a, k) - z(b, k)) ** 2, 0);

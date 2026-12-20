@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Curriculum Explorer · Mark Dalton</title>
+<title>Curriculum Explorer · mrkdltn.com</title>
 <meta name="description" content="The draft national curriculum for England beside the current one, subject by subject and key stage by key stage: what is carried over, what is reworked, what is new and what is left out.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://mrkdltn.com/curriculum/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Mark Dalton">
+<meta property="og:site_name" content="mrkdltn.com">
 <meta property="og:title" content="Curriculum Explorer">
 <meta property="og:description" content="The draft national curriculum beside the current one, statement by statement. Free, built from the published texts.">
 <meta property="og:url" content="https://mrkdltn.com/curriculum/">
@@ -23,16 +22,17 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/assets/chartbar.css">
 <link rel="stylesheet" href="/curriculum/curriculum.css">
 </head>
 <body class="explorer cc-page">
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/" aria-current="page">Curriculum<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
 </div></header>
 
 <div class="ax-hero cc-hero"><canvas id="cc-tex" class="cc-tex"></canvas><div class="ax-hero-in">
-  <nav class="ax-nav cc-pages" aria-label="Curriculum Explorer"><a href="/curriculum/" aria-current="page">Subjects</a><a href="/curriculum/gcse/">GCSE</a><a href="/curriculum/threads/">Threads</a></nav>
+  <nav class="ax-nav cc-pages" aria-label="Curriculum Explorer"><a href="/curriculum/" aria-current="page">Subjects</a><a href="/curriculum/gcse/">GCSE</a><a href="/curriculum/threads/">Threads</a><a href="/curriculum/languages/">Languages lists</a></nav>
   <header class="ax-top">
     <p class="ax-label">Curriculum Explorer · Subjects</p>
     <h1 id="cc-h1">The draft national curriculum beside the current one</h1>
@@ -42,9 +42,11 @@
     <label class="ax-field"><span>Subject</span>
       <select id="cc-subj" class="ax-select"></select></label>
     <div class="ax-field"><span id="cc-ks-l">Key stage</span>
-      <div class="ax-seg cc-seg" id="cc-ks" role="group" aria-labelledby="cc-ks-l"></div></div>
+      <div class="ax-seg cc-seg" id="cc-ks" role="group" aria-labelledby="cc-ks-l"></div>
+      <p id="cc-ks-note" class="cc-gapnote" hidden></p></div>
     <div class="ax-field" hidden><span id="cc-yr-l">Year</span>
-      <div class="ax-seg cc-seg" id="cc-yr" role="group" aria-labelledby="cc-yr-l"></div></div>
+      <div class="ax-seg cc-seg" id="cc-yr" role="group" aria-labelledby="cc-yr-l"></div>
+      <p id="cc-yr-note" class="cc-gapnote" hidden>Not set out year by year: both curricula give years only for English, mathematics and science.</p></div>
     <div class="ax-field" hidden><span id="cc-part-l">Part</span>
       <div class="ax-seg cc-seg" id="cc-part" role="group" aria-labelledby="cc-part-l"></div></div>
   </div>
@@ -120,7 +122,7 @@
     <h2 id="cc-move-h"></h2>
     <p class="ax-sub">Every draft statement with a counterpart in the current curriculum, placed by the key stage it sits in now (rows) and in the draft (columns). The diagonal is content at the same stage in both; above it, the draft places it later; below it, earlier. Select a square to list its statements.</p>
     <div class="ax-two cc-move">
-      <div id="cc-matrix" class="cc-chart"></div>
+      <div><div id="cc-matrix" class="cc-chart"></div></div>
       <div id="cc-move-list"></div>
     </div>
   </section>
@@ -129,7 +131,7 @@
     <h2 id="cc-year-h"></h2>
     <p class="ax-sub">Primary English, mathematics and science are set out by year, or by pairs of years, in both curricula. Every draft statement with a counterpart today that is also set out by year, placed by its year today (rows) and in the draft (columns). A ringed square is content in the same year in both, counting pairs of years that overlap; to the right the draft places it later, to the left earlier. Choose a year above to pick it out. Select a square to list its statements.</p>
     <div class="ax-two cc-move">
-      <div id="cc-years" class="cc-chart"></div>
+      <div><div id="cc-years" class="cc-chart"></div></div>
       <div id="cc-year-list"></div>
     </div>
   </section>
@@ -137,7 +139,7 @@
     <p class="cc-kick">How each stage builds on the last</p>
     <h2 id="cc-build-h"></h2>
     <p class="ax-sub"><b>Builds on</b>: for each statement in a key stage, how close the nearest statement in the key stage before it is, averaged (0 to 100). Higher means a stage revisits and extends what came before; lower means it moves to different ground. <b>Fresh</b>: the share of a key stage’s statements with nothing close to them in any earlier key stage.</p>
-    <div class="ax-two">
+    <div class="ax-two cc-pair">
       <div><h3 class="cc-h3">Builds on the stage before</h3><div id="cc-build" class="cc-chart"></div></div>
       <div><h3 class="cc-h3">Fresh at this stage</h3><div id="cc-fresh" class="cc-chart"></div></div>
     </div>
@@ -167,6 +169,14 @@
 
   <!-- All subjects -->
   <section class="ax-card" data-tab="all" data-title="All subjects">
+    <p class="cc-kick">Size of change</p>
+    <h2 id="cc-change-h"></h2>
+    <p class="ax-sub">For each subject: how long each curriculum is, and what happens to its statements. <b>Carried over</b>: a draft statement near-identical to one today. <b>Reworked</b>: a draft statement that says the same thing as one today in different words (reworded). <b>Related only</b>: the same topic as a statement today, but not a counterpart. <b>New</b>: nothing close today (added). <b>Not in the draft</b>: a statement of today’s curriculum with nothing close in the draft (removed). The first four add up to the draft’s statements. <b>Listed items</b>: the draft’s word list items and sounds in languages, counted but not matched.</p>
+    <div class="ax-field cc-change-ctl"><span id="cc-change-l">Key stage</span><div class="ax-seg cc-seg cc-seg-light" id="cc-change-ks" role="group" aria-labelledby="cc-change-l"></div></div>
+    <div id="cc-change" class="cc-tablewrap" tabindex="0" role="region" aria-labelledby="cc-change-h"></div>
+    <p class="cc-src" id="cc-change-src"></p>
+  </section>
+  <section class="ax-card" data-tab="all">
     <p class="cc-kick">All subjects</p>
     <h2 id="cc-all-h"></h2>
     <p class="ax-sub">Select a figure to open that subject at that key stage. <b>Shared content</b>, 0 to 100: of each curriculum’s statements, the share that has a counterpart (carried over or reworked) in the other, combined as a harmonic mean so that a high score needs both. A blank cell is a key stage one of the two curricula does not cover.</p>
@@ -185,13 +195,18 @@
     <h2>How the comparison is made</h2>
     <div id="cc-method"></div>
   </section>
+  <section id="feedback" class="ax-card" data-tool="Curriculum Explorer" data-ask="which subject, which key stage, which statement, what you expected to see"></section>
 </main>
 
 <footer class="site-foot noprint"><div class="wrap">
-  <span>© 2026 Mark Dalton. Contains public sector information licensed under the Open Government Licence v3.0. Views are my own.</span>
+  <span>© 2026 mrkdltn.com. Contains public sector information licensed under the Open Government Licence v3.0. Views are my own.</span>
   <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
 </div></footer>
 <div class="cc-tip" id="cc-tip" role="status" hidden></div>
+<script src="/assets/feedback.js"></script>
+<script src="/attendance/tools.js"></script>
+<script src="/assets/chartbar.js"></script>
+<script src="/curriculum/bars.js"></script>
 <script src="/curriculum/curriculum.js"></script>
 </body>
 </html>

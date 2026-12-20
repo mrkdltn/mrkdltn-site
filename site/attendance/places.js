@@ -3,11 +3,11 @@
 (function () {
   const host = document.getElementById('ax-places'); if (!host || !window.AXtools) return;
   const pc = (v) => (v == null ? '' : (Math.round(v / 10) / 10).toFixed(1) + '%');
-  let bench = null; const get = (u) => fetch(u).then((r) => r.json()), cache = new Map(), once = (u) => { if (!cache.has(u)) cache.set(u, get(u)); return cache.get(u); };
-  const SH = {t: 16, c: 16, w: 64, y: 1, a: 8}, PH = {P: 'primary', S: 'secondary', X: 'special'};
-  const figure = (p) => once('/attendance/data/bench.json').then((B) => { bench = B;
+  let bench = null; const get = (u) => fetch(u).then((r) => r.json()), cache = new Map(window.AXcore ? [['/attendance/data/core.json', window.AXcore]] : []), once = (u) => { if (!cache.has(u)) cache.set(u, get(u)); return cache.get(u); };
+  const SH = {t: 16, c: 0, w: 64, y: 0, a: 0}, PH = {P: 'primary', S: 'secondary', X: 'special'};
+  const figure = (p) => once('/attendance/data/core.json').then((B) => { bench = B;
     if (p.kind === 'school') return once(`/attendance/data/sch/${(+p.id) % B.shards}.json`).then((j) => { const s = j[p.id], v = s && s.h[B.latest]; return v ? {t: `${pc(v[1])} overall absence`, per: B.latest, v: pc(v[1])} : null; });
-    if (p.kind === 'group') { const [k, id] = String(p.id).split(/:(.*)/); const sh = [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k];
+    if (p.kind === 'group') { const [k, id] = String(p.id).split(/:(.*)/); const sh = SH[k] ? [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k] : '-' + encodeURIComponent(id);          /* the same rule is in group.js */
       return once(`/attendance/data/grp/${k}${sh}.json`).then((j) => { const g = j[id]; if (!g) return ''; const ph = ['S', 'P', 'X'].find((x) => g.bench[x] && g.bench[x][B.latest]); return ph ? {t: `${pc(g.bench[ph][B.latest][0])} in its ${PH[ph]} schools`, per: B.latest + ph, v: pc(g.bench[ph][B.latest][0])} : null; }); }
     return once('/attendance/data/pulse.json').then((P) => { const y = String(P.years[P.years.length - 1]), v = P.ytd[p.id] && P.ytd[p.id][y] && P.ytd[p.id][y].A; return v ? {t: `${pc(v.abs)} so far this year`, per: P.release.published, v: pc(v.abs)} : null; });
   }).catch(() => null);
@@ -19,7 +19,7 @@
       if (r.p !== f.per) { all[href] = {p: f.per, v: f.v, pv: r.v, t: now}; localStorage.setItem(MOVED, JSON.stringify(all)); return r.v; }
       return r.pv && r.t && now - r.t < FORTNIGHT ? r.pv : null; } catch (e) { return null; } };
   const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
-  const when = () => once('/attendance/data/bench.json').then((B) => { if (host.querySelector('.ax-places-when')) return; const r = B.release || {}, a = r.autumn_spring, y = r.in_year; if (!a) return;
+  const when = () => once('/attendance/data/core.json').then((B) => { if (host.querySelector('.ax-places-when')) return; const r = B.release || {}, a = r.autumn_spring, y = r.in_year; if (!a) return;
     const p = document.createElement('p'); p.className = 'ax-places-when';
     p.innerHTML = `<b>How fresh the figures are.</b> Schools and areas: ${a.release.replace(/^Autumn and spring term /, 'autumn and spring terms ')}, published ${fmt(a.published)}, updated each term.` + (y ? ` <a href="/attendance/areas/">This school year so far</a>: to ${fmt(y.to)}, updated about every two weeks in term time.` : '');
     host.appendChild(p); }).catch(() => {});
@@ -38,5 +38,5 @@
     if (html && !(old && old.dataset.k === html)) { const d = document.createElement('p'); d.className = 'ax-places-cmp'; d.dataset.k = html; d.innerHTML = html; host.insertBefore(d, host.querySelector('.ax-places-when')); }
   };
   new MutationObserver(() => setTimeout(decorate, 50)).observe(host, {childList: true, subtree: false});
-  setTimeout(decorate, 400);
+  if (window.AXcore) decorate(); else setTimeout(decorate, 400);
 })();

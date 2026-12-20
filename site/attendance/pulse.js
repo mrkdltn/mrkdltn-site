@@ -1,5 +1,5 @@
 /* Attendance Explorer: the pulse (national, regional and local authority, from the DfE's in-year data).
-   Data: /attendance/data/pulse.json (England by day, every area by week) and area/<code>.json (one area by day).
+   Data: /attendance/data/pulse.json (England by day and week, every area's year so far and latest week) and area/<code>.json (one area by day and week).
    Rates arrive as hundredths of a percentage point; null means withheld. Nothing animates. */
 (function () {
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', UNLIT = '#E3E6EB', GRID = '#EEF1F5', LAST = '#A9B2C1';
@@ -16,6 +16,14 @@
   const mean = (a) => { const b = a.filter((x) => x != null); return b.length ? d3.mean(b) : null; };
 
   let P, state = {area: null, phase: 'A'}, areaCache = new Map(), byCode = new Map(), cur, prev;
+
+  // ---- the bar under every chart: Chart / Table, Download and the source
+  const {r1, g1, pct: PCT, pts: PTS} = AXtools.T, where = () => byCode.get(state.area).n, cap = (t) => t.replace(/^./, (c) => c.toUpperCase());
+  const X = AXtools.bars({file: () => (P ? where() + (state.phase === 'A' ? '' : ' ' + PHASE[state.phase]) : ''), say: 'A reading of the data, not a judgement.'}), put = X.put;
+  const asOf = () => { const d = P.days[cur]; return 'Department for Education, Pupil attendance in schools, figures to ' + fmtD(d[d.length - 1], {day: 'numeric', month: 'long', year: 'numeric'}) + ' (published ' + fmtD(P.release.published, {day: 'numeric', month: 'long', year: 'numeric'}) + ')'; };
+  const mountBars = () => { const s = {source: () => asOf() + '.'}; X.add('ax-ribbon', 'absence-day-by-day', s); X.add('ax-weeks', 'absence-week-by-week', s); X.add('ax-dow', 'absence-by-weekday', s); X.add('ax-reasons', 'reasons-for-absence', s);
+    X.add('ax-hex', 'absence-by-local-authority', {source: () => asOf() + '; hexagon layout from Open Innovations.'}); X.add('ax-change', 'absence-against-last-year', s); };
+  const WHO = () => cap(PHASE[state.phase]) + (state.area === P.areas[0].c ? ' in England.' : ' in ' + where() + '.');
 
   // ---- tooltip (hover on desktop, tap on phones), always kept on screen
   const tip = $('ax-tip');
@@ -43,9 +51,10 @@
     if (state.area !== P.areas[0].c) p.set('area', state.area); if (state.phase !== 'A') p.set('phase', state.phase);
     const s = p.toString(); history.replaceState(null, '', location.pathname + location.search + (s ? '#' + s : '')); };          // the search part holds the open tab
 
-  const daily = (code) => {
-    if (code === P.areas[0].c) return Promise.resolve(P.england);
-    if (!areaCache.has(code)) areaCache.set(code, d3.json('/attendance/data/area/' + code + '.json').then((j) => j.daily));
+  // one area's days and weeks: England's come with pulse.json, every other area has a file of its own
+  const areaFile = (code) => {
+    if (P && code === P.areas[0].c) return Promise.resolve({daily: P.england, weekly: P.weekly[code]});
+    if (!areaCache.has(code)) { const f = d3.json('/attendance/data/area/' + code + '.json'); f.catch(() => areaCache.delete(code)); areaCache.set(code, f); }          // a failed fetch is tried again next time
     return areaCache.get(code);
   };
   // weeks of the school year line up across years by counting from the Monday of the week holding 1 September
@@ -59,9 +68,10 @@
     k.hidden = !text; k.textContent = label; h2.textContent = text || label; };
 
   function head() {
+    if (window.AXready) AXready();
     const a = byCode.get(state.area), eng = P.areas[0].c, ph = state.phase;
     const y = P.ytd[a.c][cur][ph], yl = P.ytd[a.c][prev] && P.ytd[a.c][prev][ph], e = P.ytd[eng][cur][ph];
-    const w = P.weekly[a.c][cur][ph].abs; let li = w.length - 1; while (li >= 0 && w[li] == null) li--;
+    const [li, lw] = P.latest[a.c][ph] || [-1, null];          // the latest week with a figure
     const first = P.days[cur][0], last = P.days[cur][P.days[cur].length - 1];
     $('ax-name').textContent = a.n + (ph === 'A' ? '' : ': ' + PHASE[ph]);
     document.body.dataset.axTitle = a.n + ': absence in ' + PHASE[ph];   // the title on saved images
@@ -80,7 +90,7 @@
     if (a.l === 'la' && window.AXsearch) el.innerHTML += `<span class="ax-more-link"><a href="${AXsearch.ghref('a', a.c)}">Schools, pupil groups and comparisons for ${a.n}</a></span>`;
     const k = [
       ['Overall absence since September', pc(y.abs), yl ? 'same point last year ' + pc(yl.abs) : ''],
-      ['Latest week, from ' + (li >= 0 ? fmtD(P.weeks[cur][li], {day: 'numeric', month: 'short'}) : ''), li >= 0 ? pc(w[li]) : '–', a.l !== 'national' ? 'England ' + pc(P.weekly[eng][cur][ph].abs[li]) : ''],
+      ['Latest week, from ' + (li >= 0 ? fmtD(P.weeks[cur][li], {day: 'numeric', month: 'short'}) : ''), li >= 0 ? pc(lw) : '–', a.l !== 'national' && li >= 0 ? 'England ' + pc(P.weekly[eng][cur][ph].abs[li]) : ''],
       ['Authorised absence', pc(y.auth), 'of which illness ' + pc(y.ill)],
       ['Unauthorised absence', pc(y.unauth), 'of which holiday ' + pc((y.x || y).hol_u, 2)],
     ];
@@ -113,16 +123,19 @@
       tipOn(r, (c) => `<b>${fmtD(c.iso)}</b><br>Overall absence ${pc(c.v)}<br>Authorised ${pc(c.au)} · unauthorised ${pc(c.un)}`);
     });
     key(el, [AXc.legend(mid, span, 'England so far this year'), 'Green is lower absence than England’s average for the year so far, rust higher']);
+    put('ax-ribbon', () => ({cols: [{t: 'School day'}, PCT('Overall absence'), PCT('Authorised'), PCT('Unauthorised')], rows: years.flatMap((y) => P.days[y].map((iso, i) => ({iso, i})).filter((c) => D[y][ph].abs[c.i] != null).map((c) => ({cells: [fmtD(c.iso, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'})].concat([D[y][ph].abs[c.i], D[y][ph].auth[c.i], D[y][ph].unauth[c.i]].map(r1))}))),
+      note: WHO() + ' This school year first, then last year. Days with no figure are left out.'}));
     const v = D[cur][ph].abs.filter((x) => x != null);
     const i = D[cur][ph].abs.indexOf(d3.max(v));
     $('ax-ribbon-r').innerHTML = v.length ? `Absence so far this year was highest on <b>${fmtD(P.days[cur][i], {weekday: 'long', day: 'numeric', month: 'long'})}</b>, at <b>${pc(D[cur][ph].abs[i])}</b>.` : '';
   }
 
   // ---- week by week
-  function weeks() {
+  function weeks(mine) {          // the weeks of the area on screen; England's are always to hand
     const el = $('ax-weeks'), ph = state.phase, a = byCode.get(state.area), eng = P.areas[0].c, W = width(el), H = Math.round(Math.min(340, W * 0.72));
     const m = {t: 12, r: 14, b: 30, l: 40}, s = svg(el, W, H, 'Overall absence each week, this year and last');
-    const ser = (code, y) => (P.weekly[code][y] ? P.weeks[y].map((iso, i) => ({x: Math.round((Date.parse(iso + 'T00:00:00Z') - base(y)) / 6048e5), v: P.weekly[code][y][ph].abs[i], iso})) : []);
+    const of = (code) => (code === eng ? P.weekly[eng] : mine);
+    const ser = (code, y) => (of(code)[y] ? P.weeks[y].map((iso, i) => ({x: Math.round((Date.parse(iso + 'T00:00:00Z') - base(y)) / 6048e5), v: of(code)[y][ph].abs[i], iso})) : []);
     const lines = [{d: ser(a.c, prev), c: LAST, w: 2, n: ay(prev)}];
     if (a.c !== eng) lines.push({d: ser(eng, cur), c: MUTED, w: 2, n: 'England ' + ay(cur)});
     lines.push({d: ser(a.c, cur), c: INK, w: 3, n: ay(cur)});
@@ -136,6 +149,8 @@
     lines.forEach((l) => { s.append('path').attr('d', line(l.d)).attr('fill', 'none').attr('stroke', l.c).attr('stroke-width', l.w).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
       const dots = s.append('g').selectAll('circle').data(l.d.filter((p) => p.v != null)).join('circle').attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.v)).attr('r', 9).attr('fill', 'transparent');
       tipOn(dots, (p) => `<b>${l.n}</b><br>Week of ${fmtD(p.iso, {day: 'numeric', month: 'long', year: 'numeric'})}<br>Overall absence ${pc(p.v)}`); });
+    put('ax-weeks', () => { const now = lines.slice().reverse(), at = (l, x) => l.d.find((q) => q.x === x), xs = [...new Set(lines.flatMap((l) => l.d.filter((q) => q.v != null).map((q) => q.x)))].sort(d3.ascending), wk = (q) => (q ? fmtD(q.iso, {day: 'numeric', month: 'short'}) : null)          /* the heading gives the year */;
+      return {cols: [{t: 'Week from, ' + ay(cur)}].concat(now.map((l) => PCT(l.c === INK ? where() + ', ' + l.n : l.c === LAST ? where() + ', ' + l.n : l.n)), [{t: 'Week from, ' + ay(prev)}]), rows: xs.map((x) => ({cells: [wk(at(lines[lines.length - 1], x))].concat(now.map((l) => r1((at(l, x) || {}).v)), [wk(at(lines[0], x))]), x})), note: 'Overall absence in ' + PHASE[ph] + '. Weeks are set beside the same week of last school year, counted from the start of September.'}; });
     const lastP = lines[lines.length - 1].d.filter((p) => p.v != null).pop();
     if (lastP) s.append('path').attr('d', d3.symbol(d3.symbolDiamond, 90)()).attr('transform', `translate(${x(lastP.x)},${y(lastP.v)})`).attr('fill', INK).attr('pointer-events', 'none');
     key(el, lines.slice().reverse().map((l) => `<i class="ln" style="border-color:${l.c}"></i>${l.n}`));
@@ -147,7 +162,7 @@
     const g = [0, 1, 2, 3, 4].map((d) => { const ix = P.days[cur].map((iso, i) => (dowIx(iso) === d ? i : -1)).filter((i) => i >= 0);
       return {d, au: mean(ix.map((i) => D[cur][ph].auth[i])), un: mean(ix.map((i) => D[cur][ph].unauth[i]))}; });
     const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-    if (g.some((b) => b.au == null)) { el.innerHTML = ''; $('ax-dow-r').textContent = 'There are too few sessions here to show each weekday.'; return; }
+    if (g.some((b) => b.au == null)) { put('ax-dow', null); el.innerHTML = ''; $('ax-dow-r').textContent = 'There are too few sessions here to show each weekday.'; return; }
     const m = {t: 22, r: 8, b: 28, l: 40}, s = svg(el, W, H, 'Average absence by day of the week');
     const x = d3.scaleBand([0, 1, 2, 3, 4], [m.l, W - m.r]).padding(0.28), y = d3.scaleLinear([0, d3.max(g, (b) => b.au + b.un) * 1.08], [H - m.b, m.t]).nice(4);
     y.ticks(4).forEach((t) => { s.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', GRID);
@@ -159,6 +174,7 @@
     b.append('text').attr('x', (d) => x(d.d) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => (W < 420 ? names[d.d].slice(0, 3) : names[d.d]));
     tipOn(b, (d) => `<b>${names[d.d]}s</b><br>Authorised ${pc(d.au)}<br>Unauthorised ${pc(d.un)}`);
     key(el, [`<i style="background:${INK}"></i>Unauthorised`, `<i style="background:${LAST}"></i>Authorised`]);
+    put('ax-dow', () => ({cols: [{t: 'Day'}, PCT('Overall absence'), PCT('Authorised'), PCT('Unauthorised')], rows: g.map((b) => ({cells: [names[b.d], r1(b.au + b.un), r1(b.au), r1(b.un)]})), note: WHO() + ' The average of the days so far this school year. Each figure is rounded once, so the parts can differ from the total by 0.1.'}));
     const mid = mean([1, 2, 3].map((i) => g[i].au + g[i].un)), fri = g[4].au + g[4].un, mon = g[0].au + g[0].un;
     $('ax-dow-r').innerHTML = `Absence averaged <b>${pc(fri)}</b> on Fridays and <b>${pc(mon)}</b> on Mondays, against <b>${pc(mid)}</b> from Tuesday to Thursday.`;
   }
@@ -171,7 +187,7 @@
     { const y = P.ytd[a.c][cur][ph]; finding(el.closest('section').querySelector('h2'), 'The reasons recorded for absence', y && y.abs ? `Illness accounts for ${Math.round(100 * y.ill / y.abs)}% of the absence recorded so far this year, and unauthorised holiday for ${Math.round(100 * y.hol_u / y.abs)}%` : null); }
     const rows = [[a.n + ', ' + ay(cur), P.ytd[a.c][cur][ph]], [a.n + ', same point ' + ay(prev), P.ytd[a.c][prev] && P.ytd[a.c][prev][ph]]];
     if (a.c !== eng) rows.push(['England, ' + ay(cur), P.ytd[eng][cur][ph]]);
-    const R = rows.filter((r) => r[1]); if (!R.length) { el.innerHTML = ''; return; }
+    const R = rows.filter((r) => r[1]); if (!R.length) { put('ax-reasons', null); el.innerHTML = ''; return; }
     const rh = 56, m = {l: 0, r: 46, t: 4}, H = R.length * rh + m.t, s = svg(el, W, H, 'Absence by recorded reason');
     const x = d3.scaleLinear([0, d3.max(R, (r) => r[1].abs)], [m.l, W - m.r]);
     R.forEach((r, i) => { const g = s.append('g').attr('transform', `translate(0,${m.t + i * rh})`); let acc = 0;
@@ -180,6 +196,7 @@
       const rect = g.selectAll('rect').data(segs).join('rect').attr('x', (d) => x(d.x0)).attr('y', 22).attr('height', 22).attr('width', (d) => Math.max(0, x(d.x0 + d.v) - x(d.x0) - 1)).attr('fill', (d) => d.c);
       tipOn(rect, (d) => `<b>${d.n}</b><br>${pc(d.v, 2)} of possible sessions<br>${Math.round(100 * d.v / acc)}% of all absence`);
       g.append('text').attr('class', 'strong').attr('x', x(acc) + 6).attr('y', 38).text(pc(r[1].abs)); });
+    put('ax-reasons', () => ({cols: [{t: 'Place and year'}, PCT('Overall absence')].concat(parts.map((p) => PCT(p[0], 2))), rows: R.map((r) => ({me: r === rows[0], cells: [r[0], r1(r[1].abs)].concat(parts.map((p) => Math.round(Math.max(0, p[1](r[1].x || r[1]))) / 100))})), note: cap(PHASE[ph]) + '. Shares of all possible sessions since September.'}));
     key(el, parts.map((p) => `<i style="background:${p[2]}"></i>${p[0]}`));
   }
 
@@ -195,13 +212,15 @@
     const vals = las.map((d) => d.v).filter((v) => v != null).sort(d3.ascending), lo = d3.quantile(vals, 0.03), hi = d3.quantile(vals, 0.97);
     const mid = (P.ytd[P.areas[0].c][cur][ph] || {}).abs || d3.median(vals), span = Math.max(hi - mid, mid - lo);
     const s = svg(el, Math.ceil((qs[1] - qs[0] + 1) * Math.sqrt(3) * size + 4), H, 'Map of local authorities shaded by overall absence');
-    s.style('max-width', '520px').style('margin', '0 auto');
+    s.attr('role', 'group').style('max-width', '520px')          /* its hexagons can be reached one by one, so it is not a single image */.style('margin', '0 auto');
     const g = s.append('g').attr('class', 'ax-hexes').selectAll('path').data(las).join('path').attr('d', dpath).attr('transform', (d) => `translate(${px(d)},${py(d)})`)
       .attr('fill', (d) => AXc.div(d.v, mid, span))
       .attr('tabindex', 0).attr('role', 'button').attr('aria-label', (d) => `${d.a.n}: ${pc(d.v)}`);
     g.on('pointerenter pointermove', (ev, d) => showTip(ev, `<b>${d.a.n}</b><br>Overall absence ${pc(d.v)}`)).on('pointerleave', hideTip)
       .on('click', (ev, d) => { ev.stopPropagation(); pick(d.a.c); showTip(ev, `<b>${d.a.n}</b><br>Overall absence ${pc(d.v)}`); })
       .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(d.a.c); } });
+    { const D = las.slice().sort((a, b) => (b.a.c === state.area) - (a.a.c === state.area) || a.a.n.localeCompare(b.a.n, 'en-GB')), e = (P.ytd[P.areas[0].c][cur][ph] || {}).abs;
+      put('ax-hex', () => ({cols: [{t: 'Local authority'}, PCT('Overall absence'), PTS('Difference from England')], rows: (e == null ? [] : [{cells: ['England', r1(e), null]}]).concat(D.map((d) => ({me: d.a.c === state.area, cells: [d.a.n, r1(d.v), g1(d.v, e)]}))), note: cap(PHASE[ph]) + ', since September. In alphabetical order, after England' + (D[0].a.c === state.area ? ' and ' + D[0].a.n : '') + '. A dash means no figure is shown.'})); }
     const me = las.find((d) => d.a.c === state.area);
     if (me) s.append('path').attr('d', dpath).attr('transform', `translate(${px(me)},${py(me)}) scale(1.12)`).attr('fill', 'none').attr('stroke', '#C9A24B').attr('stroke-width', 3).attr('pointer-events', 'none');
     key(el, [AXc.legend(mid, span, 'England'), me ? `<i style="background:none;border:2px solid #C9A24B"></i>${me.a.n}` : 'Green is lower absence than England, rust higher']);
@@ -211,7 +230,7 @@
   function change() {
     const el = $('ax-change'), ph = state.phase, W = width(el), H = Math.round(Math.min(420, W * 0.86)), m = {t: 12, r: 14, b: 40, l: 46};
     const las = P.areas.filter((a) => a.l === 'la').map((a) => ({a, x: P.ytd[a.c][prev] && P.ytd[a.c][prev][ph] && P.ytd[a.c][prev][ph].abs, y: P.ytd[a.c][cur][ph] && P.ytd[a.c][cur][ph].abs})).filter((d) => d.x != null && d.y != null);
-    if (!las.length) { el.innerHTML = ''; $('ax-change-r').textContent = ''; return; }
+    if (!las.length) { put('ax-change', null); el.innerHTML = ''; $('ax-change-r').textContent = ''; return; }
     const ext = d3.extent(las.flatMap((d) => [d.x, d.y])), pad = (ext[1] - ext[0]) * 0.06, dom = [ext[0] - pad, ext[1] + pad];
     const s = svg(el, W, H, 'Overall absence this year against the same point last year, by local authority');
     const x = d3.scaleLinear(dom, [m.l, W - m.r]), y = d3.scaleLinear(dom, [H - m.b, m.t]);
@@ -227,6 +246,8 @@
     c.on('pointerenter pointermove', (ev, d) => showTip(ev, html(d))).on('pointerleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); pick(d.a.c); showTip(ev, html(d)); });
     const me = las.find((d) => d.a.c === state.area);
     if (me) tipOn(s.append('path').datum(me).attr('d', d3.symbol(d3.symbolDiamond, 150)()).attr('transform', `translate(${x(me.x)},${y(me.y)})`).attr('fill', INK).attr('stroke', '#fff'), html);
+    { const D = las.slice().sort((a, b) => (b.a.c === state.area) - (a.a.c === state.area) || a.a.n.localeCompare(b.a.n, 'en-GB'));
+      put('ax-change', () => ({cols: [{t: 'Local authority'}, PCT(ay(cur) + ' so far'), PCT('Same point in ' + ay(prev)), PTS('Change')], rows: D.map((d) => ({me: d.a.c === state.area, cells: [d.a.n, r1(d.y), r1(d.x), g1(d.y, d.x)]})), note: 'Overall absence in ' + PHASE[ph] + '. In alphabetical order' + (D[0].a.c === state.area ? ', after ' + D[0].a.n : '') + '. Changes are worked out before rounding.'})); }
     const lower = las.filter((d) => d.y < d.x).length, higher = las.filter((d) => d.y > d.x).length;      // counted on the unrounded figures
     key(el, [`<i style="background:${AXc.VERD};border-radius:50%;width:10px"></i>Lower than last year`, `<i style="background:${AXc.RUST};border-radius:50%;width:10px"></i>Higher`, `<i style="background:${AXc.SLATE};border-radius:50%;width:10px"></i>The same`].concat(me ? [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${me.a.n}`] : []));
     finding(el.closest('section').querySelector('h2'), 'Against the same point last year', `Absence is lower than at the same point last year in ${lower} of ${las.length} local authorities`);
@@ -238,12 +259,13 @@
   function draw() {
     writeHash();
     document.querySelectorAll('#ax-phase button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === state.phase)));
-    head(); weeks(); reasons(); hex(); change();
+    head(); reasons(); hex(); change();
     const t = ++token;
-    daily(state.area).then((D) => { if (t === token) { ribbon(D); dow(D); } })
-      .catch(() => { $('ax-ribbon').textContent = 'The daily figures for this area could not be loaded. Please try again.'; });
+    areaFile(state.area).then((F) => { if (t === token) { ribbon(F.daily); weeks(F.weekly); dow(F.daily); } })
+      .catch(() => { if (t !== token) return; ['ax-ribbon', 'ax-weeks', 'ax-dow'].forEach((id) => { put(id, null); $(id).textContent = 'The figures for this area could not be loaded. Please try again.'; }); });
   }
 
+  { const c = new URLSearchParams(location.hash.slice(1)).get('area'); if (/^E(0|12)\d+$/.test(c)) areaFile(c); }          // a shared link names its area: fetch both files at once
   d3.json('/attendance/data/pulse.json').then((j) => {
     P = j; cur = String(P.years[P.years.length - 1]); prev = P.years.length > 1 ? String(P.years[P.years.length - 2]) : null;
     P.areas.forEach((a) => byCode.set(a.c, a)); state.area = P.areas[0].c; readHash();
@@ -257,7 +279,7 @@
     $('ax-src').textContent = `version ${P.release.version}, published ${fmtD(P.release.published, {day: 'numeric', month: 'long', year: 'numeric'})}, covering ${fmtD(P.days[cur][0], {day: 'numeric', month: 'long'})} to ${fmtD(last, {day: 'numeric', month: 'long', year: 'numeric'})}`;
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); addEventListener('ax-redraw', draw);
     addEventListener('hashchange', () => { readHash(); sel.value = state.area; draw(); });
-    draw();
+    mountBars(); draw();
     if (window.AXtools) { AXtools.renderPins($('ax-places')); const was = AXtools.seen('pulse', P.release.published);
       if (was && was !== P.release.published) { const n = $('ax-new'); n.hidden = false; n.textContent = `New since your last visit: the DfE published figures to ${fmtD(last, {day: 'numeric', month: 'long'})} on ${fmtD(P.release.published, {day: 'numeric', month: 'long'})}.`; } }
     if (window.AXsearch) AXsearch($('ax-q'), $('ax-qlist'), AXsearch.go, true);

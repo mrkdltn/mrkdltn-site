@@ -1,0 +1,618 @@
+{
+ "summary": {
+  "date": "2026-12-04",
+  "n": 60,
+  "agree": 59,
+  "error_rate": 1.7,
+  "how": "Key stage 3 items drawn at random, 10 found and 10 not found by the rule in each of French, German and Spanish (seed 20261204). Each was read against every Annex E entry sharing its first four letters or its English meaning, and judged found when the item (or each content word of a phrase) is an Annex E headword. The check also found three slips in how forms were split (dangereux/se, lo / la, ¿cuál?); they were fixed and changed no verdict in the sample.",
+  "misses": [
+   "Erfolg haben"
+  ],
+  "found_n": 30,
+  "found_agree": 30,
+  "none_n": 30,
+  "none_agree": 29
+ },
+ "rows": [
+  {
+   "n": 1,
+   "lang": "fr",
+   "id": "subcontentdescriptor-look-for-869c49df",
+   "item": "chercher",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 2,
+   "lang": "fr",
+   "id": "subcontentdescriptor-to-for-her-68660fac",
+   "item": "lui",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 3,
+   "lang": "fr",
+   "id": "subcontentdescriptor-dangerous-b07b942b",
+   "item": "dangereux/se",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 4,
+   "lang": "fr",
+   "id": "subcontentdescriptor-time-oclock-4a1c9760",
+   "item": "heure (f)",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 5,
+   "lang": "fr",
+   "id": "subcontentdescriptor-serious-a9d998b4",
+   "item": "sérieux / sérieuse",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 6,
+   "lang": "fr",
+   "id": "subcontentdescriptor-no-longer-not-any-more-7903f750",
+   "item": "ne…plus",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 7,
+   "lang": "fr",
+   "id": "subcontentdescriptor-recognise-35074744",
+   "item": "reconnaître",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 8,
+   "lang": "fr",
+   "id": "subcontentdescriptor-my-your-familiar-singular-his-her-its-e-g-my-dog-your-cats-8602db51",
+   "item": "mon, ma, mes, ton, ta, tes, son, sa, ses, e.g. mon chien, tes chats, sa sœur, son frère, son but",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 9,
+   "lang": "fr",
+   "id": "subcontentdescriptor-traditional-3e23c9aa",
+   "item": "traditionnel / traditionnelle",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 10,
+   "lang": "fr",
+   "id": "subcontentdescriptor-to-for-you-formal-plural-737594a8",
+   "item": "vous",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 11,
+   "lang": "fr",
+   "id": "subcontentdescriptor-through-5c8954bd",
+   "item": "à travers",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 12,
+   "lang": "fr",
+   "id": "subcontentdescriptor-bathroom-6070b00b",
+   "item": "salle de bain (f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 13,
+   "lang": "fr",
+   "id": "subcontentdescriptor-market-e4ccddcd",
+   "item": "marché (m)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 14,
+   "lang": "fr",
+   "id": "subcontentdescriptor-accident-0fff8379",
+   "item": "accident (m)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 15,
+   "lang": "fr",
+   "id": "subcontentdescriptor-during-58175ad6",
+   "item": "pendant",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 16,
+   "lang": "fr",
+   "id": "subcontentdescriptor-explore-bf4cf42c",
+   "item": "explorer",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 17,
+   "lang": "fr",
+   "id": "subcontentdescriptor-hotel-a5787d34",
+   "item": "hôtel (m)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 18,
+   "lang": "fr",
+   "id": "subcontentdescriptor-fast-b7e9a243",
+   "item": "rapide",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 19,
+   "lang": "fr",
+   "id": "subcontentdescriptor-cycle-c02291d1",
+   "item": "faire du vélo",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 20,
+   "lang": "fr",
+   "id": "subcontentdescriptor-social-7f75713e",
+   "item": "social(e)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 21,
+   "lang": "de",
+   "id": "subcontentdescriptor-visit-e8879e4b",
+   "item": "besuchen",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 22,
+   "lang": "de",
+   "id": "subcontentdescriptor-to-for-us-3ea3f1f8",
+   "item": "uns",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 23,
+   "lang": "de",
+   "id": "subcontentdescriptor-against-c3084dd3",
+   "item": "gegen",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 24,
+   "lang": "de",
+   "id": "subcontentdescriptor-nothing-6ccdf7d6",
+   "item": "nichts",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 25,
+   "lang": "de",
+   "id": "subcontentdescriptor-create-a9db78a5",
+   "item": "machen",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 26,
+   "lang": "de",
+   "id": "subcontentdescriptor-before-a3c2fb06",
+   "item": "vor",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 27,
+   "lang": "de",
+   "id": "subcontentdescriptor-fast-b7e9a243",
+   "item": "schnell",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 28,
+   "lang": "de",
+   "id": "subcontentdescriptor-her-41dfa588",
+   "item": "sie",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 29,
+   "lang": "de",
+   "id": "subcontentdescriptor-nothing-e-g-i-have-nothing-7201aa6e",
+   "item": "nichts e.g. Ich habe nichts",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 30,
+   "lang": "de",
+   "id": "subcontentdescriptor-to-for-her-68660fac",
+   "item": "ihr",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 31,
+   "lang": "de",
+   "id": "subcontentdescriptor-nature-4941dfc4",
+   "item": "Natur (f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 32,
+   "lang": "de",
+   "id": "subcontentdescriptor-apartment-flat-5f538c85",
+   "item": "Wohnung (f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 33,
+   "lang": "de",
+   "id": "subcontentdescriptor-angry-b57a01ce",
+   "item": "wütend",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 34,
+   "lang": "de",
+   "id": "subcontentdescriptor-answer-05db927a",
+   "item": "antworten",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 35,
+   "lang": "de",
+   "id": "subcontentdescriptor-factory-df20ca8a",
+   "item": "Fabrik (f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 36,
+   "lang": "de",
+   "id": "subcontentdescriptor-dentist-b730bd04",
+   "item": "Zahnarzt (m) Zahnärztin(f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 37,
+   "lang": "de",
+   "id": "subcontentdescriptor-another-4c9a8cf9",
+   "item": "ein anderer … / eine andere / ein anderes...",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 38,
+   "lang": "de",
+   "id": "subcontentdescriptor-tea-2bae9180",
+   "item": "Tee (m)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 39,
+   "lang": "de",
+   "id": "subcontentdescriptor-international-affd2343",
+   "item": "international",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 40,
+   "lang": "de",
+   "id": "subcontentdescriptor-be-successful-succeed-a158a2a8",
+   "item": "Erfolg haben",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": true,
+   "agree": false
+  },
+  {
+   "n": 41,
+   "lang": "es",
+   "id": "subcontentdescriptor-know-i-don-t-know-1d0945d5",
+   "item": "saber, No lo sé",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 42,
+   "lang": "es",
+   "id": "subcontentdescriptor-artist-cb5cf76f",
+   "item": "artista (m/f)",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 43,
+   "lang": "es",
+   "id": "subcontentdescriptor-third-f63e6878",
+   "item": "tercero / tercera",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 44,
+   "lang": "es",
+   "id": "subcontentdescriptor-important-9d036936",
+   "item": "importante",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 45,
+   "lang": "es",
+   "id": "subcontentdescriptor-neighbour-04975273",
+   "item": "vecino / vecina (m/f)",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 46,
+   "lang": "es",
+   "id": "subcontentdescriptor-to-for-you-singular-informal-96b35bfb",
+   "item": "te",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 47,
+   "lang": "es",
+   "id": "subcontentdescriptor-ask-eae97ada",
+   "item": "preguntar",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 48,
+   "lang": "es",
+   "id": "subcontentdescriptor-which-which-ones-e3410dc9",
+   "item": "¿cuál / cuáles?",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 49,
+   "lang": "es",
+   "id": "subcontentdescriptor-it-ac600217",
+   "item": "lo / la",
+   "rule_before_fix": "req",
+   "rule_now": "req",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 50,
+   "lang": "es",
+   "id": "subcontentdescriptor-break-fe1e5657",
+   "item": "romper",
+   "rule_before_fix": "other",
+   "rule_now": "other",
+   "reader_found": true,
+   "agree": true
+  },
+  {
+   "n": 51,
+   "lang": "es",
+   "id": "subcontentdescriptor-website-07f529f4",
+   "item": "página web (f) sitio web (m)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 52,
+   "lang": "es",
+   "id": "subcontentdescriptor-welcome-33d4988b",
+   "item": "dar la bienvenida",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 53,
+   "lang": "es",
+   "id": "subcontentdescriptor-chance-opportunity-6aba5520",
+   "item": "opportunidad (f) / ocasión (f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 54,
+   "lang": "es",
+   "id": "subcontentdescriptor-somewhere-c436df41",
+   "item": "en algún logar",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 55,
+   "lang": "es",
+   "id": "subcontentdescriptor-excellent-ce073537",
+   "item": "excelente",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 56,
+   "lang": "es",
+   "id": "subcontentdescriptor-live-experience-life-5b259e4d",
+   "item": "vivir",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 57,
+   "lang": "es",
+   "id": "subcontentdescriptor-possible-d60d0460",
+   "item": "posible",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 58,
+   "lang": "es",
+   "id": "subcontentdescriptor-modern-e3a34e4d",
+   "item": "moderno",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 59,
+   "lang": "es",
+   "id": "subcontentdescriptor-recipe-7ac9ae94",
+   "item": "receta (f)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  },
+  {
+   "n": 60,
+   "lang": "es",
+   "id": "subcontentdescriptor-coffee-2b074c43",
+   "item": "café (m)",
+   "rule_before_fix": "none",
+   "rule_now": "none",
+   "reader_found": false,
+   "agree": true
+  }
+ ]
+}

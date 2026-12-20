@@ -18,10 +18,22 @@
   const OUTLINE = 'rgba(11,26,46,.55)';
   const GRADES = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement'];
   const PHASES = ['Primary', 'Secondary', 'Special', 'Nursery', 'Alternative provision'];
-  const PERIODS = ['Nov 2025', 'Dec 2025 and Jan 2026', 'Feb 2026', 'Mar 2026', 'Apr 2026', 'May 2026', 'Jun 2026', 'Jul 2026', 'Sep 2026', 'Oct and Nov 2026'];
+  // months as data gives them ('2026-10', or '2025-12+2026-01' for merged months): the refresh adds months each month
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const mName = (m, long) => (long ? MONL : MON)[Number(m.slice(5, 7)) - 1];
+  const periodLabel = (p) => { const ms = p.split('+'), a = ms[0], b = ms[ms.length - 1], y = (m) => m.slice(0, 4);
+    if (ms.length === 1) return `${mName(a)} ${y(a)}`;
+    const j = ms.length > 2 ? ' to ' : ' and ';
+    return y(a) === y(b) ? `${mName(a)}${j}${mName(b)} ${y(b)}` : `${mName(a)} ${y(a)}${j}${mName(b)} ${y(b)}`; };
+  const longDate = (iso) => `${Number(iso.slice(8, 10))} ${MONL[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+  const V2_FROM = '2026-09';   // toolkit 2.0 from 7 September 2026 (no inspection between 1 and 7 September)
+  let PERIODS = [];
   const SCOPES = ['Any graded area', 'Inclusion', 'Curriculum and teaching', 'Achievement', 'Attendance and behaviour', 'Personal development and wellbeing', 'Early years', 'Post-16 provision', 'Leadership and governance', 'Next steps'];
   const AREA_KEYS = ['inclusion', 'curriculum_teaching', 'achievement', 'attendance_behaviour', 'personal_development', 'early_years', 'post16', 'leadership_governance'];
-  const SRC = 'Ofsted report cards, inspections 10 November 2025 to 28 November 2026 (Open Government Licence v3.0; names removed); pre-registered analysis, mrkdltn.com/explorer/verbatim.';
+  // refreshed figures carry the cut-off of the data they come from; the pre-registered findings keep theirs
+  const srcTo = (iso) => `Ofsted report cards, inspections 10 November 2025 to ${longDate(iso)} (Open Government Licence v3.0; names removed); refreshed monthly, mrkdltn.com/explorer/verbatim.`;
+  const SRC_F = 'Ofsted report cards, inspections 10 November 2025 to 28 November 2026 (Open Government Licence v3.0; names removed); pre-registered analysis agreed 28 November 2026, mrkdltn.com/explorer/verbatim.';
   const cnt = (v) => Number(v).toLocaleString('en-GB');
   const pc = (v, d) => (v === null || v === undefined || isNaN(v) ? '' : (Math.round(v * 100 * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toFixed(d || 0) + '%');
   const sign = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
@@ -98,7 +110,7 @@
     const out = [
       {title: g, rows: GRADES.map((G, i) => ({label: G, k: arr[1 + i], d: den.grade[i], colour: GC[G]}))},
       {title: 'By phase', rows: PHASES.map((P, i) => ({label: P, k: arr[6 + i], d: den.phase[i]}))},
-      {title: 'By month of inspection', rows: PERIODS.map((P, i) => ({label: P, k: arr[11 + i], d: den.period[i], rule: i === 8 ? 'Toolkit 2.0 from 7 September 2026' : null}))},
+      {title: 'By month of inspection', rows: PERIODS.map((P, i) => ({label: periodLabel(P), k: arr[11 + i], d: den.period[i], rule: i > 0 && P.slice(0, 7) >= V2_FROM && PERIODS[i - 1].slice(0, 7) < V2_FROM ? 'Toolkit 2.0 from 7 September 2026' : null}))},
     ];
     if (sc === 0) {
       const rec = S.rec[0];
@@ -172,7 +184,7 @@
       const m = re.exec(text.toLowerCase());
       const li = el('li'), p = el('p');
       if (m) { const [t2, a, b] = cut(text, m.index, m.index + m[0].length); p.append(t2.slice(0, a), el('mark', '', t2.slice(a, b)), t2.slice(b)); } else p.textContent = cut(text, 0, 0)[0];
-      const lab = sc === 9 ? `${PHASES[ph]} · Next steps · lowest area grade ${GRADES[g]} · ${PERIODS[per]}` : `${PHASES[ph]} · ${SCOPES[sc]} · ${GRADES[g]} · ${PERIODS[per]}`;
+      const lab = sc === 9 ? `${PHASES[ph]} · Next steps · lowest area grade ${GRADES[g]} · ${periodLabel(PERIODS[per])}` : `${PHASES[ph]} · ${SCOPES[sc]} · ${GRADES[g]} · ${periodLabel(PERIODS[per])}`;
       li.append(p, el('span', 'lab', lab)); ul.append(li);
     });
     box.append(ul);
@@ -212,7 +224,7 @@
   const focusTables = () => document.querySelectorAll('.rl .oe-tw').forEach((t) => { if (!t.hasAttribute('tabindex')) { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Table, scrolls sideways on narrow screens'); } });
   function attachSearchExhibit(host) {
     // the result is rebuilt on each search; a fresh host gets its own toolbar
-    OE.exhibit && OE.exhibit({name: 'phrase-search', noSchool: true, host, title: () => `Reports using “${S.key}”, ${lc(SCOPES[S.scope])}`, source: () => SRC + ' Figures for fewer than 10 reports are not shown.',
+    OE.exhibit && OE.exhibit({name: 'phrase-search', noSchool: true, host, title: () => `Reports using “${S.key}”, ${lc(SCOPES[S.scope])}`, source: () => srcTo(M.built) + ' Figures for fewer than 10 reports are not shown.',
       table: () => { const d = OE.xd.search; if (!d) return null; const rows = [], csv = [];
         d.panels.forEach((p) => p.rows.forEach((r) => { const share = r.d >= 10 && r.k >= 0 ? pc(r.k / r.d, 1) : ''; const k = r.d < 10 ? '' : r.k === -1 ? '<10' : r.k === -2 ? 'withheld' : cnt(r.k);
           rows.push({cells: [p.title.replace(/:.*/, ''), r.label, k, cnt(r.d), r.d < 10 ? 'fewer than 10 reports' : share]}); csv.push([p.title.replace(/:.*/, ''), r.label, k.replace(/,/g, ''), r.d, r.d >= 10 && r.k >= 0 ? (r.k / r.d).toFixed(4) : '']); }));
@@ -318,9 +330,9 @@
   // Toolkit echo (analysis 2)
   // ======================================================================================================
   let echoMode = 'area';
-  const MONTHS = ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-09', '2026-10'];
-  const MLAB = {'2025-11': 'Nov', '2025-12': 'Dec', '2026-01': 'Jan', '2026-02': 'Feb', '2026-03': 'Mar', '2026-04': 'Apr', '2026-05': 'May', '2026-06': 'Jun', '2026-07': 'Jul', '2026-09': 'Sep', '2026-10': 'Oct'};
-  const MLONG = {'2025-11': 'November 2025', '2025-12': 'December 2025', '2026-01': 'January 2026', '2026-02': 'February 2026', '2026-03': 'March 2026', '2026-04': 'April 2026', '2026-05': 'May 2026', '2026-06': 'June 2026', '2026-07': 'July 2026', '2026-09': 'September 2026', '2026-10': 'October 2026'};
+  const MLAB = new Proxy({}, {get: (_, m) => mName(String(m))});
+  const MLONG = new Proxy({}, {get: (_, m) => `${mName(String(m), true)} ${String(m).slice(0, 4)}`});
+  const echoMonths = () => D.echo.month.slice().sort((a, b) => (a.month < b.month ? -1 : 1));
   function drawEcho(host) {
     host.replaceChildren(); OE.xd.echo = null;
     const key = document.getElementById('rl-e-key'); key.replaceChildren();
@@ -346,7 +358,7 @@
       return;
     }
     key.append(Object.assign(el('span'), {innerHTML: '<i class="ln"></i>Like for like'}), Object.assign(el('span'), {innerHTML: '<i class="bd"></i>95% interval'}), Object.assign(el('span'), {innerHTML: '<i class="ln d"></i>Against the version in force'}));
-    const rows = MONTHS.map((m) => D.echo.month.find((r) => r.month === m)).filter(Boolean);
+    const rows = echoMonths();
     const m = {t: 22, r: 16, b: 34, l: 44}, H = 300, pw = W - m.l - m.r, ph = H - m.t - m.b, ymax = 6;
     const X = (i) => m.l + pw * (i + 0.5) / rows.length, Y = (v) => m.t + ph * (1 - v / ymax);
     const svg = svgRoot(W, H, 'Toolkit echo by month of inspection');
@@ -355,7 +367,7 @@
     sv('polygon', {points: area.join(' '), fill: BAND}, svg);
     sv('polyline', {points: rows.map((r, i) => `${X(i)},${Y(r.in_force)}`).join(' '), fill: 'none', stroke: MUTED, 'stroke-width': 1.75, 'stroke-dasharray': '5 4'}, svg);
     sv('polyline', {points: rows.map((r, i) => `${X(i)},${Y(r.like_for_like)}`).join(' '), fill: 'none', stroke: INK, 'stroke-width': 2.5}, svg);
-    const ci = rows.findIndex((r) => r.month === '2026-09'), xc = (X(ci - 1) + X(ci)) / 2;
+    const ci = rows.findIndex((r) => r.month >= V2_FROM), xc = (X(ci - 1) + X(ci)) / 2;
     sv('line', {x1: xc, x2: xc, y1: m.t - 6, y2: H - m.b, stroke: BRASS, 'stroke-dasharray': '3 3', 'stroke-width': 1.5}, svg);
     tx(svg, xc - 6, m.t - 8, W < 520 ? 'Toolkit 2.0' : 'Toolkit 2.0 from 7 September 2026', 'sm', 'end');
     rows.forEach((r, i) => {
@@ -363,7 +375,7 @@
       sv('rect', {x: X(i) - pw / rows.length / 2, y: m.t, width: pw / rows.length, height: ph, fill: 'transparent'}, hit);
       sv('circle', {cx: X(i), cy: Y(r.like_for_like), r: 3.5, fill: INK}, hit);
       tx(svg, X(i), H - m.b + 18, MLAB[r.month], 'ax', 'middle');
-      if (r.month === '2025-11' || r.month === '2026-01') tx(svg, X(i), H - m.b + 32, r.month.slice(0, 4), 'ax', 'middle');
+      if (i === 0 || r.month.slice(0, 4) !== rows[i - 1].month.slice(0, 4)) tx(svg, X(i), H - m.b + 32, r.month.slice(0, 4), 'ax', 'middle');
     });
     host.append(svg); OE.xd.echo = {svg, W, H};
   }
@@ -371,10 +383,10 @@
     if (echoMode === 'area') return {caption: 'Toolkit echo by area', cols: ['Area', 'Sections', 'Like for like %', '95% interval', 'Against version in force %'], num: [0, 1, 1, 0, 1],
       rows: D.echo.area.map((r) => ({cells: [r.area, cnt(r.sections), r.like_for_like.toFixed(2), `${r.like_for_like_lo.toFixed(2)} to ${r.like_for_like_hi.toFixed(2)}`, r.in_force.toFixed(2)]})),
       csvCols: ['area', 'sections', 'like_for_like_pct', 'lo', 'hi', 'in_force_pct', 'in_force_lo', 'in_force_hi'], csv: D.echo.area.map((r) => [r.area, r.sections, r.like_for_like, r.like_for_like_lo, r.like_for_like_hi, r.in_force, r.in_force_lo, r.in_force_hi])};
-    const rows = MONTHS.map((m) => D.echo.month.find((r) => r.month === m)).filter(Boolean);
+    const rows = echoMonths();
     return {caption: 'Toolkit echo by month', cols: ['Month', 'Reports', 'Like for like %', '95% interval', 'Against version in force %'], num: [0, 1, 1, 0, 1],
       rows: rows.map((r) => ({cells: [MLONG[r.month], cnt(r.reports), r.like_for_like.toFixed(2), `${r.like_for_like_lo.toFixed(2)} to ${r.like_for_like_hi.toFixed(2)}`, r.in_force.toFixed(2)]})),
-      note: 'November 2026 had fewer than 10 reports and is not shown. No inspections took place in August.',
+      note: `Complete months only, to ${MLONG[D.summary.last_complete_month]}; later months are added as their report cards are published. A month with fewer than 10 reports is not shown. No inspections took place in August.`,
       csvCols: ['month', 'reports', 'sections', 'like_for_like_pct', 'lo', 'hi', 'in_force_pct', 'in_force_lo', 'in_force_hi'], csv: rows.map((r) => [r.month, r.reports, r.sections, r.like_for_like, r.like_for_like_lo, r.like_for_like_hi, r.in_force, r.in_force_lo, r.in_force_hi])};
   }
 
@@ -519,15 +531,15 @@
     draws.push([() => hosts.dist, () => drawDist(hosts.dist)], [() => hosts.echo, () => drawEcho(hosts.echo)], [() => hosts.ns, () => drawNS(hosts.ns)], [() => hosts.dep, () => drawDep(hosts.dep)], [() => hosts.words, () => drawWords(hosts.words)]);
     const live = (k) => () => { const d = OE.xd[k]; return d ? {node: d.svg, w: d.W, h: d.H, live: true} : null; };
     if (OE.exhibit) {
-      OE.exhibit({name: 'language-by-grade', noSchool: true, host: hosts.dist, title: () => { const d = OE.xd.dist; return d ? `Phrases leaning towards ${d.c.higher} or ${d.c.lower}: ${lc(d.areaLab)}` : 'Phrases by grade'; }, source: () => SRC + ' Weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008); leans towards = |z| ≥ 3.29.',
+      OE.exhibit({name: 'language-by-grade', noSchool: true, host: hosts.dist, title: () => { const d = OE.xd.dist; return d ? `Phrases leaning towards ${d.c.higher} or ${d.c.lower}: ${lc(d.areaLab)}` : 'Phrases by grade'; }, source: () => srcTo(D.summary.cutoff) + ' Weighted log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008); leans towards = |z| ≥ 3.29.',
         table: () => { const d = OE.xd.dist; if (!d) return null; const c = d.c; const rows = [], csv = [];
           [[c.higher, c.up], [c.lower, c.down]].forEach(([G, l]) => l.forEach(([p, z, shi, slo, nhi, nlo]) => { rows.push({cells: [G, p, Math.abs(z).toFixed(2), pc(shi), pc(slo), cnt(nhi), cnt(nlo)]}); csv.push([dist.run, d.areaLab, `${c.higher} v ${c.lower}`, G, p, z, shi, slo, nhi, nlo]); }));
           return {caption: 'Phrases by grade', cols: ['Leans towards', 'Phrase', '|z|', `Share of ${c.higher} sections`, `Share of ${c.lower} sections`, `${c.higher} sections`, `${c.lower} sections`], num: [0, 0, 1, 1, 1, 1, 1], rows,
             note: 'The 12 strongest phrases each way with |z| of at least 3.29. Every eligible phrase is in the CSV for the area, linked below the chart.', csvCols: ['schools', 'area', 'comparison', 'leans_towards', 'phrase', 'z', 'share_higher', 'share_lower', 'sections_higher', 'sections_lower'], csv}; }, svg: live('dist')});
-      OE.exhibit({name: 'toolkit-echo', noSchool: true, host: hosts.echo, title: () => (echoMode === 'area' ? 'Toolkit echo by area' : 'Toolkit echo by month of inspection'), source: () => SRC + ' Ofsted, State-funded school inspection toolkit, v1.1 (5 November 2025) and v2.0 (June 2026); 95% intervals from 2,000 bootstrap resamples of reports.', table: echoTable, svg: live('echo')});
-      OE.exhibit({name: 'next-steps-themes', noSchool: true, host: hosts.ns, title: () => `Next-steps themes by lowest area grade, ${nsPhase.toLowerCase()}`, key: () => '† Precision below 0.8 against hand labels: curriculum design, personal development, published outcomes, sixth form.', source: () => SRC + ' Themes from a frozen word list (this project’s grouping, not Ofsted’s). Wilson 95% intervals.', table: nsTable, svg: live('ns')});
-      OE.exhibit({name: 'deprivation', noSchool: true, host: hosts.dep, title: () => 'Most against least deprived fifth, grade held constant', source: () => SRC + ' Ofsted management information (IDACI quintile), as at 31 October 2026. OLS, standard errors clustered by report, Holm correction.', table: depTable, svg: live('dep')});
-      OE.exhibit({name: 'words-against-data', noSchool: true, host: hosts.words, title: () => 'Secondary achievement text about results, by 2024/25 gap to similar schools', source: () => SRC + ' DfE key stage 4 performance 2024/25 and the Explorer’s open replica of the similar-schools model. National aggregates only.', table: wordsTable, svg: live('words')});
+      OE.exhibit({name: 'toolkit-echo', noSchool: true, host: hosts.echo, title: () => (echoMode === 'area' ? 'Toolkit echo by area' : 'Toolkit echo by month of inspection'), source: () => srcTo(D.summary.cutoff) + ' Ofsted, State-funded school inspection toolkit, v1.1 (5 November 2025) and v2.0 (June 2026); 95% intervals from 2,000 bootstrap resamples of reports.', table: echoTable, svg: live('echo')});
+      OE.exhibit({name: 'next-steps-themes', noSchool: true, host: hosts.ns, title: () => `Next-steps themes by lowest area grade, ${nsPhase.toLowerCase()}`, key: () => '† Precision below 0.8 against hand labels: curriculum design, personal development, published outcomes, sixth form.', source: () => srcTo(D.summary.cutoff) + ' Themes from a frozen word list (this project’s grouping, not Ofsted’s). Wilson 95% intervals.', table: nsTable, svg: live('ns')});
+      OE.exhibit({name: 'deprivation', noSchool: true, host: hosts.dep, title: () => 'Most against least deprived fifth, grade held constant', source: () => SRC_F + ' Ofsted management information (IDACI quintile), as at 31 October 2026. OLS, standard errors clustered by report, Holm correction.', table: depTable, svg: live('dep')});
+      OE.exhibit({name: 'words-against-data', noSchool: true, host: hosts.words, title: () => 'Secondary achievement text about results, by 2024/25 gap to similar schools', source: () => SRC_F + ' DfE key stage 4 performance 2024/25 and the Explorer’s open replica of the similar-schools model. National aggregates only.', table: wordsTable, svg: live('words')});
     }
     focusTables();
     document.querySelectorAll('#rl-e-mode button').forEach((b) => b.addEventListener('click', () => { echoMode = b.dataset.mode; press(document.getElementById('rl-e-mode'), 'mode', echoMode); drawEcho(hosts.echo); }));
@@ -541,7 +553,7 @@
   // #area=achievement (no phrase) opens the page on one area: the search's scope and Words by grade. It never presets a grade.
   const areaHash = (() => { const h = location.hash.replace(/^#/, ''); if (/^q=/.test(h)) return null; const k = new URLSearchParams(h).get('area'); return AREA_KEYS.includes(k) ? k : null; })();
   if (areaHash) { dist.area = areaHash; scIn.value = String(AREA_KEYS.indexOf(areaHash) + 1); }
-  getJSON('/explorer/verbatim/data/search/meta.json').then((m) => { M = m; const h = fromHash(); if (h) { qIn.value = h.q; scIn.value = String(h.sc); search(h.q, h.sc, false); document.getElementById('search').scrollIntoView(); } })
+  getJSON('/explorer/verbatim/data/search/meta.json').then((m) => { M = m; PERIODS = m.periods; const h = fromHash(); if (h) { qIn.value = h.q; scIn.value = String(h.sc); search(h.q, h.sc, false); document.getElementById('search').scrollIntoView(); } })
     .catch((e) => { res.replaceChildren(el('p', 'rl-msg', 'The search could not be loaded. Please refresh the page.')); console.error(e); });
   form.addEventListener('submit', (e) => { if (!M) { e.preventDefault(); e.stopImmediatePropagation(); res.replaceChildren(el('p', 'rl-msg', 'Still loading the search. Try again in a moment.')); } }, true);
   getJSON('/explorer/verbatim/data/language.json').then((d) => { D = d; init(); if (areaHash) document.getElementById('distinctive').scrollIntoView(); })

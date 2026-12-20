@@ -97,7 +97,7 @@ body.explorer .site-foot .wrap{border-top-color:#D9D4C8}
 
 /* every phase: schools without results show the report card view only */
 .oe-rconly #lenses,.oe-rconly #strip,.oe-rconly #neighbours,.oe-rconly #map,.oe-rconly .oe-kpis,.oe-rconly .oe-ks4h,.oe-rconly .oe-ctx,.oe-rconly #oe-print{display:none!important}
-.oe-rconly .oe-nav a[href="#lenses"],.oe-rconly .oe-nav a[href="#strip"],.oe-rconly .oe-nav a[href="#neighbours"],.oe-rconly .oe-nav a[href="#map"]{display:none}
+.oe-rconly .oe-nav a[href="#lenses"],.oe-rconly .oe-nav a[href="#strip"],.oe-rconly .oe-nav a[href="#neighbours"],.oe-rconly .oe-nav a[href="#map"],.oe-rconly .oe-nav a[href="#years"]{display:none}
 .oe-areas{display:grid;gap:0;margin:6px 0 4px}
 .oe-arleg{margin:14px 0 4px}
 .oe-arleg .mkl{display:inline-flex;align-items:center;gap:6px}
@@ -317,18 +317,6 @@ i.nm{background:#55627A;width:2px}
 @media screen and (max-width:820px){.oe-mdl{grid-template-columns:1fr;gap:2px}.oe-mdl dd{margin-bottom:10px}.oe-mtable td:first-child{white-space:normal}.oe-method .lead{font-size:17px}}
 @media print{.oe-mtabs{display:none}.oe-mpanel[hidden]{display:block!important}}
 /* feedback form (18 Nov 2026) */
-.oe-fb form{max-width:640px}
-.oe-fbrow{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
-.oe-fbrow label{font-weight:600;font-size:15px;color:#0B1A2E}
-.oe-fb select,.oe-fb textarea,.oe-fb input[type=email]{font:400 16px/1.4 var(--sans);color:#0B1A2E;background:#fff;border:1px solid #8A96A8;border-radius:2px;padding:10px 12px;width:100%;box-sizing:border-box}
-.oe-fb textarea{resize:vertical;min-height:120px}
-.oe-fb input[type=email]:disabled{background:#F3F4F6;color:#55627A}
-.oe-fb select:focus,.oe-fb textarea:focus,.oe-fb input:focus{outline:2px solid #2F6F66;outline-offset:1px}
-.oe-fbchk{font-weight:400!important;display:flex;gap:8px;align-items:center}
-.oe-fbhp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.oe-fbnote{font-size:14px;line-height:1.5;color:#55627A;max-width:64ch}
-.oe-fbact{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-#oe-fb-status{font-size:15px;color:#2F6F66}#oe-fb-status.bad{color:#A3402B}
 /* shorter phone page (22 November 2026): the 50 similar schools fold to the first 10 on phones */
 .oe-nallp{display:none}
 @media screen and (max-width:640px){
@@ -418,3 +406,22 @@ body.explorer .oe-g b{margin-top:auto;padding-top:4px}
 .oe-vlink{margin:16px 0 0;font:14px/1.45 var(--sans);color:var(--color-fg-muted)}
 .oe-vlink a{color:var(--color-fg);text-underline-offset:3px}
 .oe-btn[hidden]{display:none}
+/* two years side by side (Batch 6, December 2026) */
+#oe-twot{width:100%;max-width:900px;table-layout:fixed}
+#oe-twot thead th{white-space:normal;vertical-align:bottom}
+#oe-twot thead th:first-child{width:30%}
+#oe-twot th[scope=row]{color:#0B1A2E;font-weight:500;white-space:normal;vertical-align:top;padding-top:10px;border-bottom:1px solid var(--color-border-line)}
+#oe-twot td{vertical-align:top;padding-top:10px;padding-bottom:10px}
+#oe-twot td b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;margin-right:4px}
+#oe-twot td .oe-band{vertical-align:2px}
+#oe-twot td small{display:block;font-size:12.5px;color:#55627A;margin-top:3px}
+#oe-twot td.oe-none{color:#55627A;font-size:14px}
+@media(max-width:640px){
+  #oe-twot thead th:first-child{width:32%}
+  #oe-twot th,#oe-twot td{padding-left:4px;padding-right:4px}
+  #oe-twot th[scope=row]{font-size:13.5px}
+  #oe-twot td b{display:block;font-size:17px}
+  #oe-twot td .oe-band{display:inline-block;margin-top:4px;white-space:normal;font-size:12px;padding:2px 6px}
+  #oe-twot td small{font-size:12px}
+}
+@media print{#years{break-inside:avoid}}

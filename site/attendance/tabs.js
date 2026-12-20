@@ -3,6 +3,8 @@
    (25 November 2026). A tab with nothing in it for a kind of place is not offered. Must load before chrome.js, which leaves the section menu alone when window.AXtabs exists.
    The tab is kept in the address (tab=), so a copied link opens the same part; an old link to #sec-<name> opens the tab that
    holds that section. Every tab is shown when the page is printed. */
+/* A page shows its moving parts once its first figures are drawn (attendance.css, 11 December 2026): each page calls AXready(). */
+window.AXready = () => { if (window.AXready.done) return; window.AXready.done = true; setTimeout(() => dispatchEvent(new Event('ax-drawn')), 0); setTimeout(() => document.documentElement.classList.add('ax-ready'), 120); };
 (function () {
   const q = new URLSearchParams(location.search), host = document.getElementById('ax-secnav'), main = document.querySelector('main.ax');
   if (!host || !main || q.get('brief') || !main.querySelector('section[data-nav]')) return;
@@ -27,7 +29,7 @@
     const list = secs(); list.forEach((s) => { if (!s.id) s.id = slug(s.dataset.nav); });
     TABS.forEach(([key]) => { btn[key].hidden = !list.some((s) => tabOf(s.dataset.nav) === key && !s.closest('[hidden]')); });
     const open1 = TABS.map((t) => t[0]).find((k) => !btn[k].hidden) || 'overview', now = btn[wanted].hidden ? open1 : wanted, moved = now !== T.current; T.current = now;
-    list.forEach((s) => s.classList.toggle('ax-tab-off', tabOf(s.dataset.nav) !== T.current));
+    list.forEach((s) => s.classList.toggle('ax-tab-off', s.dataset.nav !== 'Feedback' && tabOf(s.dataset.nav) !== T.current));          // the feedback form sits at the foot of every tab, as on the other two tools
     // controls show only where they change something: none on Method or Enforcement (penalty notices are not published
     // by phase, pupil group or measure), and no choice of pupil group on Schools, where no pupil-group figure is published
     const bar = main.querySelector('.ax-controls'); if (bar) bar.classList.toggle('ax-tab-off', T.current === 'method' || T.current === 'enforcement');

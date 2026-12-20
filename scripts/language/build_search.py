@@ -60,14 +60,17 @@ def period(month):
     return PERIODS.index(month)
 
 
-def load():
-    idx = {r['urn']: r for r in csv.DictReader(open(os.path.join(A.CORPUS, 'parsed', 'index.csv'), encoding='utf-8'))
+def load(corpus=None, period_of=None):
+    """corpus: the corpus folder (default A.CORPUS); period_of: month -> period index (default period())."""
+    corpus = corpus or A.CORPUS
+    period_of = period_of or period
+    idx = {r['urn']: r for r in csv.DictReader(open(os.path.join(corpus, 'parsed', 'index.csv'), encoding='utf-8'))
            if r['status'] == 'parsed'}
     reports = []
     for u in sorted(idx, key=int):
-        rec = json.load(open(os.path.join(A.CORPUS, 'parsed', u + '.json'), encoding='utf-8'))
+        rec = json.load(open(os.path.join(corpus, 'parsed', u + '.json'), encoding='utf-8'))
         low = A.lowest_grade(rec['grades'])
-        r = {'phase': A.PHASES.index(rec['phase']), 'period': period(rec['insp_month']),
+        r = {'phase': A.PHASES.index(rec['phase']), 'period': period_of(rec['insp_month']),
              'low': A.GRADES.index(low) if low else None, 'secs': {}}
         for a in A.AREAS:
             sec = rec['sections'].get(a)
@@ -107,14 +110,20 @@ def suppress(vals):
 _CACHE = None
 
 
-def build(measure=False, pool=POOL):
+def build(measure=False, pool=POOL, reports=None, periods=None, out=None, built=None):
+    """The defaults rebuild the tables of 28 November 2026. The monthly refresh (refresh.py) passes its own reports
+    (loaded with its period map), period labels, output folder and cut-off date."""
     global _CACHE
-    if _CACHE is None:
-        _CACHE = load()
-    reports = _CACHE
+    periods = periods or PERIODS
+    out = out or OUT
+    if reports is None:
+        if _CACHE is None:
+            _CACHE = load()
+        reports = _CACHE
+    npd = len(periods)
     print('reports', len(reports), file=sys.stderr)
     # denominators: reports per scope x grade / phase / period, and per snippet cell
-    den = {s: {'n': 0, 'grade': [0] * 5, 'phase': [0] * 5, 'period': [0] * 10} for s in SCOPES}
+    den = {s: {'n': 0, 'grade': [0] * 5, 'phase': [0] * 5, 'period': [0] * npd} for s in SCOPES}
     cell = collections.Counter()
     for r in reports:
         has_area = any(a in r['secs'] for a in A.AREAS)
@@ -154,7 +163,7 @@ def build(measure=False, pool=POOL):
     def add(p, s, g, r):
         c = counts[p].get(s)
         if c is None:
-            c = counts[p][s] = [0] * 21
+            c = counts[p][s] = [0] * (11 + npd)
         c[0] += 1; c[1 + g] += 1; c[6 + r['phase']] += 1; c[11 + r['period']] += 1
     for ri, r in enumerate(reports):
         anyarea = set()
@@ -215,7 +224,7 @@ def build(measure=False, pool=POOL):
             c = counts[p].get(s)
             if c and c[0] > 0:
                 n = c[0]
-                sc[SCOPES.index(s)] = [n if n >= 10 else -1] + suppress(c[1:6]) + suppress(c[6:11]) + suppress(c[11:21])
+                sc[SCOPES.index(s)] = [n if n >= 10 else -1] + suppress(c[1:6]) + suppress(c[6:11]) + suppress(c[11:11 + npd])
         rec = [sc]
         if p in chosen:
             rec.append({SCOPES.index(k): v for k, v in chosen[p].items()})
@@ -223,8 +232,8 @@ def build(measure=False, pool=POOL):
     with_snip = sum(1 for p in keep if p in chosen)
     full = sum(1 for p in keep if p in chosen and len(chosen[p].get('all', chosen[p].get('next_steps', []))) >= NSNIP)
     sections_total = sum(len(r['secs']) for r in reports)
-    meta = {'built': A.CUTOFF, 'reports': len(reports), 'phrases': len(keep), 'min_df': MIN_DF, 'scopes': SCOPES,
-            'grades': A.GRADES, 'phases': A.PHASES, 'periods': PERIODS, 'den': den,
+    meta = {'built': built or A.CUTOFF, 'reports': len(reports), 'phrases': len(keep), 'min_df': MIN_DF, 'scopes': SCOPES,
+            'grades': A.GRADES, 'phases': A.PHASES, 'periods': list(periods), 'den': den,
             'snippets': {'per_phrase_scope': NSNIP, 'seed': SEED, 'pool_sections': len(order),
                          'sections': sections_total, 'eligible_sections': eligible, 'sentences': len(sents_out),
                          'phrases_with_snippets': with_snip, 'phrases_with_10': full}}
@@ -233,18 +242,18 @@ def build(measure=False, pool=POOL):
     print(json.dumps(rep), file=sys.stderr)
     if measure:
         return rep
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
     def gz(name, obj):
         raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode('utf-8')
-        with open(os.path.join(OUT, name), 'wb') as fh:      # mtime 0: the same input gives the same bytes
+        with open(os.path.join(out, name), 'wb') as fh:      # mtime 0: the same input gives the same bytes
             with gzip.GzipFile(filename='', mode='wb', fileobj=fh, compresslevel=9, mtime=0) as g:
                 g.write(raw)
     gz('phrases.json.gz', table)
     gz('snippets.json.gz', sents_out)
-    with open(os.path.join(OUT, 'meta.json'), 'w', encoding='utf-8') as fh:
+    with open(os.path.join(out, 'meta.json'), 'w', encoding='utf-8') as fh:
         json.dump(meta, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
-    print('wrote', OUT, file=sys.stderr)
+    print('wrote', out, file=sys.stderr)
     return rep
 
 

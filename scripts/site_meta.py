@@ -13,8 +13,8 @@ midnight band. Never WebP: LinkedIn will not show it. The Explorer keeps its own
 (no generated imagery on data pages, CLAUDE.md rule 7), but gets the same full set of tags.
 
 The Atom feed (/feed.xml) carries the full text of every article. The sitemap lists the pages that
-exist in site/, each dated by the last git commit that changed it; school pages take the date of the
-data and template they are built from.
+exist in site/, each dated by the last git commit that changed it, and every Ofsted Explorer school page
+(served by a Pages Function, so not a file); school pages take the date of the data and template they are built from.
 """
 import html
 import json
@@ -37,9 +37,9 @@ EXPLORER_IMG = ('/writing/ofsted-report-cards/img/explorer-card.png', 1600, 900,
 
 # file (under site/), card slug, illustration (under site/), what the illustration shows, card fields, type, dates
 PAGES = [
-    dict(file='index.html', slug='home', art='assets/plates/00-facade.webp', focus=0.55,
-         shows='the long front of a two-storey school at sunrise, seen across a field',
-         card_title='Mark Dalton', kicker='WRITING · OFSTED EXPLORER', card_sub='Writing and open tools on school accountability in England'),
+    dict(file='index.html', slug='home', dots='assets/home/dots.json', card_title='mrkdltn.com',
+         alt='mrkdltn.com. Writing and open tools on schools in England. Behind the words, every secondary school in England as a dot, '
+             'placed by its Attainment 8 and that of the 50 schools most like it, coloured by Ofsted achievement grade.'),
     dict(file='writing/index.html', slug='writing', art='assets/plates/03-book.webp', focus=0.5,
          shows='an open exercise book with blank ruled pages on a desk in late-morning light',
          card_title='Writing', card_sub='School accountability, disadvantage, curriculum and the teaching workforce'),
@@ -66,6 +66,12 @@ PAGES = [
     dict(file='contact/index.html', slug='contact', art='assets/plates/01-corridor.webp', focus=0.5,
          shows='a long school corridor in morning sun, a few pupils far down it seen from behind',
          card_title='Contact', card_sub='Speaking, press, research and anything else'),
+    dict(file='guess/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
+         'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
+    dict(file='guess/school/index.html', image=('/assets/home/draw/school.png', 1200, 630,
+         'Educated Guess: How well do you know your school? A hundred dots, one of them gold.')),
+    dict(file='working/index.html', image=('/assets/home/working/card.png', 1200, 630,
+         'Show your working. 2026 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
     dict(file='404.html', slug=None,
          description='There is no page at this address on mrkdltn.com. Go to the home page, read the writing '
                      'or open the Ofsted Explorer.'),
@@ -92,7 +98,8 @@ PERSON_ID = ORIGIN + '/#person'
 FEED_TITLE = 'Mark Dalton: writing'
 FEED_LINK = f'<link rel="alternate" type="application/atom+xml" title="{FEED_TITLE}" href="/feed.xml">'
 # what the school pages are built from: their sitemap date is the latest change to any of these
-SCHOOL_SOURCES = ['data/raw', 'site/explorer/index.html', 'scripts/build_pages.py', 'scripts/prerender.py']
+SCHOOL_SOURCES = ['data/raw', 'site/explorer/index.html', 'scripts/build_pages.py', 'scripts/prerender.py',
+                  'functions/explorer/school']
 
 
 def e(s):
@@ -135,14 +142,14 @@ def head_block(p, h):
     title = meta(h, 'property', 'og:title') or html.unescape(re.search(r'<title>(.*?)</title>', h).group(1))
     desc = p.get('description') or meta(h, 'property', 'og:description') or meta(h, 'name', 'description')
     tags = [('property', 'og:type', p.get('type', 'website')),
-            ('property', 'og:site_name', 'Mark Dalton'),
+            ('property', 'og:site_name', 'mrkdltn.com'),
             ('property', 'og:title', title),
             ('property', 'og:description', desc)]
     if not is404:
         tags.append(('property', 'og:url', ORIGIN + path))
         if p.get('slug'):
             img = (f'/{CARDS}/{p["slug"]}.jpg', W, H,
-                   f'Illustration: {p["shows"]}. Title: ' + card_title(p, h).rstrip('.') + '.')
+                   p.get('alt') or f'Illustration: {p["shows"]}. Title: ' + card_title(p, h).rstrip('.') + '.')
         else:
             img = p['image']
         tags += [('property', 'og:image', ORIGIN + img[0]),
@@ -268,15 +275,41 @@ def render(p, h, f):
     y = H - band
     d.rectangle([0, y, W, y + 3], fill=BRASS)
     y += 40
-    d.text((M, y), p.get('kicker', 'MARK DALTON'), font=sans(20, 650), fill=MUTED)
-    t = 'mrkdltn.com'
-    d.text((W - M - d.textlength(t, font=sans(20, 450)), y), t, font=sans(20, 450), fill=MUTED)
+    d.text((M, y), 'mrkdltn.com', font=sans(20, 600), fill=MUTED)
     y += 26 + 22
     for ln in lines:
         d.text((M, y), ln, font=font, fill=INK)
         y += lh
     if sub:
         d.text((M, y + 8), sub, font=sans(24, 450), fill=MUTED)
+    return im
+
+
+def render_dots(p, f):
+    """The home page's card: the field of secondary schools the page opens with, from the build's own data."""
+    from PIL import Image, ImageDraw
+    disp, sans = f
+    k = 3                                                     # drawn large and reduced, for clean edges
+    im = Image.new('RGB', (W * k, H * k), MIDNIGHT)
+    d = ImageDraw.Draw(im)
+    with open(os.path.join(SITE, p['dots']), encoding='utf-8') as g:
+        dots = json.load(g)
+    col = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02']          # Ofsted's colours, unaltered
+    for graded in (False, True):
+        for _, x, y, g in dots:                               # the same scales as site/assets/front.js
+            if (g >= 0) != graded:
+                continue
+            cx, cy, r = (470 + (x / 10 - 27) / 51 * 730) * k, (H - (y / 10 - 18) / 70 * H) * k, 3.4 * k
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col[g] if graded else '#3C507A')
+    im = im.resize((W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    M = 64
+    d.text((M, 150), 'mrkdltn.com', font=disp(84), fill=INK)
+    d.rectangle([M, 272, M + 72, 275], fill=BRASS)
+    y = 306
+    for ln in ('Writing and open tools', 'on schools in England'):
+        d.text((M, y), ln, font=sans(32, 450), fill=INK)
+        y += 43
     return im
 
 
@@ -289,7 +322,7 @@ def render_cards(only=None):
             continue
         h = read(p['file'])
         path = os.path.join(out, p['slug'] + '.jpg')
-        render(p, h, f).save(path, 'JPEG', quality=86, optimize=True, progressive=True)
+        (render_dots(p, f) if p.get('dots') else render(p, h, f)).save(path, 'JPEG', quality=86, optimize=True, progressive=True)
         print('card', p['slug'], os.path.getsize(path))
 
 
@@ -449,23 +482,29 @@ def write_sitemap():
         if 'index.html' not in files:
             continue
         rel = os.path.relpath(os.path.join(root, 'index.html'), SITE).replace(os.sep, '/')
-        is_school = rel.startswith('explorer/school/')
         if rel == 'attendance/school/index.html':      # the same page as the tool's front door, /attendance/, which is listed
             continue
-        if not is_school:
-            with open(os.path.join(SITE, rel), encoding='utf-8') as f:
-                if re.search(r'<meta name="robots" content="[^"]*noindex', f.read(8000)):
-                    continue
+        with open(os.path.join(SITE, rel), encoding='utf-8') as f:   # explorer/school/index.html, the school pages' template, is noindex
+            if re.search(r'<meta name="robots" content="[^"]*noindex', f.read(8000)):
+                continue
         # Explore a measure's per-view pages are built from the data too (build_explore_pages.py): dated like the schools,
         # or by their template if that changed later
         built = re.match(r'explorer/explore/[^/]+/', rel) is not None
-        d = school if is_school else max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
+        d = max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
+        if rel.startswith('explorer/week/'):           # built from the report cards (build_week.py), each dated in its head
+            with open(os.path.join(SITE, rel), encoding='utf-8') as f:
+                m = re.search(r'<meta name="dcterms.modified" content="([\d-]+)">', f.read(8000))
+            d = m.group(1) if m else school
         if rel == 'attendance/index.html':             # built from the school page (build_attendance.landing), so dated by it
             d = dates.get('site/attendance/school/index.html')
         if not d:
             undated.append(rel)
-        n_school += is_school
         urls.append((ORIGIN + url_path(rel), d))
+    # the Ofsted Explorer's school pages are served by a Pages Function, one for each school in the shards (build_pages.py)
+    import build_pages
+    for urn in build_pages.school_urns():
+        urls.append((f'{ORIGIN}/explorer/school/{urn}/', school))
+        n_school += 1
     with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, d in urls:

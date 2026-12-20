@@ -1,0 +1,30 @@
+{
+  "id": "/guess/school/",
+  "name": "How well do you know your school?",
+  "short_name": "Know your school",
+  "description": "Guess the figures for any school in England, then see the real ones.",
+  "lang": "en-GB",
+  "start_url": "/guess/school/",
+  "scope": "/guess/school/",
+  "display": "standalone",
+  "background_color": "#0B1A2E",
+  "theme_color": "#0B1A2E",
+  "icons": [
+    {
+      "src": "/assets/app/school-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/app/school-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/app/school-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

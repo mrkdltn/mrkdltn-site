@@ -133,9 +133,7 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 
 /* 1 December: one scrolling page, a slimmer hero drawn from the data, the consultation notice, statement lists, tools, game */
 .cc-hero{position:relative;overflow:hidden}
-.cc-hero .ax-hero-in{position:relative;z-index:1;padding-top:4px;padding-bottom:22px}
-.cc-hero .ax-top{margin-top:14px}
-.cc-hero .ax-top h1{font-size:clamp(28px,3.6vw,44px);margin:6px 0 10px;max-width:24em}
+.cc-hero .ax-hero-in{position:relative;z-index:1}
 .cc-tex{position:absolute;right:0;top:0;height:100%;width:auto;opacity:.24;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 75%)}
 @media (max-width:700px){.cc-tex{opacity:.14}}
 .cc-notice{font:400 14px/1.55 var(--sans);color:#D9DEE8;margin:0;max-width:80ch}
@@ -188,21 +186,20 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 @media (max-width:560px){
   .cc-nl{display:none}.cc-ns{display:inline}
   .cc-notice{font-size:13px}.cc-notice a{margin-right:10px}
-  .cc-hero .ax-top h1{font-size:26px;margin:4px 0 8px}
   .cc-controls{gap:10px 12px;margin-top:12px}
   .cc-controls .ax-field:nth-child(2),.cc-controls .ax-field:nth-child(3){flex:1 1 100%}
   .cc-seg button{min-height:40px}
 }
 
 /* the three pages: Subjects, GCSE, Threads */
-.cc-pages{position:relative;z-index:1;margin:0 0 2px}
+.cc-pages{position:relative;z-index:1}
 .cc-tcontrols .ax-field span{color:#A8B5C8}
 .cc-tcontrols .ax-chips{gap:6px}
 .cc-tchip{background:transparent;color:#D9DEE8;border-color:#2B3C55;min-height:38px}
 .cc-tchip[aria-pressed=true]{background:#C9A24B;color:#0B1A2E;border-color:#C9A24B;font-weight:600}
 .cc-tgrid td{padding:3px}
 .cc-tcell{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:38px;border:0;border-radius:2px;font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
-.cc-tcell .a{opacity:.7;font-weight:500}.cc-tcell .ar{opacity:.55;font-weight:400}
+.cc-tcell .a{font-weight:500}.cc-tcell .ar{opacity:.55;font-weight:400}
 .cc-tcell:hover,.cc-tcell:focus-visible{outline:2px solid #C9A24B;outline-offset:1px}
 .cc-wl li span:nth-child(2){font-size:13px;color:#55627A}
 @media (max-width:560px){.cc-tcell{height:34px;font-size:12px;gap:3px}.cc-tgrid td:first-child{font-size:13px}}
@@ -211,3 +208,67 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 
 /* year by year: the counterpart today on its own line */
 .cc-moves .cc-meta{display:block;margin-top:4px}
+/* gaps marked on the selectors: a small second line on the button, and one sentence under the field */
+.cc-seg button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.cc-seg button small{display:block;font-size:11px;font-weight:400;letter-spacing:.01em;color:#55627A;margin-top:1px;white-space:nowrap}
+.cc-seg button[aria-pressed=true] small{color:#0B1A2E}
+.cc-seg button:disabled small{color:#9AA4B4}
+.cc-gapnote{margin:6px 0 0;font-size:13px;line-height:1.4;color:#C9D2DF;max-width:46ch}
+@media (max-width:420px){.cc-seg button small{font-size:10px}}
+/* size of change table: scrolls inside its own box on phones, subject column pinned */
+.cc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cc-change-ctl{margin:4px 0 12px}
+.cc-change-ctl > span{font:600 12px/1.3 var(--sans);color:var(--muted)}
+.cc-seg-light{border-color:#B9C1CE}
+.cc-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.cc-tablewrap:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cc-ctab{border-collapse:collapse;width:100%;font:400 14px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.cc-ctab th,.cc-ctab td{padding:7px 8px;border-bottom:1px solid #E3E7ED;text-align:right;white-space:nowrap}
+.cc-ctab thead th{font:600 12px/1.25 var(--sans);color:var(--muted);vertical-align:bottom;white-space:normal;min-width:64px;border-bottom:1px solid var(--ink)}
+.cc-ctab th[scope=row],.cc-ctab thead th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:150px;white-space:normal}
+.cc-ctab th[scope=row] a{color:var(--ink);font-weight:600;text-decoration:none}
+.cc-ctab th[scope=row] small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cc-ctab tr.on th[scope=row] a{text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:3px}
+.cc-ctab tr.na td{color:#9AA4B4}
+.cc-ctab tfoot th,.cc-ctab tfoot td{font-weight:600;border-top:1px solid var(--ink);border-bottom:0}
+.cc-ctab .c-cn,.cc-ctab .c-kept{border-left:1px solid #E3E7ED}
+.cc-src{margin:10px 0 0;font:400 13px/1.45 var(--sans);color:var(--muted);max-width:90ch}
+@media (max-width:480px){.cc-ctab th[scope=row],.cc-ctab thead th:first-child{min-width:118px}.cc-ctab{font-size:13px}}
+/* Languages lists page */
+.cc-ltab td,.cc-ltab th[scope=row],.cc-gtab td,.cc-gtab th[scope=row]{text-align:left;white-space:normal}
+.cc-ltab td small{display:block;color:var(--muted);font-size:12px}
+.cc-ltab th[scope=row]{font-weight:400;min-width:120px}
+.cc-gtab th[scope=row]{font-weight:400;min-width:220px;max-width:340px}
+.cc-gtab td{min-width:110px}
+.cc-grp{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#7A5C14;margin-bottom:2px}
+.cc-srcl{font-size:12px;color:var(--muted);white-space:nowrap;display:inline-block;min-height:24px;line-height:24px;padding:0 2px}
+.cc-na{color:#667386}
+.cc-dim{color:#667386}
+.cc-linkbtn{font:inherit;background:none;border:0;padding:6px 4px;min-height:32px;color:var(--ink);text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:3px;cursor:pointer}
+.cc-linkbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cc-count{font:400 13px/1.4 var(--sans);color:var(--muted);margin:6px 0}
+.cc-links{columns:2 260px;margin:8px 0 0;padding-left:18px}
+.cc-links li{margin:4px 0}
+.cc-fb{margin-top:18px;font:600 15px/1.4 var(--sans)}
+#cc-k h3.cc-h3{font:400 22px/1.2 var(--display);margin:22px 0 6px}
+@media (max-width:560px){
+  .cc-stack thead{display:none}
+  .cc-stack,.cc-stack tbody,.cc-stack tr,.cc-stack th[scope=row],.cc-stack td{display:block;width:auto;min-width:0;max-width:none;position:static}
+  .cc-stack tr{padding:10px 0;border-bottom:1px solid #E3E7ED}
+  .cc-stack th[scope=row],.cc-stack td{border:0;padding:2px 0;text-align:left;white-space:normal}
+  .cc-stack th[scope=row]{font-weight:600}
+  .cc-stack td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}
+  .cc-stack td[data-l=""]::before{content:none}
+}
+
+/* Layout shift (11 December 2026): on every Curriculum page the texture, the consultation notice, the choices, the section menu and the page body appear together once the
+   page is first drawn (ready() in curriculum.js, CC.ready in common.js). Never longer than 3 s, so a failed load still shows the page. */
+html:not(.cc-ready):has(main.cc) :is(#cc-tex, .ax-hero .cc-notice, .ax-hero .cc-controls, .ax-hero .ax-field, .cc-secnav, main.cc){visibility:hidden;animation:cc-reveal 0s 3s forwards}
+@keyframes cc-reveal{to{visibility:visible}}
+@media print{html :is(.cc-secnav, main.cc){visibility:visible!important}}
+
+/* the bar under every chart (/assets/chartbar.css, /curriculum/bars.js) */
+.cc-fig{min-width:0;width:100%}
+.cc-offstage{position:absolute!important;left:-10000px;top:0;width:760px!important}
+.cc .md-src{overflow-wrap:anywhere}
+.cc-wl .cc-wbtn{min-height:24px}

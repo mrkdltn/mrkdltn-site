@@ -8,8 +8,18 @@
   const SECS = [['overview', 'Overview'], ['sections', 'By section'], ['ks4', 'Key stage 4 not in GCSE'], ['side', 'Side by side'], ['method', 'Method']];
   const P = new URLSearchParams(location.search);
   const st = {g: P.get('g') || 'english-language', show: {kept: true, reworked: true, related: true, new: true}, sec: '', q: '', lim: 60};
-  let IDX = null, G = null, byD = {};
+  let IDX = null, G = null, byD = {}, jump = null;
   const cache = {};
+  const {cnt, pct: pcol, share} = window.CCbars;
+  let X = null;
+  function bars() {
+    X = window.CCbars.make({file: () => 'curriculum gcse ' + st.g, title: () => 'GCSE ' + G.name, redraw: draw, links: [{text: 'How this page works', href: '#method', go: (e) => { e.preventDefault(); jump('method'); }}],
+      source: () => `GCSE ${G.name} subject content, DfE (draft for consultation, 30 November 2026); Draft national curriculum in England (2028), DfE, release 0.1.0 (30 November 2026).`});
+    X.add('cc-mix', 'match'); X.add('cc-secs', 'sections');
+    X.list('cc-ks4', 'ks4-not-in-gcse', {after: $('cc-ks4').previousElementSibling, data: () => ({cols: ['Draft statement, key stage 4', 'Strand', 'Match', 'Closest in the GCSE content'].map((t) => ({t})), rows: (st._ks4 || []).map((r) => ({cells: [r.t, r.st, r.b === 'gone' ? 'Not in the GCSE content' : 'Related only', (G.gById[r.m] || {}).t]}))})});
+    X.list('cc-sbs', 'statements', {after: 'cc-count', data: () => ({cols: ['GCSE statement', 'Section', 'Tier', 'Match', 'Closest in the draft curriculum', 'Key stage', 'Strand'].map((t) => ({t})).concat({t: 'Meaning (0 to 1)', d: 2}, {t: 'Wording (0 to 1)', d: 2}),
+      rows: (st._side || []).map((r) => { const o = byD[r.m] || {}; return {cells: [r.t, (r.top ? r.top + ': ' : '') + r.sec, r.tier, BLG[r.b], o.t, o.ks, o.st, r.s, r.x]}; })})});
+  }
   const BLG = {kept: 'Carried over', reworked: 'Reworked', related: 'Related only', new: 'New at GCSE'};
   const KSN = {KS3: 'key stage 3', KS4: 'key stage 4'};
 
@@ -30,6 +40,7 @@
     byD = {}; G.d.forEach((r) => { byD[r.id] = r; });
     G.gById = {}; G.g.forEach((r) => { G.gById[r.id] = r; });
     history.replaceState(null, '', location.pathname + '?g=' + st.g);
+    if (!X) bars();
     draw();
   }
 
@@ -46,7 +57,7 @@
     document.documentElement.classList.add('cc-ready');
     const F = figures();
     $('cc-h1').textContent = `${pct(F.cp.length, F.g.length)} of the draft GCSE content in ${G.name.toLowerCase().replace('english', 'English')} has a counterpart in the draft national curriculum`;
-    document.title = `GCSE ${G.name} · Curriculum Explorer · Mark Dalton`;
+    document.title = `GCSE ${G.name} · Curriculum Explorer · mrkdltn.com`;
     $('cc-doc-link').href = G.source; $('cc-doc-link').textContent = `Read the GCSE ${G.name.toLowerCase().replace('english', 'English')} content (PDF) ↗`;
     overview(F); sections(F); ks4(F); side(); method();
     tools(() => `Curriculum Explorer  ·  GCSE ${G.name}`, ['Sources: GCSE subject content, DfE, November 2026 (consultation); Draft national curriculum in England (2028). OGL v3.0.', `Both are drafts, out for consultation until ${CLOSES}. Matching by Curriculum Explorer: a reading of the texts, not a judgement.`], (sec) => `curriculum-gcse-${st.g}-${sec.dataset.tab}`);
@@ -71,6 +82,7 @@
       if (w > 36) text(s, x + 6, 28, pct(v, F.g.length), {'font-weight': 600, style: `fill:${b === 'kept' || b === 'reworked' ? '#fff' : '#0B1A2E'}`});
       x += w;
     });
+    X.put('cc-mix', () => ({cols: [{t: 'Match'}, cnt('GCSE statements'), pcol('Share')], rows: ['kept', 'reworked', 'related', 'new'].map((b) => ({cells: [BLG[b], F.c[b], share(F.c[b], F.g.length)]})).concat({me: true, cells: ['All statements', F.g.length, null]})}));
     $('cc-key').innerHTML = ['kept', 'reworked', 'related', 'new'].map((b) => `<span><i class="cc-sw ${b}"></i>${BLG[b]}</span>`).join('');
   }
 
@@ -78,6 +90,7 @@
     const host = $('cc-secs'), W = width(host), m = new Map();
     F.g.forEach((r) => { const k = r.top ? r.top + ': ' + r.sec : r.sec; if (!m.has(k)) m.set(k, {n: 0, rows: []}); const o = m.get(k); o.n++; o[r.b] = (o[r.b] || 0) + 1; o.rows.push(r); });
     const list = [...m.entries()], max = Math.max(1, ...list.map((x) => x[1].n)), rh = 46, s = svg(host, W, rh * list.length + 6);
+    X.put('cc-secs', () => ({cols: [{t: 'Section'}, cnt('Statements')].concat(['kept', 'reworked', 'related', 'new'].map((b) => cnt(BLG[b]))), rows: list.map(([n, o]) => ({cells: [n, o.n].concat(['kept', 'reworked', 'related', 'new'].map((b) => o[b] || 0))})), note: 'In the order of the GCSE document.'}));
     list.forEach(([name, o], i) => {
       const y = i * rh;
       const nm = text(s, 0, y + 14, name.length > 80 ? name.slice(0, 78) + '…' : name, {class: 'ink', 'font-weight': 600});
@@ -91,9 +104,9 @@
   }
 
   function ks4(F) {
-    const host = $('cc-ks4');
+    const host = $('cc-ks4'); st._ks4 = F.d4.filter((r) => !['kept', 'reworked'].includes(r.bb || r.b)); X.put('cc-ks4');
     if (!F.d4.length) { host.innerHTML = `<p class="cc-empty">The draft curriculum has no key stage 4 in ${esc(G.name.toLowerCase())}.</p>`; $('cc-ks4-h').textContent = 'No key stage 4 to compare'; return; }
-    const out = F.d4.filter((r) => !['kept', 'reworked'].includes(r.bb || r.b));
+    const out = st._ks4;
     const by = new Map(); out.forEach((r) => { if (!by.has(r.st)) by.set(r.st, []); by.get(r.st).push(r); });
     $('cc-ks4-h').textContent = out.length ? `${cap(words(out.length))} of the draft’s ${n0(F.d4.length)} key stage 4 statements have no counterpart in ${G.pair ? 'either English GCSE' : 'the GCSE content'}${by.size ? `, most in ${lc([...by.entries()].sort((a, b) => b[1].length - a[1].length)[0][0])}` : ''}` : 'Every key stage 4 statement has a counterpart in the GCSE content';
     host.innerHTML = [...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([s, rows]) => `<h3 class="cc-strand">${esc(s)}<small>${n0(rows.length)} statement${rows.length === 1 ? '' : 's'}</small></h3><ol class="cc-dl">${rows.map((r) => `<li>${row(r)}</li>`).join('')}</ol>`).join('');
@@ -106,6 +119,7 @@
     document.querySelectorAll('#cc-chips [data-n]').forEach((x) => { x.textContent = ' ' + n0(F.c[x.dataset.n]); });
     let rows = F.g.filter((r) => st.show[r.b] && (!st.sec || (r.top ? r.top + ': ' + r.sec : r.sec) === st.sec));
     if (q) rows = rows.filter((r) => r.t.toLowerCase().includes(q) || (byD[r.m] && byD[r.m].t.toLowerCase().includes(q)));
+    st._side = rows; X.put('cc-sbs');
     const shown = rows.slice(0, st.lim);
     $('cc-count').textContent = rows.length ? `${n0(rows.length)} GCSE statement${rows.length === 1 ? '' : 's'}${rows.length > shown.length ? `; showing the first ${n0(shown.length)}` : ''}` : 'No statement matches these choices.';
     let html = '<div class="cc-head" aria-hidden="true"><span>The draft curriculum</span><span style="text-align:center">Match</span><span>The GCSE content</span></div>';
@@ -125,16 +139,22 @@ ${IDX.check ? `<h3>Checked by hand</h3><p>${esc(IDX.check.how)} A reviewer’s �
 <table><tr><th>Band given by the tool</th><th>Pairs checked</th><th>Judged a true counterpart</th></tr>${['kept', 'reworked', 'related', 'new'].map((b) => { const c = IDX.check.bands[b]; return c ? `<tr><td>${BLG[b]}</td><td>${c.n}</td><td>${c.counterpart} (${Math.round(100 * c.counterpart / c.n)}%)</td></tr>` : ''; }).join('')}</table>
 <p>So read “new at GCSE” as an upper bound: about a quarter of the statements it calls new have a counterpart a teacher would recognise. Pairs and judgements: <code>data/raw/curriculum/gcse_check_pairs.json</code>.</p>` : ''}
 <h3>What counts as a statement</h3><p>One bullet or lettered item of the GCSE document, with the line that introduces its list kept as context, its section from the document’s own contents, and its tier where the document gives one ((all), (all+) or (higher) in mathematics and the sciences). The subject aims are kept but not matched. Very short list entries (such as areas of study in art and design) are matched with the line that introduces them. Footnotes, page numbers and the Yes/No columns of the science skills tables are left out. Text is read from the PDFs, so an occasional heading may run into a statement.</p>
-<h3>What to bear in mind</h3><ul><li>The GCSE documents say that GCSE courses may build on content typically taught at key stage 3, and need not repeat it; a GCSE statement matched at key stage 3 reflects that.</li><li>English language and English literature are each set against the whole of the draft’s English; science documents against biology, chemistry and physics together.</li><li>The draft curriculum has no key stage 4 in geography or art and design, so those GCSEs are set against key stage 3.</li><li>Single matches can miss content split across several statements (see the main tool’s hand check); read “new at GCSE” as an upper bound.</li><li>Both documents are drafts, out for consultation until ${CLOSES}.</li></ul>
+<h3>What to bear in mind</h3><ul><li>The GCSE documents say that GCSE courses may build on content typically taught at key stage 3, and need not repeat it; a GCSE statement matched at key stage 3 reflects that.</li><li>English language and English literature are each set against the whole of the draft’s English; science documents against biology, chemistry and physics together.</li><li>The draft curriculum has no key stage 4 in geography or art and design, so those GCSEs are set against key stage 3.</li><li>Single matches can miss content split across several statements (see the main tool’s hand check); read “new at GCSE” as an upper bound.</li><li>The consultation publishes draft GCSE content for these eight only. Citizenship studies, design and technology, history, modern foreign languages, music and physical education have no draft GCSE content in it, so they are listed in the menu but cannot be chosen.</li><li>Both documents are drafts, out for consultation until ${CLOSES}.</li></ul>
 <h3>Sources</h3><ul>${IDX.docs.map((d) => `<li>GCSE ${esc(d.name)} subject content (DfE, November 2026): <a href="https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/gcse-${d.key}pdf">PDF</a></li>`).join('')}</ul>
 <p>Contains public sector information licensed under the Open Government Licence v3.0. Script: <code>scripts/curriculum_gcse.py</code>.</p>`;
   }
 
   async function start() {
-    sectionsNav(SECS, CONSULT, CLOSES);
+    jump = sectionsNav(SECS, CONSULT, CLOSES);
     IDX = await getJSON('/curriculum/data/gcse/index.json');
     const sel = $('cc-g');
     IDX.docs.forEach((d) => { const o = document.createElement('option'); o.value = d.key; o.textContent = 'GCSE ' + d.name; sel.appendChild(o); });
+    /* national curriculum subjects with a GCSE but no draft content in this consultation: listed, not choosable */
+    const og = document.createElement('optgroup'); og.label = 'No draft GCSE content in this consultation';
+    ['Citizenship studies', 'Design and technology', 'History', 'Modern foreign languages', 'Music', 'Physical education'].forEach((n) => {
+      const o = document.createElement('option'); o.disabled = true; o.textContent = 'GCSE ' + n + ' (not available)'; og.appendChild(o);
+    });
+    sel.appendChild(og);
     if (!IDX.docs.some((d) => d.key === st.g)) st.g = IDX.docs[0].key;
     sel.addEventListener('change', () => { st.g = sel.value; st.lim = 60; drill(null); load().then(() => { const t = $('cc-main').getBoundingClientRect().top + scrollY - 60; if (scrollY > t) scrollTo({top: t, behavior: 'smooth'}); const h = $('cc-h1'); h.classList.remove('cc-flash'); void h.offsetWidth; h.classList.add('cc-flash'); }); });
     ['kept', 'reworked', 'related', 'new'].forEach((b) => {
@@ -148,5 +168,5 @@ ${IDX.check ? `<h3>Checked by hand</h3><p>${esc(IDX.check.how)} A reviewer’s �
     let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
     await load();
   }
-  start().catch(() => { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; });
+  start().finally(window.CC.ready).catch(() => { $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; });
 })();

@@ -3,3 +3,4 @@ rdflib>=7
 numpy>=1.26
 fastembed>=0.9
 pypdf>=5
+openpyxl        # reads the DfE's GCSE vocabulary annex (scripts/curriculum_ks4.py)

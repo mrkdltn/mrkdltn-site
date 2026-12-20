@@ -114,8 +114,9 @@ def main():
                 nd, nc = totals[(fam, ks, 'd')], totals[(fam, ks, 'c')]
                 if nd or nc:
                     grid[fam + '|' + ks] = [c[(fam, ks, 'd')], nd, c[(fam, ks, 'c')], nc]
-        td = sum(v for (f, ks, vv), v in c.items() if vv == 'd')
-        tc = sum(v for (f, ks, vv), v in c.items() if vv == 'c')
+        # a statement set out across two key stages is in two cells of the grid but counts once in the totals
+        td = sum(r['v'] == 'd' and k in r['th'] for r in rows)
+        tc = sum(r['v'] == 'c' and k in r['th'] for r in rows)
         subj_d = len({f for (f, ks, vv), v in c.items() if vv == 'd' and v})
         subj_c = len({f for (f, ks, vv), v in c.items() if vv == 'c' and v})
         out_threads.append({'key': k, 'name': name, 'desc': desc, 'words': words, 'grid': grid,

@@ -106,3 +106,14 @@ Still open: placement in the header, and the Go to publish.
 
 - An independent check of 200 random pairs across subjects, scored by hand, to report agreement for each band.
 - A cross-subject view of themes the draft adds everywhere (oracy, AI, sustainability).
+
+## Round 2 (4 December 2026, branch `curriculum-explorer-2`)
+
+Brief: a subject lead should see what the draft changes for any subject and key stage, and for languages how the lists behave across French, German and Spanish and line up with key stage 4. Mark's answers before building: no outside reviewer this round; exam board lists linked by default, ingested only under an open licence; English statement view this round.
+
+- **Size of change** (All subjects, `scripts/curriculum_change.py`, `change.json`): words, statements, carried over, reworked, related only, new, not in the draft and listed items for every subject and key stage, with CSV. Counted afresh from the statements; `scripts/test_curriculum.py` checks them against the build's own figures.
+- **Languages lists** (`/curriculum/languages/`, `scripts/curriculum_languages.py`, `languages_lists.json`): vocabulary with search (accent-blind), word class and list filters; counts by word class; grammar with each language's example and a link to the source line; CSV for each; `lang` attributes on every French, German and Spanish cell; tables stack into rows on phones.
+- **Key stage 3 and GCSE** (`scripts/curriculum_ks4.py`, `ks4_vocab.json`): the only openly licensed GCSE list is the DfE's Annex E (words the grammar annexes require; partial). KS3 items found in it: French 21%, German 24%, Spanish 21%; required (on every board's list) 11.8%, 11.2%, 13.6%. Hand check of 60 items: 59 agreed (`data/raw/curriculum/ks4/match_check.json`). AQA and Pearson Edexcel lists are linked, not compared.
+- **English statement view**: the existing Side by side tab already lists every English statement with its match and a CSV; the band names are now defined beside added, reworded and removed.
+- **Method**: change log and a "Tell me what you see" link to `/contact/` on both pages.
+- Draft spellings noticed in the Spanish list ("opportunidad", "en algún logar") are shown as published; for Mark to decide whether to raise them.

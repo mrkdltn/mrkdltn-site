@@ -1,0 +1,189 @@
+name: Verbatim monthly refresh
+
+# Rebuilds Verbatim's descriptive figures (the phrase search and its example sentences, words by grade, toolkit echo
+# by area and month, next-steps themes, corpus counts) from the name-stripped corpus in the private R2 bucket, after
+# the corpus job's monthly full rebuild. The pre-registered findings of 28 November 2026 are never recomputed.
+# How it works and what it changes: docs/report-language/verbatim-refresh.md.
+#
+# Where it commits: the branch named by the dispatch input, else the repository variable VERBATIM_TARGET_BRANCH, else
+# verbatim-data. A branch other than main is rebuilt each time as main plus one refresh commit (force-pushed), so its
+# Cloudflare preview shows the refreshed page for Mark to check; it reaches the live site only when merged with his Go.
+# Committing to main unattended needs both VERBATIM_TARGET_BRANCH=main and VERBATIM_ALLOW_MAIN=true, set by Mark.
+#
+# There is no push trigger: changing this file never runs it, and it never starts the corpus job.
+on:
+  workflow_run:
+    workflows: ['Report Language corpus']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '37 4 4 * *'   # backstop on the 4th, in case the run after the 3rd's full rebuild did not happen
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: 'Branch to commit to (blank: the variable VERBATIM_TARGET_BRANCH, else verbatim-data)'
+        required: false
+        default: ''
+      force:
+        description: 'Refresh even if the corpus has had no full rebuild since the last refresh'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verbatim-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # after the corpus job only when it succeeded; whether it was the full rebuild is checked below
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      TARGET: ${{ inputs.target_branch || vars.VERBATIM_TARGET_BRANCH || 'verbatim-data' }}
+      ALLOW_MAIN: ${{ vars.VERBATIM_ALLOW_MAIN }}
+      FORCE: ${{ inputs.force && 'yes' || 'no' }}
+      REF_DIR: data/derived/report_language/refresh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Where to commit
+        run: |
+          echo "target branch: $TARGET"
+          if [ "$TARGET" = main ] && [ "$ALLOW_MAIN" != true ]; then
+            echo "::error::Committing to main needs the repository variable VERBATIM_ALLOW_MAIN=true (Mark's decision). Nothing was done."
+            exit 1
+          fi
+          echo "DATA=$RUNNER_TEMP/report-language" >> "$GITHUB_ENV"
+          echo "GIAS=$RUNNER_TEMP/gias" >> "$GITHUB_ENV"
+          echo "TK=$RUNNER_TEMP/toolkit" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install
+        # the versions of the run of 28 November 2026 (toolkit text extraction and the bootstrap must not drift)
+        run: pip install "numpy==2.5.3" "pdfplumber==0.11.10" "pdfminer.six==20260107" "pypdf==5.*" "boto3>=1.34"
+
+      - name: Is there a new full rebuild to refresh from?
+        id: gate
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          sys.path.insert(0, 'scripts/language')
+          import upload_r2 as U
+          meta_path = os.path.join(os.environ['RUNNER_TEMP'], 'bucket-meta.json')
+          if not U.S3Bucket('v1/').get('meta.json', meta_path):
+              sys.exit('the bucket has no meta.json')
+          meta = json.load(open(meta_path))
+          done = []
+          for ref in ('origin/main', 'origin/' + os.environ['TARGET']):
+              r = subprocess.run(['git', 'show', f'{ref}:{os.environ["REF_DIR"]}/refresh.json'], capture_output=True, text=True)
+              if r.returncode == 0:
+                  done.append(json.loads(r.stdout).get('corpus', {}).get('full_run_at') or '')
+          last = max(done, default='')
+          full = meta.get('full_run_at') or ''
+          event = os.environ['GITHUB_EVENT_NAME']
+          go = full > last
+          why = f'bucket full rebuild {full or "none"}; last refreshed from {last or "none"}'
+          if event == 'workflow_run' and meta.get('last_mode') != 'full':
+              go, why = False, f'the corpus run that finished was {meta.get("last_mode")}, not the full rebuild'
+          if os.environ['FORCE'] == 'yes':
+              go, why = True, why + '; forced by hand'
+          print(('refresh: ' if go else 'no refresh: ') + why)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'go={"yes" if go else "no"}\n')
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(('Refreshing: ' if go else 'Nothing to refresh: ') + why + '\n')
+          PY
+
+      - name: Download the name-stripped corpus (read only)
+        if: steps.gate.outputs.go == 'yes'
+        run: python3 scripts/language/upload_r2.py pull-corpus --data "$DATA"
+
+      - name: The two toolkit versions (checksums checked)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          mkdir -p "$TK"
+          curl -fsSL --retry 3 -o "$TK/toolkit_v1.1.pdf" https://dera.ioe.ac.uk/id/eprint/41595/1/Schools_inspection_toolkit.pdf
+          curl -fsSL --retry 3 -o "$TK/toolkit_v2.0.pdf" https://assets.publishing.service.gov.uk/media/6a915d1c01bbff0bf8f97b51/Schools_inspection_toolkit.pdf
+          echo "193576810f37ff9cb37d8bd19d1d2c9f2b70168b57321bf9cd9407a1ec435243  $TK/toolkit_v1.1.pdf" | sha256sum -c
+          echo "c3e82d7eb092d842edb06bb119784daad2e95730bf6ec2604fb1f67014274b80  $TK/toolkit_v2.0.pdf" | sha256sum -c
+
+      - name: Full GIAS extract (names for the scan)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          mkdir -p "$GIAS"
+          python3 - <<'PY'
+          import datetime, os, sys
+          sys.path.insert(0, 'scripts')
+          import fetch_gias
+          text = fetch_gias.download()
+          path = os.path.join(os.environ['GIAS'], f'edubase_{datetime.date.today():%Y%m%d}.csv')
+          open(path, 'w', encoding='cp1252', errors='replace', newline='').write(text)
+          print('GIAS extract saved')
+          PY
+
+      - name: Refresh
+        if: steps.gate.outputs.go == 'yes'
+        run: python3 scripts/language/refresh.py --corpus "$DATA" --toolkit-dir "$TK" --out "$REF_DIR"
+
+      - name: Same corpus, same bytes (a second run with another hash seed)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          PYTHONHASHSEED=20261128 python3 scripts/language/refresh.py --corpus "$DATA" --toolkit-dir "$TK" --out "$RUNNER_TEMP/refresh-2"
+          diff -r "$REF_DIR" "$RUNNER_TEMP/refresh-2" && echo "the two runs are identical"
+
+      - name: Names scan on every output (fails closed)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          python3 scripts/language/scan_names.py "$REF_DIR" --gias-dir "$GIAS"
+
+      - name: Page data, figures in the static pages, and the scan again on what the page serves
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          python3 scripts/language/build_page.py
+          python3 scripts/language/scan_names.py site/explorer/verbatim/data --gias-dir "$GIAS"
+          python3 scripts/language/test_refresh.py
+
+      - name: Summary
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os
+          d = json.load(open(os.path.join(os.environ['REF_DIR'], 'refresh.json')))
+          f = d['fixed']
+          print(f"Report cards to {d['cutoff']}: {d['reports']:,} ({d['reports'] - f['reports']:+,} on {f['date']}); "
+                f"graded area sections {d['sections']:,}; last complete month {d['last_complete_month']}.")
+          a1 = d['a1']
+          print(f"Words by grade: {a1['run']} of {a1['comparisons']} comparisons run; {a1['lean']:,} of {a1['eligible']:,} phrases lean.")
+          print(f"Search: {d['search']['phrases']:,} phrases; {d['search']['sentences']:,} example sentences.")
+          bad = [x['phrase'] for x in d['drift'] if x['holds'] is False]
+          print('Quoted examples from 28 November that no longer lean the same way: ' + (', '.join(bad) if bad else 'none'))
+          PY
+
+      - name: Commit
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          git config user.name "mrkdltn data bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$REF_DIR" site/explorer/verbatim/index.html site/explorer/index.html site/index.html
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          MSG="Verbatim: monthly refresh, $(python3 -c "import json;d=json.load(open('$REF_DIR/refresh.json'));print(f\"{d['reports']:,} report cards to {d['cutoff']}\")")"
+          if [ "$TARGET" = main ]; then
+            git commit -m "$MSG"
+            for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done
+            exit 1
+          fi
+          git checkout -B "$TARGET"
+          git commit -m "$MSG"
+          git push --force origin "$TARGET"
+          echo "Preview: https://$TARGET.mrkdltn-site.pages.dev/explorer/verbatim/ (merge to main only with Mark's Go)" | tee -a "$GITHUB_STEP_SUMMARY"

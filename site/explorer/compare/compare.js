@@ -1,6 +1,6 @@
 /* Compare schools (benchmarks item 8, 23 November 2026): two or three secondary schools side by side.
    Each result is read against that school's own comparators, with the same rules and likely ranges as its own page
-   (app.js: OE.rng, OE.PSD, OE.ctxThr, the lenses), so the readings here always match the school pages.
+   (app.js: OE.rng, OE.PSD, OE.ctxThr, the lenses; similar-schools readings and margins from the build's ss_band/ss_h and em5_band/em5_h), so the readings here always match the school pages.
    The page sets figures beside each other; it draws no conclusion about which school is better, and adds no
    commentary on any school's grades (CLAUDE.md). The schools chosen live in the address: #u=URN,URN,URN. */
 (() => {
@@ -26,7 +26,7 @@
   const rng = (g, h) => (ok(g) && ok(h) ? 'likely ' + fz(+(g - h).toFixed(1)) + ' to ' + fz(+(g + h).toFixed(1)) : '');
   const fz = (v) => (v === 0 ? '0.0' : fs(v));
   const natRead = (g, h) => (Math.abs(g) <= h ? 'Close to national' : g > 0 ? 'Above national' : 'Below national');
-  const ssRead = (g, se, sd) => (Math.abs(g) < 1.96 * se ? 'Close to' : g > 0 ? (g > sd ? 'Well above' : 'Above') : (-g > sd ? 'Well below' : 'Below'));
+  // similar-schools readings and margins are not decided here: they are columns set at build (calibrate() in scripts/build_data.py)
   const p8Band = (s, lo, hi) => (!ok(lo) || !ok(hi) ? '' : lo > 0 ? (s >= 0.5 ? 'Well above average' : 'Above average') : hi < 0 ? (s < -0.5 ? 'Well below average' : 'Below average') : 'Average');  // DfE's bands, as OE.p8Band
   const ctxThr = (r, base) => (+r.pupils > 0 ? base * Math.sqrt(MED / +r.pupils) : base);
 
@@ -44,17 +44,17 @@
     {sec: 'Attainment 8, 2025/26'},
     {lab: 'Attainment 8', note: 'Provisional', cell: (r) => (ok(r.a8) ? {v: f1(+r.a8)} : null)},
     {lab: 'Gap to England', note: () => 'National average ' + f1(NAT.a8), cell: (r) => { const h = 1.96 * PSD / Math.sqrt(Math.max(+r.pupils, 1)); return ok(r.nat_diff) ? gapCell(+r.nat_diff, h, natRead(+r.nat_diff, h)) : null; }},
-    {lab: 'Gap to 50 similar schools', note: 'Open replica', cell: (r) => (ok(r.ss_diff) ? gapCell(+r.ss_diff, 1.96 * Math.sqrt(PSD * PSD / Math.max(+r.pupils, 1) + (+r.ss_sd || 0) ** 2 / 50), r.ss_band ? r.ss_band + ' similar schools' : '') : null)},
+    {lab: 'Gap to 50 similar schools', note: 'Open replica', cell: (r) => (ok(r.ss_diff) && ok(r.ss_h) ? gapCell(+r.ss_diff, +r.ss_h, r.ss_band ? r.ss_band + ' similar schools' : '') : null)},
     {lab: 'Gap to contextual model', note: 'Expected for the intake', cell: (r) => { if (!ok(r.cva_res)) return null; const t = ctxThr(r, 2), g = +r.cva_res;
       return Object.assign(gapCell(g, t, Math.abs(g) < t ? 'In line with expectation' : g > 0 ? 'Above expectation' : 'Below expectation'), {sub: 'expected ' + f1(+r.cva_exp)}); }},
     {sec: 'English and maths, 2025/26'},
     {lab: 'Grade 5 or above', cell: (r) => (ok(r.em5) ? {v: f1(+r.em5) + '%'} : null)},
     {lab: 'Grade 5+: gap to England', note: () => 'National ' + f1(NAT.em5) + '%', cell: (r) => { if (!ok(r.em5)) return null; const g = +r.em5 - NAT.em5, pp = Math.min(99, Math.max(1, +r.em5)), h = 1.96 * Math.sqrt(pp * (100 - pp) / Math.max(+r.pupils, 1)); return gapCell(g, h, natRead(g, h)); }},
-    {lab: 'Grade 5+: gap to 50 similar', note: 'Open replica', cell: (r) => { if (!ok(r.em5) || !ok(r.em5_ss)) return null; const g = +r.em5 - +r.em5_ss, sd = +r.em5_ssd || 0, pp = Math.min(99, Math.max(1, +r.em5)), se = Math.sqrt(pp * (100 - pp) / Math.max(+r.pupils, 1) + sd * sd / 50);
-      return gapCell(g, 1.96 * se, ssRead(g, se, sd) + ' similar schools'); }},
+    {lab: 'Grade 5+: gap to 50 similar', note: 'Open replica', cell: (r) => { if (!ok(r.em5) || !ok(r.em5_ss) || !ok(r.em5_h)) return null; const g = +r.em5 - +r.em5_ss;
+      return gapCell(g, +r.em5_h, r.em5_band + ' similar schools'); }},
     {lab: 'Grade 4 or above', cell: (r) => (ok(r.em4) ? {v: f1(+r.em4) + '%'} : null)},
     {sec: 'Earlier years'},
-    {lab: 'Attainment 8, 2024/25', note: 'Final', cell: (r) => (ok(r.a8_25) ? Object.assign({v: f1(+r.a8_25)}, ok(r.ss_diff_25) ? {rg: fs(+r.ss_diff_25) + ' to its similar schools', rd: r.ss_band_25 ? r.ss_band_25 + ' similar schools' : ''} : {}) : null)},
+    {lab: 'Attainment 8, 2024/25', note: 'Final', cell: (r) => (ok(r.a8_25) ? Object.assign({v: f1(+r.a8_25)}, ok(r.ss_diff_25) ? {rg: fs(+r.ss_diff_25) + ' to its similar schools', rd: r.a8_band25 ? r.a8_band25 + ' similar schools' : ''} : {}) : null)},
     {lab: 'Progress 8, 2023/24', note: 'The last year published', cell: (r) => (ok(r.p8_24) ? {v: f2s(+r.p8_24), rg: ok(r.p8lo_24) ? 'likely ' + f2s(+r.p8lo_24) + ' to ' + f2s(+r.p8hi_24) : '', rd: p8Band(+r.p8_24, r.p8lo_24, r.p8hi_24)} : null)},
     {sec: 'Intake'},
     {lab: 'Disadvantaged pupils', note: () => 'GCSE year group; England ' + f1(NAT.dis_pct) + '%', cell: (r) => (ok(r.dis_pct) ? {v: f1(+r.dis_pct) + '%'} : null)},

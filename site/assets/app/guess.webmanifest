@@ -1,0 +1,17 @@
+{
+  "id": "/guess/",
+  "name": "Educated Guess",
+  "short_name": "Educated Guess",
+  "description": "Three patterns in England's schools every day. Make your guess, then see the real figures.",
+  "lang": "en-GB",
+  "start_url": "/guess/",
+  "scope": "/guess/",
+  "display": "standalone",
+  "background_color": "#0B1A2E",
+  "theme_color": "#0B1A2E",
+  "icons": [
+    { "src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/app/mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

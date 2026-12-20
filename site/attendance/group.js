@@ -1,6 +1,7 @@
 /* Attendance Explorer: a trust or a parliamentary constituency, built from the DfE's school-level absence statistics.
-   Data: bench.json (England by phase and period), grp/<kind><shard>.json (one group: pooled rates and its schools),
-   grp/<kind>_all.json (every constituency, or every trust with pooled figures, for the map and the funnel).
+   Data: core.json (England by phase and period, from bench.json), grp/<kind>-<id>.json (one place: pooled rates and its schools;
+   wards share files, grp/w<shard>.json), grp/<kind>_all.json (every constituency, or every trust with pooled figures, for the
+   map and the funnel). The page draws as soon as the first two arrive; the rest follows.
    Pooled values per period: [overall, unauthorised, persistent absence, schools]; rates in hundredths of a point.
    A school row: [urn, name, phase, town, enrolments, overall, persistent absence]. Nothing animates. */
 (function () {
@@ -10,7 +11,7 @@
   // b: index in a pooled value; s: in a school row; o: in an overview row [schools, pupils, overall, unauthorised, persistent]
   // Severe absence (half or more of sessions missed) is pooled for areas, trusts and phases only: never for a single school.
   const MEAS = {abs: {b: 0, s: 5, o: 2, n: 'overall absence'}, pa: {b: 2, s: 6, o: 4, n: 'persistent absence'}, sev: {b: 4, s: null, o: 11, n: 'severe absence'}};
-  const KIND = {t: 'Trust', c: 'Parliamentary constituency', w: 'Ward', y: 'Ceremonial county', a: 'Local authority'}, KINDS = {t: 'Trusts', c: 'Constituencies', w: 'Wards', y: 'Counties', a: 'Local authorities'}, SH = {t: 16, c: 16, w: 64, y: 1, a: 8};
+  const KIND = {t: 'Trust', c: 'Parliamentary constituency', w: 'Ward', y: 'Ceremonial county', a: 'Local authority'}, KINDS = {t: 'Trusts', c: 'Constituencies', w: 'Wards', y: 'Counties', a: 'Local authorities'}, SH = {t: 16, c: 0, w: 64, y: 0, a: 0};          // how many files a kind's places share; 0: each has its own
   const $ = (id) => document.getElementById(id);
   const pc = (v, dp) => (v == null ? '–' : (dp == null ? Math.round(v / 10) / 10 : v / 100).toFixed(dp == null ? 1 : dp) + '%');      // shown figures round hundredths to tenths, the same way differences do
   // a difference between two rates is the difference of the figures as shown (tenths), in hundredths
@@ -37,6 +38,25 @@
   const tipOn = (sel, html) => sel.on('pointerenter pointermove', (ev, d) => showTip(ev, html(d))).on('pointerleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); showTip(ev, html(d)); });
   document.addEventListener('click', hideTip); addEventListener('scroll', hideTip, {passive: true});
 
+  /* ---------- the bar under every chart: Chart / Table, Download and the source ---------- */
+  const {r1, g1, pct: PCT, pts: PTS, cnt: CNT} = AXtools.T, X = AXtools.bars({file: () => (G ? G.name : ''), say: 'A reading of the data, not a judgement.'}), put = X.put;
+  const dfe = (r, more) => 'Department for Education, Pupil absence in schools in England, ' + B.release[r].release + ' (published ' + date(B.release[r].published) + ')' + (more || '') + '.';
+  const WARDS = '; boundaries from the Office for National Statistics, May 2026';
+  const both = () => dfe('autumn_spring', '; change since ' + ay(B.base) + ' from ' + B.release.full_year.release + ' (published ' + date(B.release.full_year.published) + ')');
+  let cmpRows = [];
+  function mountBars() {
+    const now = () => dfe('autumn_spring'), M = () => (kind === 'w' ? WARDS : kind === 'y' ? '' : kind === 'c' && cmap === 'geo' ? '; boundaries from the Office for National Statistics, July 2024' : '; hexagon layout from Open Innovations');
+    X.add('gx-pg', 'absence-by-pupil-group', {source: () => dfe('autumn_spring', ', absence by pupil characteristics')});
+    X.add('gx-strip', 'school-by-school', {source: now});
+    X.add('gx-lamap', 'map-of-schools', {source: () => dfe('autumn_spring', '; locations from Get Information about Schools, read on 29 November 2026' + WARDS)});
+    X.add('gx-hist', 'absence-by-year', {source: () => dfe('full_year')});
+    X.add('gx-over', 'absence-by-area', {source: () => dfe(view === 'base' && !pgOn() ? 'full_year' : 'autumn_spring', M()), hide: [$('gx-mapview')]});
+    X.add('gx-cmp', 'side-by-side', {from: 'gx-cmp', source: both, data: () => ({rows: cmpRows.map((r) => ({cells: [r.name, r1(r.abs), r1(r.pa), r1(r.sev), r1(r.yr), r1(r.yrp), r1(r.base)]})),
+      cols: [{t: 'Place'}, PCT('Overall absence'), PCT('Persistent absence'), PCT('Severe absence'), PTS('Overall absence, change in a year'), PTS('Persistent absence, change in a year'), PTS('Overall absence, change since ' + ay(B.base))]})});
+    X.add('gx-pgt', 'pupil-groups-every-measure', {from: 'gx-pgt', source: () => dfe('autumn_spring', ', absence by pupil characteristics'), data: pgData});
+    X.add('gx-table', kind === 'y' ? 'its-local-authorities' : 'its-schools', {from: 'gx-table', after: 'gx-more', source: now, data: tableData});
+  }
+
   let B, G, ALL, PGE = null, VS = [], kind, id, phase, meas = 'abs', view = 'now', pgsel = 'all', random = false;
   // pupil groups can be chosen wherever the DfE publishes them: local authorities and counties
   const PGL = {fsm: 'eligible for free school meals', sen: 'with SEN support', ehcp: 'with an education, health and care plan'};
@@ -46,7 +66,9 @@
   // links to other places keep the schools, measure and view chosen here
   const glink = (k, i) => AXsearch.ghref(k, i) + (phase ? '&phase=' + phase : '') + (meas !== 'abs' ? '&m=' + meas : '') + (view !== 'now' ? '&v=' + view : '') + (pgOn() && (k === 'a' || k === 'y') ? '&g=' + pgsel : '');
   const KINDA = {t: 'a trust', c: 'a constituency', w: 'a ward', y: 'a county', a: 'a local authority'};
-  const recs = new Map(), rec = (k, i) => { const u = `/attendance/data/grp/${k}${[...i].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k]}.json`; if (!recs.has(u)) recs.set(u, d3.json(u)); return recs.get(u).then((j) => j[i] || null); };
+  const recs = new Map(), once = (u) => { if (!recs.has(u)) recs.set(u, d3.json(u)); return recs.get(u); };
+  const recUrl = (k, i) => `/attendance/data/grp/${k}${SH[k] ? [...i].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[k] : '-' + encodeURIComponent(i)}.json`;          // the same rule is in places.js, the page function and build_attendance.py
+  const rec = (k, i) => once(recUrl(k, i)).then((j) => j[i] || null, (e) => { if (/^404/.test(e.message)) return null; throw e; });          // no such file: no such place
   const eng = (ph, p) => (B.bench.E[ph] && B.bench.E[ph][p]) || null;
   const mine = (p) => (G.bench[phase] && G.bench[phase][p]) || null;
   const of = () => (kind === 't' ? 'of ' + G.name : 'in ' + G.name);
@@ -72,10 +94,11 @@
   }
 
   function head() {
+    if (window.AXready) AXready();
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop();
     $('gx-kind').innerHTML = kind === 't' ? 'Trusts' : `<a href="/attendance/areas/">Areas</a> · <a href="/attendance/group/?k=${kind}">${KINDS[kind]}</a>`;      // a breadcrumb in place of the row of kinds
     if (window.AXtools) AXtools.setPlace({kind: 'group', id: kind + ':' + id, name: G.name, href: glink(kind, id)});
-    $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · Mark Dalton';
+    $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · mrkdltn.com';
     const by = d3.rollup(G.schools, (v) => v.length, (s) => s[2]);
     $('gx-meta').textContent = (random ? 'Chosen at random to start you off. ' : '') + KIND[kind] + ' · ' + (kind === 'y' ? G.n.toLocaleString('en-GB') + ' schools in ' + count(G.las.length) + (G.las.length === 1 ? ' local authority' : ' local authorities') : '') + ['P', 'S', 'X'].filter((p) => by.get(p)).map((p) => by.get(p) + ' ' + (by.get(p) === 1 ? PH[p].replace(/s$/, '') : PH[p])).join(', ');
     $('gx-period').textContent = 'Absence in the ' + period(L); $('gx-table-p').textContent = period(L);
@@ -96,11 +119,12 @@
     K.innerHTML = k.map((x) => `<div class="ax-kpi"><div class="k">${esc(x[0])}</div><div class="v">${x[1]}</div><div class="d">${x[2] || '&nbsp;'}</div></div>`).join('');
   }
 
+  const byName = (a, b) => a[1].localeCompare(b[1], 'en-GB');
   function strip() {
     const card = $('gx-strip-c'), el = $('gx-strip'), M = MEAS[meas], L = B.latest;
     const ph = phase || (G.schools[0] && G.schools[0][2]), S = G.schools.filter((s) => s[2] === ph && s[M.s] != null);
     card.querySelector('.ax-sub').hidden = meas === 'sev';
-    if (meas === 'sev') { card.hidden = !phase; el.innerHTML = ''; finding(card.querySelector('h2'), 'School by school', null); $('gx-strip-r').textContent = 'Severe absence is never shown for a single school, where it usually describes a handful of children. Choose overall or persistent absence to see each school.'; return; }
+    if (meas === 'sev') { card.hidden = !phase; el.innerHTML = ''; put('gx-strip', null); finding(card.querySelector('h2'), 'School by school', null); $('gx-strip-r').textContent = 'Severe absence is never shown for a single school, where it usually describes a handful of children. Choose overall or persistent absence to see each school.'; return; }
     card.hidden = S.length < 2; if (S.length < 2) return;
     { const ev = (eng(ph, L) || [])[M.b], above = ev == null ? null : S.filter((x) => x[M.s] > ev).length;
       finding(card.querySelector('h2'), 'School by school', above == null ? null : `${above === S.length ? 'All' : above === 0 ? 'None' : above} of its ${S.length} ${PH[ph]} ${above === 1 ? 'has' : 'have'} higher ${M.n} than England’s ${PH[ph]} taken together`); }
@@ -120,6 +144,7 @@
     tipOn(c, (p) => `<b>${esc(p.s[1])}</b><br>${esc(p.s[3])}<br>Overall absence ${pc(p.s[5])}<br>Persistent absence ${pc(p.s[6])}`);
     if (g) s.append('path').attr('d', d3.symbol(d3.symbolDiamond, 150)()).attr('transform', `translate(${x(g[M.b])},${m.t - 8})`).attr('fill', INK);
     key(el, [`<i style="background:${SOFT};border:1px solid ${MUTED};border-radius:50%;width:10px"></i>A school (a larger circle is a larger school)`].concat(g ? [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(G.name)}, its schools taken together`] : [], e ? [`<i style="background:${MUTED};width:2px;height:12px"></i>England ${PH[ph]}`] : []));
+    put('gx-strip', () => ({cols: [{t: 'School'}, {t: 'Town'}, PCT(cap(M.n))], rows: S.slice().sort(byName).map((s) => ({cells: [s[1], s[3], r1(s[M.s])]})), note: 'In alphabetical order. ' + [g ? `Taken together, ${G.name}: ${pc(g[M.b])}.` : '', e ? `England’s ${PH[ph]}: ${pc(e[M.b])}.` : ''].join(' ').trim()}));
     const v = S.map((s) => s[M.s]).sort(d3.ascending), below = e ? S.filter((s) => s[M.s] < e[M.b]).length : null;
     $('gx-strip-r').innerHTML = `${M.n.replace(/^./, (ch) => ch.toUpperCase())} at these ${count(S.length)} schools ran from <b>${pc(v[0])}</b> to <b>${pc(v[v.length - 1])}</b>` + (e ? `, and ${below === 0 ? 'none' : below === S.length ? (below === 2 ? 'both' : 'all ' + count(below)) : count(below)} had a lower rate than England’s ${PH[ph]} taken together.` : '.');
   }
@@ -149,6 +174,7 @@
         (p) => `<b>${esc(l.n)}</b><br>${ay(p.p)}: ${M.n} ${pc(p.v)}` + (p.of ? `<br>${p.k} of today’s ${p.of} schools were in the trust` : p.k ? `<br>${p.k} schools with figures` : '')); });
     { const tg = s.selectAll('text.ax-tag').nodes().map((n) => ({n, y: +n.getAttribute('y')})).sort((a, b) => a.y - b.y); tg.forEach((t, i) => { if (i && t.y - tg[i - 1].y < 14) t.y = tg[i - 1].y + 14; t.n.setAttribute('y', t.y); }); }      // keep the numbers at the line ends apart
     key(el, lines.slice().reverse().map((l) => `<i class="ln" style="border-color:${l.c}${l.dash ? ';border-top-style:dashed' : ''}"></i>${l.tag ? l.tag + ' ' : ''}${esc(l.n)}`));
+    { const cols = lines.slice().reverse(); put('gx-hist', () => ({cols: [{t: 'School year'}].concat(cols.map((l) => PCT(l.n)), [CNT('Its schools with figures')]), rows: yrs.map((p, i) => ({cells: [ay(p)].concat(cols.map((l) => r1(l.d[i].v)), [(mine(p) || [])[3]])})), note: cap(M.n) + ' in each full school year. No figures were published for 2019/20.'})); }
     const first = inT ? yrs.find((p) => at(p)) : null, r = $('gx-hist-r');
     r.hidden = !(kind === 't'); if (kind !== 't') return;
     const jn = G.schools.filter((s) => s[2] === phase && s[7]).map((s) => s[7]).sort(), nj = G.schools.filter((s) => s[2] === phase).length, mv = G.schools.filter((s) => s[2] === phase && s[8]).length;
@@ -176,9 +202,13 @@
 
   // constituencies and local authorities: a hex map. Counties: an ordered plot. Wards: a map of the district. Trusts: a funnel, or a line of dots for change.
   function over() {
+    const tab = (D, what, none) => { const m = engVal(phase), V = (t) => (view === 'now' ? PCT(t) : PTS(t)), others = D.filter((d) => d.id !== id), me = D.find((d) => d.id === id); if (kind !== 'y') others.sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
+      put('gx-over', () => ({cols: [{t: what}, V(cap(vname())), PTS('Difference from England')], rows: (me ? [{me: true, cells: [me.name, r1(me.v), g1(me.v, m)]}] : []).concat(m == null ? [] : [{cells: ['England ' + PH[phase], r1(m), null]}], others.map((d) => ({cells: [d.name, r1(d.v), g1(d.v, m)]}))),
+        note: cap(PH[phase]) + ` in each ${what.toLowerCase()}, taken together. ` + (me ? G.name + ' comes first, then England, then the others ' : 'England comes first, then the others ') + (kind === 'y' ? 'in the order of the chart.' : 'in alphabetical order.') + (none ? ` ${none} with no figure ${none === 1 ? 'is' : 'are'} left out.` : '')})); };
     const card = $('gx-over-c'), el = $('gx-over'), M = MEAS[meas]; card.hidden = !(phase && ALL); if (card.hidden) return;
-    if (kind === 'w') { wardMap(el, M); return; }
+    if (kind === 'w') { const wv = (w) => (w.v ? val([w.v[0], null].concat(w.v.slice(1))) : null), D = ALL.wards.map((w) => ({id: w.c, name: w.n, v: wv(w)})).filter((d) => d.v != null); tab(D, 'Ward', ALL.wards.length - D.length); wardMap(el, M); return; }
     const rows = ALL.filter((r) => r[phase]).map((r) => ({r, n: r[phase][1], v: pgOn() ? pgVal(r.pg) : val(r[phase])})).filter((d) => d.v != null);
+    tab(rows.slice().sort((a, b) => a.v - b.v).map((d) => ({id: d.r.id, name: d.r.name, v: d.v})), KIND[kind].replace('Parliamentary c', 'C').replace('Ceremonial c', 'C'), ALL.length - rows.length);
     // the heading: where this place stands among the others of its kind, by count and never by name
     const among = (plural, own) => { const h = $('gx-over-h'), label = own || h.textContent, meR = rows.find((d) => d.r.id === id), others = rows.filter((d) => d.r.id !== id);
       finding(h, label, view === 'now' && meR && others.length ? `${cap(vname())} is higher here than in ${others.filter((d) => d.v < meR.v).length} of the other ${others.length} ${plural}` : null); };
@@ -328,6 +358,7 @@
       s.append('path').attr('d', d3.symbol(d3.symbolDiamond, 110)()).attr('transform', `translate(${x(r.v)},${y})`).attr('fill', INK);
       s.append('text').attr('x', narrow ? W - m.r : W - m.r + 10).attr('y', narrow ? y - 20 : y + 4).attr('text-anchor', narrow ? 'end' : 'start').style('fill', col).text(fv(r.v) + (r.e == null || narrow ? '' : ' · England ' + fv(r.e))); });
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(G.name)}`, `<i style="background:${MUTED};width:3px;height:14px"></i>England`, `<i style="background:${AXc.VERD}"></i>Lower than England`, `<i style="background:${AXc.RUST}"></i>Higher`].concat(view === 'now' ? [`<i style="background:${SOFT};width:2px;height:12px"></i>Other ${kind === 'a' ? 'local authorities' : 'counties'}`] : []));
+    { const V = (t) => (view === 'now' ? PCT(t) : PTS(t)); put('gx-pg', () => ({cols: [{t: 'Pupils'}, V(G.name), V('England'), PTS('Difference from England')], rows: R.map((r) => ({me: r.g === pgsel, cells: [r.n, r1(r.v), r1(r.e), g1(r.v, r.e)]})), note: cap(view === 'base' ? `the change in ${MEAS[meas].n} between the autumn and spring terms of ${ay(B.base)} and ${ay(L)}` : vname0()) + `, in ${PH[phase]}.`})); }
     const f = R.find((r) => r.g === 'fsm'), nf = R.find((r) => r.g === 'nfsm'), eh = R.find((r) => r.g === 'ehcp'), ss = R.find((r) => r.g === 'sen'); let t = '';
     { const d = f && nf ? gap(f.v, nf.v) : null, de = f && nf && f.e != null && nf.e != null ? gap(f.e, nf.e) : null;
       finding(card.querySelector('h2'), 'By pupil group', view === 'now' && d != null && d !== 0 ? `${cap(MEAS[meas].n)} is ${pts(d)} points ${d > 0 ? 'higher' : 'lower'} among pupils eligible for free school meals than among other pupils` + (de == null ? '' : d > de ? ', a wider gap than across England' : d < de ? ', a narrower gap than across England' : ', the same gap as across England') : null); }
@@ -343,6 +374,11 @@
       `<tr${g === pgsel ? ' class="on"' : ''}><td>${n}</td>${cellv(g, 0)}${cellv(g, 1)}${cellv(g, 2)}<td class="n">${chg(g)}</td></tr>`).join('') + '</tbody>';
   }
 
+  // the same table for the CSV, with England's figures in columns of their own
+  const pgData = () => { const a = phase && G && G.pg && G.pg[phase], en = PGE && PGE.england[phase], L = B.latest, P1 = prevP(), k = pgi(), at = (s, g, p, i) => (s && s[g] && s[g][p] ? s[g][p][i] : null); if (!a || !en) return null;
+    return {cols: [{t: 'Pupils'}].concat(['Overall absence', 'Persistent absence', 'Severe absence'].flatMap((t) => [PCT(t), PCT(t + ', England')]), [PTS(cap(MEAS[meas].n) + ', change in a year')]),
+      rows: PGN.filter(([g]) => a[g] && a[g][L]).map(([g, n]) => ({cells: [n].concat([0, 1, 2].flatMap((i) => [r1(at(a, g, L, i)), r1(at(en, g, L, i))]), [g1(at(a, g, L, k), at(a, g, P1, k))])}))}; };
+
   // ---- side by side: this place, up to four others of the same kind, and England
   // added places are slate lines told apart by dash and a number, never by extra hues
   const OTHERS = ['#33405A', '#55627A', '#33405A', '#55627A'], ODASH = ['7 3', '2 3', '10 3 2 3', '1 4'];
@@ -351,7 +387,7 @@
     const L = B.latest, P1 = prevP(), row = (name, b, col, me) => { const g = (p, i) => (b && b[p] ? b[p][i] : null), d = (a, c) => (a == null || c == null ? null : rd(a, c));
       return {name, col, me, abs: g(L, 0), pa: g(L, 2), sev: g(L, 4), yr: d(g(L, 0), g(P1, 0)), base: d(g(B.fy_last, 0), g(B.base, 0)), yrp: d(g(L, 2), g(P1, 2))}; };
     const rows = [row(G.name, G.bench[phase], INK, true)].concat(VS.map((o, i) => Object.assign(row(o.g.name, o.g.bench[phase], OTHERS[i % 4]), {tag: i + 1}))).concat([row('England', B.bench.E[phase], MUTED)]);
-    const e = rows[rows.length - 1], cell = (v, ref, f) => (v == null ? '<td class="n">–</td>' : `<td class="n" style="color:${ref == null || v === ref ? 'inherit' : AXc.gap(v - ref)}">${f(v)}</td>`), sp = (v) => sign(v);
+    cmpRows = rows; const e = rows[rows.length - 1], cell = (v, ref, f) => (v == null ? '<td class="n">–</td>' : `<td class="n" style="color:${ref == null || v === ref ? 'inherit' : AXc.gap(v - ref)}">${f(v)}</td>`), sp = (v) => sign(v);
     $('gx-cmp-s').textContent = `${cap(PH[phase])}. Overall absence is the share of sessions (mornings and afternoons) that pupils missed. Persistent absence is the share of pupils who missed a tenth or more of their sessions, and severe absence the share who missed half or more. The first three columns are the autumn and spring terms ${ay(L)}. “In a year” is the change from the same two terms a year earlier, and “since 2018/19” the change between the full years ${ay(B.base)} and ${ay(B.fy_last)}, both in percentage points. A green figure is lower than England’s, a rust figure higher.`;
     $('gx-cmp').innerHTML = '<thead><tr><th>Place</th><th class="n">Overall absence</th><th class="n">Persistent absence</th><th class="n">Severe absence</th><th class="n">Overall, in a year</th><th class="n">Persistent, in a year</th><th class="n">Overall, since 2018/19</th></tr></thead><tbody>' + rows.map((r) =>
       `<tr><td>${r.tag ? '<span class="ax-num">' + r.tag + '</span>' : `<i class="ax-sw" style="background:${r.col}${r.me ? ';transform:rotate(45deg)' : ''}"></i>`}${r.me ? '<b>' + esc(r.name) + '</b>' : esc(r.name)}</td>${cell(r.abs, r === e ? null : e.abs, pc)}${cell(r.pa, r === e ? null : e.pa, pc)}${cell(r.sev, r === e ? null : e.sev, pc)}${cell(r.yr, r === e ? null : e.yr, sp)}${cell(r.yrp, r === e ? null : e.yrp, sp)}${cell(r.base, r === e ? null : e.base, sp)}</tr>`).join('') + '</tbody>';
@@ -362,6 +398,10 @@
   }
 
   let showAll = false, allPh = false;
+  // every row of the table, unfolded, for the CSV
+  const tableData = () => { if (!G || !B) return null;
+    if (kind === 'y') return {cols: [{t: 'Local authority'}, {t: 'Schools'}, PCT('Overall absence'), PCT('Persistent absence')], rows: G.las.map((l) => { const v = l[2][phase] || []; return {cells: [l[1], cap(PH[phase] || ''), r1(v[0]), r1(v[2])]}; })};
+    return {cols: [{t: 'School'}, {t: 'Kind'}, {t: 'Town'}, PCT('Overall absence'), PCT('Persistent absence')], rows: G.schools.filter((s) => allPh || !phase || s[2] === phase).map((s) => ({cells: [s[1], PH1[s[2]], s[3], r1(s[5]), r1(s[6])]}))}; };
   function table() {
     const t = $('gx-table'); t.innerHTML = '<thead><tr><th>School</th><th class="n">Overall absence</th><th class="n">Persistent absence</th></tr></thead>';
     const b = t.appendChild(document.createElement('tbody'));
@@ -399,13 +439,14 @@
     if (!LAMAP) { card.hidden = true; return; }
     const list = kind === 'y' ? LAMAP.pts.map((p) => [p[0], p[3], p[4], '', p[5], p[6], p[7]]) : G.schools,          /* a county's record lists no schools, so its map file carries what a dot needs */
       ph = phase || (list[0] && list[0][2]), by = new Map(list.map((s) => [s[0], s])), P = LAMAP.pts.map((p) => ({p, s: by.get(p[0])})).filter((d) => d.s && d.s[2] === ph && d.s[M.s] != null);
-    card.hidden = P.length < 2; if (card.hidden || !el.offsetParent) return;
+    card.hidden = P.length < 2; if (card.hidden || !card.offsetParent) return;          /* the card and not the chart: the chart is out of sight while its table is open */
     el.innerHTML = ''; const W = Math.min(720, width(el)), k = W / LAMAP.w, H = Math.ceil(LAMAP.h * k), s = svg(el, W, H, 'Map of its schools'); s.style('max-width', '720px').style('margin', '0 auto').style('overflow', 'visible');
     s.append('path').attr('d', LAMAP.rings.map((r) => 'M' + d3.range(r.length / 2).map((i) => (r[2 * i] * k).toFixed(1) + ',' + ((LAMAP.h - r[2 * i + 1]) * k).toFixed(1)).join('L') + 'Z').join('')).attr('fill', '#F4F5F8').attr('stroke', '#C9D0DB').attr('stroke-width', 0.8).attr('fill-rule', 'evenodd');
     const rad = d3.scaleSqrt([0, d3.max(P, (d) => d.s[4])], [3, W < 520 ? 8 : 10]);
     const g = s.append('g').selectAll('circle').data(P.sort((a, b) => b.s[4] - a.s[4])).join('circle').attr('cx', (d) => d.p[1] * k).attr('cy', (d) => (LAMAP.h - d.p[2]) * k).attr('r', (d) => rad(d.s[4])).attr('fill', MUTED).attr('fill-opacity', 0.7).attr('stroke', '#fff').attr('stroke-width', 1);
     g.on('pointerenter pointermove', (ev, d) => showTip(ev, `<b>${esc(d.s[1])}</b><br>${cap(M.n)}: ${pc(d.s[M.s])}`)).on('pointerleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); picked(el, d.s[1], pc(d.s[M.s]), AXsearch.href(d.s[0])); });
     key(el, [`<i style="background:${MUTED};border-radius:50%;width:10px"></i>Each of its ${PH[ph]}`, 'Boundaries: Office for National Statistics, OGL v3.0. Contains OS data © Crown copyright and database right 2026. Locations: DfE, Get Information about Schools']);
+    put('gx-lamap', () => ({cols: [{t: 'School'}].concat(kind === 'a' ? [{t: 'Town'}] : [], [PCT(cap(M.n))]), rows: P.map((d) => d.s).sort(byName).map((s) => ({cells: [s[1]].concat(kind === 'a' ? [s[3]] : [], [r1(s[M.s])])})), note: 'In alphabetical order.'}));
     $('gx-lamap-r').innerHTML = `<b>${P.length}</b> of its ${PH[ph]} are shown where they stand. The map shows where schools are; it does not rank them, and a school’s figure describes its pupils wherever they live.`;
   }
 
@@ -419,12 +460,13 @@
     const p = new URLSearchParams({k: kind, id}); if (phase) p.set('phase', phase); if (meas !== 'abs') p.set('m', meas); if (view !== 'now') p.set('v', view); if (pgOn()) p.set('g', pgsel); if (VS.length) p.set('vs', VS.map((o) => o.id).join(','));
     if (window.AXtabs && AXtabs.wanted !== 'overview') p.set('tab', AXtabs.wanted);
     history.replaceState(null, '', location.pathname + '?' + p.toString());      // always: a copied link must open this place
-    head(); compare(); groups(); strip(); laMap(); hist(); over(); table();
+    head(); compare(); groups(); strip(); laMap(); hist(); over(); table(); X.refresh();
   }
 
-  d3.json('/attendance/data/bench.json').then((j) => {
+  { const q = new URLSearchParams(location.search), k = q.get('k'), i = q.get('id'); if (k !== 't' && k in SH && i) rec(k, i).catch(() => {}); }          // the place's file is asked for at once, beside England's figures
+  d3.json('/attendance/data/core.json').then((j) => {
     B = j; const q = new URLSearchParams(location.search); if (q.get('k') === 't') { location.replace('/attendance/'); return; }          // trust pages are not published
-    kind = SH[q.get('k')] ? q.get('k') : 'c'; id = q.get('id') || '';
+    kind = q.get('k') in SH ? q.get('k') : 'c'; id = q.get('id') || '';
     AXsearch($('gx-q'), $('gx-list'), AXsearch.go, true, null, kind);
     $('gx-another').addEventListener('click', () => { location.href = '/attendance/group/?k=' + kind; });
     // which part of the Explorer this is: trusts stand apart; every other kind is an area
@@ -433,12 +475,9 @@
     // with no place chosen, open on one of that kind picked at random
     const pick = (list) => { random = true; id = list[Math.floor(Math.random() * list.length)]; };
     const start = id ? Promise.resolve() : kind === 'w' ? d3.json('/attendance/data/groups.json').then((g) => pick(g.data.id.filter((x, i) => g.data.k[i] === 'w' && g.data.n[i] >= 6)))
-      : d3.json(`/attendance/data/grp/${kind}_all.json`).then((all) => pick(all.filter((r) => (r.P && r.P[0] >= 3) || (r.S && r.S[0] >= 3)).map((r) => r.id)));      // only places with a pooled figure
-    return start.then(() => { const shard = [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % SH[kind];
-      return d3.json(`/attendance/data/grp/${kind}${shard}.json`); }).then((sh) => { G = sh[id];
-      const extra = !G ? null : kind === 'w' ? (G.lad ? d3.json(`/attendance/data/geo/${G.lad}.json`).catch(() => null) : null) : d3.json(`/attendance/data/grp/${kind}_all.json`);
-      return Promise.all([sh, extra]); }).then(([sh, all]) => { if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No area or trust matches that address. Search for it by name below.'; return; }
-      ALL = all; const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
+      : once(`/attendance/data/grp/${kind}_all.json`).then((all) => pick(all.filter((r) => (r.P && r.P[0] >= 3) || (r.S && r.S[0] >= 3)).map((r) => r.id)));      // only places with a pooled figure
+    return start.then(() => rec(kind, id)).then((g) => { G = g; if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No area or trust matches that address. Search for it by name below.'; return; }
+      const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
       const pupils = (p) => d3.sum(G.schools.filter((s) => s[2] === p), (s) => s[4] || 0);
       phase = phases.includes(q.get('phase')) ? q.get('phase') : phases.slice().sort((a, b) => pupils(b) - pupils(a))[0] || null; if (MEAS[q.get('m')]) meas = q.get('m');
       $('gx-phase').innerHTML = phases.map((p) => `<button type="button" data-p="${p}">${PH1[p]}</button>`).join(''); $('gx-phase-f').hidden = phases.length < 2; $('gx-meas-f').hidden = false;
@@ -452,7 +491,10 @@
       if (G.pg) { $('gx-pg-f').hidden = false; if (PGL[q.get('g')]) pgsel = q.get('g');
         $('gx-pgs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pgsel = b.dataset.g; draw(); } });
         d3.json('/attendance/data/pg.json').then((j) => { PGE = j; draw(); }); }
-      $('gx-body').hidden = false; draw();
+      mountBars(); $('gx-body').hidden = false; draw();
+      // every other place of this kind, for the map and the faint marks: the largest file, so the page does not wait for it
+      const others = kind === 'w' ? (G.lad ? `/attendance/data/geo/${G.lad}.json` : null) : `/attendance/data/grp/${kind}_all.json`;
+      if (others) once(others).then((all) => { ALL = all; groups(); over(); X.refresh(); }).catch((e) => console.warn('The other places could not be loaded', e));
       let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } }); addEventListener('ax-redraw', draw);
     });
   }).catch((e) => { console.error(e); $('gx-meta').textContent = 'The data could not be loaded. Please try again shortly.'; });

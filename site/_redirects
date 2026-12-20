@@ -3,3 +3,7 @@
 /explorer/language /explorer/verbatim/ 301
 /explorer/language/ /explorer/verbatim/ 301
 /explorer/language/* /explorer/verbatim/:splat 301
+# Draw it yourself became Educated Guess and moved on 13 December 2026. Scores (?beat=) and team codes (after the #) are carried over.
+/draw /guess/ 301
+/draw/ /guess/ 301
+/draw/* /guess/:splat 301

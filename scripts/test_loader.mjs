@@ -28,13 +28,14 @@ const cmp = (A, B, skip) => { let bad = 0; const ex = []; const cols = Object.ke
   for (const b of B) { const a = byUrn.get(b.urn); if (!a) { bad++; continue; }
     for (const c of cols) { if (daily.has(b.urn) && GRADEISH.test(c)) continue; if (small(b, c) && (a[c] ?? '') === '') continue; if (!same(a[c] ?? '', b[c])) { bad++; if (ex.length < 5) ex.push([b.urn, c, a[c], b[c]]); } } }
   return {rows: A.length + '/' + B.length, cols: cols.length, daily: daily.size, mismatches: bad, ex}; };
-console.log('ks4', JSON.stringify(cmp(ks, old, ['nn', 'relig', 'ss_z', 'ss_dist', 'ss_mean_25'])));
+// ss_band is re-decided at build on calibrated margins (calibrate() in build_data.py, 3 December 2026); test_downloads.py rebuilds and checks it
+console.log('ks4', JSON.stringify(cmp(ks, old, ['nn', 'relig', 'ss_z', 'ss_dist', 'ss_mean_25', 'ss_band'])));
 console.log('rc ', JSON.stringify(cmp(rc, oldrc, [])));
 const me = ks.find(r => r.urn === '145120'); const o = old.find(r => r.urn === '145120');
 console.log('nn for start school matches:', me.nn === o.nn, me.nn.split(' ').length, 'loaded class:', classes.has('loaded'));
 // load every shard and compare all neighbour lists
 for (let k = 0; k < 32; k++) { const u = old.find(r => +r.urn % 32 === k).urn; ctx.location.hash = '#urn=' + u; listeners.hashchange(); await new Promise(r => setTimeout(r, 20)); }
 let nnBad = 0; old.forEach((r, i) => { if (ks[i].nn !== r.nn) nnBad++; }); console.log('nn mismatches after all shards:', nnBad, 'of', old.length);
-const r1 = cmp(ks, old, ['nn', 'relig', 'ss_z', 'ss_dist', 'ss_mean_25']), r2 = cmp(rc, oldrc, []);
+const r1 = cmp(ks, old, ['nn', 'relig', 'ss_z', 'ss_dist', 'ss_mean_25', 'ss_band']), r2 = cmp(rc, oldrc, []);
 if (r1.mismatches || r2.mismatches || nnBad || !classes.has('loaded')) { console.error('LOADER TEST FAILED'); process.exit(1); }
 console.log('loader test passed');

@@ -19,6 +19,9 @@ Commands (docs/report-language/corpus-job.md):
   push --data DIR --mode incremental --urn-file FILE
                         upload only those reports (deleting the bucket's copy of any that is no longer a report
                         card), then index, manifest, context and meta
+  pull-corpus --data DIR
+                        the monthly Verbatim refresh (verbatim-refresh.yml): download, read only, the name-stripped
+                        corpus: every parsed report, the index, the manifest and meta.json; nothing else
 meta.json goes last, so a run that fails part-way leaves the previous meta in place.
 
 Credentials come from the environment (GitHub Actions secrets): R2_ACCOUNT_ID, R2_ACCESS_KEY_ID,
@@ -132,6 +135,26 @@ def pull(a, b):
     print(f'parser {want} matches the bucket; {n} reports in its manifest (last full run {meta.get("full_run_at")})')
 
 
+def pull_corpus(a, b):
+    """Read only: the name-stripped corpus for the Verbatim refresh. Only objects ALLOWED names are fetched."""
+    if not b.get('meta.json', os.path.join(a.data, 'meta.json')):
+        sys.exit('The bucket has no meta.json: there is no corpus to refresh from.')
+    for rel in ('parsed/index.csv', 'manifest.jsonl'):
+        if not b.get(safe(rel), os.path.join(a.data, rel)):
+            sys.exit(f'the bucket has no {rel}')
+    want = {f"parsed/{r['urn']}.json" for r in csv.DictReader(open(os.path.join(a.data, 'parsed', 'index.csv'), newline=''))
+            if r['status'] == 'parsed'}
+    have = set(b.list('parsed/'))
+    missing = sorted(want - have)
+    if missing:
+        sys.exit(f'{len(missing)} parsed reports in the index are not in the bucket: run the corpus workflow again')
+    for rel in sorted(want):
+        b.get(safe(rel), os.path.join(a.data, rel))
+    meta = json.load(open(os.path.join(a.data, 'meta.json')))
+    print(f'pulled {len(want)} parsed reports (last run {meta.get("last_run_at")}, {meta.get("last_mode")}; '
+          f'last full run {meta.get("full_run_at")}; parser {meta.get("parser_version")})')
+
+
 def push(a, b):
     idx = list(csv.DictReader(open(os.path.join(a.data, 'parsed', 'index.csv'), newline='')))
     status = {r['urn']: r['status'] for r in idx}
@@ -185,10 +208,10 @@ def git_head():
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] not in ('pull', 'push'):   # the old form: upload_r2.py --data DIR
+    if not argv or argv[0] not in ('pull', 'push', 'pull-corpus'):   # the old form: upload_r2.py --data DIR
         argv = ['push'] + argv
     ap = argparse.ArgumentParser()
-    ap.add_argument('command', choices=['pull', 'push'])
+    ap.add_argument('command', choices=['pull', 'push', 'pull-corpus'])
     ap.add_argument('--data', required=True)
     ap.add_argument('--prefix', default='v1/')
     ap.add_argument('--local-bucket', help='use this folder as the bucket (dry run)')
@@ -201,7 +224,7 @@ def main(argv=None):
     if a.command == 'push' and a.mode == 'incremental' and not a.urn_file:
         sys.exit('an incremental push needs --urn-file')
     b = LocalBucket(a.local_bucket, a.prefix) if a.local_bucket else S3Bucket(a.prefix)
-    pull(a, b) if a.command == 'pull' else push(a, b)
+    {'pull': pull, 'push': push, 'pull-corpus': pull_corpus}[a.command](a, b)
 
 
 if __name__ == '__main__':

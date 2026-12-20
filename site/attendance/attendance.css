@@ -204,7 +204,6 @@ body.explorer{background:#ECE9E1}
 /* second usability pass, 24 November 2026 */
 .ax-kinds{display:flex}body[data-ax-page=group] .ax-kinds{display:none}      /* place pages carry a breadcrumb instead */
 .ax-places:has(.ax-places-none){display:none}                               /* nothing saved: no empty card above England's figures */
-.ax-tools .ax-tool:nth-child(2){display:none}                               /* one Copy link per page (in the header), Save image per chart */
 .ax-picked{margin:10px 0 0;font:15px/1.4 var(--sans);color:var(--ink);background:#F6F3EC;padding:8px 12px;border-radius:2px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 .ax-picked .ax-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:40px}
 .ax-pgt{margin-top:14px}.ax-pgt td small{display:block;color:var(--muted);font-size:12px;font-weight:400}.ax-pgt tr.on td{background:#F6F3EC}.ax-pgt td.n span{font-weight:600}
@@ -218,25 +217,9 @@ body.explorer{background:#ECE9E1}
 }
 @media (max-width:480px){.ax-hero .ax-copy{display:none}.ax-hero .ax-head-row{flex-wrap:nowrap}}      /* phones share from the browser; keep the header to one row */
 @media (max-width:480px){.ax-controls-below{margin:2px 0}.ax-hero-search .ax-field > span{position:absolute;left:-9999px}}
-/* Feedback form, matching the Ofsted Explorer's */
-.ax-fb form{max-width:640px}
-.ax-fbrow{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
-.ax-fbrow label{font-weight:600;font-size:15px;color:var(--ink)}
-.ax-fb .ax-select,.ax-fb textarea,.ax-fb input[type=email]{font:400 16px/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff;border:1px solid #8A96A8;border-radius:2px;padding:10px 12px;width:100%;min-width:0;box-sizing:border-box}
-.ax-fb textarea{resize:vertical;min-height:120px}
-.ax-fb input[type=email]:disabled{background:#F3F4F6;color:#55627A}
-.ax-fb select:focus,.ax-fb textarea:focus,.ax-fb input:focus{outline:2px solid var(--ink);outline-offset:1px}
-.ax-fbchk{font-weight:400!important;display:flex;gap:8px;align-items:center;min-height:44px}
-.ax-fbhp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ax-fbnote{font-size:14px;line-height:1.5;color:#55627A;max-width:64ch}
-.ax-fbact{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.ax-fbsend{background:var(--ink);color:#fff;border-color:var(--ink);padding:0 22px}
-#ax-fb-note{font-size:15px;color:#2F6F66}#ax-fb-note.bad{color:#A3402B}
-@media print{.ax-fb{display:none}}
 /* Print: every method panel, whichever tab was open (must follow the [hidden] rule above to win) */
 @media print{.ax .ax-method .ax-panel[hidden],.ax .px-panel[hidden]{display:block!important}}
 /* Touch: nothing tappable under 44px */
-.ax-fb input[type=email]{min-height:44px}
 .ax-linkbtn{padding:12px 0;margin:-12px 0}      /* a 44px target without moving the line it sits in */
 /* Enforcement (enforce.js) */
 .en-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin-top:18px}
@@ -254,7 +237,7 @@ body.explorer{background:#ECE9E1}
 .en-st{font:400 20px/1.25 var(--display, "Libre Caslon Display", serif);color:var(--ink);margin:0}
 .en-k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .en-k3 .ax-kpi{padding:10px}.en-k3 .ax-kpi .v{font-size:22px}
-.en-strand .en-mini{margin-top:16px}
+.en-strand .en-mini{margin-top:16px}.en-lines{display:block}
 @media (max-width:1000px){.en-k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .en-names{line-height:1.8}.en-names b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.en-use th:nth-child(3),.en-use td:nth-child(3){display:none}}
@@ -397,3 +380,36 @@ th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
 #gx-mapview{margin:6px 0 10px}
 #gx-mapview{display:inline-flex}
 @media (max-width:480px){#gx-mapview{display:flex}}
+
+/* One header for every tool (3 Dec): the Ofsted Explorer's is the pattern (explorer.css, opts.css).
+   Midnight site bar, boxed page menu, the same space above the title and the same title size,
+   for the Attendance and Curriculum Explorers alike (curriculum.css no longer overrides it). */
+body:has(.ax-hero) .site-head{background:#0B1A2E;--ink:#F5F1E8;--ink-muted:#A8B5C8;--brass-text:#C9A24B;--focus:#C9A24B;color:#F5F1E8}
+body:has(.ax-hero) .site-head .wrap{border-bottom:1px solid #2B3C55}
+body:has(.ax-hero) .site-head a{color:#F5F1E8}
+body:has(.ax-hero) .site-head a:hover{color:#C9A24B}
+.ax-hero .ax-hero-in{padding-top:0;padding-bottom:40px}
+.ax-hero .ax-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:14px 0 16px;border:0}
+.ax-hero .ax-nav a{display:inline-flex;align-items:center;font:400 14px/1.2 var(--sans);color:#D9DEE8;text-decoration:none;border:1px solid #55627A;border-radius:2px;padding:8px 12px;min-height:22px;white-space:nowrap}
+.ax-hero .ax-nav a:hover{border-color:#F5F1E8;color:#F5F1E8}
+.ax-hero .ax-nav a[aria-current="page"]{background:#F5F1E8;color:#0B1A2E;border-color:#F5F1E8;font-weight:600}
+.ax-hero .ax-nav a:focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
+.ax-hero .ax-top{margin-top:56px}
+.ax-hero .ax-top h1{font-size:clamp(40px,5.2vw,64px);line-height:1.06;margin:12px 0 10px;max-width:none}
+@media (max-width:640px){
+  .ax-hero .ax-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;padding:11px 0 13px}
+  .ax-hero .ax-nav::-webkit-scrollbar{display:none}
+  .ax-hero .ax-nav a{flex:0 0 auto;padding:8px 9px;min-height:22px}
+  .ax-hero .ax-hero-in{padding-bottom:16px}
+  .ax-hero .ax-top{margin-top:14px}
+  .ax-hero .ax-top .ax-label{display:none}
+  .ax-hero .ax-top h1{font-size:28px;margin:0 0 8px}
+}
+
+/* Layout shift (11 December 2026): the tab bar, the hero's last rows and the page body appear together once the page's first figures are drawn
+   (AXready() in tabs.js, called by each page), not one by one as scripts and data arrive. Never longer than 3 s, so a failed load still shows the page. */
+html:not(.ax-ready):has(main.ax:not(.cc)) :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:hidden;animation:ax-reveal 0s 3s forwards}
+@keyframes ax-reveal{to{visibility:visible}}
+@media print{html :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:visible!important}}
+/* the Areas page's day-by-day calendar arrives after the rest (its own file): hold its place, about its drawn height at every width */
+.ax #ax-ribbon:empty{min-height:330px}

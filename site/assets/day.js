@@ -27,6 +27,7 @@
   function light(g) { g.querySelectorAll('.sq').forEach(function (r) { r.style.fill = r.dataset.c; }); }
 
   var stops = [].slice.call(day.querySelectorAll('.stop'));
+  var shown = function (el) { return el.getClientRects().length > 0; };   // two stops are left out on phones
   var nat = day.querySelector('.national');
   var items = [];   // every drawable piece of thread, in reading order
   var portrait = false, narrow = false;
@@ -51,7 +52,7 @@
     portrait = mq('(orientation: portrait)');
     narrow = portrait;
     var old = items; items = [];
-    stops.forEach(function (st, i) {
+    stops.filter(shown).forEach(function (st, i) {
       var layer = st.querySelector('.layer');
       var svg = st.querySelector('.art.' + (portrait ? 't' : 'w'));
       var vb = portrait ? [900, 1200] : [1600, 900];
@@ -199,6 +200,7 @@
     if (reduce) return;
     var vh = window.innerHeight;
     plates.forEach(function (p) {
+      if (!shown(p.st)) return;
       var r = p.st.querySelector('.frame').getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
       var c = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // -1 .. 1 across the screen
@@ -214,13 +216,13 @@
   grounds.push({ el: after, c: hex('#ECE9E1') });
   function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
   function ground() {
-    var mid = window.innerHeight / 2, k = 0, t = 0;
-    for (var i = 0; i < grounds.length; i++) {
-      var r = grounds[i].el.getBoundingClientRect();
+    var mid = window.innerHeight / 2, k = 0, t = 0, on = grounds.filter(function (g) { return shown(g.el); });
+    for (var i = 0; i < on.length; i++) {
+      var r = on[i].el.getBoundingClientRect();
       var c = r.top + Math.min(r.height, window.innerHeight) / 2;
       if (c <= mid) k = i;
     }
-    var a = grounds[k], b = grounds[Math.min(k + 1, grounds.length - 1)];
+    var a = on[k], b = on[Math.min(k + 1, on.length - 1)];
     if (a !== b) {
       var ra = a.el.getBoundingClientRect(), rb = b.el.getBoundingClientRect();
       var ca = ra.top + Math.min(ra.height, window.innerHeight) / 2, cb = rb.top + Math.min(rb.height, window.innerHeight) / 2;

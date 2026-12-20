@@ -32,6 +32,7 @@ def f(v):
 
 sec, rc, sim, mod, dic = (load(n) for n in ('secondaries.csv', 'report-cards.csv', 'similar-schools.csv', 'model.csv', 'dictionary.csv'))
 by = {r['urn']: r for r in sec}
+FIT = json.load(open(os.path.join(D, 'build.json')))['similar_schools_margins']['fit']
 nn = {}
 for p in sim:
     nn.setdefault(p['urn'], []).append(p['similar_urn'])
@@ -49,8 +50,10 @@ for r in sec:
     check(abs(mean - f(r['ss_mean'])) < 0.006, f"{r['urn']}: ss_mean {r['ss_mean']} rebuilt {mean:.3f}")
     check(abs(sd - f(r['ss_sd'])) < 0.006, f"{r['urn']}: ss_sd {r['ss_sd']} rebuilt {sd:.3f}")
     check(abs(f(r['a8']) - f(r['ss_mean']) - f(r['ss_diff'])) < 0.006, f"{r['urn']}: ss_diff")
-    se = math.sqrt(14.2 ** 2 / f(r['pupils']) + f(r['ss_sd']) ** 2 / 50); z = f(r['ss_diff']) / se
+    # margins calibrated on year-to-year movement (build.json similar_schools_margins): se = sqrt(sigma^2 / pupils + tau^2 / 2)
+    se = math.sqrt(FIT['a8']['sigma'] ** 2 / f(r['pupils']) + FIT['a8']['tau'] ** 2 / 2); z = f(r['ss_diff']) / se
     check(abs(z - f(r['ss_z'])) < 0.015 + 0.004 * abs(z), f"{r['urn']}: ss_z {r['ss_z']} rebuilt {z:.3f}")
+    check(abs(1.96 * se - f(r['ss_h'])) < 0.01, f"{r['urn']}: ss_h {r['ss_h']} rebuilt {1.96 * se:.3f}")
     band = ('Close to' if abs(z) <= 1.96 else ('Well above' if f(r['ss_diff']) > f(r['ss_sd']) else 'Above') if z > 0
             else ('Well below' if -f(r['ss_diff']) > f(r['ss_sd']) else 'Below'))
     if abs(abs(z) - 1.96) > 0.01 and abs(abs(f(r['ss_diff'])) - f(r['ss_sd'])) > 0.01:  # not on a rounding boundary
