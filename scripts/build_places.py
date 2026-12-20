@@ -17,6 +17,14 @@ Writes:
                    local authority's forecasts, and the ten nearest schools of its phase with their latest figures
   schools.json     the search index (the Attendance Explorer's format)
   open.json        schools a first visit may open on: an entry year with 10 or more places offered in the newest year
+  la/<code>.json   a local authority: its planning areas (figures and forecasts), its schools' latest figures in
+                   alphabetical order, and a map (ward outlines and school points, units of 50 m)
+  pcon/<code>.json a constituency: its schools' latest figures and its outline (units of 200 m)
+  pa.json          each planning area's local authority; groups.json the search index of areas; hex.json the
+                   local authority hexagons (from the Attendance Explorer)
+Areas hold today's schools: each school is counted in the local authority, planning area and constituency of its newest
+record, in every year. A school's own history runs back through a single predecessor (an academy conversion, say), taken
+from the Attendance Explorer's GIAS list, and the page says where it does.
 """
 import csv, json, math, os, random
 
@@ -24,6 +32,8 @@ RAW = 'data/raw/places'
 OUT = 'site/places/data'
 SHARDS = 256          # about 80 schools a file; must match SHARDS in functions/places/school/[urn].js
 SMALL = 10            # fewer places offered than this: no preference breakdown (plan, rule 4)
+QUARTER = 0.25        # the share of a school's places unfilled that the DfE's own commentary counts schools above
+ATT = 'data/raw/attendance'
 NEAR = 10             # nearest schools of the same phase
 
 
@@ -93,12 +103,145 @@ def share_card(core, check):
     im.save(os.path.join(OUT, 'card.png'), optimize=True)
 
 
+def la_outlines(att):
+    """Ward outlines for each local authority on one grid (units of 50 m from its south-west corner), as the Attendance
+    Explorer's la_maps() draws them: a district goes to the authority most of its schools belong to. {la: (X0, Y0, w, h, rings)}"""
+    path = os.path.join(ATT, 'ward_geo.json')
+    if not os.path.exists(path) or not att:
+        return {}
+    D = json.load(open(path))['districts']
+    ward_lad = {w: k for k, d in D.items() for w in d['wards']}
+    votes = {}
+    for r in att.values():
+        d = ward_lad.get(r.get('ward_code'))
+        if d:
+            votes.setdefault(d, {}).setdefault(r['la'], 0)
+            votes[d][r['la']] += 1
+    owner = {}
+    for d, v in votes.items():
+        owner.setdefault(max(v, key=v.get), []).append(d)
+    out, U = {}, 50
+    for la, ds in owner.items():
+        X0, Y0 = min(D[d]['x0'] for d in ds), min(D[d]['y0'] for d in ds)
+        rings = []
+        for d in ds:
+            ox, oy = round((D[d]['x0'] - X0) / U), round((D[d]['y0'] - Y0) / U)
+            for w in D[d]['wards'].values():
+                for r in w['p']:
+                    rings.append([v + (ox if i % 2 == 0 else oy) for i, v in enumerate(r)])
+        out[la] = (X0, Y0, max(v for r in rings for v in r[0::2]), max(v for r in rings for v in r[1::2]), rings)
+    return out
+
+
+def areas(core, latest, cap, off, fc, pan, info, entry, names, att, XY, LAN, cy, oy, pool):
+    """Local authority, planning area and constituency files, the area search index and the hexagons."""
+    for d in ('la', 'pcon'):
+        os.makedirs(os.path.join(OUT, d), exist_ok=True)
+
+    def row(u):
+        """A school's latest figures: [urn, name, phase, planning area, x, y, places, pupils, offered, named first, first choices offered, open]
+        (x and y filled in per map). No preference figures where fewer than SMALL places were offered."""
+        ph, c, o = latest[u]
+        small = not o or o[0] is None or o[0] < SMALL
+        return [int(u), names.get(u, u), ph, (info.get(u) or {}).get('pa', {}).get(ph) or '', None, None,
+                c[0] if c else None, c[1] if c else None, o[0] if o else None, None if small else o[4], None if small else o[1],
+                1 if (att.get(u) or {}).get('open', '1') == '1' else 0]
+
+    alpha = lambda us: sorted(us, key=lambda u: (names.get(u, u).lower(), u))
+    outl = la_outlines(att)
+    groups = {'id': [], 'k': [], 'name': [], 'n': [], 'la': []}
+    def grp(k, i, nm, nn, la=''):
+        groups['id'].append(i); groups['k'].append(k); groups['name'].append(nm); groups['n'].append(nn); groups['la'].append(la)
+
+    # local authorities and their planning areas
+    by_la = {}
+    for u in latest:
+        la = (info.get(u) or {}).get('la')
+        if la:
+            by_la.setdefault(la, []).append(u)
+    pa_la, maps = {}, 0
+    for la, us in by_la.items():
+        rec = {'n': LAN.get(la, la), 'pa': {}}
+        by_pa = {}
+        for u in us:
+            ph = latest[u][0]
+            p = (info.get(u) or {}).get('pa', {}).get(ph)
+            if p:
+                by_pa.setdefault((p, ph), []).append(u)
+        for (p, ph), pus in by_pa.items():
+            rec['pa'][p] = dict(pool(pus, ph), n=pan.get(p, p), ph=ph, fc=fc.get(('P', p, ph)), s=len(pus))
+            pa_la[p] = la
+            grp('p', p, pan.get(p, p), len(pus), la)
+        rows_ = [row(u) for u in alpha(us)]
+        if la in outl:
+            X0, Y0, w, h, rings = outl[la]
+            for r in rows_:
+                g = XY.get(str(r[0]))
+                if g:
+                    x, y = round((g[0] * 100 - X0) / 50), round((g[1] * 100 - Y0) / 50)
+                    if -20 <= x <= w + 20 and -20 <= y <= h + 20:          # a school placed outside its authority is left off the map
+                        r[4], r[5] = x, y
+            rec['map'] = {'w': w, 'h': h, 'rings': rings}; maps += 1
+        rec['sch'] = rows_
+        json.dump(rec, open(os.path.join(OUT, 'la', la + '.json'), 'w'), separators=(',', ':'))
+        grp('a', la, LAN.get(la, la), len(us))
+
+    # constituencies: today's schools in each, from the Attendance Explorer's GIAS list
+    pg = {}
+    if os.path.exists(os.path.join(ATT, 'pcon_geo.json')):
+        pg = json.load(open(os.path.join(ATT, 'pcon_geo.json')))
+    by_pc, pcn = {}, {}
+    for u in latest:
+        r = att.get(u)
+        if r and r.get('pcon_code'):
+            by_pc.setdefault(r['pcon_code'], []).append(u); pcn[r['pcon_code']] = r['pcon']
+    for c, us in by_pc.items():
+        rec = {'n': pcn[c]}
+        for ph in ('P', 'S'):
+            p = pool([u for u in us if latest[u][0] == ph], ph)
+            if p['cap'] or p['off']:
+                rec[ph] = p
+        rows_ = [row(u) for u in alpha(us)]
+        shape = (pg.get('pcons') or {}).get(c)
+        if shape:
+            U, x0, y0 = pg['unit'], pg['x0'], pg['y0']
+            xs = [v for r in shape['p'] for v in r[0::2]]; ys = [v for r in shape['p'] for v in r[1::2]]
+            mx, my = min(xs), min(ys)
+            rings = [[v - (mx if i % 2 == 0 else my) for i, v in enumerate(r)] for r in shape['p']]
+            w, h = max(xs) - mx, max(ys) - my
+            for r in rows_:
+                g = XY.get(str(r[0]))
+                if g:
+                    x, y = round((g[0] * 100 - x0) / U) - mx, round((g[1] * 100 - y0) / U) - my
+                    if -5 <= x <= w + 5 and -5 <= y <= h + 5:
+                        r[4], r[5] = x, y
+            rec['map'] = {'w': w, 'h': h, 'rings': rings, 'unit': U}
+        rec['sch'] = rows_
+        json.dump(rec, open(os.path.join(OUT, 'pcon', c + '.json'), 'w'), separators=(',', ':'))
+        grp('c', c, pcn[c], len(us))
+    for rg, v in core['reg'].items():
+        grp('r', rg, v['n'], sum(len(by_la.get(la, [])) for la in v['las']))
+    json.dump(pa_la, open(os.path.join(OUT, 'pa.json'), 'w'), separators=(',', ':'))
+    json.dump({'data': groups}, open(os.path.join(OUT, 'groups.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    hp = os.path.join(ATT, 'la_hex.json')
+    if os.path.exists(hp):
+        h = json.load(open(hp))
+        json.dump({'layout': h['layout'], 'hexes': h['hexes']}, open(os.path.join(OUT, 'hex.json'), 'w'), separators=(',', ':'))
+    print(f'places areas: {len(by_la)} local authorities ({maps} with a map), {len(pa_la)} planning areas, {len(by_pc)} constituencies, {len(core["reg"])} regions')
+
+
 def landing():
     """/places/ is a copy of school/index.html with its own address in the tags, as /attendance/ is (gitignored: edit the school page)."""
     src = open('site/places/school/index.html', encoding='utf-8').read()
     out = src.replace('https://mrkdltn.com/places/school/', 'https://mrkdltn.com/places/')
     assert out != src
     open('site/places/index.html', 'w', encoding='utf-8').write(out)
+    # /places/england/ is the area page opened on England, likewise generated (gitignored: edit area/index.html)
+    a = open('site/places/area/index.html', encoding='utf-8').read()
+    e = a.replace('https://mrkdltn.com/places/area/', 'https://mrkdltn.com/places/england/').replace('<title>Areas · Places Explorer', '<title>England · Places Explorer')
+    assert e != a
+    os.makedirs('site/places/england', exist_ok=True)
+    open('site/places/england/index.html', 'w', encoding='utf-8').write(e)
 
 
 def main():
@@ -196,8 +339,9 @@ def main():
             for y, c in cap.get(u, {}).get(ph, {}).items():
                 if c[0] is None or c[1] is None:
                     continue
-                a = out['cap'].setdefault(y, [0, 0, 0, 0, 0])          # places, pupils, unfilled, over, schools
+                a = out['cap'].setdefault(y, [0, 0, 0, 0, 0, 0])          # places, pupils, unfilled, over, schools, schools a quarter or more empty
                 a[0] += c[0]; a[1] += c[1]; a[2] += unfilled(c); a[3] += c[2] or 0; a[4] += 1
+                a[5] += bool(c[0] and unfilled(c) >= QUARTER * c[0])
             for y, o in off.get(u, {}).get('R' if ph == 'P' else '7', {}).items():
                 if o[0] is None:
                     continue
@@ -220,6 +364,28 @@ def main():
             p = pool(us, ph)
             if p['cap'] or p['off']:
                 core['la'][la][ph] = dict(p, fc=fc.get(('L', la, ph)))
+    # regions: their local authorities' schools together; the forecast is their local authorities' forecasts added up
+    region, rname = {}, {}
+    if os.path.exists(os.path.join(ATT, 'areas.csv')):
+        for r in csv.DictReader(open(os.path.join(ATT, 'areas.csv'), encoding='utf-8')):
+            if r['level'] == 'la' and r['region']:
+                region[r['code']] = r['region']
+            elif r['level'] == 'region':
+                rname[r['code']] = r['name']
+    core['reg'] = {}
+    for rg in sorted(set(region.values())):
+        las = [la for la in by_la if region.get(la) == rg]
+        core['reg'][rg] = {'n': rname.get(rg, rg), 'las': las}
+        for ph in ('P', 'S'):
+            sumfc = {}
+            for la in las:
+                for g, ser in (fc.get(('L', la, ph)) or {}).items():
+                    for y, v in ser:
+                        sumfc.setdefault(g, {}).setdefault(y, [0, 0]); sumfc[g][y][0] += v; sumfc[g][y][1] += 1
+            f = {g: [[y, v[0]] for y, v in sorted(d.items()) if v[1] == len(las)] for g, d in sumfc.items()}          # a year counts only if every authority forecast it
+            core['reg'][rg][ph] = dict(pool([u for la in las for u in by_la[la]], ph), fc=f or None)
+    for la in core['la']:
+        core['la'][la]['r'] = region.get(la, '')
     json.dump(core, open(os.path.join(OUT, 'core.json'), 'w'), separators=(',', ':'))
     share_card(core, check)
 
@@ -244,6 +410,29 @@ def main():
         if ph and u in XY:
             by_ph.setdefault(ph, []).append(u)
 
+    # ---- predecessors: single predecessors from GIAS, as the Attendance Explorer reads them
+    att = {}
+    if os.path.exists(os.path.join(ATT, 'schools.csv')):
+        att = {r['urn']: r for r in csv.DictReader(open(os.path.join(ATT, 'schools.csv'), encoding='utf-8'))}
+    pred = {u: r['pred'] for u, r in att.items() if r.get('pred')}
+
+    def joined(u, get):
+        """{year: figures} under this number, run back through single predecessors for years before its first. (history, [first year, predecessor])"""
+        out, join, seen, cur = dict(get(u)), None, {u}, u
+        while True:
+            pr = pred.get(cur)
+            if not pr or pr in seen:
+                break
+            seen.add(pr)
+            first = min(out) if out else 9999
+            add = {y: v for y, v in get(pr).items() if y < first}
+            if add:
+                out.update(add)
+                join = join or [first, int(pr), names.get(pr, pr)]
+            cur = pr
+        return out, join
+    joins = 0
+
     shards, index, opens = {}, {'urn': [], 'name': [], 'town': [], 'pc': [], 'ph': []}, []
     small_years = 0
     for u in sorted(latest, key=int):
@@ -254,13 +443,21 @@ def main():
         rec = {'n': names.get(u, u), 'ph': ph, 'la': la, 'lan': LAN.get(la, ''), 'town': g.get('town', ''), 'pc': g.get('postcode', ''),
                'open': g.get('status', '').startswith('Open')}
         if u in cap:
-            rec['cap'] = {k: [[y] + v for y, v in sorted(p.items())] for k, p in cap[u].items()}          # by phase; all-through schools have both
+            rec['cap'] = {}
+            for k in cap[u]:          # by phase; all-through schools have both
+                h, j = joined(u, lambda x: cap.get(x, {}).get(k, {}))
+                rec['cap'][k] = [[y] + v for y, v in sorted(h.items())]
+                if j and k == ph:
+                    rec['jc'] = j          # [first year under this number, predecessor's number, its name]
         if entry[u] in off.get(u, {}):
             rec['e'] = admits.get((u, entry[u]), entry[u])
             if len(off[u]) == 2:
                 rec['both'] = 1          # also admits at reception; the page says so
             o_rows = []
-            for y, v in sorted(off[u][entry[u]].items()):
+            h, j = joined(u, lambda x: off.get(x, {}).get(entry[u], {}))
+            if j:
+                rec['jo'] = j
+            for y, v in sorted(h.items()):
                 if v[0] is not None and v[0] < SMALL:
                     o_rows.append([y, v[0]]); small_years += 1          # places offered only
                 else:
@@ -278,6 +475,7 @@ def main():
                 small = vo is None or vo[0] is None or vo[0] < SMALL
                 rec['near'].append([int(v), names.get(v, v), round(d, 1), vc[0] if vc else None, vc[1] if vc else None,
                                     vo[0] if vo else None, None if small else vo[4]])
+        joins += 'jc' in rec or 'jo' in rec
         shards.setdefault(int(u) % SHARDS, {})[u] = rec
         index['urn'].append(u); index['name'].append(rec['n']); index['town'].append(rec['town']); index['pc'].append(rec['pc']); index['ph'].append(ph or '')
         if rec['open'] and o and o[0] is not None and o[0] >= SMALL and c:
@@ -287,6 +485,8 @@ def main():
     json.dump({'data': index}, open(os.path.join(OUT, 'schools.json'), 'w'), separators=(',', ':'))
     random.Random(1).shuffle(opens)
     json.dump(sorted(opens), open(os.path.join(OUT, 'open.json'), 'w'), separators=(',', ':'))
+    areas(core, latest, cap, off, fc, pan, info, entry, names, att, XY, LAN, cy, oy, pool)
+    print(f'places: {joins} schools with a predecessor\'s years joined')
     print(f'places: {len(latest)} schools in {len(shards)} files; capacity to {cy}/{(cy + 1) % 100:02d}, offers to {oy}/{(oy + 1) % 100:02d}; '
           f'{small_years} school-years with fewer than {SMALL} places offered shown without preferences; {len(opens)} schools a first visit may open on')
 

@@ -6,3 +6,16 @@
 #pl-near td.n,#pl-near th.n{text-align:right;white-space:nowrap}
 /* phones: the school, places offered and first preferences; the rest in the table view and CSV */
 @media (max-width:600px){#pl-near th:nth-child(2),#pl-near td:nth-child(2),#pl-near th:nth-child(3),#pl-near td:nth-child(3),#pl-near th:nth-child(5),#pl-near td:nth-child(5){display:none}}
+/* area pages: long tables fold to ten rows; every row prints */
+.pl-fold{display:none}
+@media print{.pl-fold{display:table-row}.pl-more{display:none}}
+.pl-tab td.n,.pl-tab th.n{text-align:right;white-space:nowrap}
+.pl-tab thead th.n{white-space:normal;min-width:5.5em;vertical-align:bottom}
+.pl-tab th a{color:inherit}
+.pl-map svg{display:block;margin:0 auto;max-width:720px}
+.pl-picked{margin-top:8px}
+/* phones: name, unfilled and first preferences; the rest in the table view and CSV */
+@media (max-width:600px){#pa-sch th:nth-child(2),#pa-sch td:nth-child(2),#pa-sch th:nth-child(5),#pa-sch td:nth-child(5),
+#pa-pas th:nth-child(2),#pa-pas td:nth-child(2),#pa-pas th:nth-child(3),#pa-pas td:nth-child(3),
+#pa-las th:nth-child(2),#pa-las td:nth-child(2),#pa-las th:nth-child(3),#pa-las td:nth-child(3),#pa-las th:nth-child(5),#pa-las td:nth-child(5),
+#pa-all th:nth-child(2),#pa-all td:nth-child(2),#pa-all th:nth-child(3),#pa-all td:nth-child(3),#pa-all th:nth-child(5),#pa-all td:nth-child(5){display:none}}

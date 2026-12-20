@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Areas · Places Explorer · mrkdltn.com</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="School places, pupils and applications across any local authority, planning area, constituency or region in England: unfilled places, first preferences offered and the local authorities' forecasts. From the DfE's published statistics.">
+<link rel="canonical" href="https://mrkdltn.com/places/area/">
+<meta property="og:title" content="Areas · Places Explorer">
+<meta property="og:description" content="Unfilled places, first preferences offered and the forecast for any area of England. Free, and built from public data.">
+<meta property="og:url" content="https://mrkdltn.com/places/area/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mrkdltn.com/places/data/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Places Explorer: unfilled primary places in England, with a chart of primary places and pupils since 2009/10.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/attendance/tools.css">
+<link rel="stylesheet" href="/assets/chartbar.css">
+<link rel="stylesheet" href="/places/places.css">
+<link rel="preload" href="/places/data/core.json" as="fetch" crossorigin>
+</head>
+<body class="explorer" data-ax-source="Source: Department for Education, School capacity; Primary and secondary school applications and offers. A reading of the data, not a judgement.">
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
+</div></header>
+
+<div class="ax-hero"><div class="ax-hero-in">
+  <nav class="ax-nav" aria-label="Places Explorer"><a href="/places/" data-v="schools">Schools</a><a href="/places/area/?k=a" data-v="areas">Areas</a><a href="/places/england/" data-v="england">England</a></nav>
+  <header class="ax-top">
+    <p class="ax-label"><a href="/places/">Places Explorer</a> · <span id="pa-kind">Areas</span></p>
+    <h1 id="pa-name">Areas</h1>
+    <p class="ax-date" id="pa-meta">School places, pupils and applications across any area of England, from the DfE’s statistics.</p>
+    <p class="ax-date" id="pa-hint" hidden>This area was chosen at random to start you off. Search below for any area or school.</p>
+    <div class="ax-head-row"><button type="button" class="ax-btn" id="pa-another" hidden>Show me another</button></div>
+  </header>
+  <nav class="ax-kinds" id="pa-kinds" aria-label="Kind of area"><a href="/places/england/" data-k="e">England</a><a href="/places/area/?k=r" data-k="r">Regions</a><a href="/places/area/?k=a" data-k="a">Local authorities</a><a href="/places/area/?k=p" data-k="p">Planning areas</a><a href="/places/area/?k=c" data-k="c">Constituencies</a></nav>
+  <div class="ax-hero-search">
+    <label class="ax-field ax-find"><span>Find an area or school</span>
+      <input id="pa-q" class="ax-select" type="search" autocomplete="off" spellcheck="false" placeholder="Name, town or postcode" role="combobox" aria-expanded="false" aria-controls="pa-list" aria-autocomplete="list">
+      <ul id="pa-list" class="ax-pop" role="listbox" hidden></ul></label>
+  </div>
+</div></div>
+<nav class="ax-secnav noprint" aria-label="Sections" data-carry="#pa-name"><div class="in" id="ax-secnav"></div></nav>
+<main class="ax">
+  <section class="ax-controls" aria-label="Choose what to show">
+    <div class="ax-field" id="pa-ph-f"><span id="pa-ph-l">Schools</span>
+      <div class="ax-seg" id="pa-ph" role="group" aria-labelledby="pa-ph-l"><button type="button" data-p="P">Primary</button><button type="button" data-p="S">Secondary</button></div></div>
+  </section>
+  <p class="ax-card pl-missing" id="pa-missing" hidden></p>
+  <div id="pa-body" hidden>
+  <section data-nav="Summary" class="ax-card">
+    <h2 id="pa-head"></h2>
+    <p class="ax-reading" id="pa-reading"></p>
+    <div class="ax-kpis" id="pa-kpis"></div>
+    <p class="ax-sub ax-keep" id="pa-up"></p>
+  </section>
+
+  <section data-nav="Applications" class="ax-card" id="pa-apps-c">
+    <h2>First preferences offered, year by year</h2>
+    <p class="ax-sub" id="pa-apps-s"></p>
+    <div id="pa-apps" class="ax-chart"></div>
+    <p class="ax-reading" id="pa-apps-r"></p>
+  </section>
+
+  <section data-nav="Places and pupils" class="ax-card" id="pa-cap-c">
+    <h2>Places and pupils</h2>
+    <p class="ax-sub" id="pa-cap-s"></p>
+    <div id="pa-cap" class="ax-chart"></div>
+    <p class="ax-reading" id="pa-cap-r"></p>
+  </section>
+
+  <section data-nav="Unfilled" class="ax-card" id="pa-unf-c">
+    <h2>Unfilled places</h2>
+    <p class="ax-sub" id="pa-unf-s"></p>
+    <div id="pa-unf" class="ax-chart"></div>
+    <p class="ax-reading" id="pa-unf-r"></p>
+  </section>
+
+  <section data-nav="Forecast" class="ax-card" id="pa-fc-c">
+    <h2>What the local authorities forecast</h2>
+    <p class="ax-sub" id="pa-fc-s"></p>
+    <div id="pa-fc" class="ax-chart"></div>
+    <p class="ax-reading" id="pa-fc-r"></p>
+  </section>
+
+  <section data-nav="School map" class="ax-card" id="pa-map-c">
+    <h2>Its schools on a map</h2>
+    <p class="ax-sub" id="pa-map-s"></p>
+    <div id="pa-map" class="ax-chart pl-map"></div>
+  </section>
+
+  <section data-nav="The schools" class="ax-card" id="pa-sch-c">
+    <h2>The schools</h2>
+    <p class="ax-sub ax-keep" id="pa-sch-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table pl-tab" id="pa-sch"></table></div>
+    <p class="pl-more"><button type="button" class="ax-btn" id="pa-sch-more" hidden></button></p>
+  </section>
+
+  <section data-nav="Planning areas" class="ax-card" id="pa-pas-c">
+    <h2>Its planning areas</h2>
+    <p class="ax-sub ax-keep" id="pa-pas-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table pl-tab" id="pa-pas"></table></div>
+  </section>
+
+  <section data-nav="Area map" class="ax-card" id="pa-hex-c">
+    <h2>Every local authority</h2>
+    <p class="ax-sub" id="pa-hex-s"></p>
+    <div id="pa-hex" class="ax-chart"></div>
+  </section>
+
+  <section data-nav="The areas" class="ax-card" id="pa-las-c">
+    <h2 id="pa-las-h">The areas</h2>
+    <p class="ax-sub ax-keep" id="pa-las-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table pl-tab" id="pa-las"></table></div>
+  </section>
+
+  <section data-nav="Local authorities" class="ax-card" id="pa-all-c" hidden>
+    <h2>Every local authority</h2>
+    <p class="ax-sub ax-keep" id="pa-all-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table pl-tab" id="pa-all"></table></div>
+    <p class="pl-more"><button type="button" class="ax-btn" id="pa-all-more" hidden></button></p>
+  </section>
+  </div>
+
+  <section data-nav="Method" class="ax-card ax-method">
+    <h2>How this page works</h2>
+    <p><b>Which schools.</b> Every state-funded primary and secondary school in the DfE’s school capacity or admissions files. An area holds the schools in it today: each school is counted in the local authority, planning area and constituency of its newest record, in every year, so an area’s line over time follows today’s schools. Places, pupils and offers are counted as the DfE counts them: an all-through school’s places are in both phases, and its offers at reception and at Year 7 each in their own phase. In lists and on maps each school appears once; an all-through school appears with the secondary schools. Special schools and pupil referral units are not in these files.</p>
+    <p><b>Places, pupils and unfilled places.</b> Places are each school’s net capacity, a measure of its buildings set by its local authority (DfE School Capacity survey), and pupils are those on roll in the May census of the same year. Unfilled places are worked out school by school and added up, so one school’s spare places never offset another’s overcrowding; pupils over capacity are counted the same way. A school a quarter or more empty is one whose unfilled places are 25% or more of its places. England’s totals on this page are within 0.1% of the DfE’s published ones; the few schools the DfE counts without a figure for pupils are left out. No figures were collected for 2019/20.</p>
+    <p><b>First preferences offered.</b> Applicants who named one of the area’s schools first and were offered a place there, as a share of all applicants who named one of its schools first, on national offer day (1 March for secondary schools, 16 April for primary schools, or the next working day). It counts applicants where they applied, not where they live, so it is not the DfE’s published rate for each local authority, which counts the authority’s own residents. Where an area’s schools offered fewer than 10 places in a year, the share is not given.</p>
+    <p><b>Forecasts.</b> Every local authority forecasts its pupil numbers each year for its planning areas (groups of nearby schools it plans places for) and for the authority as a whole, and reports them to the DfE. The forecasts on this page are those, unchanged; a region’s are its local authorities’ forecasts added together. A constituency has none, because no one plans places for it. No forecast is ours.</p>
+    <p><b>Order and colour.</b> Schools are always listed in alphabetical order and are never ranked by how many families choose them. Areas are listed alphabetically too. On the map of local authorities a darker slate means a larger share of places unfilled; more unfilled places are neither good nor bad in themselves, so no colour carries a verdict.</p>
+    <p><b>Maps.</b> Schools are placed from the easting and northing in Get Information about Schools. Ward and constituency outlines: Office for National Statistics, Open Government Licence v3.0; contains OS data © Crown copyright and database right 2024. The map of local authorities gives each an equal hexagon, placed roughly where it lies.</p>
+    <p><b>Source.</b> Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/school-capacity">School capacity</a>: <span id="pa-src-c"></span>; <a href="https://explore-education-statistics.service.gov.uk/find-statistics/primary-and-secondary-school-applications-and-offers">Primary and secondary school applications and offers</a>: <span id="pa-src-o"></span>. School details from Get Information about Schools. Official statistics. Open Government Licence v3.0.</p>
+  </section>
+</main>
+
+<footer class="site-foot noprint"><div class="wrap">
+  <span>© 2026 mrkdltn.com. Built from public DfE data. Views are my own.</span>
+  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+</div></footer>
+<div class="ax-tip" id="ax-tip" role="status" hidden></div>
+<script>window.AXsearchIndex = '/places/data/schools.json'; window.AXsearchGroups = '/places/data/groups.json';</script>
+<script src="/assets/d3.min.js"></script>
+<script src="/attendance/tools.js"></script>
+<script src="/assets/chartbar.js"></script>
+<script src="/attendance/tabs.js"></script>
+<script src="/attendance/chrome.js"></script>
+<script src="/attendance/search.js"></script>
+<script src="/places/common.js"></script>
+<script src="/places/area.js"></script>
+<script src="/assets/carry.js"></script>
+</body>
+</html>

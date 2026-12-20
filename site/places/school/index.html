@@ -32,6 +32,7 @@
 </div></header>
 
 <div class="ax-hero"><div class="ax-hero-in">
+  <nav class="ax-nav" aria-label="Places Explorer"><a href="/places/" aria-current="page">Schools</a><a href="/places/area/?k=a">Areas</a><a href="/places/england/">England</a></nav>
   <header class="ax-top">
     <p class="ax-label"><a href="/places/">Places Explorer</a> · Schools</p>
     <h1 id="pl-name">Find a school</h1>
@@ -41,7 +42,7 @@
     <div class="ax-head-row"><button type="button" class="ax-btn" id="pl-another">Show me another school</button></div>
   </header>
   <div class="ax-hero-search">
-    <label class="ax-field ax-find"><span>Find a school</span>
+    <label class="ax-field ax-find"><span>Find a school or area</span>
       <input id="pl-q" class="ax-select" type="search" autocomplete="off" spellcheck="false" placeholder="Name, town or postcode" role="combobox" aria-expanded="false" aria-controls="pl-list" aria-autocomplete="list">
       <ul id="pl-list" class="ax-pop" role="listbox" hidden></ul></label>
   </div>
@@ -56,6 +57,7 @@
     <div class="ax-kpis" id="pl-kpis"></div>
     <p class="ax-sub ax-keep" id="pl-small" hidden></p>
     <p class="ax-sub ax-keep" id="pl-cmp"></p>
+    <p class="ax-sub ax-keep" id="pl-areas"></p>
   </section>
 
   <section data-nav="Applications" class="ax-card" id="pl-apps-c">
@@ -94,7 +96,7 @@
     <p><b>Forecasts.</b> Every local authority forecasts its own pupil numbers each year for groups of nearby schools it plans places for, called planning areas, and reports them to the DfE. The forecasts on this page are those, unchanged: the local authority’s, not the DfE’s and not ours. Primary forecasts run five years ahead and secondary forecasts seven. No forecast is made for a single school.</p>
     <p><b>Small numbers.</b> For a year in which a school offered fewer than 10 places, the page gives the places offered but not how many named it or how many first choices were offered a place.</p>
     <p><b>Schools near here.</b> The ten schools of the same phase nearest to the school in a straight line, from the easting and northing in Get Information about Schools, listed alphabetically after the school itself. They are listed for comparison and are not ranked.</p>
-    <p><b>Schools that changed.</b> Each school’s figures are those recorded under its present school number. A school that became an academy or merged starts again under its new number; earlier years under the old number are not yet joined.</p>
+    <p><b>Schools that changed.</b> A school that became an academy, or otherwise opened under a new school number in place of a single school, carries that school’s earlier years: Get Information about Schools records the link. The charts mark the year the present number begins, and the summary names the school it replaced. Where a school replaced several, or was replaced by several, its years begin with its present number.</p>
     <p><b>Not a judgement.</b> How many families name a school reflects where they live, the school’s size and admissions rules, and much else besides. The page states the figures and claims no cause. No school is ranked by how many families choose it.</p>
     <p><b>Source.</b> Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/school-capacity">School capacity</a>: <span id="pl-src-c"></span>; <a href="https://explore-education-statistics.service.gov.uk/find-statistics/primary-and-secondary-school-applications-and-offers">Primary and secondary school applications and offers</a>: <span id="pl-src-o"></span>. School details from Get Information about Schools. Official statistics. Open Government Licence v3.0.</p>
   </section>
@@ -105,13 +107,14 @@
   <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
 </div></footer>
 <div class="ax-tip" id="ax-tip" role="status" hidden></div>
-<script>window.AXsearchIndex = '/places/data/schools.json'; window.AXsearchGroups = null;</script>
+<script>window.AXsearchIndex = '/places/data/schools.json'; window.AXsearchGroups = '/places/data/groups.json';</script>
 <script src="/assets/d3.min.js"></script>
 <script src="/attendance/tools.js"></script>
 <script src="/assets/chartbar.js"></script>
 <script src="/attendance/tabs.js"></script>
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/search.js"></script>
+<script src="/places/common.js"></script>
 <script src="/places/places.js"></script>
 <script src="/assets/carry.js"></script>
 </body>

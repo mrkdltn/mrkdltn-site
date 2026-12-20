@@ -3,27 +3,10 @@
    Rules (docs/places-explorer-plan.md): no ranking of schools by demand; words, not verdicts; forecasts are the local
    authority's; fewer than 10 places offered in a year means no preference breakdown that year. Ink and slate only. Nothing animates. */
 (function () {
-  const INK = '#0B1A2E', MUTED = '#55627A', SLATE = '#8A94A6', GRID = '#EEF1F5';
+  const {INK, MUTED, SLATE, $, fmt, pc, ay, plural, date, esc, local, href, ahref, cap1, lastOf, finding, lines} = PL;
   const SHARDS = 256;          // must match SHARDS in scripts/build_places.py and functions/places/school/[urn].js
   const PHASE = {P: 'primary', S: 'secondary'}, ENTRY = {R: 'reception', 7: 'Year 7', 9: 'Year 9'};
-  const $ = (id) => document.getElementById(id);
-  const fmt = (v) => (v == null ? '–' : Number(v).toLocaleString('en-GB'));
-  const pc = (a, b) => (a == null || !b ? null : Math.round(100 * a / b));
-  const ay = (y) => y + '/' + String((y + 1) % 100).padStart(2, '0');
-  const plural = (n, one, many) => fmt(n) + ' ' + (n === 1 ? one : (many || one + 's'));
-  const date = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
-  const width = (el) => Math.max(280, Math.floor(el.getBoundingClientRect().width));
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const local = /^(localhost|127\.)/.test(location.hostname);
-  const href = (u) => (local ? '/places/school/?urn=' + u : '/places/school/' + u + '/');
   const urnHere = () => { const m = location.pathname.match(/\/places\/school\/(\d{5,7})\/?$/); return m ? m[1] : new URLSearchParams(location.search).get('urn'); };
-
-  const tip = $('ax-tip');
-  const showTip = (ev, html) => { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect();
-    tip.style.left = Math.max(8, Math.min(ev.clientX + 12, innerWidth - r.width - 8)) + 'px';
-    tip.style.top = (ev.clientY + 16 + r.height > innerHeight ? Math.max(8, ev.clientY - r.height - 12) : ev.clientY + 16) + 'px'; };
-  const hideTip = () => { tip.hidden = true; };
-  document.addEventListener('click', hideTip); addEventListener('scroll', hideTip, {passive: true});
 
   let C, S, urn, random = false;
   const say = 'A reading of the data, not a judgement on the school.';
@@ -39,41 +22,7 @@
     X.add('pl-fc', 'forecast', {source: src.cap, title: () => $('pl-fc-c').querySelector('h2').textContent});
     X.add('pl-near', 'schools-near-here', {from: 'pl-near', source: src.both}); };
 
-  const finding = (h2, label, text) => { let k = h2.previousElementSibling; if (!k || !k.classList.contains('ax-kick')) { k = document.createElement('p'); k.className = 'ax-kick'; h2.before(k); }
-    k.hidden = !text; k.textContent = label; h2.textContent = text || label; };
-  const svg = (el, w, h, label) => { el.innerHTML = ''; return d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img').attr('aria-label', label); };
-  const key = (el, items) => { const k = document.createElement('div'); k.className = 'ax-key'; items.forEach((t) => { const s = document.createElement('span'); s.innerHTML = t; k.appendChild(s); }); el.appendChild(k); };
-  const swatch = (color, dash) => `<i class="ln" style="border-top-color:${color}${dash ? ';border-top-style:dashed' : ''}"></i>`;
-
-  /* a line chart over years: series [{name, pts: [[year, value or null]], color, dash, dots}] */
-  function lines(el, series, o) {
-    const W = width(el), narrow = W < 520, H = narrow ? 230 : 280, m = {t: 14, r: 16, b: 30, l: narrow ? 44 : 56};
-    const all = series.flatMap((s) => s.pts), ys = all.map((p) => p[1]).filter((v) => v != null);
-    const x0 = d3.min(all, (p) => p[0]), x1 = d3.max(all, (p) => p[0]);
-    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]);
-    const top = d3.max(ys) || 1, y = d3.scaleLinear().domain([0, top * 1.08]).nice(5).range([H - m.b, m.t]);
-    const g = svg(el, W, H, o.label);
-    g.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', GRID);
-    g.append('g').attr('font-size', 12).attr('fill', MUTED).selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 8).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').text((v) => v.toLocaleString('en-GB'));
-    const step = Math.max(1, Math.ceil((x1 - x0 + 1) / (narrow ? 5 : 9))), tx = d3.range(x0, x1 + 1).filter((v) => (v - x0) % step === 0 || v === x1);
-    g.append('g').attr('font-size', 12).attr('fill', MUTED).selectAll('text').data(tx).join('text').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => (o.xfmt || ay)(v));
-    if (o.gap) series.forEach((s) => o.gap.forEach((v) => { if (v > x0 && v < x1 && !s.pts.some((p) => p[0] === v)) { s.pts = s.pts.concat([[v, null]]).sort((a, b) => a[0] - b[0]); } }));          // a year with no figures breaks the line
-    series.forEach((s) => {
-      const ln = d3.line().defined((p) => p[1] != null && !(o.gap && o.gap.includes(p[0]))).x((p) => x(p[0])).y((p) => y(p[1]));
-      g.append('path').attr('d', ln(s.pts)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2.5).attr('stroke-dasharray', s.dash || null);
-      if (s.dots !== false) g.append('g').selectAll('circle').data(s.pts.filter((p) => p[1] != null)).join('circle').attr('cx', (p) => x(p[0])).attr('cy', (p) => y(p[1])).attr('r', s.r || 3.5)
-        .attr('fill', s.hollow ? '#fff' : s.color).attr('stroke', s.color).attr('stroke-width', 1.5);
-    });
-    // one target per year for the tooltip
-    const yrs = [...new Set(all.map((p) => p[0]))].sort((a, b) => a - b);
-    g.append('g').selectAll('rect').data(yrs).join('rect').attr('x', (v) => x(v) - (W - m.l - m.r) / Math.max(2, yrs.length) / 2).attr('width', (W - m.l - m.r) / Math.max(2, yrs.length)).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
-      .on('pointerenter pointermove click', (ev, v) => { ev.stopPropagation(); showTip(ev, '<b>' + (o.xfmt || ay)(v) + '</b>' + series.map((s) => { const p = s.pts.find((q) => q[0] === v); return '<br>' + esc(s.name) + ': ' + (p && p[1] != null ? fmt(p[1]) : '–'); }).join('')); })
-      .on('pointerleave', hideTip);
-    key(el, series.map((s) => swatch(s.color, s.dash) + ' ' + esc(s.name)));
-  }
-
   /* ---------- the summary ---------- */
-  const lastOf = (a) => (a && a.length ? a[a.length - 1] : null);
   const capRows = () => (S.cap && S.cap[S.ph]) || [];
   const area = (ph) => ({la: (C.la[S.la] || {})[ph], eng: C.eng[ph]});
   const share = (row, a, b) => (row ? pc(row[a], row[b]) : null);
@@ -109,7 +58,7 @@
       const lv = lr && lr[0] === cy ? share(lr, 3, 1) : null, ev = er && er[0] === cy ? share(er, 3, 1) : null;
       const rest = (lv != null ? lv + '% across ' + la + '’s ' + kind : '') + (ev != null ? (lv != null ? ' and ' : '') + ev + '% across England’s' + (lv != null ? '' : ' ' + kind) : '');
       out.push(me == null ? 'In May ' + (cy + 1) + ' the school had ' + plural(curC[3], 'more pupil', 'more pupils') + ' than places.' + (rest ? ' Unfilled places were ' + rest + '.' : '')
-        : 'In May ' + (cy + 1) + ' ' + me + '% of the school’s places were unfilled' + (rest ? ', against ' + rest : '') + '.');
+        : 'In May ' + (cy + 1) + ', ' + me + '% of the school’s places were unfilled' + (rest ? ', against ' + rest : '') + '.');
     }
     if (full && curO[5]) {
       const lo = A.la && lastOf(A.la.off), eo = A.eng && lastOf(A.eng.off);
@@ -118,7 +67,14 @@
         (lv != null ? ', against ' + lv + '% at ' + la + '’s ' + kind : '') + (ev != null ? (lv != null ? ' and ' : ', against ') + ev + '% at England’s' + (lv != null ? '' : ' ' + kind) : '') + '.');
     }
     $('pl-reading').textContent = out.join(' ');
-    $('pl-cmp').textContent = S.both ? 'The school also admits pupils at reception. This page follows its ' + ent + ' entry.' : '';
+    const j = S.jc || S.jo, notes = [];
+    if (S.both) notes.push('The school also admits pupils at reception. This page follows its ' + ent + ' entry.');
+    if (j) notes.push('Figures before ' + (S.jc ? ay(S.jc[0]) : j[0]) + ' are those of ' + j[2] + ', the school it replaced (school number ' + j[1] + ').');
+    $('pl-cmp').textContent = notes.join(' ');
+    // the areas it belongs to
+    const ar = $('pl-areas'); ar.innerHTML = '';
+    const links = [[ahref('a', S.la, S.ph), (C.la[S.la] || {}).n], S.pa && [ahref('p', S.pa.c), S.pa.n + ' (planning area)'], [ahref('e', '', S.ph), 'England']].filter((l) => l && l[1]);
+    ar.innerHTML = 'The same figures for its areas: ' + links.map((l) => '<a href="' + l[0] + '">' + esc(l[1]) + '</a>').join(' · ');
   }
 
   /* ---------- applications year by year ---------- */
@@ -130,7 +86,7 @@
       {name: 'Named it first', pts: rows.map((r) => [r[0], r.length > 2 ? r[5] : null]), color: INK},
       {name: 'Places offered', pts: rows.map((r) => [r[0], r[1]]), color: MUTED, dash: '6 4', hollow: true},
       {name: 'First choices offered a place', pts: rows.map((r) => [r[0], r.length > 2 ? r[2] : null]), color: SLATE, w: 2, r: 3},
-    ], {label: 'Applications and offers at ' + S.n + ' for each year of entry since ' + rows[0][0], xfmt: (v) => String(v)});
+    ], {label: 'Applications and offers at ' + S.n + ' for each year of entry since ' + rows[0][0], xfmt: (v) => String(v), mark: S.jo && [S.jo[0], 'New school number']});
     X.put('pl-apps', () => ({cols: [{t: 'Entry in September'}, {t: 'Places offered', d: 0}, {t: 'Named it first', d: 0}, {t: 'First choices offered a place', d: 0}, {t: 'Second choices offered', d: 0}, {t: 'Third choices offered', d: 0}, {t: 'Named it as any preference', d: 0}, {t: 'Applicants from another local authority', d: 0}],
       rows: rows.map((r) => ({cells: [String(r[0]), r[1], r.length > 2 ? r[5] : null, r.length > 2 ? r[2] : null, r.length > 2 ? r[3] : null, r.length > 2 ? r[4] : null, r.length > 2 ? r[6] : null, r.length > 2 ? r[7] : null]})),
       note: rows.some((r) => r.length <= 2) ? 'A dash: fewer than ' + C.small + ' places were offered that year, so preferences are not shown.' : ''}));
@@ -146,11 +102,11 @@
     lines(el, [
       {name: 'Pupils on roll', pts: rows.map((r) => [r[0], r[2]]), color: INK},
       {name: 'Places', pts: rows.map((r) => [r[0], r[1]]), color: MUTED, dash: '6 4', hollow: true},
-    ], {label: 'Places and pupils on roll at ' + S.n + ' since ' + ay(rows[0][0]), gap: [2019]});
+    ], {label: 'Places and pupils on roll at ' + S.n + ' since ' + ay(rows[0][0]), gap: [2019], mark: S.jc && [S.jc[0], 'New school number']});
     X.put('pl-cap', () => ({cols: [{t: 'School year'}, {t: 'Places', d: 0}, {t: 'Pupils on roll', d: 0}, {t: 'Unfilled places', d: 0}, {t: 'Pupils over capacity', d: 0}],
       rows: rows.map((r) => ({cells: [ay(r[0]), r[1], r[2], r[4], r[3]]})), note: 'No figures were collected for 2019/20.'}));
     const a = rows[0], b = lastOf(rows);
-    $('pl-cap-r').textContent = a !== b ? 'In May ' + (b[0] + 1) + ' the school had ' + plural(b[2], 'pupil') + ' for ' + plural(b[1], 'place') + '. In May ' + (a[0] + 1) + ' it had ' + fmt(a[2]) + ' for ' + plural(a[1], 'place') + '.' : '';
+    $('pl-cap-r').textContent = a !== b ? 'In May ' + (b[0] + 1) + ', the school had ' + plural(b[2], 'pupil') + ' for ' + plural(b[1], 'place') + '. In May ' + (a[0] + 1) + ', it had ' + fmt(a[2]) + ' for ' + plural(a[1], 'place') + '.' : '';
   }
 
   /* ---------- the planning area's forecast ---------- */
@@ -206,7 +162,6 @@
     $('pl-src-o').textContent = C.release.offers.release + ', published ' + date(C.release.offers.published);
     if (window.AXready) AXready();
   }
-  const cap1 = (s) => s.replace(/^./, (c) => c.toUpperCase());
   const shards = new Map(), school = (u) => { const k = (+u) % SHARDS; if (!shards.has(k)) shards.set(k, d3.json('/places/data/sch/' + k + '.json')); return shards.get(k).then((j) => j[u] || null); };
   let opens = null;
   const another = () => (opens || (opens = d3.json('/places/data/open.json'))).then((list) => list[Math.floor(Math.random() * list.length)]);
@@ -223,7 +178,7 @@
     C = core;
     const u = urnHere();
     if (u) open(u); else another().then((r) => open(r, true));
-    AXsearch($('pl-q'), $('pl-list'), (r) => go(r.urn));
+    AXsearch($('pl-q'), $('pl-list'), (r) => (r.kind ? (location.href = ahref(r.kind, r.id)) : go(r.urn)), true);
     $('pl-another').addEventListener('click', () => another().then((r) => { if (location.pathname === '/places/' || location.pathname === '/places/index.html') open(r, true); else location.href = href(r); }));
   }).catch((e) => { console.error(e); const m = $('pl-missing'); m.hidden = false; m.textContent = 'The figures could not be loaded. Please try again.'; if (window.AXready) AXready(); });
 })();

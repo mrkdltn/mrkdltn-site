@@ -32,7 +32,7 @@
     const render = () => { list.innerHTML = '';
       if (!res.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = only ? 'Nothing of the same kind matches.' : groups ? 'Nothing matches. Try a school’s town or postcode.' : 'No school matches. Try the town or postcode.'; list.appendChild(li); }
       res.forEach((r, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === sel));
-        li.textContent = r.name; const s = document.createElement('small'); s.textContent = r.kind ? ({t: 'Trust', c: 'Constituency', w: 'Ward', y: 'County', a: 'Local authority'}[r.kind]) + ' · ' + r.n + (r.n === 1 ? ' school' : ' schools') : [PH[r.ph], r.town, r.pc].filter(Boolean).join(' · '); li.appendChild(s);
+        li.textContent = r.name; const s = document.createElement('small'); s.textContent = r.kind ? ({t: 'Trust', c: 'Constituency', w: 'Ward', y: 'County', a: 'Local authority', p: 'Planning area', r: 'Region'}[r.kind]) + ' · ' + r.n + (r.n === 1 ? ' school' : ' schools') : [PH[r.ph], r.town, r.pc].filter(Boolean).join(' · '); li.appendChild(s);
         li.addEventListener('pointerdown', (e) => { e.preventDefault(); pick(r); }); list.appendChild(li); });
       list.hidden = false; input.setAttribute('aria-expanded', 'true'); };
     const pick = (r) => { input.value = ''; close(); input.blur(); onPick(r); };

@@ -57,3 +57,24 @@ Every chart gets the shared chart bar (table, PNG, CSV, source line). Educated G
 4. England page, method, What's new, header link (each step's preview to Mark; live only on his Go).
 
 Checks as for the Attendance Explorer: `check_attendance.sh`-style visitor checks at 375 and 1,300 px, layout shift, no console errors, and an independent recomputation of the figures from the raw files before anything goes live.
+
+## Built for 1 March 2027 (20 December 2026, branch `places-explorer`, preview only)
+
+Mark asked on 20 December to "develop everything to be ready for March 1". Built and checked on the branch:
+
+- **School page** (`/places/school/<urn>/`, and `/places/` opening a school at random): summary, applications, places and pupils, the planning area's forecast, schools near here, links to the school's local authority, planning area and England. A school's years run back through a single predecessor (an academy conversion, say) from GIAS, marked on the charts and named in the summary: 7,307 schools.
+- **Area pages** (`/places/area/?k=r|a|p|c&id=`, served with the area's own title by `functions/places/area/index.js`): regions, local authorities, planning areas and constituencies, each with first preferences offered year by year, places and pupils, unfilled places, the forecast (none for constituencies), its schools on a map (ward or constituency outlines; one colour of dot) and in an alphabetical table, and a local authority's planning areas.
+- **England** (`/places/england/`, a build-time copy of the area page): the national summary, a hexagon map of local authorities shaded in slate by the share of places unfilled, the nine regions and all 153 local authorities in alphabetical tables.
+- **Search** across schools and every kind of area.
+- **Checks:** `node scripts/check_places.js` (visitor steps, every kind of page at 375 and 1,300 px, no console errors, every chart with its bar, rules 1 and 4) and `python3 scripts/test_places.py` (England, local authority and planning area figures recounted from the raw files by separate code). Both pass.
+
+### Before going live (each needs Mark's Go)
+
+1. **The site header.** Five tools do not fit beside Writing, About, Contact and LinkedIn on a phone. Options: add "Places" to the header with the shorter phone labels the other tools use; or leave the header and link from the home page's tools and the other tools' pages.
+2. **Lift `noindex`** from `site/places/school/index.html` and `site/places/area/index.html` (the two copies follow at build); `site_meta.py` then lists `/places/` and `/places/england/` in the sitemap.
+3. **What's new**, under Added (draft): "Places Explorer (1 March 2027). For any state-funded primary or secondary school in England: its places and pupils since 2009/10, how many families named it first and how many were offered it since 2014, and its local authority's forecast for the area. The same for every local authority, planning area, constituency and region, with maps. No school is ranked by demand."
+4. **The home page:** a line for the tool among "the tools as questions" ("Is there a place for my child, and will there be?").
+5. **An independent check** of the figures by someone who has not read `build_places.py`, as for the other tools.
+6. Release as for the others: fast-forward `main`, wait for Cloudflare, check `/places/`, a school's tab title (page function), an area's tab title and the home page.
+
+After launch the data updates are by hand: School capacity each March (`fetch_places.py`, then the build), applications and offers each June.
