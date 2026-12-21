@@ -1,6 +1,6 @@
 /* One bar under every chart (chartbar.js): Chart / Table, Download, source. Midnight and Paper; as the Ofsted Explorer's own bar. */
 .md-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:14px 0 0;font:400 14px/1.2 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.md-bar[hidden],.md-src[hidden],.md-tab[hidden],.md-note[hidden],.md-note:empty{display:none}
+.md-bar[hidden],.md-seg[hidden],.md-src[hidden],.md-tab[hidden],.md-note[hidden],.md-note:empty{display:none}
 .md-seg{display:inline-flex;border:1px solid #55627A;border-radius:2px;overflow:hidden}
 .md-bar button{font:inherit;background:#fff;color:#0B1A2E;border:0;border-radius:0;margin:0;padding:6px 13px;min-height:36px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .md-seg button+button{border-left:1px solid #D8DDE5}
@@ -14,7 +14,7 @@
 .md-tab{margin-top:12px;overflow:auto;max-height:560px;-webkit-overflow-scrolling:touch;font:400 14px/1.4 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#0B1A2E;position:relative}
 .md-tab table{border-collapse:collapse;width:100%}
 .md-tab thead th{position:sticky;top:0;background:#fff;text-align:left;vertical-align:bottom;font-weight:600;font-size:13px;color:#55627A;padding:6px 10px 6px 0;box-shadow:inset 0 -1px #55627A}
-.md-tab tbody th{text-align:left;font-weight:400}
+.md-tab tbody th{text-align:left;font-weight:400;color:#0B1A2E}
 .md-tab tbody th,.md-tab td{padding:8px 10px 8px 0;border-bottom:1px solid #D8DDE5;vertical-align:top}
 .md-tab .n{text-align:right;font-variant-numeric:tabular-nums;padding-left:10px;padding-right:2px;white-space:nowrap}
 .md-tab thead .n{white-space:normal}
