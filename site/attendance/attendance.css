@@ -215,7 +215,7 @@ body.explorer{background:#ECE9E1}
   .ax-controls .ax-field:has(> select.ax-select){grid-column:auto}
   .ax-hero .ax-date{margin-top:6px;font-size:13px}
 }
-@media (max-width:480px){.ax-hero .ax-copy{display:none}.ax-hero .ax-head-row{flex-wrap:nowrap}}      /* phones share from the browser; keep the header to one row */
+@media (max-width:480px){.ax-hero .ax-head-row{flex-wrap:nowrap}}
 @media (max-width:480px){.ax-controls-below{margin:2px 0}.ax-hero-search .ax-field > span{position:absolute;left:-9999px}}
 /* Print: every method panel, whichever tab was open (must follow the [hidden] rule above to win) */
 @media print{.ax .ax-method .ax-panel[hidden],.ax .px-panel[hidden]{display:block!important}}
