@@ -82,7 +82,7 @@ def describe(r):
 SLOTS = ['<p class="oe-school" data-draw="sname" role="heading" aria-level="2">—</p>',
          '<p class="oe-meta" data-draw="smeta">—</p>',
          '<div class="oe-story" data-draw="story" data-source="school neigh stats"></div>',
-         '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/">',
+         '<a class="md-act" id="oe-cmp" href="/explorer/compare/">',
          '<html lang="en-GB">', '<link rel="canonical" href="https://mrkdltn.com/explorer/">']
 
 

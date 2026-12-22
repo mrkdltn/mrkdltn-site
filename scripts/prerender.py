@@ -221,8 +221,8 @@ def fill(h, r, med):
     if v:
         h = h.replace(b, f'<div class="oe-story" data-draw="story" data-source="school neigh stats" data-pre="{urn}">{v}</div>', 1)
     # the buttons show from the start (oe-prd), with Compare set as the script will set it, so nothing moves when it runs
-    c = '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/">'
+    c = '<a class="md-act" id="oe-cmp" href="/explorer/compare/">'
     if c in h:
-        h = h.replace(c, f'<a class="oe-btn" id="oe-cmp" href="/explorer/compare/#u={urn}">' if p['cmp'] else '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/" hidden>', 1)
+        h = h.replace(c, f'<a class="md-act" id="oe-cmp" href="/explorer/compare/#u={urn}">' if p['cmp'] else '<a class="md-act" id="oe-cmp" href="/explorer/compare/" hidden>', 1)
     h = h.replace('<html lang="en-GB">', f'<html lang="en-GB" class="{p["cls"]}">', 1)
     return h
