@@ -145,6 +145,8 @@ def meta(r):
 
 def verdict(r, med):
     """The headline block of the story, or '' where the page draws none."""
+    if r.get('ks2_only'):   # must match the story in extra.js
+        return '<div class="oe-verdict"><h3>Key stage 2 results, with no report card yet.</h3><p>Ofsted has not yet inspected this school under the report card framework. Its key stage 2 results are read below, against England and its 50 most similar schools.</p></div>'
     if r.get('rc_only'):
         ph = PHL.get(r.get('phase'), 'schools')
         why = ('No 2025/26 GCSE results are published for this school, so this profile shows its report card on its own.' if r.get('phase') == 'Secondary'
@@ -202,7 +204,7 @@ def verdict(r, med):
 def parts(r, med):
     """What fill() writes into a school page, as separate pieces: the Pages Function that serves school pages
     (functions/explorer/school/[urn].js) writes the same pieces into the same places, from build_pages.py's shards."""
-    cls = ['oe-prd'] + (['oe-rconly'] if r.get('rc_only') else []) + (['oe-nonsec'] if (r.get('phase') or 'Secondary') != 'Secondary' else []) + ([] if r.get('rc_only') else ['oe-pre'])
+    cls = ['oe-prd'] + (['oe-rconly'] if r.get('rc_only') else []) + (['oe-ks2only'] if r.get('ks2_only') else []) + (['oe-nonsec'] if (r.get('phase') or 'Secondary') != 'Secondary' else []) + ([] if r.get('rc_only') else ['oe-pre'])
     return {'meta': meta(r), 'verdict': verdict(r, med), 'cmp': not r.get('rc_only'), 'cls': ' '.join(cls)}
 
 

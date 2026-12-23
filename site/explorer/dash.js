@@ -90,6 +90,9 @@
       draws[name] = def;
     },
     data,
+    // rows of another file in the same format, fetched on demand (primary schools with no report card, more.json)
+    rows: (url) => loadSource(url),
+    refresh: () => { if (loaded) render(); },
     fresh: () => fresh,
     resizing: () => resizing,
     params: () => Object.assign({}, state),
@@ -112,7 +115,7 @@
       const pick = document.querySelector('meta[name="oe-pick"]');
       if (pick && !state.urn) { state.urn = pick.content; window.OE_RANDOM = pick.content; }
       else if (pick && state.urn !== pick.content) {
-        document.documentElement.classList.remove('oe-prd', 'oe-pre', 'oe-rconly', 'oe-nonsec');
+        document.documentElement.classList.remove('oe-prd', 'oe-pre', 'oe-rconly', 'oe-ks2only', 'oe-nonsec');
         document.querySelectorAll('[data-pre]').forEach((el) => { delete el.dataset.pre; el.textContent = el.dataset.draw === 'story' ? '' : '—'; });
       }
       window.addEventListener('hashchange', () => { if (!location.hash.includes('=')) return; /* a jump link such as #main is not a view */ const h = readHash(); if (h.urn && h.urn !== state.urn) { state = Object.assign(state, h); writeHash(); rid++; ensureNN(state.urn).then(() => render()); return; }

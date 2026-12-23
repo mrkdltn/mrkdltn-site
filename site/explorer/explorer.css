@@ -120,6 +120,7 @@ body.explorer .site-foot .wrap{border-top-color:#D9D4C8}
 .mk{position:absolute;top:0;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #0B1A2E;display:inline-block}
 .oe-noareas .oe-nav a[href="#areas"]{display:none}
 .oe-rconly #how{display:none}
+.oe-ks2only #oe-slide{display:none}   /* the slide shows the report card, which these primary schools do not have yet */
 @media(max-width:640px){.oe-ar{grid-template-columns:1fr;padding:18px 0 20px}.oe-ar .h{flex-direction:row;align-items:center;justify-content:space-between}.oe-ar .gs{gap:16px}}
 .oe-nonsec #official,.oe-nonsec #national,.oe-nonsec #validate{display:none!important}
 
