@@ -19,3 +19,22 @@
   .md-acts>*:only-child{grid-column:1/-1}
 }
 @media print{.md-acts{display:none!important}}
+/* One school, two tools: the same switch on a school's Ofsted Explorer page and its Attendance Explorer page,
+   always in the same order (Report card and results, then Attendance), the page you are on filled in.
+   Ink on paper by default; .dark on a midnight hero. The arrow points the way to the other tool. */
+.md-switch{display:inline-flex;margin:14px 0 0;border:1px solid #55627A;border-radius:3px;overflow:hidden;font:600 14px/1 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:100%}
+.md-switch[hidden]{display:none}
+.md-switch>span,.md-switch>a{display:flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none;white-space:nowrap}
+.md-switch>span{background:#0B1A2E;color:#fff}
+.md-switch>a{background:#fff;color:#0B1A2E}
+.md-switch>a:hover{background:#F5F1E8}
+.md-switch>a:focus-visible{outline:2px solid #C9A24B;outline-offset:-2px}
+.md-switch>a:last-child::after{content:"\2192";margin-left:8px;color:#7A5C14}
+.md-switch>a:first-child::before{content:"\2190";margin-right:8px;color:#7A5C14}
+.md-switch.dark{border-color:#5A6B85}
+.md-switch.dark>span{background:#F5F1E8;color:#0B1A2E}
+.md-switch.dark>a{background:transparent;color:#F5F1E8}
+.md-switch.dark>a:hover{background:#1B2C45}
+.md-switch.dark>a::after,.md-switch.dark>a::before{color:#C9A24B}
+@media (max-width:600px){.md-switch{display:flex}.md-switch>span,.md-switch>a{flex:1 1 50%;justify-content:center;padding:0 10px;white-space:normal;text-align:center;line-height:1.2}}
+@media print{.md-switch{display:none!important}}
