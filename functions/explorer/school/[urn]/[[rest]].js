@@ -67,6 +67,7 @@ async function page(env, request, url, urn, s) {
       .on('html', {element(e) { if (s.c) e.setAttribute('class', s.c); }})
       .on('p.oe-school[data-draw="sname"]', {element(e) { e.setAttribute('data-pre', urn); e.setInnerContent(s.n); }})
       .on('p.oe-meta[data-draw="smeta"]', {element(e) { e.setAttribute('data-pre', urn); e.setInnerContent(s.m, {html: true}); }})
+      .on('a#oe-att', {element(e) { e.setAttribute('href', '/attendance/school/' + urn + '/'); }})
       .on('a#oe-cmp', {element(e) { if (s.x) e.setAttribute('href', '/explorer/compare/#u=' + urn); else e.setAttribute('hidden', ''); }});
     if (s.v) rw = rw.on('div.oe-story[data-draw="story"]', {element(e) { e.setAttribute('data-pre', urn); e.setInnerContent(s.v, {html: true}); }});
   }

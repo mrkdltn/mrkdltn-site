@@ -224,5 +224,6 @@ def fill(h, r, med):
     c = '<a class="md-act" id="oe-cmp" href="/explorer/compare/">'
     if c in h:
         h = h.replace(c, f'<a class="md-act" id="oe-cmp" href="/explorer/compare/#u={urn}">' if p['cmp'] else '<a class="md-act" id="oe-cmp" href="/explorer/compare/" hidden>', 1)
+    h = h.replace('<a id="oe-att" href="/attendance/"', f'<a id="oe-att" href="/attendance/school/{urn}/"', 1)  # the switch to the same school's attendance
     h = h.replace('<html lang="en-GB">', f'<html lang="en-GB" class="{p["cls"]}">', 1)
     return h
