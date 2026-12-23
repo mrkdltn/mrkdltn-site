@@ -1,0 +1,21 @@
+/* One set of page actions for the three tools (/assets/pageact.js). White buttons with ink text on any ground;
+   a slate edge on paper, a white one on midnight. The tool's own actions follow the shared ones after a wider gap. */
+.md-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.md-acts-own{display:contents}
+.md-acts .md-act,.md-acts .ax-pinbtn{font:inherit;font-size:15px;line-height:1.2;min-height:44px;padding:0 16px;margin:0;background:#fff;color:#0B1A2E;border:1px solid #55627A;border-radius:2px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;font-weight:400;transform:none;box-shadow:none}
+.md-acts .md-act:hover,.md-acts .ax-pinbtn:hover{border-color:#0B1A2E;background:#fff}
+.md-acts .md-act:focus-visible,.md-acts .ax-pinbtn:focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
+.md-acts .md-act[hidden]{display:none}
+.md-acts .md-acts-own>:first-child{margin-left:12px}
+.md-acts.dark .md-act,.md-acts.dark .ax-pinbtn{border-color:#fff}
+.md-acts.dark .md-act:hover,.md-acts.dark .ax-pinbtn:hover{background:#F5F1E8;border-color:#F5F1E8}
+.md-acts .md-act[disabled]{opacity:.6;cursor:progress}
+/* phones: two to a row, the shared ones first */
+@media (max-width:600px){
+  .md-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .md-acts .md-act,.md-acts .ax-pinbtn{font-size:14px;padding:0 10px;white-space:normal;text-align:center;width:100%}
+  .md-acts .md-acts-own>:first-child{margin-left:0}
+  .md-acts>*:only-child{grid-column:1/-1}
+}
+@media print{.md-acts{display:none!important}}

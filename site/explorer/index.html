@@ -33,6 +33,7 @@ html.loaded .oe-loading{display:none}
 </style>
 <link rel="stylesheet" href="/explorer/explorer.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/explorer/opts.css">
 <link rel="stylesheet" href="/explorer/primary.css">
 <script src="/explorer/opts.js"></script>
@@ -145,7 +146,7 @@ html.loaded .oe-loading{display:none}
 <p class="print-only oe-printhead"><b>Ofsted Explorer</b> school profile · <span id="oe-printdate"></span></p>
 <section id="school" class="oe-card" data-source="school">
   <div class="oe-schoolhead"><div><p class="oe-school" data-draw="sname" role="heading" aria-level="2">—</p><p class="oe-meta" data-draw="smeta">—</p></div>
-    <div class="oe-actions noprint"><button type="button" class="oe-btn primary" id="oe-print">Download profile (PDF)</button><button type="button" class="oe-btn" id="oe-slide" title="A 1920×1080 image (16:9) for PowerPoint, Keynote or Google Slides">Slide (PNG)</button><a class="oe-btn" id="oe-cmp" href="/explorer/compare/">Compare</a><a class="oe-btn" id="oe-att" href="/attendance/" hidden title="This school in the Attendance Explorer">Attendance</a><button type="button" class="oe-btn" id="oe-copy" title="A link to this school and view; on a phone, opens the share menu">Share this view</button></div></div>
+    <div class="oe-actions md-acts noprint"><button type="button" class="md-act md-act-share" id="oe-copy" title="A link to this school as you see it; on a phone, opens the share menu">Share</button><button type="button" class="md-act md-act-print" id="oe-print" title="The school profile on A4 pages: print it, or choose Save as PDF in the print window">Print or PDF</button><button type="button" class="md-act md-act-slide" id="oe-slide" title="A 1920×1080 image (16:9) for PowerPoint, Keynote or Google Slides">Slide (PNG)</button><span class="md-acts-own"><a class="md-act" id="oe-cmp" href="/explorer/compare/">Compare</a><a class="md-act" id="oe-att" href="/attendance/" hidden title="This school in the Attendance Explorer">Attendance</a></span></div></div>
   <div class="oe-kpis" data-draw="kpis"></div>
   <div class="oe-story" data-draw="story" data-source="school neigh stats"></div>
   <div class="oe-spinew"><h2>At a glance <span class="i" tabindex="0" data-tip="Each row is one results measure on its own scale. The grey bar is the spread across England's secondaries (5th to 95th percentile), with the middle half darker. The dark tick is England's average, the green tick the average of the 50 similar schools, the diamond this school. The reading against the similar schools is in colour only where the gap is larger than chance.">i</span></h2>
@@ -460,6 +461,7 @@ html.loaded .oe-loading{display:none}
 <script src="/explorer/feedback.js"></script>
 <script src="/assets/feedback.js"></script>
 <script src="/explorer/spine.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/assets/chartbar.js"></script>
 <script src="/explorer/exhibit.js"></script>
 <script src="/explorer/exhibits.js"></script>
