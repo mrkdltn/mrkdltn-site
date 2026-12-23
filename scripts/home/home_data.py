@@ -121,7 +121,9 @@ def main(ks4, rc):
     import mine
     mine.main(ks4, rc)
     import draw
-    draw.main(ks4, rc)
+    Q = draw.main(ks4, rc)
+    import year
+    year.main(Q, rc)
     import know
     know.main(ks4, rc)
     figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',

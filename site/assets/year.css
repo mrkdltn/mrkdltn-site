@@ -1,0 +1,58 @@
+/* 2026 in twelve charts (/year/2026/, built by scripts/home/year.py). Data on white sheets; motion builds once. */
+.yr-hero{border-bottom:2px solid var(--brass);padding:56px 0 52px}
+.yr-hero h1{font:400 clamp(44px,7vw,84px)/1.02 var(--display);margin:.15em 0 .25em;color:var(--ink)}
+.yr-dek{font:400 20px/1.5 var(--serif-text);color:var(--ink-2);max-width:36em;margin:0 0 30px}
+.yr-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:2px 32px}
+.yr-toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;color:var(--ink);text-decoration:none;font:400 16.5px/1.35 var(--sans);border-top:1px solid var(--line)}
+.yr-toc a:hover,.yr-toc a:focus-visible{color:var(--brass)}
+.yr-toc span{font:700 15px var(--sans);color:var(--brass);min-width:1.4em}
+.yr-body{padding-top:36px;padding-bottom:40px}
+.yr-sheet{background:#fff;padding:34px 40px 30px;margin:0 0 28px;max-width:860px;scroll-margin-top:16px}
+.yr-k{font:600 15px var(--sans);color:var(--brass-text);margin:0 0 6px;text-transform:none}
+.yr-k span{font-weight:700}
+.yr-sheet h2{font:400 30px/1.18 var(--display);margin:0 0 22px;color:var(--ink);max-width:24em}
+.yr-fig{margin:0 0 18px}
+.yr-svg{display:block;width:100%;height:auto;max-width:720px;overflow:visible}
+.yr-svg.n{display:none}
+.yr-svg .t{font:500 22px var(--sans);fill:#55627A}
+.yr-svg .t.b{font-weight:650;fill:#0B1A2E}
+.yr-svg .t.s{font-size:19px}
+.yr-svg .v{font:700 24px var(--sans);fill:#0B1A2E}
+.yr-svg .v.in{fill:#fff;font-size:22px}
+.yr-svg .v.in.dk{fill:#0B1A2E}
+.yr-svg .ax{stroke:#8A94A6;stroke-width:2}
+.yr-read{font:400 19px/1.5 var(--serif-text);color:var(--ink);max-width:36em;margin:0 0 12px}
+.yr-note{font:400 15px/1.5 var(--sans);color:var(--ink-muted);max-width:44em;margin:0 0 10px}
+.yr-src{font:400 14.5px/1.5 var(--sans);color:var(--ink-muted);max-width:48em;margin:0 0 18px}
+.yr-act{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.yr-act .btn{font-size:16px}
+.yr-copy.done{border-color:var(--verdigris);color:var(--verdigris)}
+.yr-foot{font:400 15px/1.5 var(--sans);color:var(--ink-muted);max-width:48em;margin:8px 0 0}
+/* the build: hidden only once the script has said it will show them */
+.yr-js .yr-fig:not(.in) .gy{transform:scaleY(0)}
+.yr-js .yr-fig:not(.in) .gx{transform:scaleX(0)}
+.yr-js .yr-fig:not(.in) .gl{stroke-dashoffset:1}
+.yr-js .yr-fig:not(.in) .gd,.yr-js .yr-fig:not(.in) .v{opacity:0}
+.yr-svg .gy{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 18ms)}
+.yr-svg .gx{transform-box:fill-box;transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 70ms)}
+.yr-svg .gl{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.4,.1,.2,1)}
+.yr-svg .gd,.yr-svg .v{transition:opacity .5s ease .7s}
+@media (prefers-reduced-motion:reduce){
+  .yr-js .yr-fig:not(.in) .gy,.yr-js .yr-fig:not(.in) .gx{transform:none}
+  .yr-js .yr-fig:not(.in) .gl{stroke-dashoffset:0}
+  .yr-js .yr-fig:not(.in) .gd,.yr-js .yr-fig:not(.in) .v{opacity:1}
+  .yr-svg .gy,.yr-svg .gx,.yr-svg .gl,.yr-svg .gd,.yr-svg .v{transition:none}
+}
+@media (max-width:700px){
+  .yr-hero{padding:36px 0 32px}
+  .yr-dek{font-size:18px}
+  .yr-toc{grid-template-columns:1fr}
+  .yr-body{padding-left:0;padding-right:0;padding-top:20px}
+  .yr-sheet{padding:24px 16px 22px;margin-bottom:16px}
+  .yr-sheet h2{font-size:24px}
+  .yr-read{font-size:17.5px}
+  .yr-foot{padding:0 16px}
+  .yr-act .btn{flex:1 1 100%;justify-content:center}
+  .yr-svg.w{display:none}.yr-svg.n{display:block}
+}
+@media print{.yr-act{display:none}.yr-sheet{break-inside:avoid}}
