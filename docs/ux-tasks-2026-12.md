@@ -48,6 +48,6 @@ no console errors, no sideways scroll. The time goes on finding things:
 4. **Today's Educated Guess** in the "Try" row under the home search (`TRY` in `build_home.py`).
 5. **Curriculum lists** show 20 statements at a time on a phone, 80 on a wide screen (`LIM` in `curriculum.js`).
 6. **Pages that feel instant**: a `Speculation-Rules` header (`/speculation.json`) has supporting browsers fetch a page on hover or press,
-   never all links at once, and pages cross-fade with the header held still (none with reduced motion).
+   never all links at once. A cross-fade between pages was tried and dropped (it threw errors on the way into Attendance pages).
 7. **Clearer words when there is nothing to show**: the 404 page offers the search, filled from the words of the address; the Attendance
    pages say why a school or place may be missing and no longer mention trusts.

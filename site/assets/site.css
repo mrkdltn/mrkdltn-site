@@ -173,5 +173,3 @@ html.sf-open{overflow:hidden}
 .sf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 #sf-page .sf-box{background:#fff;max-width:760px;margin:0 0 40px;border:1px solid #D8DDE5}
 @media (max-width:560px){.sf-dlg{padding:0}.sf-inner{max-width:none;max-height:100vh;height:100%;box-shadow:none}.sf-s{flex-direction:column;align-items:flex-start;gap:8px}.sf-r{flex-direction:column;align-items:flex-start;gap:1px}}
-/* Pages that feel instant (26 Dec 2026): a short cross-fade between pages of the site, with the header held still; none with reduced motion */
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}.site-head{view-transition-name:md-head}}

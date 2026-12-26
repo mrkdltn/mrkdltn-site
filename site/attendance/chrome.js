@@ -86,7 +86,8 @@
   const cmp = document.getElementById('sx-cmp-c');
   if (cmp) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn'; b.id = 'sx-cmp-go'; b.textContent = 'Compare';
     b.title = 'Set this school beside up to three others';
-    b.addEventListener('click', () => { cmp.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); const q = document.getElementById('sx-q2'); if (q) setTimeout(() => q.focus({preventScroll: true}), 400); });
+    // a jump, not a smooth scroll: sections passed on the way draw themselves as they come near and would push Compare away
+    b.addEventListener('click', () => { const q = document.getElementById('sx-q2'), to = () => cmp.scrollIntoView({block: 'start'}); to(); if (q) q.focus({preventScroll: true}); setTimeout(to, 250); setTimeout(to, 800); });
     own.splice(own.length ? 1 : 0, 0, b); }
   const out = MDactions.row(top, {dark: true, own});
   if (row) { row.before(out.row); if (!row.children.length) row.remove(); }
