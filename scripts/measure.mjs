@@ -3,6 +3,7 @@
 // 1.6 Mb/s down, 750 kb/s up, 412 x 823 at 1.75x), cold cache. Reports LCP, CLS, the element behind each, and the
 // bytes transferred. Usage:
 //   node scripts/measure.mjs URL [URL...] [--runs 3] [--desktop] [--chrome PATH]
+// OE_CHROME_ARGS adds Chrome options, separated by | (scripts/review/pulse.cjs uses it to keep the analytics beacon off).
 // Prints one line per run and the median per URL. The standard: LCP under 2.5 s, CLS under 0.1, under 1 MB.
 import {spawn} from 'node:child_process';
 import {mkdtempSync, rmSync} from 'node:fs';
@@ -23,7 +24,7 @@ if (!urls.length) { console.error('usage: node scripts/measure.mjs URL [URL...] 
 const port = 9300 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), 'oe-measure-'));
 const proc = spawn(chrome, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-  ...(process.env.OE_NOSANDBOX ? ['--no-sandbox'] : []), '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank'], {stdio: 'ignore'});
+  ...(process.env.OE_NOSANDBOX ? ['--no-sandbox'] : []), ...(process.env.OE_CHROME_ARGS ? process.env.OE_CHROME_ARGS.split('|') : []), '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank'], {stdio: 'ignore'});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function target() {

@@ -29,3 +29,5 @@ site/explorer/week/feed.xml
 site/assets/home/
 site/year/
 site/embed/year/
+# one person's own settings for the review agent (scripts/review/setup.cjs)
+.claude/settings.local.json
