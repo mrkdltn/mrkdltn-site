@@ -345,6 +345,30 @@ def write_timing(raw, out, as_at):
             'by_rule': dict(sorted(totals.items(), key=lambda kv: -kv[1]))}
 
 
+SUBJ_SHARDS = 32   # also in site/explorer/subjects.js
+
+
+def subjects():
+    """GCSE entries by subject for each secondary school, beside its similar schools and England, in SUBJ_SHARDS files
+    (subj/<urn mod SUBJ_SHARDS>.json) and subj/meta.json. The rule of 10 was applied by the fetcher."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'raw', 'ks4_subjects.json')
+    if not os.path.exists(src):
+        print('subjects: no data/raw/ks4_subjects.json, skipped')
+        return
+    d = json.load(open(src, encoding='utf-8'))
+    out = os.path.join(OUT, 'subj')
+    os.makedirs(out, exist_ok=True)
+    shards = [{} for _ in range(SUBJ_SHARDS)]
+    for u, v in d['s'].items():
+        shards[int(u) % SUBJ_SHARDS][u] = v
+    for i, sh in enumerate(shards):
+        with open(os.path.join(out, f'{i}.json'), 'w', encoding='utf-8') as f:
+            json.dump(sh, f, separators=(',', ':'))
+    with open(os.path.join(out, 'meta.json'), 'w', encoding='utf-8') as f:
+        json.dump({'meta': d['meta'], 'subj': d['subj'], 'eng': d['eng']}, f, separators=(',', ':'))
+    print('subjects:', len(d['s']), 'schools in', SUBJ_SHARDS, 'files')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     ks4_path, rc_path = os.path.join(RAW, 'ks4_model_v3.csv'), os.path.join(RAW, 'ofsted_rc.csv')
@@ -499,6 +523,8 @@ def main():
     for n in ('ks4.json', 'rc.json', 'more.json'):
         print(n, os.path.getsize(os.path.join(OUT, n)))
     print(json.dumps(meta, indent=1))
+
+    subjects()    # what pupils take at GCSE (data/raw/ks4_subjects.json, from fetch_ks4_subjects.py)
 
     # a page and share image per school
     import build_pages
