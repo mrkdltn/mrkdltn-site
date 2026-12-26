@@ -294,12 +294,15 @@
      figures the chart has just drawn, so table, CSV and chart cannot drift apart; X.put(id, null) takes the bar away.
      Options: host (the element, where it has no id), title, hide and keep (see chartbar.js); scope and sub, for a card with
      several charts; from (a table's id or element), after (what its bar follows) and data, for a table with no chart. */
+  // Embed (26 December 2026): the chart as a frame for another site, at /embed/ + this page's own address (functions/embed/attendance/).
+  // Area pages only for now; the page's state goes with it, so the frame shows what is on screen when the code is made.
+  const embedAt = (id) => (id && /^\/attendance\/(areas|group)\/$/.test(location.pathname) ? () => { const u = new URL(location.href); u.pathname = '/embed' + u.pathname; u.searchParams.set('card', id); return u.toString(); } : null);
   function bars(page) {
     const all = {}, get = (x) => (typeof x === 'string' ? document.getElementById(x) : x);
     const about = window.AXtabs ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); window.AXtabs.show('method', true); }} : null;
     return {all,
       add: (id, name, o) => { if (!window.MDchart) return; const at = get(o.host || o.from || id), card = at.closest('.ax-card'), h2 = card.querySelector('h2');
-        const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep};
+        const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep, embed: embedAt(typeof id === 'string' ? id : null)};
         if (o.from) Object.assign(cfg, {host: get(o.after) || at.parentNode, from: at, data: o.data, before: o.before});
         else Object.assign(cfg, {host: at, redraw: o.still ? null : () => dispatchEvent(new Event('ax-redraw')), images: {PNG: () => { card.dataset.axSource = 'Source: ' + o.source() + ' ' + page.say; return savePng(card, {scope: get(o.scope), sub: o.sub && o.sub()}); }}});
         all[id] = window.MDchart.mount(cfg); },

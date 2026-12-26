@@ -33,6 +33,7 @@ YEAR = 2026
 BASE = f'/year/{YEAR}/'
 OUT = os.path.join(ROOT, 'site', 'year', str(YEAR))
 ORIGIN = 'https://mrkdltn.com'
+EMB = os.path.join(ROOT, 'site', 'embed', 'year', str(YEAR))          # the charts alone, for frames on other sites
 FRAME = os.path.join(ROOT, 'site', 'colophon', 'index.html')
 INK, SLATE, PALE, BRASS, STONE, IVORY, LINE, MUTED = '#0B1A2E', '#8A94A6', '#C9D0DB', '#C9A24B', '#F5F1E8', '#F5F1E8', '#E3E0D8', '#55627A'
 GRADES, GCOL, DARK = BW.GRADES, BW.COLOUR, {'Expected standard', 'Needs attention'}
@@ -499,7 +500,8 @@ def page(C, built):
     title = f'{YEAR} in twelve charts'
     desc = f'The school year in England in {YEAR}, read from the data published this year: report cards, absence, results, destinations and the draft curriculum. Every figure has its source.'
     head, foot = frame(title, desc, BASE, BASE + 'card.png', f'{title}: the school year in England, from mrkdltn.com')
-    head = head.replace('</head>', f'<meta name="dcterms.modified" content="{built.isoformat()}">\n</head>', 1)
+    head = head.replace('</head>', f'<meta name="dcterms.modified" content="{built.isoformat()}">\n<link rel="stylesheet" href="/assets/chartbar.css">\n</head>', 1)
+    foot = foot.replace('<script src="/assets/year.js" defer></script>', '<script src="/assets/chartbar.js" defer></script>\n<script src="/assets/year.js" defer></script>', 1)
     h = [head, f'<div class="band midnight yr-hero"><div class="wrap"><p class="label">mrkdltn.com</p><h1>{YEAR} in twelve charts</h1>'
          f'<p class="yr-dek">The school year in England, read from the data published in {YEAR}. Each chart states what the figures show, with its source and date. None of them names a school or says why.</p>'
          '<ol class="yr-toc">' + ''.join(f'<li><a href="#{c["slug"]}"><span>{i}</span>{e(c["title"])}</a></li>' for i, c in enumerate(C, 1)) + '</ol></div></div>',
@@ -513,7 +515,8 @@ def page(C, built):
                  + f'<p class="yr-src"><b>Source.</b> {e(c["src"])}.</p>'
                  f'<p class="yr-act"><a class="btn" href="{e(c["link"])}">{e(c["cta"])}</a>'
                  f'<a class="btn quiet" href="{BASE}card-{c["slug"]}.png" download="mrkdltn-{YEAR}-{c["slug"]}.png">Download the picture</a>'
-                 f'<button type="button" class="btn quiet yr-copy" data-url="{ORIGIN}{BASE}{c["slug"]}/">Copy a link to this chart</button></p></section>')
+                 f'<button type="button" class="btn quiet yr-copy" data-url="{ORIGIN}{BASE}{c["slug"]}/">Copy a link to this chart</button>'
+                 f'<button type="button" class="btn quiet yr-emb" data-path="/embed{BASE}{c["slug"]}/" data-title="{e(c["title"])}">Embed this chart</button></p></section>')
     h.append(f'<p class="yr-foot">Built {day(built)} from the latest data at each build, so a figure can change when a source is revised. Independent of the DfE and Ofsted. '
              'More on how the figures are made in each Explorer’s method section.</p></div>\n</main>')
     return ''.join(h) + foot
@@ -525,6 +528,20 @@ def stub(c, n):
     head, foot = frame(c['title'], c['read'], canon, f'{BASE}card-{c["slug"]}.png', f'Chart {n} of 12: {c["title"]}', robots='\n<meta name="robots" content="noindex">')
     head = head.replace(f'<link rel="canonical" href="{ORIGIN}{canon}">', f'<link rel="canonical" href="{ORIGIN}{canon}">\n<meta http-equiv="refresh" content="0; url={BASE}#{c["slug"]}">', 1)
     return head + f'<div class="wrap yr-body"><p><a href="{BASE}#{c["slug"]}">{e(c["title"])}</a></p></div>\n</main>' + foot
+
+
+def embed(c, n):
+    """/embed/year/2026/<slug>/: the chart alone, for a frame on someone else's page (Embed, 26 December 2026).
+    _headers lets only /embed/ be framed. Same drawing, reading, note and source as the page; mrkdltn.com at the foot."""
+    note = f'<p class="yr-note">{e(c["note"])}</p>' if c['note'] else ''
+    return ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f'<title>{e(c["title"])} · mrkdltn.com</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="{ORIGIN}{BASE}{c["slug"]}/">\n'
+            '<base target="_blank">\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="stylesheet" href="/assets/year.css">\n<link rel="stylesheet" href="/assets/embed.css">\n'
+            '</head>\n<body class="yr md-emb">\n<main class="md-emb-sheet">\n'
+            f'<p class="md-emb-k">{YEAR} in twelve charts · {n} of 12</p>\n<h1 class="md-emb-h">{e(c["title"])}</h1>\n'
+            f'<figure class="yr-fig">{svg(c["chart"], n)}</figure>\n<p class="yr-read">{e(c["read"])}</p>\n{note}\n<p class="yr-src"><b>Source.</b> {e(c["src"])}.</p>\n'
+            f'<p class="md-emb-foot"><a href="{ORIGIN}{BASE}#{c["slug"]}">mrkdltn.com</a> · <a href="{ORIGIN}{BASE}">All twelve charts</a></p>\n'
+            '</main>\n<script src="/assets/year.js" defer></script>\n<script src="/assets/embed.js" defer></script>\n</body>\n</html>\n')
 
 
 def cover(path, C):
@@ -559,6 +576,9 @@ def main(Q, rc=None, today=None):
         os.makedirs(os.path.join(OUT, c['slug']), exist_ok=True)
         with open(os.path.join(OUT, c['slug'], 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(stub(c, n))
+        d = os.path.join(EMB, c['slug']); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(embed(c, n))
         png(c['chart'], os.path.join(OUT, f'card-{c["slug"]}.png'), n, c['title'], f'Ofsted report cards, {YEAR}' if n <= 3 else f'Data dated {day(c["date"])}')
     cover(os.path.join(OUT, 'card.png'), C)
     print(f'year in charts: {len(C)} charts, {", ".join(c["slug"] for c in C)}')

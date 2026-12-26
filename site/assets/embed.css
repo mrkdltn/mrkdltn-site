@@ -1,0 +1,16 @@
+/* A chart shown on someone else's page (embed.js). White sheet, Midnight and Paper, mrkdltn.com at the foot. */
+html.md-embed,html.md-embed body,body.md-emb{background:#fff!important;margin:0}
+.md-gone{display:none!important}
+.md-keep{display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;border:0!important;background:#fff!important;position:static!important;min-height:0!important;grid-template-columns:none!important}
+.md-keep.ax-tab-off{display:block!important}
+.md-keep.md-card{padding:20px 20px 16px!important;border:1px solid #D8DDE5!important}
+html.md-embed:not(.md-isolated) body{visibility:hidden}
+.md-emb-foot{font:400 13px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#55627A;margin:14px 0 0;padding-top:10px;border-top:1px solid #D8DDE5}
+.md-emb-foot a{color:#0B1A2E;text-decoration-color:#C9A24B;text-underline-offset:3px}
+.md-emb-foot a:first-child{font-weight:600}
+/* a chart of 2026 in twelve charts */
+.md-emb-sheet{padding:20px 20px 16px;border:1px solid #D8DDE5;color:#0B1A2E}
+.md-emb-k{font:600 13px/1.3 "Hanken Grotesk",system-ui,sans-serif;color:#7A5C14;margin:0 0 6px;letter-spacing:.02em}
+.md-emb-h{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;margin:0 0 12px}
+.md-emb-sheet .yr-read{margin:12px 0 0}
+@media (max-width:480px){.md-emb-sheet,.md-keep.md-card{padding:16px 14px 12px!important}.md-emb-h{font-size:21px}}

@@ -20,6 +20,7 @@
      data     () => {cols, rows}, with from: the CSV is made from these figures and not read off the table
      hide     elements that only change the chart (a choice of map, say), put away while the table is open
      keep     an object of the page's own, for a chart the page builds again from nothing: it remembers whether the table was open
+     embed    () => the address of this chart as a frame for another site (/embed/...), or null: adds Embed to the bar (26 December 2026)
 
    mount() returns {set, refresh}. set(fn) is called each time the chart is drawn; fn() gives the table:
      {cols: [{t, u, s, d}], rows: [{me, cells: []}], note}
@@ -48,6 +49,35 @@
   function csv(name, rows, source) {
     const out = rows.map((r, i) => r.concat(i ? [source, location.href] : ['Source', 'Page']).map(q).join(','));
     save(new Blob(['\ufeff' + out.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}), slug(name) + '.csv');
+  }
+
+
+  /* Embed: the code another site pastes to show this chart, always current, with its source and mrkdltn.com at the foot.
+     The line of script only lets the frame grow to fit the chart (embed.js tells it the height); nothing is sent anywhere. */
+  function code(url, title, h) {
+    const o = new URL(url).origin;
+    return '<iframe data-mrkdltn src="' + url.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="' + String(title || 'Chart').replace(/&/g, '&amp;').replace(/"/g, '&quot;') + ' (mrkdltn.com)" width="100%" height="' + (h || 620) + '" style="border:0;max-width:860px;display:block" loading="lazy"></iframe>\n' +
+      '<script>addEventListener("message",function(e){if(e.origin!=="' + o + '"||!e.data||!e.data.mdEmbed)return;document.querySelectorAll("iframe[data-mrkdltn]").forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+"px"})})<\/script>';
+  }
+  function embed(btn, o) {
+    let box = null, fresh = () => {};
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', () => {
+      if (box) { const open = box.hidden; box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) fresh(); return; }          // the place or measure may have changed since
+      const url = o.url(); if (!url) return;
+      box = el('div', 'md-emb noprint'); box.id = 'md-emb-' + Math.random().toString(36).slice(2, 8); btn.setAttribute('aria-controls', box.id);
+      const p = el('p', '', 'Paste this into a web page to show the chart there. It redraws from the latest figures and keeps its source, and nothing about your readers is recorded.');
+      const ta = el('textarea'); ta.readOnly = true; ta.rows = 4; ta.spellcheck = false; ta.value = code(url, o.title && o.title()); ta.setAttribute('aria-label', 'Code to embed this chart');
+      ta.addEventListener('focus', () => ta.select());
+      const row = el('p', 'md-emb-row'), cp = el('button', 'btn', 'Copy the code'), pv = el('a', '', 'See it as others will'); cp.type = 'button'; pv.href = url; pv.target = '_blank'; pv.rel = 'noopener';
+      const st = el('span', 'md-emb-st'); st.setAttribute('role', 'status');
+      cp.addEventListener('click', () => { const ok = () => { st.textContent = 'Copied'; setTimeout(() => { st.textContent = ''; }, 3000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(ok, () => { ta.focus(); ta.select(); }); else { ta.focus(); ta.select(); } });
+      row.append(cp, pv, st);
+      fresh = () => { const v = o.url(); if (v) { ta.value = code(v, o.title && o.title()); pv.href = v; } };
+      const small = el('p', 'md-emb-small', 'The line of script lets the frame fit the chart; leave it out if your site does not allow scripts.');
+      box.append(p, ta, row, small); (o.after || btn).after(box); btn.setAttribute('aria-expanded', 'true');
+    });
   }
 
   function mount(cfg) {
@@ -82,10 +112,13 @@
       if (rows.length < 2) return false;
       csv(cfg.name + ' ' + (cfg.file ? cfg.file() : ''), rows, cfg.source ? cfg.source() : ''); return true; });
 
-    if (!cfg.from) root.append(seg); root.append(dl); host.after(root, tw, note, src); press();
+    if (!cfg.from) root.append(seg);
+    if (cfg.embed && !document.documentElement.hasAttribute('data-embed')) { const rt = el('div', 'md-right'), eb = el('button', 'md-emb-b', 'Embed'); eb.type = 'button'; eb.setAttribute('aria-label', 'Embed this chart on another website'); rt.append(dl, eb); root.append(rt); embed(eb, {url: cfg.embed, title: cfg.title, after: root}); }
+    else root.append(dl);
+    host.after(root, tw, note, src); press();
     const refresh = () => { const has = cfg.from ? !cfg.data || !!(cfg.data() || {rows: []}).rows.length : !!read(); root.hidden = src.hidden = !has; if (!has && table && given) { table = false; press(); } if (table) fill(); setSrc(); };
     refresh();
     return {set: (fn) => { get = fn; given = true; refresh(); }, refresh};
   }
-  window.MDchart = {mount, csv: (name, t, source) => csv(name, lines(t), source)};
+  window.MDchart = {mount, embed, code, csv: (name, t, source) => csv(name, lines(t), source)};
 })();
