@@ -296,7 +296,7 @@
      several charts; from (a table's id or element), after (what its bar follows) and data, for a table with no chart. */
   function bars(page) {
     const all = {}, get = (x) => (typeof x === 'string' ? document.getElementById(x) : x);
-    const about = window.AXtabs ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); window.AXtabs.show('method', true); }} : null;
+    const about = document.querySelector('main.ax section[data-nav="Method"]') ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); const m = document.querySelector('main.ax section[data-nav="Method"]'); if (m) m.scrollIntoView({block: 'start'}); }} : null;
     return {all,
       add: (id, name, o) => { if (!window.MDchart) return; const at = get(o.host || o.from || id), card = at.closest('.ax-card'), h2 = card.querySelector('h2');
         const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep};

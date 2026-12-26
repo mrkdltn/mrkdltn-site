@@ -68,7 +68,7 @@
   const binTable = (v, mine, what, all, fmt) => ({cols: [{t: what}, CNT(all), CNT('Others in its local authority')], rows: v.bins.map((b, i) => ({me: b.me, cells: [(i === 0 ? 'Below ' + fmt(b.x1) : i === v.bins.length - 1 ? fmt(b.x0) + ' or more' : fmt(b.x0) + ' to ' + fmt(b.x1)) + (b.me ? ' (this school)' : ''), b.n, b.la]})),
     note: 'Each row runs from its first figure up to, but not including, its second, on the figures before they are rounded.' + (mine == null ? '' : ' The shaded row holds this school.')});
 
-  const stamp = () => { if (window.AXtabs) AXtabs.stamp(); };          // keep the open tab in the address when the page rewrites it
+  const stamp = () => {};          /* the tabs are gone (26 Dec); kept so earlier calls still work */
 
   function head() {
     if (window.AXready) AXready();
@@ -245,7 +245,7 @@
   /* ---------- more about the school: kinds of absence, its similar schools one by one, results, rank ---------- */
   const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   const getNames = () => { if (!namesP) namesP = d3.json('/attendance/data/schools.json').then((j) => { names = new Map(j.data.urn.map((u, i) => [u, {urn: u, name: j.data.name[i], town: j.data.town[i]}])); X.refresh(); }); return namesP; };
-  const shownEl = (el) => !!(el && el.offsetParent);
+  const shownEl = (el) => !!(el && el.offsetParent && el.getBoundingClientRect().top < innerHeight * 2);          /* a lower section draws as the reader nears it, so the first view stays light */
   const KIND = [['Illness', '#0B1A2E'], ['Other authorised absence', '#4A5B76'], ['Unauthorised holiday', '#8D9AB0'], ['Other unauthorised absence', '#C9D0DB']];
   const parts = (o, u, ill, hol) => (o == null || u == null || ill == null || hol == null ? null : [ill, Math.max(0, o - u - ill), hol, Math.max(0, u - hol)]);
 
@@ -452,6 +452,11 @@
     AXsearch($('sx-q2'), $('sx-list2'), (r) => { const k = String(r.urn); if (k !== urn && !vs.includes(k) && vs.length < 4) { vs.push(k); go(); } });
     document.addEventListener('click', (e) => { const b = e.target.closest('.sx-meas button'); if (b && b.dataset.m !== meas) { meas = b.dataset.m; draw(); } });          // the choice sits beside each chart it changes
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; if (S) draw(); } }); addEventListener('ax-redraw', () => { if (S) { draw(); if (dist) { position(); changed(); } } });
+    /* sections drawn once as they come near; drawn again only if the school, the measure, the width or the data loaded change */
+    { const LAZY = [['sx-kind-c', kindsCard], ['sx-among-c', amongCard], ['sx-what-c', whatIf], ['sx-simt-c', simTable], ['sx-map-c', mapCard], ['sx-res-c', resultsCard], ['sx-moved-c', movedCard], ['sx-rank-c', rankCard], ['sx-near-c', nearCard]];
+      let t = null; const near = () => { t = null; if (!S) return; const k = [urn, meas, innerWidth, dist ? 1 : 0, names ? 1 : 0, GB ? 1 : 0].join('|');
+        LAZY.forEach(([id, fn]) => { const c = $(id); if (!c || c.dataset.k === k) return; fn(); if (shownEl(c)) c.dataset.k = k; }); };
+      addEventListener('scroll', () => { if (!t) t = setTimeout(near, 150); }, {passive: true}); }
     $('sx-simt').addEventListener('click', (e) => { const b = e.target.closest('.ax-sortbtn'); if (b) { simSort = b.dataset.s; simTable(); } });
     $('sx-guess').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const v = $('sx-guess-n').value; guessFor = urn; guessVal = b.dataset.g === 'go' && v !== '' ? Math.max(0, Math.round(+v)) : null; if (meas !== 'abs' && guessVal != null) meas = 'abs'; amongCard(); });
     $('sx-what').addEventListener('input', whatIf);
