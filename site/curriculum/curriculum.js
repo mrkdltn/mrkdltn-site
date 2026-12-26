@@ -951,7 +951,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     document.querySelectorAll('#cc-main section.ax-card:not(#feedback)').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
-      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>';
+      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print" title="This card alone: print it, or choose Save as PDF in the print window">Print or PDF</button><button type="button" class="cc-tbtn" data-a="slide" title="A 1920×1080 image (16:9) for PowerPoint, Keynote or Google Slides">Slide (PNG)</button>';
       t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : slide(sec, b); });
       sec.prepend(t);
     });

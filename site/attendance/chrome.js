@@ -76,14 +76,14 @@
   sync();
 })();
 
-/* One "Copy link" for the page, in the header, in place of one under every chart. */
+/* The page actions shared by the three tools (/assets/pageact.js): Share and Print or PDF, then this tool's own
+   (Save to your places, Show me another), in one row in the header. Printing shows every tab. */
 (function () {
-  const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief')) return;
-  let row = hero.querySelector('.ax-head-row'); if (!row) { row = document.createElement('div'); row.className = 'ax-head-row'; (hero.querySelector('.ax-top') || hero).appendChild(row); }
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn ax-copy'; b.textContent = 'Copy link';
-  b.addEventListener('click', () => { const done = (ok) => { b.textContent = ok ? 'Link copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy link'; }, 2000); };
-    try { navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
-  row.appendChild(b);
+  const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief') || !window.MDactions) return;
+  const top = hero.querySelector('.ax-top') || hero, row = top.querySelector('.ax-head-row');
+  const own = row ? [row.querySelector('#ax-pin'), row.querySelector('[id$="-another"]')].filter(Boolean) : [];
+  const out = MDactions.row(top, {dark: true, own});
+  if (row) { row.before(out.row); if (!row.children.length) row.remove(); }
 })();
 
 /* On phones the answer comes first: where a page opens with a Summary, the controls sit directly beneath it. */

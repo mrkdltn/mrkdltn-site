@@ -1,10 +1,13 @@
 /* Every chart: picture, table, download (benchmarks standards 4 and 5, 23 November 2026).
 
-   OE.exhibit({id, host, name, title, source, table, svg}) adds, under a figure:
+   OE.exhibit({host, name, title, source, table, svg, key, hideAlso, onChart, noSchool, noTable, kinds}) adds, under a figure,
+   the bar the three tools share (/assets/chartbar.js, since 20 December 2026):
      - a Chart / Table switch: the table is built from the same data the chart draws;
      - Download PNG, SVG and CSV: the images carry the title, the school, the source line and the data version
-       drawn inside them, on a white sheet, in the site's own fonts;
-     - a source line on the page, with the data version and a link to Get the data.
+       drawn inside them, on a white sheet, in the site's own fonts (made here, as before);
+     - a source line on the page, with the data version and a link to About this data.
+   table() returns {caption, cols, num, rows: [{self, cells}], note, csvCols, csv}: cells already set out as text,
+   num marking the columns of figures, csv the raw values for the download.
    Each figure's draw code leaves what it drew on OE.xd[name]; table() and svg() read from there.
    svg() returns {node, w, h}: a live SVG to clone (styles are inlined from the page) or one built for export. */
 (() => {
@@ -17,7 +20,6 @@
   const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   const save = (blob, name) => { const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
-  const q = (v) => { const s = v === null || v === undefined ? '' : String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 
   // fonts, embedded in exported images so they render the same anywhere
   let FONTS = null;
@@ -63,40 +65,34 @@
   const fname = (cfg, ext) => { const s = cfg.noSchool ? null : school(); return 'ofsted-explorer-' + cfg.name + (s ? '-' + s.urn + '-' + slug(s.name) : '') + (VER ? '-' + VER : '') + '.' + ext; };
 
   OE.exhibit = (cfg) => {
-    const host = cfg.host; if (!host || host.dataset.exhibit) return; host.dataset.exhibit = cfg.name;
-    const bar = el('div', 'oe-xbar noprint'); const seg = el('div', 'oe-xseg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show as');
-    const bC = el('button', '', 'Chart'), bT = el('button', '', 'Table'); [bC, bT].forEach((b) => { b.type = 'button'; seg.append(b); }); bC.setAttribute('aria-pressed', 'true'); bT.setAttribute('aria-pressed', 'false');
-    const dl = el('div', 'oe-xdl'); dl.append(el('span', '', 'Download'));
-    const tw = el('div', 'oe-tw oe-xtab'); tw.hidden = true; tw.id = 'oe-xt-' + cfg.name; bT.setAttribute('aria-controls', tw.id);
-    const srcP = el('p', 'oe-xsrc'); srcP.title = 'Tap to show the full source';
-    srcP.addEventListener('click', (e) => { if (e.target.tagName !== 'A') srcP.classList.toggle('open'); });
-    const fill = () => { const t = cfg.table(); tw.replaceChildren(); if (!t || !t.rows.length) { tw.append(el('p', 'oe-note', 'Nothing to show for this school.')); return; }
-      const tb = el('table'); if (t.caption) tb.append(el('caption', 'sr-only', t.caption)); const th = el('thead'), hr = el('tr'); t.cols.forEach((c, i) => { const h = el('th', t.num && t.num[i] ? 'n' : '', c); h.scope = 'col'; hr.append(h); }); th.append(hr); tb.append(th);
-      const body = el('tbody'); t.rows.forEach((r) => { const tr = el('tr'); if (r.self) tr.className = 'self'; r.cells.forEach((v, i) => tr.append(el('td', t.num && t.num[i] ? 'n' : '', v === null || v === undefined || v === '' ? '—' : String(v)))); body.append(tr); }); tb.append(body); tw.append(tb);
-      if (t.note) tw.append(el('p', 'oe-note', t.note)); };
-    const setSrc = () => { srcP.replaceChildren('Source: ' + cap(cfg.source()) + (VER ? ' Data version ' + VER + '. ' : ' '), Object.assign(el('a', '', 'About this data'), {href: '/explorer/data/'})); };
-    verP.then(setSrc); setSrc();
-    const show = (table) => { bC.setAttribute('aria-pressed', String(!table)); bT.setAttribute('aria-pressed', String(table)); host.hidden = table; (cfg.hideAlso || []).forEach((e) => { if (e) e.hidden = table; }); tw.hidden = !table; if (table) fill(); else if (cfg.onChart) cfg.onChart(); };
-    bC.addEventListener('click', () => show(false)); bT.addEventListener('click', () => show(true));
-    const busy = (b, f) => async () => { const t = b.textContent; b.disabled = true; try { await f(); } catch (e) { console.error(e); } b.disabled = false; b.textContent = t; };
-    const bP = el('button', '', 'PNG'), bS = el('button', '', 'SVG'), bV = el('button', '', 'CSV'); [bP, bS, bV].forEach((b) => { b.type = 'button'; dl.append(b); });
-    bP.setAttribute('aria-label', 'Download this chart as a PNG image'); bS.setAttribute('aria-label', 'Download this chart as an SVG image'); bV.setAttribute('aria-label', 'Download this chart\'s data as CSV');
-    bS.addEventListener('click', busy(bS, async () => { const f = await figure(cfg); if (!f) return; const o = await compose(cfg, f); save(new Blob([o.str], {type: 'image/svg+xml'}), fname(cfg, 'svg')); }));
-    bP.addEventListener('click', busy(bP, async () => { const f = await figure(cfg); if (!f) return; const o = await compose(cfg, f); const k = 2;
+    const host = cfg.host; if (!host || host.dataset.exhibit || !window.MDchart) return; host.dataset.exhibit = cfg.name;
+    let last = null;
+    const read = () => { let t = null; try { t = cfg.table(); } catch (e) { console.error(e); } last = t; return t; };
+    // a figure with no rows to show but figures to download (the national chart on a primary school's page) keeps its bar
+    const conv = () => { const t = read(); if (!t) return null; const rows = t.rows || [];
+      if (rows.length) return {cols: t.cols.map((c, i) => ({t: c, n: !!(t.num && t.num[i])})), rows: rows.map((r) => ({me: !!r.self, cells: r.cells})), note: t.note};
+      return t.csv && t.csv.length ? {cols: (t.csvCols || t.cols).map((c) => ({t: c})), rows: t.csv.map((c) => ({cells: c})), only: true} : null; };
+    const source = () => cap(cfg.source()) + (VER ? ' Data version ' + VER + '.' : '');
+    const kinds = cfg.kinds || ['PNG', 'SVG', 'CSV'], images = {};
+    if (kinds.includes('PNG')) images.PNG = async () => { const f = await figure(cfg); if (!f) return false; const o = await compose(cfg, f); const k = 2;
       const img = new Image(); img.src = 'data:image/svg+xml;base64,' + b64(new TextEncoder().encode(o.str)); await img.decode();
       const cv = el('canvas'); cv.width = o.w * k; cv.height = o.h * k; const x = cv.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
-      save(await new Promise((r) => cv.toBlob(r, 'image/png')), fname(cfg, 'png')); }));
-    bV.addEventListener('click', busy(bV, async () => { await verP; const t = cfg.table(); if (!t) return; const s = school();
-      const head = (t.csvCols || t.cols).concat(['source', 'data_version']); const rows = (t.csv || t.rows.map((r) => r.cells)).map((r) => r.concat([cfg.source(), VER]));
-      const body = [head].concat(rows).map((r) => r.map(q).join(',')).join('\n') + '\n'; save(new Blob([body], {type: 'text/csv;charset=utf-8'}), fname(cfg, 'csv')); }));
-    // options: noTable (the figure already is a table), kinds (which downloads)
-    const kinds = cfg.kinds || ['PNG', 'SVG', 'CSV']; [bP, bS, bV].forEach((b) => { if (!kinds.includes(b.textContent)) b.remove(); });
-    if (cfg.noTable) seg.hidden = true;
-    bar.append(seg, dl); host.after(bar); bar.after(tw); tw.after(srcP);
+      save(await new Promise((r) => cv.toBlob(r, 'image/png')), fname(cfg, 'png')); return true; };
+    if (kinds.includes('SVG')) images.SVG = async () => { const f = await figure(cfg); if (!f) return false; const o = await compose(cfg, f); save(new Blob([o.str], {type: 'image/svg+xml'}), fname(cfg, 'svg')); return true; };
+    const X = MDchart.mount({host, name: cfg.name, images, hide: cfg.hideAlso || [], redraw: cfg.onChart, switch: !cfg.noTable,
+      title: () => (last && last.caption) || cfg.title(), source,
+      about: {text: 'About this data', href: '/explorer/data/'},
+      stem: () => fname(cfg, 'csv').replace(/\.csv$/, ''),
+      rows: () => { const t = read(); if (!t) return null; const body = t.csv || t.rows.map((r) => r.cells); return body.length ? [t.csvCols || t.cols].concat(body) : null; }});
+    if (!X) return;
+    if (!kinds.includes('CSV')) [...X.bar.querySelectorAll('.md-dl button')].forEach((b) => { if (b.textContent === 'CSV') b.remove(); });
+    // on a phone the source folds to two lines until tapped
+    X.src.classList.add('oe-xsrc'); X.src.title = 'Tap to show the full source';
+    X.src.addEventListener('click', (e) => { if (e.target.tagName !== 'A') X.src.classList.toggle('open'); });
     // keep an open table in step with the chart: redraws replace the chart's children, data changes fire onData
-    // a figure with nothing to show (a primary school's method figures, say) shows no toolbar or source
-    const has = () => { try { const t = cfg.table(); return !!t && ((t.rows && t.rows.length) || (t.csv && t.csv.length)); } catch (e) { return false; } };
-    const sync = () => { const h = has(); bar.hidden = !h; srcP.hidden = !h; if (!h && !tw.hidden) show(false); if (!tw.hidden) fill(); setSrc(); };
-    new MutationObserver(sync).observe(host, {childList: true}); dash.onData(() => requestAnimationFrame(sync)); sync();
+    // a figure with nothing to show (a primary school's method figures, say) shows no bar or source
+    const sync = () => X.refresh();
+    X.set(conv); verP.then(sync);
+    new MutationObserver(sync).observe(host, {childList: true}); dash.onData(() => requestAnimationFrame(sync));
   };
 })();

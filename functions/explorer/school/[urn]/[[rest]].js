@@ -11,6 +11,8 @@
 const SHARDS = 256; // must match SHARDS in scripts/build_pages.py
 const ORIGIN = 'https://mrkdltn.com';
 const FALLBACK_IMG = ['/writing/ofsted-report-cards/img/explorer-card.png', 1600, 900];
+// one image shared by every primary school with no report card yet (scripts/build_pages.py, primary_card)
+const SHARED_IMG = '/explorer/data/pages/primary.png';
 
 async function record(env, url, urn) {
   try {
@@ -42,7 +44,7 @@ async function page(env, request, url, urn, s) {
   const canonical = `${ORIGIN}/explorer/school/${urn}/`;
   // a preview names its own image, as site_meta.preview_images() does, so a share debugger can fetch it there
   const host = /\.mrkdltn-site\.pages\.dev$/.test(url.hostname) ? url.origin : ORIGIN;
-  const img = s.i ? [`${host}/explorer/school/${urn}/card.png`, 1200, 630] : [host + FALLBACK_IMG[0], FALLBACK_IMG[1], FALLBACK_IMG[2]];
+  const img = s.i ? [`${host}/explorer/school/${urn}/card.png`, 1200, 630] : s.g ? [host + SHARED_IMG, 1200, 630] : [host + FALLBACK_IMG[0], FALLBACK_IMG[1], FALLBACK_IMG[2]];
   const set = (v) => ({element(e) { e.setAttribute('content', String(v)); }});
   let rw = new HTMLRewriter()
     .on('meta[name="robots"]', {element(e) { e.remove(); }})
@@ -60,13 +62,14 @@ async function page(env, request, url, urn, s) {
     .on('meta[property="og:image:width"]', set(img[1]))
     .on('meta[property="og:image:height"]', set(img[2]))
     .on('head', {element(e) { e.append(structured(s, urn, canonical), {html: true}); }});
-  if (s.i && s.a) rw = rw.on('meta[property="og:image:alt"]', set(s.a));
+  if ((s.i || s.g) && s.a) rw = rw.on('meta[property="og:image:alt"]', set(s.a));
   if (s.m) {
     // the name, details line and first finding, as prerender.py writes them; the page's own script keeps them if they match
     rw = rw
       .on('html', {element(e) { if (s.c) e.setAttribute('class', s.c); }})
       .on('p.oe-school[data-draw="sname"]', {element(e) { e.setAttribute('data-pre', urn); e.setInnerContent(s.n); }})
       .on('p.oe-meta[data-draw="smeta"]', {element(e) { e.setAttribute('data-pre', urn); e.setInnerContent(s.m, {html: true}); }})
+      .on('a#oe-att', {element(e) { e.setAttribute('href', '/attendance/school/' + urn + '/'); }})
       .on('a#oe-cmp', {element(e) { if (s.x) e.setAttribute('href', '/explorer/compare/#u=' + urn); else e.setAttribute('hidden', ''); }});
     if (s.v) rw = rw.on('div.oe-story[data-draw="story"]', {element(e) { e.setAttribute('data-pre', urn); e.setInnerContent(s.v, {html: true}); }});
   }

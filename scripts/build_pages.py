@@ -65,6 +65,9 @@ PHASE_PLURAL = {'Primary': 'primary schools', 'Secondary': 'secondary schools', 
 
 def describe(r):
     where = r.get('la') or 'England'
+    if r.get('ks2_only'):   # a primary with key stage 2 results and no report card yet (more.json)
+        return (f"{r['name']} ({where}): its key stage 2 results, read against England and its 50 most similar "
+                f"schools. It has no Ofsted report card yet. Built from public data.")
     if r.get('rc_only') and (r.get('ks2') or {}).get('r') is not None:   # a primary with key stage 2 results (build_ks2.py)
         import build_ks2
         also = ' and a contextual model' if build_ks2.KS2_CONTEXT else ''
@@ -82,7 +85,7 @@ def describe(r):
 SLOTS = ['<p class="oe-school" data-draw="sname" role="heading" aria-level="2">—</p>',
          '<p class="oe-meta" data-draw="smeta">—</p>',
          '<div class="oe-story" data-draw="story" data-source="school neigh stats"></div>',
-         '<a class="oe-btn" id="oe-cmp" href="/explorer/compare/">',
+         '<a class="md-act" id="oe-cmp" href="/explorer/compare/">',
          '<html lang="en-GB">', '<link rel="canonical" href="https://mrkdltn.com/explorer/">']
 
 
@@ -112,7 +115,12 @@ def entry(r, row, med, has_card):
     import prerender
     name = r['name']
     e = {'n': name, 'd': describe(r)}
-    if has_card:
+    if r.get('ks2_only'):
+        e['o'] = 1   # left out of the sitemap for now (Mark, 23 Dec): found through the Explorer's search and links
+        if has_card:
+            e['g'] = 1   # shares pages/primary.png, one image for all of them
+            e['a'] = 'Ofsted Explorer: primary schools\' key stage 2 results'
+    if has_card and not r.get('ks2_only'):
         e['a'] = ('Ofsted report card and key stage 2 results for ' if r.get('ks2') else 'Ofsted report card for ' if r.get('rc_only') else 'Ofsted report card and Attainment 8 for ') + name
     if row:
         p = prerender.parts(row, med)
@@ -259,6 +267,28 @@ def card(r, nat_mean, fonts):
     return im.quantize(colors=96, method=2, dither=0)
 
 
+def primary_card(fonts):
+    """The one share image for every primary school with no report card yet (pages/primary.png): no school, no figure."""
+    from PIL import Image, ImageDraw
+    W, H, M = 1200, 630, 64
+    im = Image.new('RGB', (W, H), GROUND)
+    d = ImageDraw.Draw(im)
+    disp, sans = fonts
+    d.text((M, 50), 'OFSTED EXPLORER', font=sans(20, 650), fill=BRASS, spacing=0)
+    t = 'mrkdltn.com'
+    d.text((W - M - d.textlength(t, font=sans(20, 450)), 50), t, font=sans(20, 450), fill=MUTED)
+    d.text((M, 120), 'Primary schools', font=disp(72), fill=INK)
+    y = 220
+    for ln in wrap(d, 'Key stage 2 results for 2025/26, read against England and each school\'s 50 most similar schools.', sans(32, 450), W - 2 * M):
+        d.text((M, y), ln, font=sans(32, 450), fill=INK); y += 44
+    d.line([(M, y + 30), (M + 72, y + 30)], fill=BRASS, width=2)
+    d.text((M, y + 56), 'Report cards are added as Ofsted publishes them.', font=sans(24, 450), fill=MUTED)
+    d.line([(M, H - 64), (W - M, H - 64)], fill=LINE, width=1)
+    d.text((M, H - 46), 'Built from public DfE and Ofsted data. A reading of the data, not a judgement on the school.',
+           font=sans(17, 450), fill=MUTED)
+    return im.quantize(colors=96, method=2, dither=0)
+
+
 def load_fonts():
     from PIL import ImageFont
     cache = {}
@@ -327,16 +357,21 @@ def home_pick(template, pre):
     print(f'front page: opens on {r["urn"]} ({day})')
 
 
-def main(rows, rc_rows=(), only=None):
+def main(rows, rc_rows=(), more_rows=(), only=None):
     have = {r['urn'] for r in rows}
     extra = [dict(r, rc_only='yes') for r in rc_rows if r['urn'] not in have]
+    have |= {r['urn'] for r in extra}
+    # primary schools with key stage 2 results and no report card yet: a page each, sharing the Explorer's image
+    more = [dict(r, rc_only='yes', ks2_only='yes') for r in more_rows if r['urn'] not in have]
     # primary schools' key stage 2 results (built by build_ks2.py before the pages): for the description and share card
     import build_ks2
     k2, k2nat = build_ks2.records(), build_ks2.national_rwm()
     for r in extra:
         if r['urn'] in k2 and 'r' in k2[r['urn']]:
             r['ks2'], r['ks2_nat'] = k2[r['urn']], k2nat
-    rows = list(rows) + sorted(extra, key=lambda r: int(r['urn']))
+    for r in more:
+        r['ks2'], r['ks2_nat'] = k2.get(r['urn']), k2nat
+    rows = list(rows) + sorted(extra, key=lambda r: int(r['urn'])) + more
     with open(os.path.join(EXPLORER, 'index.html'), encoding='utf-8') as f:
         template = f.read()
     try:
@@ -375,17 +410,22 @@ def main(rows, rc_rows=(), only=None):
     shards = {}
     for r in chosen:
         row = pre.school(r['urn']) if pre else None
+        if row is None and r.get('ks2_only') and pre:
+            row = r   # the name and details line written in, as for a report card row (prerender.meta)
         shards.setdefault(shard(r['urn']), {})[r['urn']] = (r, entry(r, row, pre.med if pre else 180, fonts))
     if os.path.isdir(PAGES):
         shutil.rmtree(PAGES)
     os.makedirs(PAGES)
     n_img = 0
+    if fonts and more:
+        primary_card(load_fonts()).save(os.path.join(PAGES, 'primary.png'), format='PNG', optimize=True)
     if fonts:
         # images are written shard by shard as they are drawn, so they never all sit in memory at once
         from concurrent.futures import ProcessPoolExecutor
         order = [(k, urn) for k in sorted(shards) for urn in sorted(shards[k], key=int)]
         f, cur, pos = None, None, 0
         with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
+            order = [(k, u) for k, u in order if not shards[k][u][0].get('ks2_only')]   # these share the Explorer's image
             for (k, urn), png in zip(order, ex.map(_draw, [(shards[k][u][0], nat_mean) for k, u in order], chunksize=64)):
                 if k != cur:
                     if f:
@@ -411,18 +451,19 @@ def main(rows, rc_rows=(), only=None):
         import build_explore_pages
         build_explore_pages.main([r for r in rows if not r.get('rc_only')], load_fonts() if fonts else None)
     big = max((os.path.getsize(os.path.join(PAGES, n)) for n in os.listdir(PAGES)), default=0)
-    print(f'school pages: {len(chosen)} schools ({len(extra)} without results) in {len(shards)} shards '
+    print(f'school pages: {len(chosen)} schools ({len(extra)} without results, {len(more)} without a report card) in {len(shards)} shards '
           f'({size // 1024} KB of records), {n_img} share images, largest file {big // 1024} KB, England A8 mean {nat_mean}')
 
 
-def school_urns():
-    """Every URN the Function serves a page for, from the shards (site_meta.py lists them in the sitemap)."""
+def school_urns(listed=True):
+    """Every URN the Function serves a page for, from the shards (site_meta.py lists them in the sitemap). With
+    listed, only those meant for the sitemap: primary schools with no report card yet are left out for now."""
     urns = []
     if os.path.isdir(PAGES):
         for n in os.listdir(PAGES):
             if n.endswith('.json'):
                 with open(os.path.join(PAGES, n), encoding='utf-8') as f:
-                    urns += list(json.load(f))
+                    urns += [u for u, e in json.load(f).items() if not (listed and e.get('o'))]
     return sorted(urns, key=int)
 
 

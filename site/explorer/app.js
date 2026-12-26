@@ -42,12 +42,18 @@
     out.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
     return out.slice(0, 12).map((x) => x[1]);
   };
-  // every searchable school: secondaries with results, plus every other school with a report card
+  // primary schools with key stage 2 results and no report card yet (more.json, written by build_data.py): fetched only
+  // when a page or the search needs them, so the Explorer's first load is unchanged
+  OE.more = null;
+  OE.loadMore = () => OE._moreP || (OE._moreP = dash.rows('/explorer/data/more.json')
+    .then((rows) => { OE.more = new Map(rows.map((r) => [r.urn, Object.assign({rc_only: 'yes', ks2_only: 'yes'}, r)])); dash.refresh(); })
+    .catch((e) => { OE._moreP = null; console.error('more', e); }));
+  // every searchable school: secondaries with results, every other school with a report card, and (once fetched) the rest
   OE.pool = () => { const k = dash.data('ks4'), o = dash.data('ofsted'); if (k.status !== 'ok') return null;
-    const od = o.status === 'ok' ? o.data : null; if (OE._pool && OE._pool.k === k.data && OE._pool.o === od) return OE._pool.rows;
+    const od = o.status === 'ok' ? o.data : null; if (OE._pool && OE._pool.k === k.data && OE._pool.o === od && OE._pool.m === OE.more) return OE._pool.rows;
     const have = new Set(k.data.map((r) => r.urn));
     const extra = od ? od.filter((r) => !have.has(r.urn)).map((r) => Object.assign({rc_only: 'yes'}, r)) : [];
-    const rows = k.data.concat(extra); OE._pool = {k: k.data, o: od, rows}; return rows; };
+    const rows = k.data.concat(extra, OE.more ? [...OE.more.values()] : []); OE._pool = {k: k.data, o: od, m: OE.more, rows}; return rows; };
   // fifths of the disadvantaged share of the GCSE cohort, across every secondary with results
   OE.disCuts = () => { const k = dash.data('ks4'); if (k.status !== 'ok') return null; if (OE._dc && OE._dc.d === k.data) return OE._dc.c;
     const v = k.data.map((r) => +r.dis_pct).filter((x) => r_ok(x)).sort(d3.ascending); const c = [0.2, 0.4, 0.6, 0.8].map((q) => d3.quantileSorted(v, q)); OE._dc = {d: k.data, c}; return c; };
@@ -105,7 +111,8 @@
   dash.calc('school', {inputs: ['ks4', 'ofsted'], title: 'Selected school', description: 'The row for the school chosen in the search: its results row for a secondary, otherwise its report card row.',
     fn: (ks4, ofsted) => { const u = String(dash.params().urn || ''); if (!u) return [];
       const k = ks4.find((r) => r.urn === u); if (k) return [Object.assign({phase: 'Secondary'}, k)];
-      const o = ofsted.find((r) => r.urn === u); return o ? [Object.assign({rc_only: 'yes'}, o)] : []; }});
+      const o = ofsted.find((r) => r.urn === u); if (o) return [Object.assign({rc_only: 'yes'}, o)];
+      if (OE.more) { const m = OE.more.get(u); return m ? [m] : []; } OE.loadMore(); return []; }});
   dash.calc('neigh', {inputs: ['ks4'], title: 'The 50 similar schools (replica)', description: 'Neighbours of the selected school in the open replica, sorted by Attainment 8.',
     fn: (ks4) => { const u = String(dash.params().urn || ''); const me = ks4.find((r) => r.urn === u); if (!me) return []; const ids = new Set(String(me.nn).split(' ')); return ks4.filter((r) => ids.has(r.urn)).sort((a, b) => +b.a8 - +a.a8); }});
   dash.calc('official', {inputs: ['ks4'], title: 'Official IDSR list comparison', description: 'Average 2025/26 Attainment 8 of the URNs pasted from the IDSR.',
@@ -176,7 +183,7 @@
   let t = null;
   if (q) {
     q.addEventListener('input', () => { clearTimeout(t); OE.active = 0; t = setTimeout(() => dash.setParams({q: q.value || null}), 120); open(!!q.value); });
-    q.addEventListener('focus', () => open(!!q.value));
+    q.addEventListener('focus', () => { open(!!q.value); OE.loadMore(); });
     q.addEventListener('blur', () => setTimeout(() => open(false), 150));
     q.addEventListener('keydown', (e) => {
       const n = OE.matches.length;
@@ -225,7 +232,7 @@
       li.append(n, a, mt); li.addEventListener('pointerdown', (e) => { e.preventDefault(); OE.choose(r.urn); }); ul.append(li); });
   });
 
-  dash.draw('sname', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); if (el.textContent !== r.name) el.textContent = r.name; delete el.dataset.pre; el.dataset.carryPlace = [r.phase || 'Secondary', r.la].filter(Boolean).join(' · '); mark(el, 'school', 'name'); document.documentElement.classList.toggle('oe-rconly', !!r.rc_only);
+  dash.draw('sname', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); if (el.textContent !== r.name) el.textContent = r.name; delete el.dataset.pre; el.dataset.carryPlace = [r.phase || 'Secondary', r.la].filter(Boolean).join(' · '); mark(el, 'school', 'name'); document.documentElement.classList.toggle('oe-rconly', !!r.rc_only); document.documentElement.classList.toggle('oe-ks2only', !!r.ks2_only);
     // secondary-results sections only make sense for secondaries; other phases keep the phase-specific deprivation chart
     const nonsec = (r.phase || 'Secondary') !== 'Secondary'; document.documentElement.classList.toggle('oe-nonsec', nonsec);
     const ms = document.getElementById('oe-more-s'); if (ms) ms.textContent = nonsec ? 'How ' + (PHL[r.phase] || 'schools') + ' across England are graded in each area, by pupils\' deprivation' : 'Every secondary on one chart, report card grades by deprivation, and how the replica checks out';
@@ -233,7 +240,7 @@
   // the school's details, with the URN linked to its official DfE record and the inspection to its Ofsted page
   const OFSTED_TYPE = {Nursery: 20, Primary: 21, 'Alternative provision': 22, Secondary: 23, Special: 25};
   dash.draw('smeta', (el) => { const r = S(); if (!r) return el.dataset.pre ? null : dash_(el); delete el.dataset.pre;
-    { const at = document.getElementById('oe-att'); if (at) { const set = () => { at.hidden = !OE.noAtt || OE.noAtt.has(+r.urn);          /* every school with an attendance page, primary schools included */ at.href = '/attendance/school/' + r.urn + '/'; }; set();
+    { const at = document.getElementById('oe-att'); if (at) { const set = () => { at.closest('nav').hidden = !!(OE.noAtt && OE.noAtt.has(+r.urn));          /* every school with an attendance page, primary schools included */ at.href = '/attendance/school/' + r.urn + '/'; }; set();
       if (!OE.noAtt && !OE.noAttAsked) { OE.noAttAsked = true; d3.json('/explorer/data/noatt.json').then((j) => { OE.noAtt = new Set(j); dash.draw('smeta'); }).catch(() => {}); } } }          /* the same school in the Attendance Explorer: secondary schools, which both tools cover */
     const date = r.insp_date ? d3.utcFormat('%-d %B %Y')(new Date(r.insp_date)) : '';
     const parts = r.rc_only

@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/attendance/tools.css">
 <link rel="stylesheet" href="/attendance/brief.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
@@ -36,7 +37,7 @@
     <p class="ax-label"><a href="/attendance/">Attendance Explorer</a> · Schools</p>
     <h1 id="sx-name">Find a school</h1>
     <p class="ax-date" id="sx-meta">Absence at every state-funded primary, secondary and special school in England, from the DfE’s termly statistics.</p>
-    <nav class="ax-switch" id="sx-switch" aria-label="This school in" hidden><span aria-current="page">Attendance</span><a id="sx-switch-a" href="/explorer/">Report card and results</a></nav>
+    <nav class="ax-switch md-switch dark" id="sx-switch" aria-label="This school in" hidden><a id="sx-switch-a" href="/explorer/" title="The same school in the Ofsted Explorer">Report card and results</a><span aria-current="page">Attendance</span></nav>
     <p class="ax-date" id="sx-hint" hidden>This school was chosen at random to start you off. Search below for any school.</p>
     <div class="ax-head-row"><div id="ax-pin"></div><button type="button" class="ax-btn" id="sx-another">Show me another school</button></div>
   </header>
@@ -212,6 +213,7 @@
 <script src="/assets/chartbar.js"></script>
 <script src="/attendance/brief.js"></script>
 <script src="/attendance/tabs.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/search.js"></script>
 <script src="/attendance/school.js"></script>
