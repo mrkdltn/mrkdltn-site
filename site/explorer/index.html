@@ -141,7 +141,7 @@ html.loaded .oe-loading{display:none}
     <p class="oe-hint">Opens on a school chosen at random. <span class="oe-fresh" hidden></span> <span class="oe-loading">Loading schools…</span></p>
   </div>
 </div>
-<nav class="oe-nav noprint" aria-label="Sections" data-carry="[data-draw=sname]"><div class="in"><a href="#school" class="on">Profile</a><a href="#areas" title="Areas in context">Areas</a><a href="#ks2" title="Key stage 2 results">Results</a><a href="#lenses" title="Four readings">Readings</a><a href="#years" title="Two years side by side">Two years</a><a href="#subjects" title="What pupils take at GCSE">GCSE subjects</a><a href="#strip" title="Its 50 similar schools">50 similar</a><a href="#neighbours" title="The 50 similar schools in a table">Table</a><a href="#map">Map</a><a href="#official" title="Your IDSR list">IDSR</a><a href="#oe-more" title="National picture">National</a><a href="#method">Method</a><a href="#feedback">Feedback</a></div></nav>
+<nav class="oe-nav noprint" aria-label="Sections" data-carry="[data-draw=sname]"><div class="in"><a href="#school" class="on">Profile</a><a href="#areas" title="Areas in context">Areas</a><a href="#ks2" title="Key stage 2 results">Results</a><a href="#lenses" title="Four readings">Readings</a><a href="#years" title="Two years side by side">Two years</a><a href="#strip" title="Its 50 similar schools">50 similar</a><a href="#neighbours" title="The 50 similar schools in a table">Table</a><a href="#map">Map</a><a href="#subjects" title="What pupils take at GCSE">GCSE subjects</a><a href="#official" title="Your IDSR list">IDSR</a><a href="#oe-more" title="National picture">National</a><a href="#method">Method</a><a href="#feedback">Feedback</a></div></nav>
 <main class="oe-main"><div class="oe">
 <p class="print-only oe-printhead"><b>Ofsted Explorer</b> school profile · <span id="oe-printdate"></span></p>
 <section id="school" class="oe-card" data-source="school">
@@ -193,15 +193,6 @@ html.loaded .oe-loading{display:none}
   </table></div>
   <p class="oe-read" id="oe-twonote"></p>
 </section>
-<section id="subjects" class="oe-card" data-source="school" hidden>
-  <h2>What pupils take at GCSE <span class="i" tabindex="0" data-tip="Each GCSE subject with 10 or more entries at this school in 2024/25, as a share of its pupils at the end of key stage 4. The diamond is this school, the black tick its similar schools taken together and the grey tick England's mainstream schools. GCSEs only: vocational qualifications such as BTECs and Cambridge Nationals are not included.">i</span></h2>
-  <p class="sub">GCSE entries as a share of pupils at the end of key stage 4, 2024/25 (final). Entries are not pupils: a pupil entered twice in one subject counts twice. Subjects with fewer than 10 entries here are not named.</p>
-  <p class="oe-read" id="oe-subj-read"></p>
-  <div class="oe-plegend" id="oe-subj-leg"><span><i class="me"></i>This school</span><span><i class="gm"></i>Similar schools</span><span><i class="nm"></i>England</span><span class="cols"><b>School</b><b>Similar</b><b>England</b></span></div>
-  <div class="oe-profile oe-subj" id="oe-subj"></div>
-  <p class="oe-nallp noprint"><button type="button" class="oe-btn" id="oe-subj-more" aria-controls="oe-subj" aria-expanded="false" hidden></button></p>
-  <div id="oe-subj-miss" hidden><h3>Entered at most similar schools, with no figure here</h3><p class="sub">Subjects at least half of the similar schools entered, for 5% or more of their pupils taken together, where this school had fewer than 10 entries or none.</p><ul class="oe-subj-miss"></ul></div>
-</section>
 <section id="strip" class="oe-card" data-source="school neigh">
   <h2>Where the school sits among its 50 similar schools <span class="i" tabindex="0" data-tip="Each dot is one similar school, coloured by its Achievement grade where it has a report card. The black bar is the group's average. The dark diamond is the selected school. Hover over a dot to see the school.">i</span></h2>
   <p class="sub" id="oe-ssub">Attainment 8, 2025/26. Dots are spread vertically only so they do not overlap.</p>
@@ -233,6 +224,15 @@ html.loaded .oe-loading{display:none}
       <div class="oe-mapctl"><button type="button" class="oe-btn sq" id="oe-zin" aria-label="Zoom in">+</button><button type="button" class="oe-btn sq" id="oe-zout" aria-label="Zoom out">−</button><button type="button" class="oe-btn" id="oe-zreset">Reset</button><label class="chip"><input type="checkbox" id="oe-mapgrade"> Colour every school by achievement grade</label></div></div>
     <aside class="oe-geo" data-draw="geo" data-source="school neigh"></aside>
   </div>
+</section>
+<section id="subjects" class="oe-card" data-source="school" hidden>
+  <h2>What pupils take at GCSE <span class="i" tabindex="0" data-tip="Each GCSE subject with 10 or more entries at this school in 2024/25, as a share of its pupils at the end of key stage 4. The diamond is this school, the black tick its similar schools taken together and the grey tick England's mainstream schools. GCSEs only: vocational qualifications such as BTECs and Cambridge Nationals are not included.">i</span></h2>
+  <p class="sub">GCSE entries as a share of pupils at the end of key stage 4, 2024/25 (final). Entries are not pupils: a pupil entered twice in one subject counts twice. Subjects with fewer than 10 entries here are not named.</p>
+  <p class="oe-read" id="oe-subj-read"></p>
+  <div class="oe-plegend" id="oe-subj-leg"><span><i class="me"></i>This school</span><span><i class="gm"></i>Similar schools</span><span><i class="nm"></i>England</span><span class="cols"><b>School</b><b>Similar</b><b>England</b></span></div>
+  <div class="oe-profile oe-subj" id="oe-subj"></div>
+  <p class="oe-nallp noprint"><button type="button" class="oe-btn" id="oe-subj-more" aria-controls="oe-subj" aria-expanded="false" hidden></button></p>
+  <div id="oe-subj-miss" hidden><h3>Entered at most similar schools, with no figure here</h3><p class="sub">Subjects at least half of the similar schools entered, for 5% or more of their pupils taken together, where this school had fewer than 10 entries or none.</p><ul class="oe-subj-miss"></ul></div>
 </section>
 <section id="official" class="oe-card noprint">
   <h2>Check against your official similar schools <span class="i" tabindex="0" data-tip="Schools can see their official 50 similar schools in the IDSR and on the DfE schools platform. Paste their URNs here and the page averages their 2025/26 Attainment 8. Nothing you paste is saved or sent anywhere beyond this page's link.">i</span></h2>
