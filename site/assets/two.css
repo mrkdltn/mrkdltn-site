@@ -1,0 +1,65 @@
+/* Two children, one birthday (/two/). Two places, two marks: ink and brass, which say which place and nothing else. */
+.tw{--a:#0B1A2E;--b:#A67C1E;--off:#E3E6EB}
+.tw-hero{padding:56px 0 30px;overflow:hidden}
+.tw-hero h1{font-size:clamp(38px,6vw,84px);line-height:1.02;letter-spacing:-.012em;margin:0 0 26px}
+.tw-pick{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0 0 20px}
+.tw-pick>span{display:block;flex:0 1 330px;min-width:0}
+.tw-pick label{display:block;font:500 15px/1.3 var(--sans);color:var(--ink-muted);margin-bottom:2px}
+.tw-pick label::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#F5F1E8}
+.tw-pick .b label::before{background:#C9A24B}
+.tw-pick select{width:100%;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23C9A24B' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center/13px;border:0;border-bottom:1px solid #A8B5C8;border-radius:0;color:#F5F1E8;font:400 clamp(25px,2.7vw,34px)/1.25 var(--display);padding:4px 28px 8px 0;min-height:52px;text-overflow:ellipsis;cursor:pointer}
+.tw-pick .b select{color:#E5C987}
+.tw-pick option{background:#fff;color:#0B1A2E;font:16px var(--sans)}
+.tw-sum{font:400 clamp(18px,1.7vw,21px)/1.5 var(--serif-text);max-width:44em;margin:0;color:#DCE2EB;min-height:3em}
+.tw-thread{margin:14px 0 6px}.tw-thread svg{display:block;width:100%;height:auto;overflow:visible}
+.tw-thread text{font:500 14px var(--sans);fill:#A8B5C8}.tw-thread .pa{fill:#F5F1E8}.tw-thread .pb{fill:#E5C987}
+.tw-thread path{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.tw-thread figcaption{border:0;padding:0;margin-top:6px;color:#A8B5C8;font-size:14px}
+.tw-go .tw-thread path.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:tw-line 2.2s .1s ease-out forwards}
+@keyframes tw-line{to{stroke-dashoffset:0}}
+.tw-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.tw-acts>#tw-any{min-height:44px;padding:0 16px;font:500 15px var(--sans);background:none;color:#F5F1E8;border:1px solid #A8B5C8;border-radius:2px;cursor:pointer}
+.tw-life{padding-top:20px}
+.tw-age{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 34px;position:relative}
+.tw-age::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--brass)}
+.tw-n{padding:44px 0 0 20px;font:400 76px/.9 var(--display);position:relative}
+.tw-n small{display:block;font:500 15px/1.35 var(--sans);color:var(--ink-muted);margin-top:10px}
+.tw-n.w{font-size:34px;line-height:1.05}
+.tw-n::before{content:"";position:absolute;left:-5px;top:60px;width:11px;height:11px;border-radius:50%;background:var(--brass)}
+.tw-card{background:#fff;margin:16px 0;padding:32px 36px 28px}
+.tw-card h2{font-size:clamp(25px,2.7vw,35px);max-width:22em;margin:0 0 6px}
+.tw-card .m{font:400 16px/1.5 var(--sans);color:var(--ink-2);margin:0 0 22px;max-width:46em}
+.tw-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;max-width:760px}
+.tw-p{min-width:0}
+.tw-p h3{font:600 16px/1.3 var(--sans);margin:0;display:flex;gap:8px;align-items:baseline;overflow-wrap:anywhere}
+.tw-p h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--a)}
+.tw-p.b h3::before{background:var(--b)}
+.tw-v{font:400 clamp(34px,4vw,50px)/1.1 var(--display);margin:4px 0 0}
+.tw-u{font:400 14.5px/1.4 var(--sans);color:var(--ink-muted);margin:0 0 12px;min-height:1.4em}
+.tw-p svg{display:block;width:100%;max-width:270px;height:auto}
+.tw-p circle,.tw-p rect{fill:var(--off)}.tw-p .on{fill:var(--a)}.tw-p.b .on{fill:var(--b)}.tw-p .hf{opacity:.45}
+.tw-wait .on{fill:var(--off)!important}.tw-p .on{transition:fill .35s calc(var(--i)*9ms)}
+.tw-none{font:400 15px/1.5 var(--sans);color:var(--ink-muted);border-left:2px solid var(--line);padding-left:12px;margin:12px 0}
+.tw-note{font:400 14px/1.5 var(--sans);color:var(--ink-muted);margin:20px 0 0;max-width:52em}
+.tw-turn>div,.tw-how>div{background:#fff;padding:36px;margin:34px 0 0}
+.tw-turn h2,.tw-how h2{font-size:clamp(28px,3.4vw,44px);max-width:20em;margin:0 0 10px}
+.tw-turn p.m{font:400 18px/1.55 var(--serif-text);max-width:40em;margin:0 0 20px;color:var(--ink-2)}
+.tw-key{display:flex;flex-wrap:wrap;gap:6px 24px;font:400 14.5px var(--sans);color:var(--ink-2);margin:0 0 10px}
+.tw-key svg{width:14px;height:14px;vertical-align:-2px;margin-right:7px}
+.tw-gap svg{display:block;width:100%;height:auto}.tw-gap text{font:400 14px var(--sans);fill:#33405A}.tw-gap .h{font-weight:600;font-size:15px;fill:#0B1A2E}.tw-gap .ax{fill:#55627A;font-size:13px}
+.tw-how p,.tw-how li{font:400 16px/1.6 var(--sans);max-width:50em;color:var(--ink-2)}.tw-how h3{font:600 16px var(--sans);margin:22px 0 6px}
+.tw-tw{overflow-x:auto}.tw-how table{border-collapse:collapse;font:400 14.5px/1.4 var(--sans);width:100%}.tw-how th,.tw-how td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}.tw-how th:first-child,.tw-how td:first-child{text-align:left;padding-left:0}
+.tw-how summary{font:600 16px var(--sans);cursor:pointer;padding:12px 0;min-height:44px}
+@media(max-width:760px){
+ .tw-hero{padding:30px 0 24px}.tw-hero h1{margin-bottom:18px}
+ .tw-pick{gap:10px 16px;flex-wrap:nowrap}.tw-pick>span{flex:1 1 50%}.tw-pick select{font-size:22px;padding-right:18px}.tw-pick label{font-size:14px;white-space:nowrap}
+ .tw-life{padding-top:0}
+ .tw-age{display:block}.tw-age::before{display:none}.tw-n{padding:34px 0 10px;font-size:60px;display:flex;align-items:baseline;gap:14px}.tw-n small{margin:0}.tw-n.w{font-size:34px}.tw-n::before{display:none}
+ .tw-card,.tw-turn>div,.tw-how>div{margin:0 -20px;padding:24px 20px}.tw-turn>div,.tw-how>div{margin-top:28px}
+ .tw-pair{gap:0 22px}
+}
+@media(prefers-reduced-motion:reduce){.tw-go .tw-thread path.ln{animation:none;stroke-dashoffset:0}.tw-p .on{transition:none}}
+@media print{.tw-acts,.tw-how details{display:none}.tw-card{break-inside:avoid;padding:10px 0}.tw-wait .on{fill:var(--a)!important}.tw-p.b .on{fill:var(--b)!important}.tw-n{padding-top:14px}.tw-pick select,.tw-pick .b select{color:#0B1A2E}.tw-go .tw-thread path.ln{animation:none;stroke-dashoffset:0}.tw-thread path.la{stroke:#0B1A2E!important}.tw-sum,.tw-thread text{color:#0B1A2E;fill:#0B1A2E!important}}
+.tw-card h2,.tw-turn h2,.tw-hero h1{text-wrap:balance}
+.tw-acts .md-acts{margin:0}
+@media(max-width:760px){.tw-v.l{font-size:25px;line-height:1.5;white-space:nowrap}}

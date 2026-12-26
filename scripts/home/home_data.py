@@ -129,4 +129,6 @@ def main(ks4, rc):
     stamp(figs)
     import working
     working.main(ks4, rc)
+    import two
+    two.main()
     print('home page:', json.dumps({k: v for k, v in figs.items() if k != 'find'}, ensure_ascii=False))

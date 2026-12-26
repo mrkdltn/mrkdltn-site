@@ -1,0 +1,305 @@
+code,name,group,value,period
+E06000001,Hartlepool,f,81.1,2025
+E06000001,Hartlepool,m,77.8,2025
+E06000002,Middlesbrough,f,81.6,2025
+E06000002,Middlesbrough,m,76.9,2025
+E06000003,Redcar and Cleveland,f,81.8,2025
+E06000003,Redcar and Cleveland,m,79.2,2025
+E06000004,Stockton-on-Tees,f,82.4,2025
+E06000004,Stockton-on-Tees,m,78.7,2025
+E06000005,Darlington,f,82.1,2025
+E06000005,Darlington,m,78.6,2025
+E06000006,Halton,f,82.6,2025
+E06000006,Halton,m,76.9,2025
+E06000007,Warrington,f,83.2,2025
+E06000007,Warrington,m,79.5,2025
+E06000008,Blackburn with Darwen,f,81.0,2025
+E06000008,Blackburn with Darwen,m,76.4,2025
+E06000009,Blackpool,f,79.9,2025
+E06000009,Blackpool,m,75.3,2025
+E06000010,Kingston upon Hull,f,80.9,2025
+E06000010,Kingston upon Hull,m,75.7,2025
+E06000011,East Riding of Yorkshire,f,84.1,2025
+E06000011,East Riding of Yorkshire,m,80.8,2025
+E06000012,North East Lincolnshire,f,82.2,2025
+E06000012,North East Lincolnshire,m,75.3,2025
+E06000013,North Lincolnshire,f,82.1,2025
+E06000013,North Lincolnshire,m,77.4,2025
+E06000014,York,f,84.2,2025
+E06000014,York,m,80.4,2025
+E06000015,Derby,f,82.7,2025
+E06000015,Derby,m,77.9,2025
+E06000016,Leicester,f,82.0,2025
+E06000016,Leicester,m,78.1,2025
+E06000017,Rutland,f,84.9,2025
+E06000017,Rutland,m,83.2,2025
+E06000018,Nottingham,f,81.4,2025
+E06000018,Nottingham,m,77.4,2025
+E06000019,Herefordshire,f,84.6,2025
+E06000019,Herefordshire,m,80.4,2025
+E06000020,Telford and Wrekin,f,82.7,2025
+E06000020,Telford and Wrekin,m,78.8,2025
+E06000021,Stoke-on-Trent,f,80.4,2025
+E06000021,Stoke-on-Trent,m,77.0,2025
+E06000022,Bath and North East Somerset,f,85.7,2025
+E06000022,Bath and North East Somerset,m,82.0,2025
+E06000023,Bristol,f,83.4,2025
+E06000023,Bristol,m,79.1,2025
+E06000024,North Somerset,f,84.9,2025
+E06000024,North Somerset,m,80.4,2025
+E06000025,South Gloucestershire,f,85.1,2025
+E06000025,South Gloucestershire,m,81.8,2025
+E06000026,Plymouth,f,81.9,2025
+E06000026,Plymouth,m,78.0,2025
+E06000027,Torbay,f,83.0,2025
+E06000027,Torbay,m,77.9,2025
+E06000030,Swindon,f,83.7,2025
+E06000030,Swindon,m,79.8,2025
+E06000031,Peterborough,f,82.7,2025
+E06000031,Peterborough,m,77.3,2025
+E06000032,Luton,f,83.3,2025
+E06000032,Luton,m,78.4,2025
+E06000033,Southend-on-Sea,f,84.2,2025
+E06000033,Southend-on-Sea,m,79.4,2025
+E06000034,Thurrock,f,83.4,2025
+E06000034,Thurrock,m,79.4,2025
+E06000035,Medway,f,82.9,2025
+E06000035,Medway,m,78.5,2025
+E06000036,Bracknell Forest,f,85.6,2025
+E06000036,Bracknell Forest,m,82.1,2025
+E06000037,West Berkshire,f,84.9,2025
+E06000037,West Berkshire,m,82.0,2025
+E06000038,Reading,f,83.5,2025
+E06000038,Reading,m,78.9,2025
+E06000039,Slough,f,82.9,2025
+E06000039,Slough,m,78.5,2025
+E06000040,Windsor and Maidenhead,f,85.3,2025
+E06000040,Windsor and Maidenhead,m,81.2,2025
+E06000041,Wokingham,f,87.3,2025
+E06000041,Wokingham,m,82.7,2025
+E06000042,Milton Keynes,f,84.3,2025
+E06000042,Milton Keynes,m,79.6,2025
+E06000043,Brighton and Hove,f,84.1,2025
+E06000043,Brighton and Hove,m,79.7,2025
+E06000044,Portsmouth,f,81.9,2025
+E06000044,Portsmouth,m,77.8,2025
+E06000045,Southampton,f,82.4,2025
+E06000045,Southampton,m,78.0,2025
+E06000046,Isle of Wight,f,83.6,2025
+E06000046,Isle of Wight,m,77.2,2025
+E06000047,County Durham,f,82.1,2025
+E06000047,County Durham,m,78.3,2025
+E06000049,Cheshire East,f,84.0,2025
+E06000049,Cheshire East,m,80.6,2025
+E06000050,Cheshire West and Chester,f,84.3,2025
+E06000050,Cheshire West and Chester,m,80.6,2025
+E06000051,Shropshire,f,85.0,2025
+E06000051,Shropshire,m,81.0,2025
+E06000052,Cornwall,f,83.8,2025
+E06000052,Cornwall,m,80.1,2025
+E06000054,Wiltshire,f,85.4,2025
+E06000054,Wiltshire,m,82.0,2025
+E06000055,Bedford,f,83.4,2025
+E06000055,Bedford,m,80.2,2025
+E06000056,Central Bedfordshire,f,84.4,2025
+E06000056,Central Bedfordshire,m,82.0,2025
+E06000057,Northumberland,f,83.3,2025
+E06000057,Northumberland,m,79.6,2025
+E06000058,"Bournemouth, Christchurch and Poole",f,85.0,2025
+E06000058,"Bournemouth, Christchurch and Poole",m,81.0,2025
+E06000059,Dorset,f,85.4,2025
+E06000059,Dorset,m,82.1,2025
+E06000060,Buckinghamshire UA,f,85.4,2025
+E06000060,Buckinghamshire UA,m,82.2,2025
+E06000061,North Northamptonshire,f,83.2,2025
+E06000061,North Northamptonshire,m,79.0,2025
+E06000062,West Northamptonshire,f,83.8,2025
+E06000062,West Northamptonshire,m,80.2,2025
+E06000063,Cumberland,f,82.2,2025
+E06000063,Cumberland,m,78.8,2025
+E06000064,Westmorland and Furness,f,84.4,2025
+E06000064,Westmorland and Furness,m,80.7,2025
+E06000065,North Yorkshire UA,f,84.8,2025
+E06000065,North Yorkshire UA,m,81.3,2025
+E06000066,Somerset UA,f,84.4,2025
+E06000066,Somerset UA,m,80.6,2025
+E08000001,Bolton,f,81.9,2025
+E08000001,Bolton,m,78.5,2025
+E08000002,Bury,f,82.3,2025
+E08000002,Bury,m,78.7,2025
+E08000003,Manchester,f,81.1,2025
+E08000003,Manchester,m,77.2,2025
+E08000004,Oldham,f,81.5,2025
+E08000004,Oldham,m,78.4,2025
+E08000005,Rochdale,f,81.9,2025
+E08000005,Rochdale,m,76.7,2025
+E08000006,Salford,f,81.2,2025
+E08000006,Salford,m,77.4,2025
+E08000007,Stockport,f,84.2,2025
+E08000007,Stockport,m,79.6,2025
+E08000008,Tameside,f,80.9,2025
+E08000008,Tameside,m,77.5,2025
+E08000009,Trafford,f,84.4,2025
+E08000009,Trafford,m,80.7,2025
+E08000010,Wigan,f,81.9,2025
+E08000010,Wigan,m,77.9,2025
+E08000011,Knowsley,f,80.9,2025
+E08000011,Knowsley,m,77.7,2025
+E08000012,Liverpool,f,81.1,2025
+E08000012,Liverpool,m,77.5,2025
+E08000013,St. Helens,f,81.0,2025
+E08000013,St. Helens,m,77.0,2025
+E08000014,Sefton,f,83.0,2025
+E08000014,Sefton,m,78.7,2025
+E08000015,Wirral,f,82.3,2025
+E08000015,Wirral,m,78.5,2025
+E08000016,Barnsley,f,81.3,2025
+E08000016,Barnsley,m,78.0,2025
+E08000017,Doncaster,f,81.7,2025
+E08000017,Doncaster,m,77.7,2025
+E08000018,Rotherham,f,81.9,2025
+E08000018,Rotherham,m,77.8,2025
+E08000019,Sheffield,f,82.8,2025
+E08000019,Sheffield,m,79.2,2025
+E08000021,Newcastle upon Tyne,f,82.4,2025
+E08000021,Newcastle upon Tyne,m,78.3,2025
+E08000022,North Tyneside,f,82.6,2025
+E08000022,North Tyneside,m,79.0,2025
+E08000023,South Tyneside,f,82.0,2025
+E08000023,South Tyneside,m,77.5,2025
+E08000024,Sunderland,f,82.0,2025
+E08000024,Sunderland,m,77.3,2025
+E08000025,Birmingham,f,82.5,2025
+E08000025,Birmingham,m,77.1,2025
+E08000026,Coventry,f,82.1,2025
+E08000026,Coventry,m,78.4,2025
+E08000027,Dudley,f,83.1,2025
+E08000027,Dudley,m,79.1,2025
+E08000028,Sandwell,f,81.8,2025
+E08000028,Sandwell,m,76.8,2025
+E08000029,Solihull,f,84.1,2025
+E08000029,Solihull,m,80.3,2025
+E08000030,Walsall,f,82.2,2025
+E08000030,Walsall,m,78.1,2025
+E08000031,Wolverhampton,f,81.4,2025
+E08000031,Wolverhampton,m,77.2,2025
+E08000032,Bradford,f,82.3,2025
+E08000032,Bradford,m,78.0,2025
+E08000033,Calderdale,f,82.7,2025
+E08000033,Calderdale,m,78.4,2025
+E08000034,Kirklees,f,82.8,2025
+E08000034,Kirklees,m,79.0,2025
+E08000035,Leeds,f,83.0,2025
+E08000035,Leeds,m,79.1,2025
+E08000036,Wakefield,f,82.2,2025
+E08000036,Wakefield,m,77.7,2025
+E08000037,Gateshead,f,81.5,2025
+E08000037,Gateshead,m,77.8,2025
+E09000002,Barking and Dagenham,f,82.2,2025
+E09000002,Barking and Dagenham,m,77.8,2025
+E09000003,Barnet,f,85.5,2025
+E09000003,Barnet,m,82.9,2025
+E09000004,Bexley,f,84.8,2025
+E09000004,Bexley,m,80.3,2025
+E09000005,Brent,f,85.9,2025
+E09000005,Brent,m,80.6,2025
+E09000006,Bromley,f,85.9,2025
+E09000006,Bromley,m,82.4,2025
+E09000007,Camden,f,86.0,2025
+E09000007,Camden,m,80.8,2025
+E09000008,Croydon,f,84.5,2025
+E09000008,Croydon,m,80.4,2025
+E09000009,Ealing,f,85.8,2025
+E09000009,Ealing,m,81.6,2025
+E09000010,Enfield,f,84.7,2025
+E09000010,Enfield,m,80.7,2025
+E09000011,Greenwich,f,83.5,2025
+E09000011,Greenwich,m,80.0,2025
+E09000012,Hackney,f,83.7,2025
+E09000012,Hackney,m,79.5,2025
+E09000013,Hammersmith and Fulham,f,84.4,2025
+E09000013,Hammersmith and Fulham,m,81.0,2025
+E09000014,Haringey,f,85.7,2025
+E09000014,Haringey,m,80.3,2025
+E09000015,Harrow,f,86.3,2025
+E09000015,Harrow,m,83.1,2025
+E09000016,Havering,f,84.1,2025
+E09000016,Havering,m,80.5,2025
+E09000017,Hillingdon,f,84.8,2025
+E09000017,Hillingdon,m,81.2,2025
+E09000018,Hounslow,f,85.1,2025
+E09000018,Hounslow,m,81.2,2025
+E09000019,Islington,f,84.5,2025
+E09000019,Islington,m,80.2,2025
+E09000020,Kensington and Chelsea,f,87.0,2025
+E09000020,Kensington and Chelsea,m,84.6,2025
+E09000021,Kingston upon Thames,f,86.6,2025
+E09000021,Kingston upon Thames,m,82.6,2025
+E09000022,Lambeth,f,85.1,2025
+E09000022,Lambeth,m,79.8,2025
+E09000023,Lewisham,f,84.1,2025
+E09000023,Lewisham,m,79.5,2025
+E09000024,Merton,f,84.9,2025
+E09000024,Merton,m,81.6,2025
+E09000025,Newham,f,84.1,2025
+E09000025,Newham,m,80.1,2025
+E09000026,Redbridge,f,85.3,2025
+E09000026,Redbridge,m,81.9,2025
+E09000027,Richmond upon Thames,f,87.2,2025
+E09000027,Richmond upon Thames,m,83.6,2025
+E09000028,Southwark,f,84.5,2025
+E09000028,Southwark,m,79.9,2025
+E09000029,Sutton,f,85.1,2025
+E09000029,Sutton,m,81.3,2025
+E09000030,Tower Hamlets,f,83.4,2025
+E09000030,Tower Hamlets,m,79.6,2025
+E09000031,Waltham Forest,f,84.5,2025
+E09000031,Waltham Forest,m,80.4,2025
+E09000032,Wandsworth,f,85.2,2025
+E09000032,Wandsworth,m,80.8,2025
+E09000033,Westminster,f,86.3,2025
+E09000033,Westminster,m,83.2,2025
+E10000003,Cambridgeshire,f,85.0,2025
+E10000003,Cambridgeshire,m,81.5,2025
+E10000007,Derbyshire,f,82.8,2025
+E10000007,Derbyshire,m,79.7,2025
+E10000008,Devon,f,85.1,2025
+E10000008,Devon,m,81.6,2025
+E10000011,East Sussex,f,84.4,2025
+E10000011,East Sussex,m,80.3,2025
+E10000012,Essex,f,84.3,2025
+E10000012,Essex,m,80.5,2025
+E10000013,Gloucestershire,f,84.4,2025
+E10000013,Gloucestershire,m,81.1,2025
+E10000014,Hampshire,f,85.0,2025
+E10000014,Hampshire,m,81.7,2025
+E10000015,Hertfordshire,f,84.6,2025
+E10000015,Hertfordshire,m,81.0,2025
+E10000016,Kent,f,84.0,2025
+E10000016,Kent,m,80.3,2025
+E10000017,Lancashire,f,83.0,2025
+E10000017,Lancashire,m,79.0,2025
+E10000018,Leicestershire,f,84.3,2025
+E10000018,Leicestershire,m,81.0,2025
+E10000019,Lincolnshire,f,83.4,2025
+E10000019,Lincolnshire,m,80.0,2025
+E10000020,Norfolk,f,84.4,2025
+E10000020,Norfolk,m,80.5,2025
+E10000024,Nottinghamshire,f,83.2,2025
+E10000024,Nottinghamshire,m,79.9,2025
+E10000025,Oxfordshire,f,85.4,2025
+E10000025,Oxfordshire,m,82.1,2025
+E10000028,Staffordshire,f,83.9,2025
+E10000028,Staffordshire,m,80.2,2025
+E10000029,Suffolk,f,84.9,2025
+E10000029,Suffolk,m,81.6,2025
+E10000030,Surrey,f,85.8,2025
+E10000030,Surrey,m,82.5,2025
+E10000031,Warwickshire,f,84.0,2025
+E10000031,Warwickshire,m,80.3,2025
+E10000032,West Sussex,f,84.7,2025
+E10000032,West Sussex,m,80.9,2025
+E10000034,Worcestershire,f,83.9,2025
+E10000034,Worcestershire,m,80.5,2025
+E92000001,England,f,83.8,2025
+E92000001,England,m,80.0,2025
