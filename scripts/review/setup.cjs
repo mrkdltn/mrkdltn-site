@@ -1,7 +1,7 @@
 // Once on each computer: makes the private folder and gives the review access to it.  node scripts/review/setup.cjs
 // Existing files and settings are kept. Another place for the folder: set MRKDLTN_REVIEW_DIR first.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { ROOT, PRIVATE, priv } = require('./paths.cjs');
-const START = { 'private-terms.txt': '', 'brief.md': '# Why the site exists\n\nTo be written by Mark.\n', 'predictions.md': '# Predictions\n\n| Made | What should be different | By | How it will be checked | What would show it was wrong | Outcome |\n| --- | --- | --- | --- | --- | --- |\n', 'responses.md': '# What Mark accepted, rejected and why\n' };
+const START = { 'private-terms.txt': '', 'brief.md': '# Why the site exists\n\nTo be written by Mark.\n', 'predictions.md': '# Predictions\n\n| Made | What should be different | By | How it will be checked | What would show it was wrong | Outcome |\n| --- | --- | --- | --- | --- | --- |\n', 'open-findings.md': '# Open findings\n\n| Page | What was found | First seen | Last checked, and what was seen | Status |\n| --- | --- | --- | --- | --- |\n', 'responses.md': '# What Mark accepted, rejected and why\n' };
 fs.mkdirSync(priv('analytics', 'x').replace(/x$/, ''), { recursive: true }); fs.mkdirSync(priv('reviews', 'x').replace(/x$/, ''), { recursive: true });
 for (const [f, t] of Object.entries(START)) if (!fs.existsSync(priv(f))) fs.writeFileSync(priv(f), t);
 const file = path.join(ROOT, '.claude', 'settings.local.json'), s = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}, p = s.permissions = s.permissions || {}, add = (k, v) => { p[k] = [...new Set([...(p[k] || []), ...v])]; };
