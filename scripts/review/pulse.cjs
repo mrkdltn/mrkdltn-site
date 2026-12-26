@@ -1,12 +1,12 @@
 // The weekly pulse: scripts only, no opinion. Says nothing unless something is worse than the last time it ran.
-//   node scripts/review/pulse.cjs [address] [--part pages|tasks|speed] [--all]
-// --all prints everything it found, worse or not. Without --part the three parts run one after another (two to three minutes); each remembers its own last run.
+//   node scripts/review/pulse.cjs [address] --part pages|tasks|speed|every [--all]
+// --all prints everything it found, worse or not. `every` runs the three parts one after another (two to three minutes); each remembers its own last run.
 // Runs the site's own checks as they are (ux_tasks.cjs, check_attendance_ux.js, measure.mjs, the page rules in check_meta.py) with quiet.cjs in front of them,
 // and adds what they do not cover: links, sideways scroll, the age of the data, deadlines that have passed, and the rules in CLAUDE.md a script can test.
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const { ROOT, priv, terms, finder } = require('./paths.cjs'), { chromium, SITE } = require('./quiet.cjs');
 const argv = process.argv.slice(2), at = argv.indexOf('--part'), part = at < 0 ? null : argv.splice(at, 2)[1], all = argv.includes('--all'), BASE = (argv.find((a) => !a.startsWith('--')) || 'https://mrkdltn.com').replace(/\/$/, ''), LIVE = 'https://mrkdltn.com';
-if (at >= 0 && !/^(pages|tasks|speed)$/.test(part)) { console.error('--part is pages, tasks or speed'); process.exit(1); }
+if (!/^(pages|tasks|speed|every)$/.test(part || '')) { console.error('node scripts/review/pulse.cjs [address] --part pages|tasks|speed|every [--all]'); process.exit(1); }
 if (!SITE.test(new URL(BASE).hostname)) { console.error('only the site, its previews and a local copy'); process.exit(1); }
 // how old each kind of data may be before it is worth a look, in days: [name, file, where the date is, days]
 const AGE = [['Ofsted report cards', '/explorer/data/build.json', (d) => d.latest_published, 14], ['Attendance, this year so far', '/attendance/data/core.json', (d) => d.release.in_year.published, 28],
@@ -70,7 +70,7 @@ async function speedPart() {
 
 (async () => {
   const jobs = { pages: pagesPart, tasks: tasksPart, speed: speedPart }; let bad = false;
-  for (const name of part ? [part] : Object.keys(jobs)) {
+  for (const name of part === 'every' ? Object.keys(jobs) : [part]) {
     found = {}; gaps = []; await jobs[name]();
     const last = priv('pulse', `last-${new URL(BASE).hostname}-${name}.json`), was = fs.existsSync(last) ? JSON.parse(fs.readFileSync(last, 'utf8')) : null, worse = Object.keys(found).filter((k) => !was || !(k in was.found));
     fs.writeFileSync(last, JSON.stringify({ at: today.toISOString(), base: BASE, found, gaps }, null, 1)); fs.appendFileSync(priv('pulse', 'log.jsonl'), JSON.stringify({ at: today.toISOString(), base: BASE, part: name, n: Object.keys(found).length, worse, gaps }) + '\n');

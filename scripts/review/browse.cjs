@@ -19,9 +19,11 @@ async function serve() {
   const { chromium, SITE } = require('./quiet.cjs'), wide = rest.includes('--wide');
   const b = await chromium.launch(), c = await b.newContext(wide ? { viewport: { width: 1400, height: 860 } } : { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   let page, n = 0, notes = []; const H = wide ? 860 : 844;
-  await c.route('**/*', (r) => { const q = r.request(); if (q.isNavigationRequest() && q.frame().parentFrame() === null && !SITE.test(new URL(q.url()).hostname)) { notes.push('that link leaves the site, for ' + q.url()); return r.abort(); } return r.fallback(); });
-  const watch = (p) => { page = p; p.on('pageerror', (e) => notes.push('page error: ' + String(e).slice(0, 200))); p.on('dialog', (d) => { notes.push('the page said: ' + d.message()); d.dismiss(); }); p.on('download', (d) => notes.push('a file was offered: ' + d.suggestedFilename())); p.on('close', () => { const l = c.pages(); if (l.length) page = l[l.length - 1]; }); };
-  c.on('page', watch); await c.newPage();
+  await c.route('**/*', (r) => { const q = r.request(); let top = q.isNavigationRequest(); if (top) try { top = q.frame().parentFrame() === null; } catch (e) { /* a new tab has no frame yet: it is the top */ } if (top && !SITE.test(new URL(q.url()).hostname)) { notes.push('that link leaves the site, for ' + q.url()); return r.abort(); } return r.fallback(); });
+  const watch = (p) => { page = p; p.on('pageerror', (e) => notes.push('page error: ' + String(e).slice(0, 200))); p.on('dialog', (d) => { notes.push('the page said: ' + d.message()); d.dismiss(); }); p.on('download', (d) => notes.push('a file was offered: ' + d.suggestedFilename())); p.on('close', () => { const l = c.pages(); if (l.length && page === p) page = l[l.length - 1]; }); };
+  await c.newPage().then(watch);
+  // a link that opens a new tab: follow it on the site, and stay where we are if it leaves
+  c.on('page', async (p) => { const from = page; watch(p); await p.waitForLoadState('domcontentloaded').catch(() => {}); if (!p.isClosed() && !/^https?:/.test(p.url())) { page = from; await p.close().catch(() => {}); } });
   const settle = async () => { await page.waitForLoadState('domcontentloaded').catch(() => {}); await page.waitForTimeout(1500); };
   const look = async () => {
     const png = priv('visits', visit, String(++n).padStart(3, '0') + '.png'); await page.screenshot({ path: png });
