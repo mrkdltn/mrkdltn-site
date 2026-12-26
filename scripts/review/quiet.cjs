@@ -6,7 +6,9 @@ const BEACON = /cloudflareinsights\.com|\/cdn-cgi\/(rum|beacon)/, SITE = /^(mrkd
 const blocked = [];
 function verdict(url, method) { return BEACON.test(url) ? 'beacon' : !/^(GET|HEAD)$/.test(method) ? 'write' : null; }
 async function hush(ctx) {
-  await ctx.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'sendBeacon', { value: () => true, configurable: false, writable: false }); } catch (e) { /* already set */ } });
+  // the routes below miss a request sent as a page closes, so the page itself is stopped from making one
+  await ctx.addInitScript(() => { const fix = (o, k, v) => { try { Object.defineProperty(o, k, { value: v, configurable: false, writable: false }); } catch (e) { /* already set */ } };
+    fix(Navigator.prototype, 'sendBeacon', () => true); const f = window.fetch; fix(window, 'fetch', function (u, o) { const m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase(); return m === 'GET' || m === 'HEAD' ? f.apply(window, arguments) : Promise.reject(new TypeError('stopped by the review browser: ' + m)); }); });
   await ctx.route('**/*', (r) => { const q = r.request(), why = verdict(q.url(), q.method());
     if (why) { blocked.push({ why, method: q.method(), url: q.url() }); return r.abort('blockedbyclient').catch(() => {}); } return r.fallback().catch(() => {}); });
   return ctx;

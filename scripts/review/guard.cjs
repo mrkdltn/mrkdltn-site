@@ -9,7 +9,7 @@ process.on('uncaughtException', (e) => no('the guard failed (' + e.message + ')'
 let role = process.argv[2];          // 'session', from settings.json: known by the agent making the call
 const ROLES = { 'site-reviewer': 'lead', 'site-first-look': 'newcomer', 'site-finding-checker': 'checker' };
 const SCRIPTS = { lead: ['browse', 'capture', 'pulse', 'leak', 'local', 'data'], newcomer: ['browse'], checker: ['browse', 'capture', 'data'] };
-const GIT = ['log', 'show', 'diff', 'status', 'blame', 'ls-files', 'rev-parse', 'shortlog'];
+const GIT = ['log', 'show', 'diff', 'status', 'blame', 'ls-files', 'rev-parse', 'shortlog', 'grep'];
 const HELPERS = ['site-first-look', 'site-finding-checker'];
 
 // one plain command, split into words; null if it holds anything a shell would act on
@@ -20,7 +20,7 @@ function words(cmd, shell) {
     if (q) { if (c === q) q = null; else cur += c; }
     else if (c === '"' || c === "'") { q = c; cur = cur || ''; }
     else if (c === ' ') { if (cur !== null) out.push(cur); cur = null; }
-    else if (/[A-Za-z0-9_.\/:=+-]/.test(c)) cur = (cur || '') + c;
+    else if (/[A-Za-z0-9_.\/:=+-]/.test(c) || (shell === 'Bash' && /[,%]/.test(c))) cur = (cur || '') + c;
     else return null; }
   if (q) return null; if (cur !== null) out.push(cur); return out;
 }
@@ -37,8 +37,9 @@ function decide(d) {
       return ok.some((o) => P.real(o) === P.real(f)) ? null : 'this agent may run only these: ' + SCRIPTS[role].map((s) => 'node scripts/review/' + s + '.cjs').join(', '); }
     if (w[0] === 'git' && role !== 'newcomer') {
       if (!GIT.includes(w[1])) return 'git may only be read (' + GIT.join(', ') + ')';
-      return w.slice(2).some((a) => /^(--(ou|op|ex|textc)|-O)/.test(a)) ? 'that git option can write a file or start a program' : null; }
-    return 'not on the list. Read files with Read, Grep and Glob; use the site with node scripts/review/browse.cjs'; }
+      return w.slice(2).some((a) => /^(--(ou|op|ex|textc|no-in)|-O)/.test(a)) ? 'that git option can write a file, start a program or read outside the repository' : null; }
+    if (w[0] === 'ls' && role === 'lead') return null;
+    return 'not on the list. Read files with Read, Grep and Glob; use the site with node scripts/review/browse.cjs' + (role === 'lead' ? '. The private folder for this review is ' + P.PRIVATE : ''); }
   if (t === 'Write' || t === 'Edit') {
     if (role !== 'lead') return 'this agent writes nothing';
     const f = path.resolve(d.cwd || process.cwd(), i.file_path || '');

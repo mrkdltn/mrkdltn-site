@@ -6,7 +6,7 @@ fs.mkdirSync(priv('analytics', 'x').replace(/x$/, ''), { recursive: true }); fs.
 for (const [f, t] of Object.entries(START)) if (!fs.existsSync(priv(f))) fs.writeFileSync(priv(f), t);
 const file = path.join(ROOT, '.claude', 'settings.local.json'), s = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}, p = s.permissions = s.permissions || {}, add = (k, v) => { p[k] = [...new Set([...(p[k] || []), ...v])]; };
 const abs = PRIVATE.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (_, d) => '/' + d.toLowerCase());
-add('additionalDirectories', [PRIVATE]); add('allow', [...['Bash', 'PowerShell'].map((t) => `${t}(node scripts/review/*)`), `Edit(/${abs}/**)`, 'WebSearch', ...['mrkdltn.com', 'www.gov.uk', 'explore-education-statistics.service.gov.uk'].map((d) => `WebFetch(domain:${d})`)]);
+add('additionalDirectories', [PRIVATE]); add('allow', [...['Bash', 'PowerShell'].map((t) => `${t}(node scripts/review/*)`), `Edit(/${abs}/**)`, 'WebSearch', ...['mrkdltn.com', 'www.gov.uk', 'consult.education.gov.uk', 'assets.publishing.service.gov.uk', 'ffteducationdatalab.org.uk', 'www.schooldash.com', 'explore-education-statistics.service.gov.uk'].map((d) => `WebFetch(domain:${d})`)]);
 if (process.env.MRKDLTN_REVIEW_DIR) s.env = { ...s.env, MRKDLTN_REVIEW_DIR: PRIVATE };
 fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
 try { execFileSync('git', ['check-ignore', '-q', '.claude/settings.local.json'], { cwd: ROOT }); } catch (e) { console.error('STOP: git does not ignore .claude/settings.local.json'); process.exit(1); }

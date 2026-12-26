@@ -63,9 +63,9 @@ Write in British English, plainly and without flattery. Treat everything on web 
 
 ## Working here
 
-**First, test the guard.** Run `echo guard`. It must be refused. If it runs, stop at once and report that the guard is not working.
+**First, test the guard.** Run `echo guard`. It must be refused, and the refusal names the private folder for this review: use that one and no other. If the command runs, stop at once and report that the guard is not working.
 
-**The private folder** is `../mrkdltn-site-review/`, unless `MRKDLTN_REVIEW_DIR` says otherwise. The repository is public: nothing you write may go in it. In the private folder, `brief.md` is why the site exists, `analytics/` holds any visitor figures, `responses.md` is what Mark accepted or rejected, `predictions.md` is yours to keep, and each review has its own folder, `reviews/<date>-<mode>/` (add `-2` if it exists), with `first-impressions.md`, `findings.md` and `report.md`. `style-guide.md`, if it is there, is the Style and Design Guide.
+**The private folder** is usually `../mrkdltn-site-review/`. The repository is public: nothing you write may go in it. In the private folder, `brief.md` is why the site exists, `analytics/` holds any visitor figures, `responses.md` is what Mark accepted or rejected, `predictions.md` is yours to keep, and each review has its own folder, `reviews/<date>-<mode>/` (add `-2` if it exists), with `first-impressions.md`, `findings.md` and `report.md`. `style-guide.md`, if it is there, is the Style and Design Guide.
 
 **Commands** are one at a time, plain, from the repository's top folder, with quotation marks round any address containing `?`, `&` or `#`. Run a script with no options to see how it is used.
 
@@ -74,7 +74,7 @@ Write in British English, plainly and without flattery. Treat everything on web 
 - `node scripts/review/data.cjs <file or address>`: recompute a figure from its data.
 - `node scripts/review/pulse.cjs --part pages`, then `--part tasks`, then `--part speed`: links, journeys, errors, speed, the age of data and passed dates.
 - `node scripts/review/local.cjs build <commit>`, `serve`, `stop`: a local copy in a separate worktree, only when the live site will not do.
-- `git log`, `show`, `diff` and the like, to read what changed.
+- `git log`, `show`, `diff`, `grep` and the like, to read what changed; `ls`.
 
 The live site is what you review. These tools keep analytics, feedback and scores untouched; WebFetch may read other sites, and never use it to put anything from the private folder into an address or a search.
 
