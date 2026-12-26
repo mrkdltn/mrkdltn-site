@@ -129,6 +129,6 @@
     const pick = (w) => (e) => { const p = by[e.target.value]; if (w === 'a') { if (p === B) B = A; A = p; } else { if (p === A) A = B; B = p; } draw(); };
     $('tw-a').addEventListener('change', pick('a')); $('tw-b').addEventListener('change', pick('b'));
     $('tw-any').addEventListener('click', () => { const n = D.la.length, i = Math.floor(Math.random() * n); let j = Math.floor(Math.random() * (n - 1)); if (j >= i) j++; A = D.la[i]; B = D.la[j]; draw(); });
-    draw(true); let w = innerWidth, t; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => { thread(); turn(); }, 150); });
-  }).catch(() => { $('tw-sum').textContent = 'The figures did not load. Check the connection and try again.'; });
+    document.querySelector('.tw').classList.add('tw-on'); draw(true); let w = innerWidth, t; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => { thread(); turn(); }, 150); });
+  }).catch(() => { document.querySelector('.tw').classList.add('tw-on'); $('tw-sum').textContent = 'The figures did not load. Check the connection and try again.'; });
 })();

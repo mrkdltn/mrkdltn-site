@@ -63,3 +63,7 @@
 .tw-card h2,.tw-turn h2,.tw-hero h1{text-wrap:balance}
 .tw-acts .md-acts{margin:0}
 @media(max-width:760px){.tw-v.l{font-size:25px;line-height:1.5;white-space:nowrap}}
+/* nothing below the pickers shows until the first draw, so nothing moves; two.js adds tw-on */
+.tw-life:empty{min-height:150vh}
+.tw:not(.tw-on) .tw-sum,.tw:not(.tw-on) .tw-thread,.tw:not(.tw-on) .tw-acts,.tw:not(.tw-on)~.site-foot{visibility:hidden}
+.tw:not(.tw-on) .tw-hero{min-height:100vh}
