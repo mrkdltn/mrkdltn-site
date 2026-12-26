@@ -51,3 +51,17 @@ no console errors, no sideways scroll. The time goes on finding things:
    never all links at once. A cross-fade between pages was tried and dropped (it threw errors on the way into Attendance pages).
 7. **Clearer words when there is nothing to show**: the 404 page offers the search, filled from the words of the address; the Attendance
    pages say why a school or place may be missing and no longer mention trusts.
+
+## After (the preview, same profile, 26 December 2026)
+
+| Task | Before | After |
+| --- | --- | --- |
+| T1 Report card grades | 3.7 screens down | **1.3 screens** (measured at 375 px); time is the network's: 11.7 s on the live site and the preview alike that evening |
+| T6 Compare with another school | scroll 8.2 screens to find it | **one tap** on Compare at the top, no layout shift (0.07) |
+| T8 Play today's Educated Guess | no way in | **0.5 screens**, 1 tap, 2.2 s |
+| T9 Constituency from a postcode | fails | **done**, 4.8 s: Southend West and Leigh, Southend-on-Sea and three wards for SS9 3NA |
+| Curriculum front page on a phone | 56 screens | 20 statements at a time instead of 80 |
+| Every other task | | unchanged in taps; no console errors on any task |
+
+Not done here: larger tap targets across the tools (6 to 20 small controls a page) need a pass of their own, tool by tool, because many are
+chart controls whose size is set with the chart.
