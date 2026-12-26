@@ -290,7 +290,7 @@ def hero():
   <div class="field" id="field"><canvas aria-hidden="true"></canvas><span class="field-name" id="field-name" hidden></span></div>
   <div class="wrap front-in">
     <p class="role">Secondary principal in the West Midlands</p>
-    <h1><span>Leading schools.</span> <span>Challenging assumptions.</span> <span>Building what comes next.</span></h1>
+    <h1><span>Schools, led and read</span> <span>by the evidence.</span></h1>
     <div class="find" role="search">
       <label for="find">Find any school, area or subject</label>
       <div class="find-box">%s<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="School, town or subject" aria-controls="find-list" aria-describedby="find-status"></div>
@@ -410,11 +410,11 @@ def page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mark Dalton · Leading schools. Challenging assumptions. Building what comes next.</title>
+<title>Mark Dalton · Schools, led and read by the evidence.</title>
 <meta name="description" content="Mark Dalton, secondary principal, FRSA, FCCT. Writing and open tools on school accountability, disadvantage and the teaching workforce in England, including the Ofsted Explorer, the Attendance Explorer, the Curriculum Explorer and Verbatim.">
 <link rel="canonical" href="https://mrkdltn.com/">
 <meta property="og:title" content="Mark Dalton">
-<meta property="og:description" content="Leading schools. Challenging assumptions. Building what comes next. Writing and open tools on school accountability in England.">
+<meta property="og:description" content="Schools, led and read by the evidence. Writing and open tools on school accountability in England.">
 <meta name="theme-color" content="#0B1A2E">
 <link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/mine.js" as="script">
