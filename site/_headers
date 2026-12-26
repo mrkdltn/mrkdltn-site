@@ -14,6 +14,15 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-C/wM94YniYsh+tVvB6O3NTd7fy4HKXNVCOo6J8rpuIU=' 'sha256-3kNhf3JQb8XGsvm3A+YGA2PzZQxhhWMXRC8HfS0qp2g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'
 
+# Embed (26 December 2026): a chart written for another site's page may be shown in a frame there. Only /embed/ allows it;
+# the Attendance embeds are answered by a Pages Function, which sets the same headers itself.
+/embed/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  ! Content-Security-Policy-Report-Only
+  Content-Security-Policy: frame-ancestors *
+  X-Robots-Tag: noindex
+
 # Fingerprinted files (scripts/fingerprint.py): a new name whenever the content changes, so cache for a year.
 /static/*
   ! Cache-Control

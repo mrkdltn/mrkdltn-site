@@ -26,5 +26,18 @@
 .md-src a{color:#0B1A2E;text-decoration-color:#C9A24B;text-underline-offset:3px}
 .md-off,.md-hid{display:none!important}
 .md-off.md-stage{display:block!important;position:absolute!important;left:-10000px;top:0;width:var(--md-w,800px)}
+/* Embed (26 December 2026) */
+.md-right{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.md-bar .md-emb-b{padding:6px 9px;border-left:1px solid #D8DDE5;text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:3px;color:#55627A}
+.md-bar .md-emb-b:hover,.md-bar .md-emb-b[aria-expanded=true]{color:#7A5C14}
+.md-emb{margin:12px 0 0;padding:14px 16px;background:#F3F1EA;font:400 14px/1.45 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#0B1A2E}
+.md-emb[hidden]{display:none}
+.md-emb p{margin:0 0 10px;max-width:none}
+.md-emb textarea{display:block;width:100%;box-sizing:border-box;font:400 12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0B1A2E;background:#fff;border:1px solid #D8DDE5;border-radius:2px;padding:8px 10px;resize:vertical}
+.md-emb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 8px!important}
+.md-emb-row .btn{font:600 14px/1 "Hanken Grotesk",system-ui,sans-serif;background:#0B1A2E;color:#fff;border:0;border-radius:2px;padding:10px 14px;min-height:40px;cursor:pointer}
+.md-emb-row a{color:#0B1A2E;text-decoration-color:#C9A24B;text-underline-offset:3px}
+.md-emb-st{color:#55627A}
+.md-emb-small{font-size:12.5px;color:#55627A;margin:0!important}
 @media (pointer:coarse),(max-width:480px){.md-bar button{min-height:44px}.md-dl button{min-width:44px}}
 @media print{.md-bar{display:none!important}.md-tab{max-height:none;overflow:visible}.md-src{font-size:8.5pt}}

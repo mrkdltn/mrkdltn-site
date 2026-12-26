@@ -264,6 +264,10 @@ def main():
                 n += 1
                 p = os.path.join(root, name)
                 rel = os.path.relpath(p, SITE).replace(os.sep, '/')
+                if rel.startswith('embed/'):          # a chart for a frame on another site (Embed): no share tags or feed, but never indexed
+                    if not re.search(r'<meta name="robots" content="[^"]*noindex', head(p)):
+                        failures.append(f'{rel}: an embed page must be noindex')
+                    continue
                 for prob in check(p, sizes):
                     failures.append(f'{rel}: {prob}')
                 if name == 'index.html':
