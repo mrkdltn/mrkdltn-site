@@ -60,7 +60,7 @@ no console errors, no sideways scroll. The time goes on finding things:
 | T6 Compare with another school | scroll 8.2 screens to find it | **one tap** on Compare at the top, no layout shift (0.07) |
 | T8 Play today's Educated Guess | no way in | **0.5 screens**, 1 tap, 2.2 s |
 | T9 Constituency from a postcode | fails | **done**, 4.8 s: Southend West and Leigh, Southend-on-Sea and three wards for SS9 3NA |
-| Curriculum front page on a phone | 56 screens | 20 statements at a time instead of 80 |
+| Curriculum front page on a phone | 56 screens | **39 screens** (20 statements at a time instead of 80; the rest is the method and the other cards) |
 | Every other task | | unchanged in taps; no console errors on any task |
 
 Not done here: larger tap targets across the tools (6 to 20 small controls a page) need a pass of their own, tool by tool, because many are
