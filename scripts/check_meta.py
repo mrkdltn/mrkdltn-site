@@ -228,11 +228,14 @@ def school_problems():
         blob = open(bin_path, 'rb').read() if os.path.exists(bin_path) else b''
         for urn, r in recs.items():
             where = f'explorer/school/{urn}/'
-            urls.append('https://mrkdltn.com/' + where)
+            if not r.get('o'):   # 'o': served but left out of the sitemap (primary schools with no report card yet)
+                urls.append('https://mrkdltn.com/' + where)
             if int(urn) % build_pages.SHARDS != k:
                 probs.append(f'{where}: in shard {k}, not {int(urn) % build_pages.SHARDS}')
             if not r.get('n'):
                 probs.append(f'{where}: no name')
+            if r.get('g') and not os.path.exists(os.path.join(pages_dir, 'primary.png')):
+                probs.append(f'{where}: shares pages/primary.png, which was not drawn')
             if len(r.get('d', '').split()) < 8:
                 probs.append(f'{where}: description too short')
             if 'i' in r:

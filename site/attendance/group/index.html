@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/attendance/tools.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
 <link rel="stylesheet" href="/attendance/brief.css">
@@ -76,17 +77,27 @@
       <ul id="gx-list2" class="ax-pop" role="listbox" hidden></ul></label><div id="gx-chips" class="ax-chips"></div></div>
   </section>
 
+  <section data-nav="Year by year" class="ax-card" id="gx-hist-c">
+    <h2>Year by year</h2>
+    <p class="ax-sub" id="gx-hist-s"></p>
+    <div id="gx-hist" class="ax-chart"></div>
+    <p class="ax-reading" id="gx-hist-r" hidden></p>
+  </section>
+
+  <section data-nav="Compared" data-label="Other places" class="ax-card" id="gx-over-c">
+    <h2 id="gx-over-h"></h2>
+    <p class="ax-sub" id="gx-over-s"></p>
+    <div class="ax-seg" id="gx-mapview" role="group" aria-label="Kind of map" hidden><button type="button" data-v="geo">Real boundaries</button><button type="button" data-v="hex">Equal hexagons</button></div>
+    <div id="gx-over" class="ax-chart"></div>
+    <p class="ax-reading" id="gx-over-r"></p>
+  </section>
+
   <section data-nav="Pupil groups" class="ax-card" id="gx-pg-c" hidden>
     <h2>By pupil group</h2>
     <p class="ax-sub" id="gx-pg-s"></p>
     <div id="gx-pg" class="ax-chart"></div>
     <p class="ax-reading" id="gx-pg-r"></p>
     <div class="ax-tablewrap"><table class="ax-table ax-pgt" id="gx-pgt"></table></div>
-  </section>
-
-  <section data-nav="Enforcement" class="ax-card" id="gx-enf-c" hidden>
-    <h2>Penalty notices and other legal measures</h2>
-    <div id="gx-enf"></div>
   </section>
 
   <section data-nav="School by school" class="ax-card" id="gx-strip-c">
@@ -96,26 +107,11 @@
     <p class="ax-reading" id="gx-strip-r"></p>
   </section>
 
-  <section data-nav="School map" class="ax-card" id="gx-lamap-c" hidden>
+  <section data-nav="School map" data-label="Map" class="ax-card" id="gx-lamap-c" hidden>
     <h2>Its schools on a map</h2>
     <p class="ax-sub">Each dot is one of its <span class="gx-phase-n"></span>, where the school stands, over the outlines of the wards. A larger dot is a larger school. Tap a dot to name the school and open its page.</p>
     <div id="gx-lamap" class="ax-chart"></div>
     <p class="ax-reading" id="gx-lamap-r"></p>
-  </section>
-
-  <section data-nav="Year by year" class="ax-card" id="gx-hist-c">
-    <h2>Year by year</h2>
-    <p class="ax-sub" id="gx-hist-s"></p>
-    <div id="gx-hist" class="ax-chart"></div>
-    <p class="ax-reading" id="gx-hist-r" hidden></p>
-  </section>
-
-  <section data-nav="Compared" class="ax-card" id="gx-over-c">
-    <h2 id="gx-over-h"></h2>
-    <p class="ax-sub" id="gx-over-s"></p>
-    <div class="ax-seg" id="gx-mapview" role="group" aria-label="Kind of map" hidden><button type="button" data-v="geo">Real boundaries</button><button type="button" data-v="hex">Equal hexagons</button></div>
-    <div id="gx-over" class="ax-chart"></div>
-    <p class="ax-reading" id="gx-over-r"></p>
   </section>
 
   <section data-nav="The schools" class="ax-card">
@@ -124,6 +120,11 @@
     <p class="ax-sub" id="gx-table-n" hidden></p>
     <div class="ax-tablewrap"><table class="ax-table" id="gx-table"></table></div>
     <button type="button" class="ax-btn ax-more" id="gx-more" hidden></button>
+  </section>
+
+  <section data-nav="Enforcement" class="ax-card" id="gx-enf-c" hidden>
+    <h2>Penalty notices and other legal measures</h2>
+    <div id="gx-enf"></div>
   </section>
   </div>
 
@@ -165,6 +166,7 @@
 <script src="/assets/chartbar.js"></script>
 <script src="/attendance/brief.js"></script>
 <script src="/attendance/tabs.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/search.js"></script>
 <script src="/attendance/group.js"></script>

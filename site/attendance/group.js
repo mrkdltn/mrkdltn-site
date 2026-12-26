@@ -458,7 +458,6 @@
     document.querySelectorAll('#gx-view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === view)));
     document.querySelectorAll('#gx-pgs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === pgsel)));
     const p = new URLSearchParams({k: kind, id}); if (phase) p.set('phase', phase); if (meas !== 'abs') p.set('m', meas); if (view !== 'now') p.set('v', view); if (pgOn()) p.set('g', pgsel); if (VS.length) p.set('vs', VS.map((o) => o.id).join(','));
-    if (window.AXtabs && AXtabs.wanted !== 'overview') p.set('tab', AXtabs.wanted);
     history.replaceState(null, '', location.pathname + '?' + p.toString());      // always: a copied link must open this place
     head(); compare(); groups(); strip(); laMap(); hist(); over(); table(); X.refresh();
   }

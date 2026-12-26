@@ -23,14 +23,14 @@
   function isolate() {
     if (done) return; var at = document.getElementById(id); if (!at) return; done = true;
     var card = at.closest('.ax-card') || at, n = card;
-    // open the tab that holds it, as a reader would, so the controls shown are the ones that apply to it
-    var sec = card.closest('section[data-nav]') || card, tab = [].find.call(document.querySelectorAll('[role=tab]'), function (t) { return (t.getAttribute('aria-controls') || '').split(' ').indexOf(sec.id) > -1; });
-    if (tab && window.AXtabs) window.AXtabs.show(tab.id.replace(/^axt-/, ''));          // Enforcement and Method have no controls (tabs.js)
+    // controls a chart does not follow are left out of its line: the schools and their map take no pupil group and no change view,
+    // and penalty notices follow none of the controls (the same rules the tabs of 25 November applied)
+    var SKIP = {'gx-strip': ['gx-pg-f', 'gx-view-f'], 'gx-lamap': ['gx-pg-f', 'gx-view-f'], 'gx-table': ['gx-pg-f', 'gx-view-f']}, none = !!card.closest('[data-nav="Enforcement"], [data-nav="Method"]');
     // say what the chart is of: the place, and every choice made above it on the page (a chart without them could be misread)
     var said = [], name = document.getElementById('gx-name'), ctl = document.querySelector('.ax-controls');
     if (name && name.textContent.trim()) said.push(name.textContent.trim() + (name.getAttribute('data-carry-place') ? ', ' + name.getAttribute('data-carry-place').toLowerCase() : ''));
-    if (ctl && !(tab && /^axt-(method|enforcement)$/.test(tab.id))) [].forEach.call(ctl.querySelectorAll('.ax-field'), function (f) {
-      if (f.classList.contains('ax-tab-off') || f.hidden) return;          // a control that does not apply to this tab (the bar itself may still be put away while the page starts)
+    if (ctl && !none) [].forEach.call(ctl.querySelectorAll('.ax-field'), function (f) {
+      if (f.hidden || (SKIP[id] || []).indexOf(f.id) > -1) return;
       var l = f.querySelector('label, .ax-lab, span'), b = f.querySelector('[aria-pressed=true]'), s = f.querySelector('select');
       var v = b ? b.textContent : s && s.selectedOptions[0] ? s.selectedOptions[0].text : '';
       if (v.trim()) said.push((l && l.textContent.trim() && l.textContent.trim() !== v.trim() ? l.textContent.trim() + ': ' : '') + v.trim());
@@ -42,19 +42,19 @@
     }
     card.classList.add('md-card');
     if (said.length) { var k = document.createElement('p'); k.className = 'md-emb-k'; k.textContent = said.join(' · '); card.prepend(k); }
-    // links leave the frame; a link within the page (a fold, a tab) stays
+    // links leave the frame; a link within the page (a fold) stays
     card.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (h && h.charAt(0) !== '#') { a.target = '_blank'; a.rel = 'noopener'; } });
     // "How this page works" opens the method on mrkdltn.com; the bar writes that link afresh, so it is caught on the way down
     document.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('.md-src a[href^="#"]'); if (!a) return; ev.preventDefault(); ev.stopPropagation();
-      var u = new URL(full()); u.searchParams.set('tab', 'method'); u.hash = ''; window.open(u.toString(), '_blank', 'noopener'); }, true);
+      var u = new URL(full()); u.hash = 'sec-method'; window.open(u.toString(), '_blank', 'noopener'); }, true);
     var f = document.createElement('p'); f.className = 'md-emb-foot';
     var a = document.createElement('a'); a.href = full(); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'mrkdltn.com';
     var b = document.createElement('a'); b.href = full(); b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Open the full page';
     f.append(a, ' · Attendance Explorer · ', b); card.append(f);
     root.classList.add('md-isolated');
-    dispatchEvent(new Event('ax-redraw'));          // a chart drawn while its tab was closed had no width
+    dispatchEvent(new Event('ax-redraw'));          // charts that measured the full page draw again at the frame's width
     setTimeout(tell, 200);
   }
-  addEventListener('ax-drawn', function () { setTimeout(isolate, 300); });          // after tabs.js has caught up (it waits 60 ms after each change)
+  addEventListener('ax-drawn', function () { setTimeout(isolate, 300); });          // once the first figures are drawn and the controls are set
   setTimeout(function () { isolate(); if (!done) root.classList.add('md-isolated'); }, 3500);          // the pages show themselves after 3 s at most; a chart that never came shows the page as it is
 })();

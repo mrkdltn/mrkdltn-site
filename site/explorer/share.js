@@ -4,7 +4,7 @@
    school's inspection. Opened later, the page compares the stamp with today's data and says plainly when the results
    have been rebuilt, or the school has a newer report card, since the link was made. A link with no stamp, or one whose
    data are unchanged, shows nothing.
-   OEshare.button(el, {url, title, insp}) turns a button into "Share this view"; OEshare.check({insp, host}) shows the notice. */
+   OEshare.button(el, {url, title, insp}) turns a button into the page's Share button; OEshare.check({insp, host}) shows the notice. */
 (() => {
   const got = new URLSearchParams(location.hash.slice(1)).get('v') || '';  // read before the page rewrites its address
   if (got) { const h = new URLSearchParams(location.hash.slice(1)); h.delete('v'); const t = h.toString(); history.replaceState(null, '', location.pathname + location.search + (t ? '#' + t : '')); }  // the stamp is read once; a copied address is not stale
@@ -25,7 +25,8 @@
     const f = fp(b); if (f) h.set('v', d8(today()) + '.' + f + (insp === undefined ? '' : '.' + (d8(insp) || '0')));
     const s = h.toString(); return u.origin + u.pathname + (s ? '#' + s : ''); };
 
-  const button = (el, o) => { if (!el) return; const label = el.textContent;
+  // with the shared page actions (/assets/pageact.js) loaded, the button behaves as every Share button on the site does
+  const button = (el, o) => { if (!el) return; if (window.MDactions) { MDactions.share(el, {url: () => stamp(o.url(), o.insp ? o.insp() : undefined), title: o.title}); return; } const label = el.textContent;
     el.addEventListener('click', async () => { const url = await stamp(o.url(), o.insp ? o.insp() : undefined);
       const phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
       if (phone && navigator.share) { try { await navigator.share({title: o.title ? o.title() : document.title, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }

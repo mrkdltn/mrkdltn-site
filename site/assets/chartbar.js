@@ -1,10 +1,11 @@
-/* One bar under every chart, for all three tools (12 December 2026; on every page of the Attendance and Curriculum Explorers).
+/* One bar under every chart, for all three tools (12 December 2026; on every page of the Attendance and Curriculum Explorers;
+   the Ofsted Explorer's exhibit.js is a thin layer over it since 20 December).
 
    MDchart.mount({host, name, ...}) adds, under a figure:
      - a Chart / Table switch: the table is built from the same figures the chart draws;
      - Download: PNG, SVG and CSV, whichever the tool offers;
      - a source line, with a link to the method where there is one.
-   Set out as the Ofsted Explorer's own bar (exhibit.js) is. Styles: /assets/chartbar.css.
+   Styles: /assets/chartbar.css.
 
    Options
      host     the element that holds the chart (or, with from, the element the bar is placed after)
@@ -20,19 +21,24 @@
      data     () => {cols, rows}, with from: the CSV is made from these figures and not read off the table
      hide     elements that only change the chart (a choice of map, say), put away while the table is open
      keep     an object of the page's own, for a chart the page builds again from nothing: it remembers whether the table was open
+     rows     () => the CSV as a list of rows, headings first, in place of the table's own figures
+     stem     () => the whole CSV file name without .csv, in place of name and file
+     switch   false: no Chart / Table switch (the figure already is a table)
      embed    () => the address of this chart as a frame for another site (/embed/...), or null: adds Embed to the bar (26 December 2026)
 
    mount() returns {set, refresh}. set(fn) is called each time the chart is drawn; fn() gives the table:
      {cols: [{t, u, s, d}], rows: [{me, cells: []}], note}
      t is the heading; u the unit ('%', 'points', 'km' or none); s shows a plus sign; d is the number of decimals.
-     A cell in a column with d is a number, shown with its unit and written to the CSV without it.
-   set(null) means there is nothing to show, and the bar goes. */
+     A cell in a column with d is a number, shown with its unit and written to the CSV without it. n: a column of text
+     already set out as figures, aligned as numbers and shown as it is.
+   set(null) means there is nothing to show, and the bar goes. A table with only: true has figures to download but none
+   to show on the page: the bar keeps Download and loses its switch. */
 (function () {
   'use strict';
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const slug = (s) => String(s || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
   const save = (blob, name) => { const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-  const num = (c) => c.d != null;
+  const num = (c) => c.d != null, rt = (c) => num(c) || !!c.n;
   const shown = (v, c) => { if (v == null || v === '') return '–'; if (!num(c)) return String(v);
     const t = Math.abs(v).toLocaleString('en-GB', {minimumFractionDigits: c.d, maximumFractionDigits: c.d}), zero = !/[1-9]/.test(t);
     return (zero ? '' : v < 0 ? '−' : c.s ? '+' : '') + t + (c.u === '%' ? '%' : c.u === 'km' ? ' km' : ''); };
@@ -48,7 +54,7 @@
   // every CSV the tools make ends each row with its source and the page it came from
   function csv(name, rows, source) {
     const out = rows.map((r, i) => r.concat(i ? [source, location.href] : ['Source', 'Page']).map(q).join(','));
-    save(new Blob(['\ufeff' + out.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}), slug(name) + '.csv');
+    save(new Blob(['\ufeff' + out.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}), (/^[a-z0-9.-]+$/.test(name) ? name : slug(name)) + '.csv');          // a name already fit for a file is kept whole
   }
 
 
@@ -92,8 +98,8 @@
     const read = () => { try { const t = get && get(); return t && t.rows && t.rows.length ? t : null; } catch (e) { console.error(e); return null; } };
     const fill = () => { const t = read(); tw.textContent = ''; note.textContent = (t && t.note) || ''; if (!t) return;
       const cap = cfg.title ? cfg.title() : cfg.name, tb = el('table'); tw.setAttribute('aria-label', 'Table: ' + cap); tb.append(el('caption', 'md-sr', cap));
-      const hr = el('tr'); t.cols.forEach((c) => { const h = el('th', num(c) ? 'n' : '', head(c)); h.scope = 'col'; hr.append(h); }); const th = el('thead'); th.append(hr); tb.append(th);
-      const body = el('tbody'); t.rows.forEach((r) => { const tr = el('tr', r.me ? 'me' : ''); t.cols.forEach((c, i) => { const d = el(i ? 'td' : 'th', num(c) ? 'n' : '', shown(r.cells[i], c)); if (!i) d.scope = 'row'; tr.append(d); }); body.append(tr); }); tb.append(body); tw.append(tb); };
+      const hr = el('tr'); t.cols.forEach((c) => { const h = el('th', rt(c) ? 'n' : '', head(c)); h.scope = 'col'; hr.append(h); }); const th = el('thead'); th.append(hr); tb.append(th);
+      const body = el('tbody'); t.rows.forEach((r) => { const tr = el('tr', r.me ? 'me' : ''); t.cols.forEach((c, i) => { const d = el(i ? 'td' : 'th', rt(c) ? 'n' : '', shown(r.cells[i], c)); if (!i) d.scope = 'row'; tr.append(d); }); body.append(tr); }); tb.append(body); tw.append(tb); };
     const setSrc = () => { const s = cfg.source ? cfg.source() : ''; src.textContent = s ? 'Source: ' + s + ' ' : ''; [].concat(cfg.about || []).forEach((l, i) => { const a = el('a', '', l.text); a.href = l.href || '#'; if (l.go) a.addEventListener('click', l.go); if (/^https?:/.test(l.href || '')) { a.target = '_blank'; a.rel = 'noopener'; } if (i) src.append(' · '); src.append(a); }); };
     const press = () => { bC.setAttribute('aria-pressed', String(!table)); bT.setAttribute('aria-pressed', String(table)); host.classList.toggle('md-off', table); tw.hidden = note.hidden = !table; (cfg.hide || []).forEach((e) => e && e.classList.toggle('md-hid', table)); if (cfg.keep) cfg.keep[cfg.name] = table; };
     const show = (on) => { if (on === table) return; table = on; press(); if (table) fill(); else if (cfg.redraw) cfg.redraw(); };
@@ -106,19 +112,21 @@
     const staged = (f) => async () => { if (!table) return f(); host.style.setProperty('--md-w', root.clientWidth + 'px'); host.classList.add('md-stage'); try { if (cfg.redraw) cfg.redraw(); return await f(); } finally { host.classList.remove('md-stage'); host.style.removeProperty('--md-w'); } };
     Object.keys(cfg.images || {}).forEach((k) => button(k, 'Download this chart as ' + (k === 'SVG' ? 'an SVG' : 'a ' + k) + ' image', staged(cfg.images[k])));
     button('CSV', cfg.from ? 'Download this table as CSV' : 'Download this chart’s figures as CSV', () => { let rows;
-      if (cfg.data) { const t = cfg.data(); if (!t) return false; rows = lines(t); }
+      if (cfg.rows) { rows = cfg.rows(); if (!rows) return false; }
+      else if (cfg.data) { const t = cfg.data(); if (!t) return false; rows = lines(t); }
       else if (cfg.from) { if (cfg.before) cfg.before(); rows = [...cfg.from.querySelectorAll('tr')].filter((r) => !r.hidden).map((r) => [...r.children].map(cellText)); }
       else { const t = read(); if (!t) return false; rows = lines(t); }
       if (rows.length < 2) return false;
-      csv(cfg.name + ' ' + (cfg.file ? cfg.file() : ''), rows, cfg.source ? cfg.source() : ''); return true; });
+      csv(cfg.stem ? cfg.stem() : cfg.name + ' ' + (cfg.file ? cfg.file() : ''), rows, cfg.source ? cfg.source() : ''); return true; });
 
-    if (!cfg.from) root.append(seg);
+    if (!cfg.from && cfg.switch !== false) root.append(seg);
     if (cfg.embed && !document.documentElement.hasAttribute('data-embed')) { const rt = el('div', 'md-right'), eb = el('button', 'md-emb-b', 'Embed'); eb.type = 'button'; eb.setAttribute('aria-label', 'Embed this chart on another website'); rt.append(dl, eb); root.append(rt); embed(eb, {url: cfg.embed, title: cfg.title, after: root}); }
     else root.append(dl);
     host.after(root, tw, note, src); press();
-    const refresh = () => { const has = cfg.from ? !cfg.data || !!(cfg.data() || {rows: []}).rows.length : !!read(); root.hidden = src.hidden = !has; if (!has && table && given) { table = false; press(); } if (table) fill(); setSrc(); };
+    const refresh = () => { const t = cfg.from ? null : read(), only = !!(t && t.only), has = cfg.from ? !cfg.data || !!(cfg.data() || {rows: []}).rows.length : !!t;
+      root.hidden = src.hidden = !has; seg.hidden = only; if ((!has || only) && table && given) { table = false; press(); } if (table) fill(); setSrc(); };
     refresh();
-    return {set: (fn) => { get = fn; given = true; refresh(); }, refresh};
+    return {set: (fn) => { get = fn; given = true; refresh(); }, refresh, bar: root, src};
   }
   window.MDchart = {mount, embed, code, csv: (name, t, source) => csv(name, lines(t), source)};
 })();

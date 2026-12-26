@@ -28,6 +28,8 @@
     const keep = box.dataset.pre && (!r || box.dataset.pre !== r.urn) ? null : box.firstElementChild; delete box.dataset.pre;  // on any redraw too: a new node is a new largest paint
     [...box.childNodes].forEach((n) => { if (n !== keep) n.remove(); });
     const put = (lead) => { if (keep && keep.outerHTML === lead.outerHTML) return; if (keep) keep.remove(); box.prepend(lead); };
+    if (r && r.ks2_only) { const lead = el('div', 'oe-verdict'); lead.append(el('h3', '', 'Key stage 2 results, with no report card yet.'));  /* as prerender.verdict() writes it */
+      lead.append(el('p', '', 'Ofsted has not yet inspected this school under the report card framework. Its key stage 2 results are read below, against England and its 50 most similar schools.')); put(lead); return; }
     if (r && r.rc_only) { const ph = (OE.PHL && OE.PHL[r.phase]) || 'schools'; const lead = el('div', 'oe-verdict');
       lead.append(el('h3', '', 'The report card, beside comparable schools.'));
       const why = r.phase === 'Secondary' ? 'No 2025/26 GCSE results are published for this school, so this profile shows its report card on its own.' : r.phase === 'Primary' ? 'Key stage 2 results, where the DfE publishes them, are read in their own section.' : 'The Explorer reads results for secondary and primary schools only so far, so this profile shows the report card on its own.';

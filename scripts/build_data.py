@@ -58,6 +58,25 @@ def num(v):
     return f
 
 
+def more_rows(ks4, rc, gias):
+    """Open mainstream primary schools with key stage 2 results for the latest year (build_ks2.py's names.json lists
+    exactly those) that are in neither the results rows nor the report cards: name as the DfE gives it, place from GIAS."""
+    have = {r['urn'] for r in ks4} | {r['urn'] for r in rc}
+    path = os.path.join(OUT, 'ks2', 'names.json')
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        names = json.load(f)
+    out = []
+    for urn, (name, la) in names.items():
+        g = gias.get(urn)
+        if urn in have or not g or g.get('status') != 'Open':
+            continue
+        out.append({'urn': urn, 'name': name, 'phase': 'Primary', 'region': g.get('region', ''), 'la': g.get('la') or la,
+                    'mat': g.get('mat', ''), 'town': g.get('town', ''), 'postcode': g.get('postcode', '')})
+    return sorted(out, key=lambda r: int(r['urn']))
+
+
 def encode(rows, cols, codes, nn_index=None, numeric=()):
     out = []
     for r in rows:
@@ -430,6 +449,15 @@ def main():
     import build_ks2
     ks2 = build_ks2.main()
 
+    # primary schools with key stage 2 results and no report card yet: each has a page (build_pages.py), and the page
+    # fetches more.json only when it needs one of them, so the Explorer's first load is unchanged
+    more = more_rows(ks4, rc, gias)
+    mcols = ['urn', 'name', 'phase', 'region', 'la', 'mat', 'town', 'postcode']
+    mcodes = {c: sorted({r[c] for r in more if r[c]}) for c in ('phase', 'region', 'la', 'mat')}
+    with open(os.path.join(OUT, 'more.json'), 'w', encoding='utf-8') as f:
+        json.dump(colmajor({'cols': mcols, 'codes': mcodes, 'rows': encode(more, mcols, mcodes)}), f, ensure_ascii=False, separators=(',', ':'))
+    ks2['no_report_card'] = len(more)
+
     # grades and context (areas page): built weekly by scripts/analysis/grades_context.py, served as it stands
     gc = os.path.join(os.path.dirname(os.path.abspath(RAW)), 'derived', 'grades_context.json')
     if os.path.exists(gc):
@@ -468,13 +496,13 @@ def main():
     }
     with open(os.path.join(OUT, 'build.json'), 'w') as f:
         json.dump(meta, f, indent=1)
-    for n in ('ks4.json', 'rc.json'):
+    for n in ('ks4.json', 'rc.json', 'more.json'):
         print(n, os.path.getsize(os.path.join(OUT, n)))
     print(json.dumps(meta, indent=1))
 
     # a page and share image per school
     import build_pages
-    build_pages.main(ks4, rc)
+    build_pages.main(ks4, rc, more)
     import build_attendance   # the Attendance Explorer's data (site/attendance/data)
     build_attendance.main()
     build_attendance.schools()

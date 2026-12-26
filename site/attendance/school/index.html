@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/attendance/tools.css">
 <link rel="stylesheet" href="/attendance/brief.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
@@ -36,7 +37,7 @@
     <p class="ax-label"><a href="/attendance/">Attendance Explorer</a> · Schools</p>
     <h1 id="sx-name">Find a school</h1>
     <p class="ax-date" id="sx-meta">Absence at every state-funded primary, secondary and special school in England, from the DfE’s termly statistics.</p>
-    <nav class="ax-switch" id="sx-switch" aria-label="This school in" hidden><span aria-current="page">Attendance</span><a id="sx-switch-a" href="/explorer/">Report card and results</a></nav>
+    <nav class="ax-switch md-switch dark" id="sx-switch" aria-label="This school in" hidden><a id="sx-switch-a" href="/explorer/" title="The same school in the Ofsted Explorer">Report card and results</a><span aria-current="page">Attendance</span></nav>
     <p class="ax-date" id="sx-hint" hidden>This school was chosen at random to start you off. Search below for any school.</p>
     <div class="ax-head-row"><div id="ax-pin"></div><button type="button" class="ax-btn" id="sx-another">Show me another school</button></div>
   </header>
@@ -61,7 +62,7 @@
     <p class="ax-sub ax-keep noprint"><a id="sx-brief" href="#">A short summary for governors, ready to print</a></p>
   </section>
 
-  <section data-nav="Three ways" class="ax-card" id="sx-read-c">
+  <section data-nav="Three ways" data-label="Three comparisons" class="ax-card" id="sx-read-c">
     <h2>Read three ways</h2>
     <p class="ax-sub">The school’s <span class="sx-meas-n"></span> beside England, its local authority and its similar schools. A green bar means lower absence at this school than the comparison, a rust bar higher.</p>
     <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
@@ -80,7 +81,7 @@
     <p class="ax-reading" id="sx-kind-r"></p>
   </section>
 
-  <section data-nav="Among similar" class="ax-card" id="sx-among-c">
+  <section data-nav="Among similar" data-label="Its similar schools" class="ax-card" id="sx-among-c">
     <h2>Among its similar schools</h2>
     <p class="ax-sub">Each dot is one of its similar schools, placed by its <span class="sx-meas-n"></span>. Dots are stacked only so they do not overlap. The shaded band is the middle half of the similar schools and the dashed line the middle school.</p>
     <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
@@ -89,31 +90,25 @@
     <p class="ax-reading" id="sx-among-r"></p>
   </section>
 
-  <section data-nav="What if" class="ax-card" id="sx-what-c" hidden>
+  <section data-nav="What if" data-label="What would it take" class="ax-card" id="sx-what-c" hidden>
     <h2>What would it take?</h2>
     <p class="ax-sub">Move the slider to a lower overall absence and see what it would mean in sessions and where the school would then sit among its similar schools. This is arithmetic on published figures. It is not a target and not an expected rate.</p>
     <label class="ax-slide">Overall absence of <b id="sx-what-v"></b><input type="range" id="sx-what"></label>
     <p class="ax-reading" id="sx-what-r"></p>
   </section>
 
-  <section data-nav="Similar table" class="ax-card" id="sx-simt-c">
+  <section data-nav="Similar table" data-label="Table" class="ax-card" id="sx-simt-c">
     <h2>The similar schools, one by one</h2>
     <p class="ax-sub ax-keep" id="sx-simt-s"></p>
     <div class="ax-tablewrap"><table class="ax-table ax-simt" id="sx-simt"></table></div>
     <button type="button" class="ax-btn" id="sx-simt-more" hidden></button>
   </section>
 
-  <section data-nav="Similar map" class="ax-card" id="sx-map-c" hidden>
+  <section data-nav="Similar map" data-label="Map" class="ax-card" id="sx-map-c" hidden>
     <h2>Where its similar schools are</h2>
     <p class="ax-sub">The school and each of its similar schools on a map. Similar schools are chosen for their pupils and circumstances, so they can be anywhere in England.</p>
     <div id="sx-map" class="ax-chart"></div>
     <p class="ax-reading" id="sx-map-r"></p>
-  </section>
-
-  <section data-nav="Moved" class="ax-card" id="sx-moved-c" hidden>
-    <h2>Similar schools that moved</h2>
-    <p class="ax-sub ax-keep" id="sx-moved-s"></p>
-    <div class="ax-tablewrap"><table class="ax-table" id="sx-moved"></table></div>
   </section>
 
   <section data-nav="Results" class="ax-card" id="sx-res-c" hidden>
@@ -123,27 +118,17 @@
     <p class="ax-reading" id="sx-res-r"></p>
   </section>
 
-  <section data-nav="Side by side" class="ax-card" id="sx-cmp-c">
-    <h2>Side by side</h2>
-    <p class="ax-sub ax-keep" id="sx-cmp-s"></p>
-    <div class="ax-tablewrap"><table class="ax-table ax-cmp" id="sx-cmp"></table></div>
-    <div class="ax-compare"><label class="ax-field ax-find"><span>Compare with another school</span>
-      <input id="sx-q2" class="ax-select" type="search" autocomplete="off" spellcheck="false" placeholder="Add a school" role="combobox" aria-expanded="false" aria-controls="sx-list2" aria-autocomplete="list">
-      <ul id="sx-list2" class="ax-pop" role="listbox" hidden></ul></label><div id="sx-chips" class="ax-chips"></div></div>
+  <section data-nav="Moved" data-label="Schools that moved" class="ax-card" id="sx-moved-c" hidden>
+    <h2>Similar schools that moved</h2>
+    <p class="ax-sub ax-keep" id="sx-moved-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table" id="sx-moved"></table></div>
   </section>
 
-  <section data-nav="Nearby" class="ax-card" id="sx-near-c" hidden>
-    <h2>Schools near here</h2>
-    <p class="ax-sub ax-keep" id="sx-near-s"></p>
-    <div class="ax-tablewrap"><table class="ax-table ax-simt" id="sx-near"></table></div>
-  </section>
-
-  <section data-nav="Position" class="ax-card">
-    <h2>Where it sits among <span id="sx-phase-n"></span></h2>
-    <p class="ax-sub ax-keep">Every school in England of the same phase (primary, secondary or special), by <span class="sx-meas-n"></span>. The taller the bar, the more schools at that rate. The marks beneath are the other schools in its local authority. This is a position in a distribution, not a judgement of the school.</p>
-    <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
-    <div id="sx-dist" class="ax-chart"></div>
-    <p class="ax-reading" id="sx-dist-r"></p>
+  <section data-nav="Rank" data-label="Its place over time" class="ax-card" id="sx-rank-c" hidden>
+    <h2>Its place among similar schools</h2>
+    <p class="ax-sub">Where the school stood, by overall absence, among the similar schools it has today, in each full school year since 2018/19. First is the lowest absence. No figures were published for 2019/20.</p>
+    <div id="sx-rank" class="ax-chart"></div>
+    <p class="ax-reading" id="sx-rank-r"></p>
   </section>
 
   <section data-nav="Year by year" class="ax-card">
@@ -154,18 +139,34 @@
     <p class="ax-reading" id="sx-hist-r"></p>
   </section>
 
-  <section data-nav="Rank" class="ax-card" id="sx-rank-c" hidden>
-    <h2>Its place among similar schools</h2>
-    <p class="ax-sub">Where the school stood, by overall absence, among the similar schools it has today, in each full school year since 2018/19. First is the lowest absence. No figures were published for 2019/20.</p>
-    <div id="sx-rank" class="ax-chart"></div>
-    <p class="ax-reading" id="sx-rank-r"></p>
-  </section>
-
   <section data-nav="Since 2018/19" class="ax-card">
     <h2>Since before the pandemic</h2>
     <p class="ax-sub">The change in overall absence between <span id="sx-base-n"></span>, set against the change at every other school of the same phase.</p>
     <div id="sx-chg" class="ax-chart"></div>
     <p class="ax-reading" id="sx-chg-r"></p>
+  </section>
+
+  <section data-nav="Position" data-label="All schools" class="ax-card">
+    <h2>Where it sits among <span id="sx-phase-n"></span></h2>
+    <p class="ax-sub ax-keep">Every school in England of the same phase (primary, secondary or special), by <span class="sx-meas-n"></span>. The taller the bar, the more schools at that rate. The marks beneath are the other schools in its local authority. This is a position in a distribution, not a judgement of the school.</p>
+    <div class="ax-seg sx-meas" role="group" aria-label="Measure"><button type="button" data-m="abs">Overall absence</button><button type="button" data-m="pa">Persistent absence</button></div>
+    <div id="sx-dist" class="ax-chart"></div>
+    <p class="ax-reading" id="sx-dist-r"></p>
+  </section>
+
+  <section data-nav="Nearby" data-label="Near here" class="ax-card" id="sx-near-c" hidden>
+    <h2>Schools near here</h2>
+    <p class="ax-sub ax-keep" id="sx-near-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table ax-simt" id="sx-near"></table></div>
+  </section>
+
+  <section data-nav="Side by side" data-label="Compare" class="ax-card" id="sx-cmp-c">
+    <h2>Side by side</h2>
+    <p class="ax-sub ax-keep" id="sx-cmp-s"></p>
+    <div class="ax-tablewrap"><table class="ax-table ax-cmp" id="sx-cmp"></table></div>
+    <div class="ax-compare"><label class="ax-field ax-find"><span>Compare with another school</span>
+      <input id="sx-q2" class="ax-select" type="search" autocomplete="off" spellcheck="false" placeholder="Add a school" role="combobox" aria-expanded="false" aria-controls="sx-list2" aria-autocomplete="list">
+      <ul id="sx-list2" class="ax-pop" role="listbox" hidden></ul></label><div id="sx-chips" class="ax-chips"></div></div>
   </section>
   </div>
 
@@ -212,6 +213,7 @@
 <script src="/assets/chartbar.js"></script>
 <script src="/attendance/brief.js"></script>
 <script src="/attendance/tabs.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/search.js"></script>
 <script src="/attendance/school.js"></script>

@@ -2,18 +2,18 @@
    It lists the sections on screen (those marked data-nav and not hidden), keeps the current one underlined,
    and rebuilds itself when a view shows or hides a section. */
 (function () {
-  const host = document.getElementById('ax-secnav'); if (!host || window.AXtabs) return;          // a page organised into tabs (tabs.js) has its own bar
+  const host = document.getElementById('ax-secnav'); if (!host) return;
   let sig = '', io = null, links = [];
   const secs = () => [...document.querySelectorAll('main.ax section[data-nav]')].filter((s) => !s.hidden && s.offsetParent !== null);
   const build = () => {
     const list = secs(); list.forEach((s, i) => { if (!s.id) s.id = 'sec-' + s.dataset.nav.toLowerCase().replace(/[^a-z0-9]+/g, '-'); });
     const now = list.map((s) => s.id).join('|'); if (now === sig) return; sig = now;
-    host.innerHTML = ''; links = list.map((s) => { const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.dataset.nav;
+    host.querySelectorAll(':scope > a').forEach((a) => a.remove()); links = list.map(          /* only the links: the travelling name (carry.js) lives in this bar too */(s) => { const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.dataset.label || s.dataset.nav;
       a.addEventListener('click', (e) => { e.preventDefault(); s.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }); host.appendChild(a); return a; });
     if (links[0]) links[0].classList.add('on');
     if (io) io.disconnect();
     if ('IntersectionObserver' in window) { io = new IntersectionObserver((es) => { es.forEach((e) => { if (!e.isIntersecting) return;
-      links.forEach((a) => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && host.scrollWidth > host.clientWidth) host.scrollTo({left: a.offsetLeft - 40, behavior: 'auto'}); }); }); }, {rootMargin: '-20% 0px -70% 0px'});
+      links.forEach((a) => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && host.scrollWidth > host.clientWidth) { const c = host.parentNode.classList.contains('carrying') && host.querySelector('.carry'); host.scrollTo({left: a.offsetLeft - 24 - (c ? c.getBoundingClientRect().right - host.getBoundingClientRect().left : 16), behavior: 'auto'}); }          /* clear of the travelling name */ }); }); }, {rootMargin: '-20% 0px -70% 0px'});
       list.forEach((s) => io.observe(s)); }
   };
   let t = null; const later = () => { clearTimeout(t); t = setTimeout(build, 200); };
@@ -76,14 +76,14 @@
   sync();
 })();
 
-/* One "Copy link" for the page, in the header, in place of one under every chart. */
+/* The page actions shared by the three tools (/assets/pageact.js): Share and Print or PDF, then this tool's own
+   (Save to your places, Show me another), in one row in the header. Printing shows every tab. */
 (function () {
-  const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief')) return;
-  let row = hero.querySelector('.ax-head-row'); if (!row) { row = document.createElement('div'); row.className = 'ax-head-row'; (hero.querySelector('.ax-top') || hero).appendChild(row); }
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn ax-copy'; b.textContent = 'Copy link';
-  b.addEventListener('click', () => { const done = (ok) => { b.textContent = ok ? 'Link copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy link'; }, 2000); };
-    try { navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
-  row.appendChild(b);
+  const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief') || !window.MDactions) return;
+  const top = hero.querySelector('.ax-top') || hero, row = top.querySelector('.ax-head-row');
+  const own = row ? [row.querySelector('#ax-pin'), row.querySelector('[id$="-another"]')].filter(Boolean) : [];
+  const out = MDactions.row(top, {dark: true, own});
+  if (row) { row.before(out.row); if (!row.children.length) row.remove(); }
 })();
 
 /* On phones the answer comes first: where a page opens with a Summary, the controls sit directly beneath it. */

@@ -86,9 +86,6 @@
 .rl td{border-bottom:1px solid #D8DDE5;padding:8px 10px 8px 0;vertical-align:top;color:#33405A}
 .rl td.n,.rl th.n{text-align:right}
 .rl .oe-tw{overflow-x:auto}
-.rl .oe-xsrc{font-size:12.5px;line-height:1.5;color:#55627A;margin:8px 0 0}
-.rl .oe-xsrc a{color:#7A5C14}
-.rl .oe-xtab table{font-size:13.5px}
 .rl-dl{font-size:14px;margin:10px 0 0;color:#55627A}
 .rl-dl a{color:#7A5C14}
 .rl ul.care{margin:0;padding-left:20px;max-width:52em;line-height:1.6;font-size:16px}
@@ -120,7 +117,7 @@
   .rl-snips p{font-size:16px}
   .rl table{font-size:13px}
 }
-@media print{.rl-form,.rl-try,.rl-ctl,.oe-xbar{display:none!important}.rl section{border:0;padding:12px 0}}
+@media print{.rl-form,.rl-try,.rl-ctl{display:none!important}.rl section{border:0;padding:12px 0}}
 
 /* what is refreshed each month and what is a dated finding */
 .rl-fresh{border-left:3px solid #C9A24B;padding:2px 0 2px 16px;margin:14px 0 14px;max-width:52em}
