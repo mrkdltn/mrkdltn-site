@@ -11,6 +11,7 @@
   Strict-Transport-Security: max-age=86400
   Content-Security-Policy: frame-ancestors 'self'
   X-Frame-Options: SAMEORIGIN
+  Speculation-Rules: "/speculation.json"
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-C/wM94YniYsh+tVvB6O3NTd7fy4HKXNVCOo6J8rpuIU=' 'sha256-3kNhf3JQb8XGsvm3A+YGA2PzZQxhhWMXRC8HfS0qp2g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'
 
@@ -22,6 +23,12 @@
   ! Content-Security-Policy-Report-Only
   Content-Security-Policy: frame-ancestors *
   X-Robots-Tag: noindex
+
+# Pages that feel instant (26 December 2026): browsers that support it fetch a page a moment before the click
+# (on hover or press; never the whole page's links at once), as /speculation.json says. It must be served with its own type.
+/speculation.json
+  ! Content-Type
+  Content-Type: application/speculationrules+json
 
 # Fingerprinted files (scripts/fingerprint.py): a new name whenever the content changes, so cache for a year.
 /static/*

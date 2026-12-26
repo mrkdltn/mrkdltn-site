@@ -26,7 +26,7 @@ task('T4', 'Get that chart as a picture for governors', async (p, k) => {
 task('T5', 'What report cards came out this week?', async (p, k) => {
   await k.go('/'); await k.tap('a[href^="/explorer/week/"]'); await k.goal('main h1', 'the week\'s headline'); });
 task('T6', 'Compare my school with another nearby', async (p, k) => {
-  await k.go('/attendance/school/141741/'); await k.goal('#sx-name', 'school'); await k.type('#sx-q2', 'cecil jones'); await p.waitForTimeout(1200); await p.keyboard.press('Enter'); rec(p); await k.goal('#sx-cmp tbody tr:nth-child(2)', 'side-by-side table with two schools'); });
+  await k.go('/attendance/school/141741/'); await k.goal('#sx-name', 'school'); if (await p.locator('#sx-cmp-go').count()) await k.tap('#sx-cmp-go'); await k.type('#sx-q2', 'cecil jones'); await p.waitForTimeout(1200); await p.keyboard.press('Enter'); rec(p); await k.goal('#sx-cmp tbody tr:nth-child(2)', 'side-by-side table with two schools'); });
 task('T7', 'What changes for history in the draft curriculum?', async (p, k) => {
   await k.go('/'); await k.type('#find', 'history'); await k.tap('#find-list a[href*="/curriculum/"]'); await k.goal('h1', 'the subject\'s headline'); });
 task('T8', 'Play today\'s Educated Guess', async (p, k) => {

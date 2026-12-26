@@ -475,7 +475,7 @@
     const pick = (list) => { random = true; id = list[Math.floor(Math.random() * list.length)]; };
     const start = id ? Promise.resolve() : kind === 'w' ? d3.json('/attendance/data/groups.json').then((g) => pick(g.data.id.filter((x, i) => g.data.k[i] === 'w' && g.data.n[i] >= 6)))
       : once(`/attendance/data/grp/${kind}_all.json`).then((all) => pick(all.filter((r) => (r.P && r.P[0] >= 3) || (r.S && r.S[0] >= 3)).map((r) => r.id)));      // only places with a pooled figure
-    return start.then(() => rec(kind, id)).then((g) => { G = g; if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No area or trust matches that address. Search for it by name below.'; return; }
+    return start.then(() => rec(kind, id)).then((g) => { G = g; if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No local authority, county, constituency or ward matches that address. Boundaries change, so an old link can stop working: search for the place by name below.'; return; }
       const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
       const pupils = (p) => d3.sum(G.schools.filter((s) => s[2] === p), (s) => s[4] || 0);
       phase = phases.includes(q.get('phase')) ? q.get('phase') : phases.slice().sort((a, b) => pupils(b) - pupils(a))[0] || null; if (MEAS[q.get('m')]) meas = q.get('m');

@@ -108,7 +108,11 @@
 
   // ---------- /find/: the panel on its own page; ?q= fills it ----------
   var page = document.getElementById('sf-page');
-  if (page) { var P = panel(page, {}); var q0 = new URLSearchParams(location.search).get('q'); if (q0) { P.input.value = q0; P.run(); } P.input.focus(); return; }
+  if (page) { var P = panel(page, {}), q0 = new URLSearchParams(location.search).get('q');
+    if (!q0 && page.hasAttribute('data-from-path')) {          // the 404 page: the words of a mistyped address, as a first search
+      var last = decodeURIComponent(location.pathname).split('/').filter(Boolean).pop() || ''; last = last.replace(/[-_+]+/g, ' ').trim();
+      if (/^[a-z][a-z ']{2,40}$/i.test(last) || /^\d{6}$/.test(last) === false && /^[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}$/i.test(last)) q0 = last; }
+    if (q0) { P.input.value = q0; P.run(); } if (!page.hasAttribute('data-from-path')) P.input.focus(); return; }
 
   // ---------- anywhere else: the header's magnifier and / open it over the page ----------
   var dlg = null, back = null;

@@ -273,7 +273,8 @@ def card(st):
 
 
 TRY = [('/attendance/group/?k=a&id=E08000035', 'Leeds'), ('/attendance/group/?k=y&id=cornwall', 'Cornwall'),
-       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random')]
+       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random'),
+       ('/guess/', 'Today’s Educated Guess')]          # the daily game had no way in from the first screen (docs/ux-tasks-2026-12.md, T8)
 KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', 'Expected standard'),
        ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement'), ('#5E78A8', 'No report card yet')]
 

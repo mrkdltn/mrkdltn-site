@@ -82,16 +82,19 @@ body.explorer .site-foot .wrap{border-top-color:#D9D4C8}
   .oe-more>summary .s{padding-right:0;font-size:14px}
   .oe-more>summary::after{position:static;align-self:flex-start;margin-top:10px;min-height:20px}
 }
-/* phones: name, then the verdict, then the four numbers, then the detail */
+/* phones: name, then the verdict, the report card, the four numbers, then the detail */
 @media screen and (max-width:640px){
   #school{display:flex;flex-direction:column}
   #school>.oe-schoolhead{order:0}
   #school>.oe-story{display:contents}
   #school>.oe-story>.oe-verdict{order:1}
-  #school>.oe-kpis{order:2;margin-top:12px}
-  #school>.oe-story>.oe-points{order:3;margin-top:0}
-  #school>.oe-story>.oe-caveat{order:4;margin-bottom:22px}
-  #school>*:not(.oe-schoolhead):not(.oe-story):not(.oe-kpis){order:5}
+  /* the report card straight after the verdict (26 Dec 2026): it was almost four screens down (docs/ux-tasks-2026-12.md, T1) */
+  #school>.oe-rch{order:2;margin-top:18px}
+  #school>.oe-grades{order:3;margin-bottom:6px}
+  #school>.oe-kpis{order:4;margin-top:12px}
+  #school>.oe-story>.oe-points{order:5;margin-top:0}
+  #school>.oe-story>.oe-caveat{order:6;margin-bottom:22px}
+  #school>*:not(.oe-schoolhead):not(.oe-story):not(.oe-kpis):not(.oe-rch):not(.oe-grades){order:7}
   body.explorer .oe-meta{font-size:12.5px}
 }
 

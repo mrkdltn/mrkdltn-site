@@ -17,8 +17,10 @@
   const CONSULT = 'https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/';
   const PARTRX = {biology: /^Biology\b/i, chemistry: /^Chemistry\b/i, physics: /^Physics\b/i, 'food-and-nutrition': /nutrition/i};
   const P = new URLSearchParams(location.search);
+  // statements shown before "Show more": 80 on a wide screen, 20 on a phone, where 80 ran to about 25 screens (26 Dec 2026)
+  const LIM = matchMedia('(max-width: 640px)').matches ? 20 : 80;
   const st = {s: P.get('s') || 'english', ks: P.get('ks') || 'KS3', y: P.get('y') || '', tab: P.get('tab') || 'overview', part: P.get('p') || '',
-    show: {kept: true, reworked: true, related: true, new: true}, q: '', lim: 80, vm: 'n'};
+    show: {kept: true, reworked: true, related: true, new: true}, q: '', lim: LIM, vm: 'n'};
   let IDX = null, D = null, byId = {};
   const cache = {};
 
@@ -170,22 +172,22 @@
       sel.appendChild(o);
     });
     sel.value = st.s;
-    sel.addEventListener('change', () => { st.s = sel.value; st.lim = 80; st.part = ''; drill(null); load().then(changed); });
+    sel.addEventListener('change', () => { st.s = sel.value; st.lim = LIM; st.part = ''; drill(null); load().then(changed); });
     const seg = $('cc-ks');
     [['all', 'All'], ['KS1', 'KS1'], ['KS2', 'KS2'], ['KS3', 'KS3'], ['KS4', 'KS4']].forEach(([k, l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = l;
-      b.addEventListener('click', () => { st.ks = k; st.y = ''; st.lim = 80; drill(null); segSync(); partsSync(); stamp(); draw(); changed(); });
+      b.addEventListener('click', () => { st.ks = k; st.y = ''; st.lim = LIM; drill(null); segSync(); partsSync(); stamp(); draw(); changed(); });
       seg.appendChild(b);
     });
     BANDS.slice(0, 4).forEach(([k, l]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-chip'; b.dataset.b = k; b.setAttribute('aria-pressed', 'true');
       b.innerHTML = `<span class="cc-sw ${k}"></span>${l}<span class="cc-n" data-n="${k}"></span>`;
-      b.addEventListener('click', () => { st.show[k] = !st.show[k]; b.setAttribute('aria-pressed', st.show[k]); st.lim = 80; drawSide(); });
+      b.addEventListener('click', () => { st.show[k] = !st.show[k]; b.setAttribute('aria-pressed', st.show[k]); st.lim = LIM; drawSide(); });
       $('cc-chips').appendChild(b);
     });
-    $('cc-strand').addEventListener('change', (e) => { st.strand = e.target.value; st.lim = 80; drawSide(); });
+    $('cc-strand').addEventListener('change', (e) => { st.strand = e.target.value; st.lim = LIM; drawSide(); });
     let t = null;
-    $('cc-q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim(); st.lim = 80; drawSide(); }, 160); });
+    $('cc-q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim(); st.lim = LIM; drawSide(); }, 160); });
     $('cc-vol-m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.vm = b.dataset.m; $('cc-vol-m').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); drawVolume(); });
     let rt = null; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
   }
@@ -255,7 +257,7 @@
       const b = document.createElement('button'); b.type = 'button'; b.textContent = y ? y.slice(1) : 'All';
       b.setAttribute('aria-label', y ? 'Year ' + y.slice(1) : 'All years of ' + KSN[st.ks]);
       b.setAttribute('aria-pressed', st.y === y);
-      b.addEventListener('click', () => { st.y = y; st.lim = 80; drill(null); yrSync(); stamp(); draw(); changed(); });
+      b.addEventListener('click', () => { st.y = y; st.lim = LIM; drill(null); yrSync(); stamp(); draw(); changed(); });
       host.appendChild(b);
     });
   }
@@ -527,9 +529,9 @@
       const o = r.m ? byId[r.m] : null;
       html += row(r, o, {band: r.b, weak: r.b === 'related' || r.b === 'new'});
     });
-    if (rows.length > shown.length) html += `<div class="cc-more"><button type="button" class="cc-btn" id="cc-more">Show ${n0(Math.min(120, rows.length - shown.length))} more</button></div>`;
+    if (rows.length > shown.length) html += `<div class="cc-more"><button type="button" class="cc-btn" id="cc-more">Show ${n0(Math.min(LIM * 3 / 2, rows.length - shown.length))} more</button></div>`;
     $('cc-sbs').innerHTML = html;
-    const more = $('cc-more'); if (more) more.addEventListener('click', () => { st.lim += 120; drawSide(); });
+    const more = $('cc-more'); if (more) more.addEventListener('click', () => { st.lim += LIM * 3 / 2; drawSide(); });
     $('cc-sbs-h').textContent = !F.c.length ? `All ${n0(F.d.length)} statements, with nothing in today’s curriculum to set them against`
       : `${n0(F.dc.kept)} statements carry over closely, ${n0(F.dc.reworked)} are reworked and ${n0(F.dc.new)} are new`;
     // what the draft leaves out
