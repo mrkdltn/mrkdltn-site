@@ -515,6 +515,22 @@ def schools():
         json.dump(gone, open('site/explorer/data/noatt.json', 'w'), separators=(',', ':'))
         print(f'attendance: {len(gone)} of the Ofsted Explorer\'s {len(oepages)} schools have no attendance page')
     json.dump({'n': len(current), 'las': las, 'data': index}, open(os.path.join(OUT, 'schools.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    # A postcode typed into a search (front.js, search.js) finds the areas around it: for each postcode sector, the local
+    # authorities, constituencies and wards of the schools in it, most schools first (26 December 2026). Built from schools'
+    # own postcodes, so it says where the schools near a postcode are, never where the postcode itself lies. Fetched only
+    # when a search looks like a postcode. Areas with no page of their own are dropped by the page, which has the list.
+    from collections import Counter
+    sec = {}
+    for u in current:
+        m = meta[u]; parts = (m.get('postcode') or '').upper().split()
+        if len(parts) != 2 or not parts[1]:
+            continue
+        e = sec.setdefault(parts[0] + ' ' + parts[1][0], {'a': Counter(), 'c': Counter(), 'w': Counter()})
+        if m.get('la'): e['a'][m['la']] += 1
+        if m['pcon_code'].startswith('E14'): e['c'][m['pcon_code']] += 1
+        if m['ward_code'].startswith('E05'): e['w'][m['ward_code']] += 1
+    pcsec = {k: [[c for c, _ in v[x].most_common(3)] for x in ('a', 'c', 'w')] for k, v in sorted(sec.items())}
+    json.dump(pcsec, open(os.path.join(OUT, 'pcsec.json'), 'w'), separators=(',', ':'))
     for ph, d in dist.items():
         json.dump(d, open(os.path.join(OUT, f'dist_{ph}.json'), 'w'), separators=(',', ':'))
     names = {a['code']: a['name'] for a in csv.DictReader(open(os.path.join(RAW, 'areas.csv'), encoding='utf-8'))}

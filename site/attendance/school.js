@@ -436,7 +436,7 @@
   function more() { if (!S) return; kindsCard(); amongCard(); simTable(); resultsCard(); rankCard(); extras(); }
   function go() { random = false; const h = vs.length ? '#vs=' + vs.join(',') : ''; history.replaceState(null, '', AXsearch.href(urn, h)); stamp(); draw(); }
   function open(u, push) {
-    school(u).then((s) => s && withLa(s)).then((s) => { if (!s) { $('sx-name').textContent = 'School not found'; $('sx-meta').textContent = 'No school with that number is in the newest release. It may have closed or changed. Search for it by name below.'; $('sx-body').hidden = true; return; }
+    school(u).then((s) => s && withLa(s)).then((s) => { if (!s) { $('sx-name').textContent = 'School not found'; $('sx-meta').textContent = 'No school with that number is in the newest release of attendance figures. It may have closed, joined a trust under a new number, or have too few pupils to show. Search for it by name below.'; $('sx-body').hidden = true; return; }
       urn = String(u); S = s; if (push) random = false;
       // the address always names the school on screen, so a copied link opens the same school for the next person
       if (!push) history.replaceState(null, '', AXsearch.href(urn, vs.length ? '#vs=' + vs.join(',') : '')); vs = vs.filter((x) => x !== urn); $('sx-body').hidden = false; dist = null;

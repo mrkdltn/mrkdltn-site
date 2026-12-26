@@ -73,7 +73,7 @@
     var SUBJ = [['english', 'English', 'reading writing oracy drama'], ['mathematics', 'Mathematics', 'maths'], ['science', 'Science', 'biology chemistry physics'], ['art-and-design', 'Art and design', ''], ['citizenship', 'Citizenship', ''], ['computing', 'Computing', 'computer science'], ['design-and-technology', 'Design and technology', 'dt cooking'], ['geography', 'Geography', ''], ['history', 'History', ''], ['languages', 'Languages', 'french german spanish mfl'], ['music', 'Music', ''], ['physical-education', 'Physical education', 'pe sport']]
       .map(function (s) { return { href: '/curriculum/?s=' + s[0], name: s[1], key: norm(s[1] + ' ' + s[2]) }; });
     var WRITE = [].map.call(document.querySelectorAll('#writing .wcard'), function (a) { var t = a.querySelector('.t').textContent; return { href: a.getAttribute('href'), name: t, key: norm(t) }; });
-    var schools = null, areas = [], oe = new Set(), loading = null;
+    var schools = null, areas = [], oe = new Set(), loading = null, pcsec = null;
     function load() {
       if (loading) return loading;
       loading = Promise.all([get('/attendance/data/schools.json'), get('/attendance/data/groups.json'), get('/assets/home/oe.json')]).then(function (r) {
@@ -92,9 +92,13 @@
       var sc = schools.filter(all(t)).map(function (r) { return [r.nk.indexOf(ph) === 0 ? 2 : t.every(function (w) { return r.nk.indexOf(' ' + w) >= 0; }) ? 1 : 0, r]; })
         .sort(function (a, b) { return b[0] - a[0] || a[1].name.localeCompare(b[1].name) || a[1].sub.localeCompare(b[1].sub); }).map(function (x) { return x[1]; });
       var m = q.toUpperCase().replace(/\s+/g, '').match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d)[A-Z]{2}$/);   // a home postcode: schools in the same sector, then district
-      if (m && !sc.length) { var near = function (pre) { return schools.filter(function (r) { return r.pc.indexOf(pre) === 0; }); }; sc = near(m[1] + ' ' + m[2]); if (!sc.length) sc = near(m[1] + ' '); }
-      var ar = areas.filter(all(t)).sort(function (a, b) { return (b.key.indexOf(ph) === 0) - (a.key.indexOf(ph) === 0) || RANK[b.k] - RANK[a.k] || b.n - a.n; });
-      return { sc: sc, ar: ar, su: SUBJ.filter(all(t)), wr: WRITE.filter(all(t)), lead: ar.length && (ar[0].k === 'a' || ar[0].k === 'y') && ar[0].key.indexOf(ph) === 0 };
+      var ar = areas.filter(all(t)).sort(function (a, b) { return (b.key.indexOf(ph) === 0) - (a.key.indexOf(ph) === 0) || RANK[b.k] - RANK[a.k] || b.n - a.n; }), around = null;
+      if (m && !sc.length) { var near = function (pre) { return schools.filter(function (r) { return r.pc.indexOf(pre) === 0; }); }; sc = near(m[1] + ' ' + m[2]); if (!sc.length) sc = near(m[1] + ' ');
+        // and the areas those schools are in (pcsec.json, as the header's search does: sitefind.js)
+        var z = pcsec && (pcsec[m[1] + ' ' + m[2]] || pcsec[Object.keys(pcsec).filter(function (k) { return k.indexOf(m[1] + ' ') === 0; })[0]]);
+        if (z) { var by = function (k, id) { return areas.filter(function (a) { return a.k === k && a.id === id; })[0]; }; around = [].concat(z[1].map(function (id) { return by('c', id); }), z[0].map(function (id) { return by('a', id); }), z[2].map(function (id) { return by('w', id); })).filter(Boolean); } }
+      if (around && around.length) ar = around;
+      return { sc: sc, ar: ar, near: !!(around && around.length), su: SUBJ.filter(all(t)), wr: WRITE.filter(all(t)), lead: !!(around && around.length) || (ar.length && (ar[0].k === 'a' || ar[0].k === 'y') && ar[0].key.indexOf(ph) === 0) };
     }
     function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
     // choosing "your school" (mine.js) uses this same search: each result is then a single button
@@ -132,7 +136,7 @@
           if (x.ax) { var b = link(axPage(x.u), 'Attendance'); b.setAttribute('aria-label', 'Attendance: ' + x.name); l.append(b); }
           d.append(n, l); S.append(d); });
       }
-      var A = simple('Areas', r.ar.slice(0, 4), function (x) { return KIND[x.k] + ' · ' + x.n + (x.n === 1 ? ' school' : ' schools'); });
+      var A = simple(r.near ? 'The areas these schools are in' : 'Areas', r.ar.slice(0, r.near ? 6 : 4), function (x) { return KIND[x.k] + ' · ' + x.n + (x.n === 1 ? ' school' : ' schools'); });
       parts = [simple('Draft curriculum', r.su, function () { return 'Beside today’s'; })].concat(r.lead ? [A, S] : [S, A], [simple('Writing', r.wr)]).filter(Boolean);
       if (!parts.length) parts = [el('p', 'fnone', 'Nothing matches. Try a town, a postcode or a shorter name.')];
       parts.forEach(function (p) { list.append(p); }); list.hidden = false;
@@ -142,7 +146,8 @@
     function run() {
       var q = input.value.trim(); if (q.length < 2) { close(); status.textContent = ''; return; }
       if (!schools) { list.textContent = ''; list.append(el('p', 'fnone', 'Loading the list of schools…')); list.hidden = false; }
-      load().then(function () { if (input.value.trim() !== q) return; var r = find(q); if (r) render(r); else close(); })
+      var pc = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(q.toUpperCase()) && !pcsec ? get('/attendance/data/pcsec.json').then(function (j) { pcsec = j; }).catch(function () { pcsec = {}; }) : null;
+      Promise.all([load(), pc]).then(function () { if (input.value.trim() !== q) return; var r = find(q); if (r) render(r); else close(); })
         .catch(function () { list.textContent = ''; list.append(el('p', 'fnone', 'The list did not load. Check the connection and type again.')); list.hidden = false; });
     }
     input.addEventListener('focus', function () { load().catch(function () {}); if (input.value.trim().length > 1) run(); });

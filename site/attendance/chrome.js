@@ -82,6 +82,13 @@
   const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief') || !window.MDactions) return;
   const top = hero.querySelector('.ax-top') || hero, row = top.querySelector('.ax-head-row');
   const own = row ? [row.querySelector('#ax-pin'), row.querySelector('[id$="-another"]')].filter(Boolean) : [];
+  // a school page's Compare is eight screens down on a phone: a button here goes straight to it (docs/ux-tasks-2026-12.md, T6)
+  const cmp = document.getElementById('sx-cmp-c');
+  if (cmp) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn'; b.id = 'sx-cmp-go'; b.textContent = 'Compare';
+    b.title = 'Set this school beside up to three others';
+    // a jump, not a smooth scroll: sections passed on the way draw themselves as they come near and would push Compare away
+    b.addEventListener('click', () => { const q = document.getElementById('sx-q2'), to = () => cmp.scrollIntoView({block: 'start'}); to(); if (q) q.focus({preventScroll: true}); setTimeout(to, 250); setTimeout(to, 800); });
+    own.splice(own.length ? 1 : 0, 0, b); }
   const out = MDactions.row(top, {dark: true, own});
   if (row) { row.before(out.row); if (!row.children.length) row.remove(); }
 })();

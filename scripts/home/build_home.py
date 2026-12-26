@@ -273,7 +273,8 @@ def card(st):
 
 
 TRY = [('/attendance/group/?k=a&id=E08000035', 'Leeds'), ('/attendance/group/?k=y&id=cornwall', 'Cornwall'),
-       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random')]
+       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random'),
+       ('/guess/', 'Today’s Educated Guess')]          # the daily game had no way in from the first screen (docs/ux-tasks-2026-12.md, T8)
 KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', 'Expected standard'),
        ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement'), ('#5E78A8', 'No report card yet')]
 
@@ -427,8 +428,8 @@ def page():
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site-head band midnight"><div class="wrap">
   <a class="brand" href="/">Mark Dalton</a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav>
-</div></header>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
 <main id="main">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
     stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
