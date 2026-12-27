@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two children, one birthday · mrkdltn.com</title>
-<meta name="description" content="Choose two places in England. Two children are born there on the same day; follow the published averages for each place from birth to old age.">
+<meta name="description" content="Two postcodes, two children born on the same day. Follow the published averages for each neighbourhood and the schools near it, from birth to old age.">
 <link rel="canonical" href="https://mrkdltn.com/two/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mrkdltn.com">
 <meta property="og:title" content="Two children, one birthday">
-<meta property="og:description" content="Choose two places in England. Two children are born there on the same day; follow the published averages for each place from birth to old age.">
+<meta property="og:description" content="Two postcodes, two children born on the same day. Follow the published averages for each neighbourhood and the schools near it, from birth to old age.">
 <meta property="og:url" content="https://mrkdltn.com/two/">
 <meta property="og:image" content="https://mrkdltn.com/assets/cards/colophon.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,7 +24,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/assets/two.css">
-<link rel="preload" href="/assets/home/two.json" as="fetch" crossorigin>
+<link rel="preload" href="/assets/home/two/core.json" as="fetch" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="stone">
@@ -36,16 +36,21 @@
 <main id="main" class="tw">
 <section class="tw-hero band midnight"><div class="wrap">
   <h1>Two children, one birthday</h1>
-  <form class="tw-pick" id="tw-pick" onsubmit="return false"><span class="a"><label for="tw-a">One is born in</label><select id="tw-a"></select></span><span class="b"><label for="tw-b">One is born in</label><select id="tw-b"></select></span></form>
+  <div class="tw-top"><div class="tw-l">
+  <div class="tw-how2" role="group" aria-label="How to choose"><button type="button" id="tw-m1" aria-pressed="true">Pin on the map</button><button type="button" id="tw-m2" aria-pressed="false">Type postcodes</button></div>
+  <form class="tw-pick" id="tw-pick" hidden><div class="a"><label for="tw-a">One is born at</label><input id="tw-a" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" placeholder="Postcode"><p class="tw-at" id="tw-at-a"></p></div><div class="b"><label for="tw-b">One is born at</label><input id="tw-b" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" placeholder="Postcode"><p class="tw-at" id="tw-at-b"></p></div><button type="submit">Follow them</button></form>
+  <div class="tw-kids" id="tw-kids" role="group" aria-label="Which child to place"><button type="button" class="a" id="tw-ka" aria-pressed="true"><i></i><span><small>First child</small><b id="tw-na"></b></span></button><button type="button" class="b" id="tw-kb" aria-pressed="false"><i></i><span><small>Second child</small><b id="tw-nb"></b></span></button></div>
+  <p class="tw-err" id="tw-err" role="alert"></p>
   <p class="tw-sum" id="tw-sum" role="status"></p>
+  </div><div class="tw-r"><div class="tw-map" id="tw-map"></div><p class="tw-key2">Squares are the five primary and three secondary schools nearest each child.</p></div></div>
   <figure class="tw-thread" id="tw-thread"></figure>
-  <div class="tw-acts"><div data-md-actions="dark"></div><button type="button" id="tw-any">Two other places</button></div>
+  <div class="tw-acts"><div data-md-actions="dark"></div><button type="button" id="tw-any">Another pair</button></div>
 </div></section>
 <noscript><div class="wrap"><p>This page draws its figures with JavaScript.</p></div></noscript>
 <div class="wrap tw-life" id="tw-life"></div>
 <section class="wrap tw-turn" id="tw-turn"></section>
 <section class="wrap tw-how" id="tw-how"></section>
-</main><script src="/assets/pageact.js" defer></script><script src="/assets/two.js" defer></script>
+</main><script src="/assets/pageact.js" defer></script><script src="/assets/two-map.js" defer></script><script src="/assets/two.js" defer></script>
 <footer class="site-foot"><div class="wrap">
   <span>© 2026 mrkdltn.com. Views are my own.</span>
   <span><a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>

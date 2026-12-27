@@ -1,47 +1,123 @@
-"""Two children, one birthday (/two/): the figures for each local authority, one file for the page (site/assets/home/two.json).
+"""Two children, one birthday (/two/): two neighbourhoods, and the schools near each (site/assets/home/two/).
 
-Called by home_data.py in every build. Everything but absence comes from data/raw/places (scripts/fetch_two_children.py, run by hand each
-January); absence is the attendance tool's own file. Values keep three decimal places, so the page rounds a figure once and takes every gap
-from the stored values. Rules: published averages for places, never one school and never a forecast for a child; no cause is claimed; a
-figure that is missing says so on the page.
+Called by home_data.py in every build. Neighbourhood figures and the postcode lookup are fetched by scripts/fetch_neighbourhoods.py;
+school figures are the ones the two Explorers use. Writes
+  m/<n>.json   the neighbourhoods, in 128 files by the last digits of the code (SHARDS here and in two.js must agree)
+  pc/<AB1>.json  for each first half of a postcode, the second halves in each neighbourhood (so the page fetches a file by the first half only)
+  map.json     outlines (units of 50 m) and town names, for the map (two-map.js); drawn here, with no map service
+  list.json    names and districts, for the button that picks another pair; core.json, England's figures.
+Rules: the schools are the nearest five primaries and nearest three secondaries to the middle of the neighbourhood, whoever goes to them,
+pooled by pupils; no school is commented on; pooled groups under 10 pupils are left out; no cause is claimed.
 """
-import csv, json, os
+import csv, gzip, json, math, os, re, shutil
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 RAW = os.path.join(ROOT, 'data', 'raw')
-ALL = ['low', 'eyfs', 'phonics', 'tables', 'ks2', 'gcse', 'uni', 'pay', 'house']
-FSM = ['eyfs', 'phonics', 'tables', 'ks2', 'gcse', 'uni']
-ENG = 'E92000001'
+OUT = os.path.join(ROOT, 'site', 'assets', 'home', 'two')
+SHARDS, NP, NS, ENG = 128, 5, 3, 'E92000001'
+
+
+def rows(*p):
+    with open(os.path.join(RAW, *p), encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def pool(ss, k, w):
+    """A share pooled over schools by the pupils it is a share of; None where that is under 10 pupils."""
+    q = [(s[k], s[w]) for s in ss if s.get(k) is not None and s.get(w)]
+    n = sum(b for _, b in q)
+    return round(sum(a * b for a, b in q) / n, 3) if n >= 10 else None
+
+
+def schools():
+    geo = {r['urn']: (int(r['e']) * 100, int(r['n']) * 100) for r in rows('attendance', 'school_geo.csv')}
+    ab = rows('attendance', 'school_absence.csv'); last = max(r['period'] for r in ab)
+    ab = {r['urn']: (float(r['pa_n']), float(r['enrol'])) for r in ab if r['period'] == last}
+    res = {r['urn']: r for r in rows('ks2', 'ks2_schools.csv')}
+    P, S = {}, {}
+    def put(d, u, **k):
+        a = ab.get(u); d[u] = dict(k, u=u, xy=geo.get(u), pa=100 * a[0] / a[1] if a else None, en=a[1] if a else None)
+    for r in rows('ks2', 'ks2_model.csv'):
+        q = res.get(r['ks2_urn'] or r['urn']) or res.get(r['urn']) or {}
+        put(P, r['urn'], name=q.get('name', ''), r=num(q.get('rwm')), c=num(q.get('telig')), f=num(r['fsm']), n=num(r['pupils']), nn=r['nn'].split())
+    for r in rows('ks4_model_v3.csv'):
+        put(S, r['urn'], name=r['name'], r=num(r['em5']), c=num(r['pupils']), f=num(r['dis_pct']), n=num(r['pupils']), nn=r['nn'].split(), sel=r['selective'] == 'Selective')
+    for d in (P, S):                      # the 50 schools most like each one, pooled
+        for s in d.values():
+            s['sim'] = pool([d[u] for u in s['nn'] if u in d], 'r', 'c')
+    return P, S, last
+
+
+def nearest(d, k):
+    ok = [s for s in d.values() if s['xy'] and s['r'] is not None and s['c'] and s['sim'] is not None and s['f'] is not None]
+    grid = {}
+    for s in ok:
+        grid.setdefault((s['xy'][0] // 5000, s['xy'][1] // 5000), []).append(s)
+    def f(e, n):
+        cx, cy, rad = e // 5000, n // 5000, 1
+        while True:
+            c = [s for i in range(cx - rad, cx + rad + 1) for j in range(cy - rad, cy + rad + 1) for s in grid.get((i, j), ())]
+            c = sorted((math.hypot(s['xy'][0] - e, s['xy'][1] - n), s['u'], s) for s in c)
+            if len(c) >= k and c[k - 1][0] <= rad * 5000:
+                return [(x, s) for x, _, s in c[:k]]
+            rad += 1
+    return f
 
 
 def main():
-    v, per = {}, {}
-    def put(code, key, x):
-        v.setdefault(code, {})[key] = round(float(x), 3)
-    for k in ALL + ['life']:
-        with open(os.path.join(RAW, 'places', 'two_%s.csv' % k), encoding='utf-8') as f:
-            for r in csv.DictReader(f):
-                per[k] = r['period']
-                put(r['code'], {'all': k, 'fsm': k + '_f', 'm': 'lm', 'f': 'lf'}[r['group']], r['value'])
-    with open(os.path.join(RAW, 'attendance', 'la_groups.csv'), encoding='utf-8') as f:
-        rows = [r for r in csv.DictReader(f) if r['phase'] == 'S' and r['group'] in ('all', 'fsm')]
-    last = max(r['period'] for r in rows)
-    for r in rows:
-        if r['period'] == last and int(r['enrol']) >= 100:
-            put(r['code'], 'pa' if r['group'] == 'all' else 'pa_f', float(r['pa']) / 100)
-    per['pa'] = last
-    with open(os.path.join(RAW, 'attendance', 'areas.csv'), encoding='utf-8') as f:
-        name = {r['code']: r['name'] for r in csv.DictReader(f) if r['level'] == 'la'}
-    las = {c: v[c] for c in name if 'gcse' in v.get(c, {}) and 'ks2' in v[c]}
-    assert len(las) >= 150, len(las)
-    assert set(ALL + [k + '_f' for k in FSM] + ['pa', 'pa_f', 'lm', 'lf']) <= set(v[ENG]), 'an England figure is missing'
-    for c, d in las.items():
-        for k, x in d.items():
-            assert (0 < x <= 25) if k.startswith('tables') else (60 < x < 100) if k in ('lm', 'lf') else (15000 < x < 150000) if k == 'pay' else (1 < x < 45) if k == 'house' else 0 < x < 100, (c, k, x)
-    out = {'per': per, 'eng': v[ENG], 'la': [dict(c=c, n=name[c], **las[c]) for c in sorted(las, key=lambda c: name[c])]}
-    with open(os.path.join(ROOT, 'site', 'assets', 'home', 'two.json'), 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    miss = {k: sum(k not in d for d in las.values()) for k in ALL + ['pa', 'lm']}
-    print('two children: %d local authorities; missing %s' % (len(las), {k: n for k, n in miss.items() if n}))
+    P, S, last = schools(); np, ns = nearest(P, NP), nearest(S, NS)
+    M, eng = {}, None
+    keep = ['low', 'lm', 'lm_ci', 'lf', 'lf_ci', 'inc', 'inc_ci', 'price', 'he']
+    for r in rows('places', 'msoa.csv'):
+        d = {k: num(r[k]) for k in keep if r[k] != ''}
+        if r['code'] == ENG:
+            eng = d; continue
+        d.update(t=r['name'], d=r['district'], x=int(r['e']), y=int(r['n']))
+        for key, near in (('p', np(int(r['e']), int(r['n']))), ('s', ns(int(r['e']), int(r['n'])))):
+            ss = [s for _, s in near]
+            d[key] = {'f': pool(ss, 'f', 'n'), 'pa': pool(ss, 'pa', 'en'), 'r': pool(ss, 'r', 'c'), 'sim': pool(ss, 'sim', 'c'),
+                      'km': round(near[-1][0] / 1000, 1), 'sch': [[int(s['u']), s['name'], s['xy'][0], s['xy'][1]] for s in ss]}
+            if any(s.get('sel') for s in ss):
+                d[key]['sel'] = 1
+        M[r['code']] = d
+    assert len(M) == 6856 and eng, len(M)
+    for key, d in (('p', P), ('s', S)):
+        v = list(d.values()); eng[key] = {'f': pool(v, 'f', 'n'), 'pa': pool(v, 'pa', 'en'), 'r': pool(v, 'r', 'c')}
+    v = sorted(m['price'] for m in M.values()); eng['price_mid'] = v[len(v) // 2]
+    v = sorted(m['inc'] for m in M.values()); eng['inc_mid'] = v[len(v) // 2]
+    shutil.rmtree(OUT, ignore_errors=True)
+    for x in ('m', 'pc'):
+        os.makedirs(os.path.join(OUT, x))
+    def dump(o, *p):
+        with open(os.path.join(OUT, *p), 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
+    sh = {}
+    for c, d in M.items():
+        sh.setdefault(int(c[3:]) % SHARDS, {})[c] = d
+    for i, d in sh.items():
+        dump(d, 'm', '%d.json' % i)
+    dump(eng, 'core.json')
+    ds = sorted({d['d'] for d in M.values()}); ix = {d: i for i, d in enumerate(ds)}
+    dump({'d': ds, 'm': [[c, d['t'], ix[d['d']]] for c, d in sorted(M.items())]}, 'list.json')
+    with gzip.open(os.path.join(RAW, 'places', 'map.json.gz'), 'rt', encoding='utf-8') as f:
+        mp = json.load(f)
+    big = {'London': 0, 'Birmingham': 1, 'Manchester': 2, 'Liverpool': 3, 'Leeds': 4, 'Newcastle upon Tyne': 5, 'Bristol': 6, 'Norwich': 7, 'Plymouth': 8, 'Nottingham': 9, 'Southampton': 10, 'Sheffield': 11}
+    towns = [['London', 10600, 3608, 99999]] + [[re.sub(r' \(.*\)$', '', t[0])] + t[1:] for t in mp['t'] if t[3] >= 60]
+    towns.sort(key=lambda t: (big.get(t[0], 99), -t[3]))
+    dump({'n': [M[c]['t'] for c in sorted(M)], 'c': [int(c[3:]) for c in sorted(M)], 'g': [mp['m'][c] for c in sorted(M)], 't': towns}, 'map.json')
+    n = 0
+    with gzip.open(os.path.join(RAW, 'places', 'postcodes.gz'), 'rt') as f:
+        for line in f:
+            a, *g = line.strip().split('|'); g = [x.split(':') for x in g if x.split(':')[0] in M]; n += 1
+            dump(dict(g), 'pc', a + '.json')
+    print('two children: %d neighbourhoods, %d first halves of postcodes, absence %s' % (len(M), n, last))
+    return M, eng
 
 
 if __name__ == '__main__':
