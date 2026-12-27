@@ -3,8 +3,8 @@
 A neighbourhood is a Middle layer Super Output Area (2021): 6,856 in England, about 8,000 people each, with the House of Commons
 Library's names. Writes data/raw/places/msoa.csv (one row each) and postcodes.gz (every live English postcode's neighbourhood, a line for
 each first half: AB1|E0200....:1AA1AB...|...), msoa_area.csv (its district, and the council area that runs education there), map.json.gz (outlines and town names),
-council.csv (age 5, which the DfE publishes no lower than a district; phonics and times tables, no lower than a council area), teachers.csv (each school's teachers and
-those still there a year later, three years added up) and teaching.json (who teaches which subject, published for England only). The postcode file is the ONS's; no postcode a visitor types is ever sent to it.
+council.csv (age 5, which the DfE publishes no lower than a district; phonics and times tables, no lower than a council area), teachers.csv (each school's teachers,
+those still there a year later and those who had left state schools, three years added up) and teaching.json (who teaches which subject, published for England only). The postcode file is the ONS's; no postcode a visitor types is ever sent to it.
 """
 import concurrent.futures as cf, csv, gzip, io, json, os, re, sys, urllib.request, zipfile
 import openpyxl
@@ -174,7 +174,7 @@ def council():
 
 
 def teachers():
-    """Teachers still at the same school a year later. A year when over half of a school's teachers are down as leaving state schools
+    """Teacher turnover: who was still at the same school a year later, and who had left state schools. A year when over half of a school's teachers are down as leaving state schools
     altogether (about 9% do in England) is left out: it looks like a missing return, and it would swamp the schools it is pooled with."""
     pub = 'b318967f-2931-472a-93f2-fbed1e181e6a'; R, d = dataset(pub, 'Teacher turnover - school level')
     ys = sorted({r['time_period'] for r in R})[-3:]; out, odd = {}, 0
@@ -183,9 +183,9 @@ def teachers():
             n, stay, left = (float(r[k]) for k in ('teacher_fte_in_census_year', 'remained_in_the_same_school', 'left_the_state_funded_system'))
             if n and left > n / 2:
                 odd += 1; continue
-            o = out.setdefault(r['school_urn'], [0, 0]); o[0] += n; o[1] += stay
+            o = out.setdefault(r['school_urn'], [0, 0, 0]); o[0] += n; o[1] += stay; o[2] += left
     with open(os.path.join(OUT, 'teachers.csv'), 'w', encoding='utf-8', newline='') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow(['urn', 'fte', 'stay']); w.writerows([u, round(a, 1), round(b, 1)] for u, (a, b) in sorted(out.items()) if a)
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['urn', 'fte', 'stay', 'left']); w.writerows([u, round(a, 1), round(b, 1), round(c, 1)] for u, (a, b, c) in sorted(out.items()) if a)
     S, e = dataset(pub, 'Subjects taught and Specialist teachers and hours'); per = max(r['time_period'] for r in S)
     hrs = {r['subject']: float(r['hours_percentage']) for r in S if r['time_period'] == per and r['year_group'] == '7 to 13' and r['qualified_status'] == 'Qualified teacher'
            and r['highest_subject_qualification'] == 'Any relevant post A level qualification' and r['hours_percentage'].replace('.', '').isdigit()}

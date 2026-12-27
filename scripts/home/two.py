@@ -40,10 +40,10 @@ def schools():
     ab = rows('attendance', 'school_absence.csv'); last = max(r['period'] for r in ab)
     ab = {r['urn']: (float(r['pa_n']), float(r['enrol'])) for r in ab if r['period'] == last}
     res = {r['urn']: r for r in rows('ks2', 'ks2_schools.csv')}
-    tch = {r['urn']: (float(r['fte']), float(r['stay'])) for r in rows('places', 'teachers.csv')}
+    tch = {r['urn']: (float(r['fte']), float(r['stay']), float(r['left'])) for r in rows('places', 'teachers.csv')}
     P, S = {}, {}
     def put(d, u, **k):
-        a, t = ab.get(u), tch.get(u); d[u] = dict(k, u=u, st=100 * t[1] / t[0] if t else None, te=t[0] if t else None, xy=geo.get(u), pa=100 * a[0] / a[1] if a else None, en=a[1] if a else None)
+        a, t = ab.get(u), tch.get(u); d[u] = dict(k, u=u, to=100 * (1 - t[1] / t[0]) if t else None, lv=100 * t[2] / t[0] if t else None, te=t[0] if t else None, xy=geo.get(u), pa=100 * a[0] / a[1] if a else None, en=a[1] if a else None)
     for r in rows('ks2', 'ks2_model.csv'):
         q = res.get(r['ks2_urn'] or r['urn']) or res.get(r['urn']) or {}
         put(P, r['urn'], name=q.get('name', ''), r=num(q.get('rwm')), c=num(q.get('telig')), f=num(r['fsm']), n=num(r['pupils']), nn=r['nn'].split())
@@ -93,12 +93,12 @@ def main():
             if any(s.get('sel') for s in ss):
                 d[key]['sel'] = 1
             if key == 's':
-                d[key]['st'] = pool(ss, 'st', 'te')
+                d[key].update(to=pool(ss, 'to', 'te'), lv=pool(ss, 'lv', 'te'))
         M[r['code']] = d
     assert len(M) == 6856 and eng, len(M)
     for key, d in (('p', P), ('s', S)):
         v = list(d.values()); eng[key] = {'f': pool(v, 'f', 'n'), 'pa': pool(v, 'pa', 'en'), 'r': pool(v, 'r', 'c')}
-    eng['s']['st'] = pool(list(S.values()), 'st', 'te')
+    eng['s'].update(to=pool(list(S.values()), 'to', 'te'), lv=pool(list(S.values()), 'lv', 'te'))
     with open(os.path.join(RAW, 'places', 'teaching.json'), encoding='utf-8') as f:
         h = json.load(f)['hours']; eng['hours'] = {k: h[k] for k in ('Mathematics', 'English', 'Physics')}
     v = sorted(m['price'] for m in M.values()); eng['price_mid'] = v[len(v) // 2]
