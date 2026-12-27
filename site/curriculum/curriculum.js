@@ -9,7 +9,7 @@
   const KS = ['KS1', 'KS2', 'KS3', 'KS4'];
   const KSN = {KS1: 'key stage 1', KS2: 'key stage 2', KS3: 'key stage 3', KS4: 'key stage 4', all: 'all key stages'};
   const KSNum = {KS1: 'Key stage 1', KS2: 'Key stage 2', KS3: 'Key stage 3', KS4: 'Key stage 4'};
-  const BANDS = [['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New in the draft'], ['gone', 'Not in the draft']];
+  const BANDS = [['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New in the draft'], ['gone', 'No close match found']];
   const BL = Object.fromEntries(BANDS);
   const COL = {kept: '#0B1A2E', reworked: '#55627A', related: '#B9C1CE', new: '#C9A24B', gone: '#F1ECE0', cur: '#8A96A8', dr: '#0B1A2E'};
   const TABS = [['overview', 'Overview'], ['side', 'Side by side'], ['progression', 'Progression'], ['strands', 'Strands'], ['play', 'Draft or today?'], ['all', 'All subjects'], ['method', 'Method']];
@@ -333,10 +333,10 @@
       + k('Statements in the draft', n0(d.length), F.hasCur ? `${n0(c.length)} now` : 'none now')
       + k('Words in the draft', n0(F.dw), F.hasCur ? `${n0(F.cw)} now` : 'none now')
       + k('New in the draft', pct(dc.new, d.length), `${n0(dc.new)} statements with no counterpart`)
-      + (F.hasCur && c.length ? k('Not in the draft', pct(cc.gone, c.length), `${n0(cc.gone)} of today’s statements`) : '');
+      + (F.hasCur && c.length ? k('No close match found', pct(cc.gone, c.length), `${n0(cc.gone)} of today’s statements${handNote() ? '. ' + handNote() : ''}`) : '');
     $('cc-ov-read').innerHTML = !F.hasCur ? `Relationships, sex and health education is not part of the current national curriculum’s programmes of study; it is taught under separate statutory guidance, which this tool does not compare. The draft brings it into the national curriculum, so every statement here counts as new to it.`
       : !c.length ? `Today’s curriculum has no ${subjIn()} ${atStage()}, so everything the draft sets out there is new to the national curriculum.`
-      : `Of the draft’s <b>${n0(d.length)}</b> statements, <b>${n0(dc.kept)}</b> carry over the current curriculum closely, <b>${n0(dc.reworked)}</b> rework it, <b>${n0(dc.related)}</b> share only a theme with something in it and <b>${n0(dc.new)}</b> are new. Of today’s <b>${n0(c.length)}</b> statements, <b>${n0(cc.kept + cc.reworked)}</b> have a counterpart in the draft and <b>${n0(cc.gone)}</b> have nothing close.`;
+      : `Of the draft’s <b>${n0(d.length)}</b> statements, <b>${n0(dc.kept)}</b> carry over the current curriculum closely, <b>${n0(dc.reworked)}</b> rework it, <b>${n0(dc.related)}</b> share only a theme with something in it and <b>${n0(dc.new)}</b> are new. Of today’s <b>${n0(c.length)}</b> statements, <b>${n0(cc.kept + cc.reworked)}</b> have a counterpart in the draft and for <b>${n0(cc.gone)}</b> no close match was found.`;
     takeaways(F);
     drawMix(F);
     $('cc-words').closest('section').hidden = !F.hasCur;
@@ -372,8 +372,8 @@
       const nw = strandCounts(d, 'new');
       if (dc.new) L.push(`<b>Where the new content is.</b> ${nw.slice(0, 3).map(([s, n]) => `${cap(s)} (${n0(n)} of ${n0(d.filter((r) => r.st === s).length)})`).join('; ')}${nw.length > 3 ? `, and ${words(nw.length - 3)} other strand${nw.length - 3 > 1 ? 's' : ''}` : ''}.`);
       const gw = strandCounts(c, 'gone');
-      L.push(cc.gone ? `<b>Left out.</b> ${n0(cc.gone)} of today’s ${n0(c.length)} statements have nothing close in the draft${gw.length ? `, most in ${lc(gw[0][0])}` : ''}. ${cc.related ? `A further ${n0(cc.related)} have only a loosely related statement there.` : ''}`
-        : `<b>Left out.</b> Every one of today’s ${n0(c.length)} statements has at least a related statement in the draft${cc.related ? `, though ${n0(cc.related)} only loosely` : ''}.`);
+      L.push(cc.gone ? `<b>No close match.</b> For ${n0(cc.gone)} of today’s ${n0(c.length)} statements the tool found no close match in the draft${gw.length ? `, most in ${lc(gw[0][0])}` : ''}. ${handNote() ? `That does not mean they were dropped. ${handNote()}.` : ''} ${cc.related ? `A further ${n0(cc.related)} have only a loosely related statement there.` : ''}`
+        : `<b>No close match.</b> Every one of today’s ${n0(c.length)} statements has at least a related statement in the draft${cc.related ? `, though ${n0(cc.related)} only loosely` : ''}.`);
       const mv = moves().filter((m) => st.ks === 'all' || m.to === st.ks || m.from === st.ks);
       const later = mv.filter((m) => m.dir > 0), earlier = mv.filter((m) => m.dir < 0);
       if (later.length || earlier.length) {
@@ -431,7 +431,7 @@
     $('cc-key').innerHTML = keyHTML(['kept', 'reworked', 'related', 'new', 'gone']);
     X.put('cc-mix', F.d.length + F.c.length ? () => ({cols: [{t: 'Match'}, cnt('Draft statements'), pcol('Share of the draft'), cnt('Today’s statements'), pcol('Share of today’s')],
       rows: BANDS.map(([k, l]) => { const d = k === 'gone' || !F.d.length ? null : F.dc[k], c = k === 'new' || !F.c.length ? null : F.cc[k]; return {cells: [l, d, d == null ? null : share(d, F.d.length), c, c == null ? null : share(c, F.c.length)]}; })
-        .concat({me: true, cells: ['All statements', F.d.length, null, F.c.length, null]}), note: '“New” applies only to the draft, and “Not in the draft” only to today’s curriculum.'}) : null);
+        .concat({me: true, cells: ['All statements', F.d.length, null, F.c.length, null]}), note: '“New” applies only to the draft, and “No close match found” only to today’s curriculum.'}) : null);
     const cp = F.dc.kept + F.dc.reworked;
     $('cc-mix-h').textContent = !F.c.length ? 'Everything here is new to the national curriculum'
       : `${cap(words(Math.round(cp / Math.max(F.d.length, 1) * 10)))} in ten of the draft’s statements have a counterpart today; ${pct(F.cc.kept + F.cc.reworked, F.c.length)} of today’s have one in the draft`;
@@ -537,9 +537,9 @@
     // what the draft leaves out
     const gone = st._gone = orderRows(F.c.filter((r) => r.b === 'gone')); X.put('cc-gone');
     $('cc-gone-h').textContent = !F.c.length ? 'Nothing to compare at this stage'
-      : gone.length ? `${cap(words(gone.length))} of today’s ${n0(F.c.length)} statements have nothing close in the draft` : `Every one of today’s ${n0(F.c.length)} statements has something close in the draft`;
+      : gone.length ? `No close match was found for ${n0(gone.length)} of today’s ${n0(F.c.length)} statements` : `Every one of today’s ${n0(F.c.length)} statements has something close in the draft`;
     $('cc-gone').innerHTML = gone.length ? '<div class="cc-head" aria-hidden="true"><span>Today’s curriculum</span><span style="text-align:center">Match</span><span>Closest in the draft</span></div>'
-      + gone.map((r) => { const o = r.m ? byId[r.m] : null; return `<div class="cc-row"><div class="cc-cur">${o ? marked(r.t, o.t) : esc(r.t)}<span class="cc-meta">${esc(stageText(r))}${r.st && r.st !== '(general)' ? ' · ' + esc(r.st) : ''}</span></div><div class="cc-mid"><span class="cc-badge"><i class="cc-sw gone"></i>${BL.gone}</span>${o ? `<span class="cc-sc">meaning ${r.s.toFixed(2)} · words ${r.x.toFixed(2)}</span>` : ''}</div><div class="cc-dr cc-cur none">${o ? 'Closest: ' + marked(o.t, r.t) + `<span class="cc-meta">${esc(stageText(o))}</span>` : 'Nothing in the draft'}</div></div>`; }).join('') : '';
+      + gone.map((r) => { const o = r.m ? byId[r.m] : null; return `<div class="cc-row"><div class="cc-cur">${o ? marked(r.t, o.t) : esc(r.t)}<span class="cc-meta">${esc(stageText(r))}${r.st && r.st !== '(general)' ? ' · ' + esc(r.st) : ''}</span></div><div class="cc-mid"><span class="cc-badge"><i class="cc-sw gone"></i>${BL.gone}</span>${o ? `<span class="cc-sc">meaning ${r.s.toFixed(2)} · words ${r.x.toFixed(2)}</span>` : ''}</div><div class="cc-dr cc-cur none">${o ? 'Closest: ' + marked(o.t, r.t) + `<span class="cc-meta">${esc(stageText(o))}</span>` : 'No close match found'}</div></div>`; }).join('') : '';
     // aims
     const A = D.aims || {d: [], c: []};
     $('cc-aims-h').textContent = !A.c.length ? `The draft sets ${words(A.d.length)} aims for ${subjIn()}` : `${cap(words(A.d.filter((a) => a.b === 'kept' || a.b === 'reworked').length))} of the draft’s ${words(A.d.length)} aims carry over or rework one of today’s ${words(A.c.length)}`;
@@ -723,12 +723,12 @@
   function drawFlow(F) {
     const host = $('cc-flow');
     if (!F.c.length) { X.put('cc-flow', null); host.innerHTML = '<p class="cc-empty">Nothing in today’s curriculum at this stage to trace.</p>'; $('cc-flow-h').textContent = 'No current strands to trace from'; return; }
-    const NEWN = 'New, or only loosely related', GONE = 'Not in the draft';
+    const NEWN = 'New, or only loosely related', GONE = 'No close match found';
     const links = new Map(), add = (a, b) => { const k = a + '\u0001' + b; links.set(k, (links.get(k) || 0) + 1); };
     F.d.forEach((r) => { if ((r.b === 'kept' || r.b === 'reworked') && byId[r.m]) add(byId[r.m].st, r.st); else add(NEWN, r.st); });
     F.c.forEach((r) => { if (r.b === 'gone') add(r.st, GONE); });
     X.put('cc-flow', () => ({cols: [{t: 'From, in today’s curriculum'}, {t: 'To, in the draft'}, cnt('Statements')], rows: [...links.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({cells: k.split('\u0001').concat(v)})),
-      note: 'Draft statements, except the rows ending “Not in the draft”, which count today’s.'}));
+      note: 'Draft statements, except the rows ending “No close match found”, which count today’s.'}));
     const L = new Map(), R = new Map();
     links.forEach((v, k) => { const [a, b] = k.split('\u0001'); L.set(a, (L.get(a) || 0) + v); R.set(b, (R.get(b) || 0) + v); });
     const order = (M, last) => [...M.entries()].sort((a, b) => (a[0] === last) - (b[0] === last) || b[1] - a[1]);
@@ -765,11 +765,11 @@
     const cross = [...links.entries()].filter(([k]) => { const [a, b] = k.split('\u0001'); return a !== NEWN && b !== GONE && a !== b; }).reduce((t, [, v]) => t + v, 0);
     const matched = [...links.entries()].filter(([k]) => { const [a, b] = k.split('\u0001'); return a !== NEWN && b !== GONE; }).reduce((t, [, v]) => t + v, 0);
     $('cc-flow-h').textContent = matched ? `${pct(matched - cross, matched)} of matched content stays in a strand of the same name; the rest is regrouped` : 'Nothing here is matched to today’s curriculum';
-    if (!$('cc-flow-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-flow-key'; k.innerHTML = '<span><i class="cc-sw kept"></i>Same strand name</span><span><i class="cc-sw reworked"></i>Regrouped</span><span><i class="cc-sw new"></i>New, or only loosely related</span><span><i class="cc-sw related"></i>Not in the draft</span>'; host.after(k); }
+    if (!$('cc-flow-key')) { const k = document.createElement('div'); k.className = 'cc-key'; k.id = 'cc-flow-key'; k.innerHTML = '<span><i class="cc-sw kept"></i>Same strand name</span><span><i class="cc-sw reworked"></i>Regrouped</span><span><i class="cc-sw new"></i>New, or only loosely related</span><span><i class="cc-sw related"></i>No close match found</span>'; host.after(k); }
   }
 
   function flowRows(F, a, b) {
-    const NEWN = 'New, or only loosely related', GONE = 'Not in the draft';
+    const NEWN = 'New, or only loosely related', GONE = 'No close match found';
     if (b === GONE) return F.c.filter((r) => r.b === 'gone' && (a == null || r.st === a));
     if (a === GONE) return [];
     return F.d.filter((r) => {
@@ -780,7 +780,7 @@
   }
 
   /* ---------- size of change: every subject, counted afresh from its statements (scripts/curriculum_change.py) ---------- */
-  const CH_COLS = [['cw', 'Words today'], ['dw', 'Words in the draft'], ['cn', 'Statements today'], ['dn', 'Statements in the draft'], ['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New'], ['gone', 'Not in the draft'], ['listed', 'Listed items']];
+  const CH_COLS = [['cw', 'Words today'], ['dw', 'Words in the draft'], ['cn', 'Statements today'], ['dn', 'Statements in the draft'], ['kept', 'Carried over'], ['reworked', 'Reworked'], ['related', 'Related only'], ['new', 'New'], ['gone', 'No close match found'], ['listed', 'Listed items']];
   let CH = null, chKs = 'all';
   async function drawChange() {
     if (!CH) { if (!cache.change) cache.change = getJSON('/curriculum/data/change.json').catch(() => null); CH = await cache.change; if (!CH) return; }
@@ -874,7 +874,7 @@
 <tr><td><i class="cc-sw kept"></i> Carried over</td><td>wording ${b.keep_lex} or more, or meaning ${b.keep_sem} or more with wording ${b.keep_sem_lex} or more</td></tr>
 <tr><td><i class="cc-sw reworked"></i> Reworked</td><td>meaning ${b.rew_sem} or more, or meaning ${b.rew_sem2} or more with wording ${b.rew_lex2} or more, or wording ${b.rew_lex} or more</td></tr>
 <tr><td><i class="cc-sw related"></i> Related only</td><td>meaning ${b.rel_sem} or more, or wording ${b.rel_lex} or more: the same topic, not a counterpart</td></tr>
-<tr><td><i class="cc-sw new"></i> New / <i class="cc-sw gone"></i> Not in the draft</td><td>below that</td></tr></table>
+<tr><td><i class="cc-sw new"></i> New / <i class="cc-sw gone"></i> No close match found</td><td>below that</td></tr></table>
 <p><b>Sets.</b> One broad statement is often split into several narrower ones, which no one-to-one match can see. So a statement with no single counterpart is also compared with the two or three closest statements of the other curriculum read together (each at least ${IDX.bands.set_member} on meaning by itself), and with a statement read together with its sub-statements. If the set passes the same rules, the set becomes its counterpart, shown as reworked and marked “(set)”, with every member listed in the side-by-side view.</p>
 <p>The thresholds were first set by reading samples of pairs in English, computing, history, art and mathematics, then retuned on the hand check below, choosing the rule on half the checked pairs and testing it on the other half.</p>
 ${checkHTML()}
@@ -883,14 +883,14 @@ ${checkHTML()}
 <li><b>Shared content</b> (0 to 100): the share of the draft’s statements with a counterpart (carried over or reworked) today, and the share of today’s with one in the draft, combined as a harmonic mean, so a high score needs both. A key stage’s score counts statements taught in it.</li>
 <li><b>Timing</b>: for each draft statement with a counterpart, the key stage it sits in now against the key stage it sits in the draft.</li>
 <li><b>Year by year</b> (primary English, mathematics and science, which both curricula set out by year or pair of years): the same, by year. A statement and its counterpart are in the same year when their years overlap, so a draft statement for years 3 and 4 is in the same year as today’s year 4. Choosing a year shows every statement set out for that year or a pair of years that includes it, with statements for a whole key stage alongside.</li>
-<li><b>Size of change</b> (All subjects): for each subject and key stage, the words and statutory statements in each curriculum, and how many of the draft’s statements are carried over, reworked (reworded), related only or new (added), and how many of today’s are not in the draft (removed). A statement set out across two key stages counts in each. The figures are counted afresh from the statements by <code>scripts/curriculum_change.py</code>, and a test checks they agree with the matching. In languages, the draft’s word list items and sounds are given as listed items, not matched; the <a href="/curriculum/languages/">Languages lists</a> page shows them.</li>
-<li><b>Downloads</b>: the bar under each chart shows its figures as a table and saves the chart as an image (PNG) or the figures as CSV. The side-by-side statements, the statements not in the draft, any list opened from a chart and the all-subjects tables can be saved as CSV too. Lists of statements carry each statement’s match, its counterpart and both similarity scores, and every row of a CSV names its source.</li>
+<li><b>Size of change</b> (All subjects): for each subject and key stage, the words and statutory statements in each curriculum, and how many of the draft’s statements are carried over, reworked (reworded), related only or new (added), and for how many of today’s no close match was found. A statement set out across two key stages counts in each. The figures are counted afresh from the statements by <code>scripts/curriculum_change.py</code>, and a test checks they agree with the matching. In languages, the draft’s word list items and sounds are given as listed items, not matched; the <a href="/curriculum/languages/">Languages lists</a> page shows them.</li>
+<li><b>Downloads</b>: the bar under each chart shows its figures as a table and saves the chart as an image (PNG) or the figures as CSV. The side-by-side statements, the statements with no close match, any list opened from a chart and the all-subjects tables can be saved as CSV too. Lists of statements carry each statement’s match, its counterpart and both similarity scores, and every row of a CSV names its source.</li>
 <li><b>Builds on</b> (0 to 100): for each statement in a key stage, the meaning similarity of the closest statement in the key stage before, averaged. <b>Fresh</b>: the share of a key stage’s statements with no statement in any earlier key stage at a meaning of ${b.rew_sem2} or more. Both are computed within one curriculum, so the two curricula can be compared stage by stage.</li>
 <li><b>Words that rose and fell</b>: each word’s use in the draft against today’s, as a log-odds ratio with an informative Dirichlet prior (Monroe, Colaresi and Quinn, 2008), shown where the z-score is beyond 1.96. A single key stage is judged against the whole subject’s use of each word; where that leaves fewer than four words, the subject’s list is shown instead.</li>
 </ul>
 <h3>What to bear in mind</h3>
 <ul>
-<li>The two texts are written differently. The draft breaks content into finer statements, so a broad statement of today’s curriculum can be spread across several narrower ones and look “not in the draft” when its content has been divided up. Read each against the draft as a whole.</li>
+<li>The two texts are written differently. The draft breaks content into finer statements, so a broad statement of today’s curriculum can be spread across several narrower ones and show “no close match found” when its content has been divided up. Read each against the draft as a whole.</li>
 <li>Similarity is measured on wording and meaning, by a model; a pair can be close in words and different in demand. Use the side-by-side view to read the statements themselves.</li>
 <li>Today’s current curriculum points to appendices for spelling and grammar (English) and to lists elsewhere; those appendices are not compared.</li>
 <li>Relationships, sex and health education has no programme of study in today’s national curriculum; it is taught under separate statutory guidance, which is not compared here.</li>
@@ -898,6 +898,7 @@ ${checkHTML()}
 </ul>
 <h3>Change log</h3>
 <ul>
+<li>27 December 2026: “Not in the draft” now reads “No close match found”, with the hand check beside the count. The matching and the figures are unchanged.</li>
 <li>4 December 2026: Size of change table on All subjects; Languages lists page; Method updated.</li>
 <li>3 December 2026: gaps marked on the selectors (key stages, parts, years).</li>
 <li>1 December 2026: GCSE and Threads pages; year by year for primary English, mathematics and science; downloads.</li>
@@ -909,14 +910,15 @@ ${checkHTML()}
   }
 
   function checkRate(k) { const c = IDX.check && IDX.check.bands[k]; return c && c.n ? Math.round(100 * c.counterpart / c.n) : null; }
+  function handNote() { const c = IDX.check && IDX.check.bands['gone/c']; return c && c.n ? `In a hand check across subjects, ${n0(c.counterpart)} of ${n0(c.n)} had a counterpart after all` : ''; }
   function checkHTML() {
     const C = IDX.check; if (!C) return '';
     const row = (k, label) => { const c = C.bands[k]; return c ? `<tr><td>${label}</td><td>${n0(c.n)}</td><td>${n0(c.counterpart)} (${Math.round(100 * c.counterpart / c.n)}%)</td></tr>` : ''; };
     return `<h3>Checked by hand</h3>
 <p>${esc(C.how)} A reviewer’s “Same” or “Reworked” counts as a true counterpart. With the bands as published, the tool and the reviewers agree on whether a pair is a counterpart for <b>${C.agree}%</b> of pairs. When the tool says a statement has a counterpart (carried over or reworked), the reviewers agree <b>${C.precision}%</b> of the time; of the pairs the reviewers judged counterparts, the tool finds <b>${C.recall}%</b>.</p>
 <table><tr><th>Band given by the tool</th><th>Pairs checked</th><th>Judged a true counterpart</th></tr>
-${row('kept/d', 'Carried over')}${row('reworked/d', 'Reworked')}${row('related/d', 'Related only (draft)')}${row('new/d', 'New in the draft')}${row('related/c', 'Related only (today)')}${row('gone/c', 'Not in the draft')}</table>
-<p>So the tool is cautious: what it calls carried over or reworked can be relied on, but some of what it calls new, related only or not in the draft has a counterpart a teacher would recognise, often because one broad statement has been split into several. Read the “new” and “not in the draft” figures as upper bounds. The checked pairs and judgements are kept with the data (<code>data/raw/curriculum/check_pairs.json</code>).</p>
+${row('kept/d', 'Carried over')}${row('reworked/d', 'Reworked')}${row('related/d', 'Related only (draft)')}${row('new/d', 'New in the draft')}${row('related/c', 'Related only (today)')}${row('gone/c', 'No close match found')}</table>
+<p>So the tool is cautious: what it calls carried over or reworked can be relied on, but some of what it calls new, related only or without a close match has a counterpart a teacher would recognise, often because one broad statement has been split into several. Read the “new” and “no close match found” figures as upper bounds. The checked pairs and judgements are kept with the data (<code>data/raw/curriculum/check_pairs.json</code>).</p>
 ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad statements split into several. A second blind check of ${n0(C.sets.n)} set matches found that the set covered the statement in ${n0(C.sets.counterpart_le3)} of the ${n0(C.sets.n_le3)} sets of two or three statements (${Math.round(100 * C.sets.counterpart_le3 / C.sets.n_le3)}%); sets of four did worse and are not used. Set matches are less certain than single ones, and most misses were a narrow statement, such as one spelling pattern, set against general ones: read a “(set)” match against its members. Pairs and judgements: <code>data/raw/curriculum/check_sets.json</code>.</p>` : ''}`;
   }
 
@@ -1010,15 +1012,16 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
         const gap = 40, each = (bw - gap * (ims.length - 1)) / ims.length;
         ims.forEach((im, i) => { const k = Math.min(each / im.width, bh / im.height, 2.2); x.drawImage(im, bx + i * (each + gap), by, im.width * k, im.height * k); });
       } else if (kpis) {
-        const tiles = [...kpis.querySelectorAll('.ax-kpi')], tw = (bw - 24 * (tiles.length - 1)) / tiles.length;
+        const tiles = [...kpis.querySelectorAll('.ax-kpi')], tw = (bw - 24 * (tiles.length - 1)) / tiles.length,
+          ds = tiles.map((t) => wrap(t.querySelector('.d').textContent, 20, 400, SANS, tw - 40).slice(0, 5)), th = 188 + 26 * Math.max(2, ...ds.map((l) => l.length));          // as tall as the longest note
         tiles.forEach((t, i) => {
-          const tx = bx + i * (tw + 24); x.fillStyle = '#F6F3EC'; x.fillRect(tx, by, tw, 240);
+          const tx = bx + i * (tw + 24); x.fillStyle = '#F6F3EC'; x.fillRect(tx, by, tw, th);
           txt(t.querySelector('.k').textContent, tx + 20, by + 20, {size: 22, fill: C.sub});
           txt(t.querySelector('.v').textContent, tx + 20, by + 64, {size: 76, fam: SERIF, fill: C.text});
-          wrap(t.querySelector('.d').textContent, 20, 400, SANS, tw - 40).slice(0, 2).forEach((l, j) => txt(l, tx + 20, by + 170 + j * 26, {size: 20, fill: C.sub}));
+          ds[i].forEach((l, j) => txt(l, tx + 20, by + 170 + j * 26, {size: 20, fill: C.sub}));
         });
         const read = sec.querySelector('.ax-reading');
-        if (read) wrap(read.textContent, 26, 400, SANS, bw).slice(0, 6).forEach((l, j) => txt(l, bx, by + 290 + j * 38, {size: 26, fill: C.text}));
+        if (read) wrap(read.textContent, 26, 400, SANS, bw).slice(0, 6).forEach((l, j) => txt(l, bx, by + th + 50 + j * 38, {size: 26, fill: C.text}));
       } else if (take) {
         let yy = by;
         [...take.querySelectorAll('li')].forEach((li) => {
@@ -1095,7 +1098,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     X = window.CCbars.make({file: () => ['curriculum', subjName(), st.part ? partName() : '', st.y ? ksLabel() : st.ks].filter(Boolean).join(' '), title: place, source: src, links, redraw: draw});
     X.add('cc-mix', 'match'); X.add('cc-words', 'words', {draw: wordsImage});
     X.list('cc-sbs', 'statements', {after: 'cc-count', data: () => statementsTable(st._side || [])});
-    X.list('cc-gone', 'not-in-draft', {after: $('cc-gone').previousElementSibling, data: () => statementsTable(st._gone || [])});
+    X.list('cc-gone', 'no-close-match', {after: $('cc-gone').previousElementSibling, data: () => statementsTable(st._gone || [])});
     X.add('cc-vol', 'by-key-stage', {hide: [$('cc-vol-m')]}); X.add('cc-matrix', 'key-stages'); X.add('cc-years', 'years');
     X.add('cc-build', 'building-on', {host: document.querySelector('.cc-pair')});
     X.add('cc-strands', 'strands'); X.add('cc-flow', 'strand-to-strand');

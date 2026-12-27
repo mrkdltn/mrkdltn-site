@@ -59,6 +59,7 @@ html{scroll-behavior:smooth}
 .cc-row .cc-meta{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .cc-mid{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .cc-badge{display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.cc-mid .cc-badge{white-space:normal;text-align:left}
 .cc-mid .cc-sc{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-radius:1px}
 .cc-more{margin-top:14px}
