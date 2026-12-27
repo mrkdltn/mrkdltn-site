@@ -7,7 +7,7 @@ school figures are the ones the two Explorers use. Writes
   map.json     outlines (units of 50 m) and town names, for the map (two-map.js); drawn here, with no map service
   list.json    names and districts, for the button that picks another pair; core.json, England's figures.
 Rules: the schools are the nearest five primaries and nearest three secondaries to the middle of the neighbourhood, whoever goes to them,
-pooled by pupils; no school is commented on; pooled groups under 10 pupils are left out; no cause is claimed.
+pooled by pupils; no school is commented on; figures published only for whole districts (age 5) or council areas (phonics, times tables) are shown only for two different ones, and say so; pooled groups under 10 pupils are left out; no cause is claimed.
 """
 import csv, gzip, json, math, os, re, shutil
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -40,9 +40,10 @@ def schools():
     ab = rows('attendance', 'school_absence.csv'); last = max(r['period'] for r in ab)
     ab = {r['urn']: (float(r['pa_n']), float(r['enrol'])) for r in ab if r['period'] == last}
     res = {r['urn']: r for r in rows('ks2', 'ks2_schools.csv')}
+    tch = {r['urn']: (float(r['fte']), float(r['stay'])) for r in rows('places', 'teachers.csv')}
     P, S = {}, {}
     def put(d, u, **k):
-        a = ab.get(u); d[u] = dict(k, u=u, xy=geo.get(u), pa=100 * a[0] / a[1] if a else None, en=a[1] if a else None)
+        a, t = ab.get(u), tch.get(u); d[u] = dict(k, u=u, st=100 * t[1] / t[0] if t else None, te=t[0] if t else None, xy=geo.get(u), pa=100 * a[0] / a[1] if a else None, en=a[1] if a else None)
     for r in rows('ks2', 'ks2_model.csv'):
         q = res.get(r['ks2_urn'] or r['urn']) or res.get(r['urn']) or {}
         put(P, r['urn'], name=q.get('name', ''), r=num(q.get('rwm')), c=num(q.get('telig')), f=num(r['fsm']), n=num(r['pupils']), nn=r['nn'].split())
@@ -73,22 +74,33 @@ def nearest(d, k):
 def main():
     P, S, last = schools(); np, ns = nearest(P, NP), nearest(S, NS)
     M, eng = {}, None
+    area = {r['code']: (r['district'], r['area']) for r in rows('places', 'msoa_area.csv')}
+    council = {r['code']: r for r in rows('places', 'council.csv')}
+    cn = {'Kingston upon Hull, City of': 'Hull', 'Bristol, City of': 'Bristol', 'Herefordshire, County of': 'Herefordshire', 'St. Helens': 'St Helens', 'Isle of Wight': 'the Isle of Wight', 'East Riding of Yorkshire': 'the East Riding of Yorkshire', 'City of London': 'the City of London'}
+    def council_of(ld, la):          # published for whole districts (age 5) and council areas (phonics, times tables) only, so shown only for two different ones
+        d, a = (council.get(c) or {'name': 'the Isles of Scilly'} for c in (ld, la))
+        return {'ld': ld, 'dn': cn.get(d['name'], d['name']), 'la': la, 'ln': cn.get(a['name'], a['name']), **{k: float(r[k]) for k, r in (('gld', d), ('ph', a), ('mtc', a)) if r.get(k)}}
     keep = ['low', 'lm', 'lm_ci', 'lf', 'lf_ci', 'inc', 'inc_ci', 'price', 'he']
     for r in rows('places', 'msoa.csv'):
         d = {k: num(r[k]) for k in keep if r[k] != ''}
         if r['code'] == ENG:
-            eng = d; continue
-        d.update(t=r['name'], d=r['district'], x=int(r['e']), y=int(r['n']))
+            eng = dict(d, **{k: v for k, v in council_of(ENG, ENG).items() if k in ('gld', 'ph', 'mtc')}); continue
+        d.update(t=r['name'], d=r['district'], x=int(r['e']), y=int(r['n']), **council_of(*area[r['code']]))
         for key, near in (('p', np(int(r['e']), int(r['n']))), ('s', ns(int(r['e']), int(r['n'])))):
             ss = [s for _, s in near]
             d[key] = {'f': pool(ss, 'f', 'n'), 'pa': pool(ss, 'pa', 'en'), 'r': pool(ss, 'r', 'c'), 'sim': pool(ss, 'sim', 'c'),
                       'km': round(near[-1][0] / 1000, 1), 'sch': [[int(s['u']), s['name'], s['xy'][0], s['xy'][1]] for s in ss]}
             if any(s.get('sel') for s in ss):
                 d[key]['sel'] = 1
+            if key == 's':
+                d[key]['st'] = pool(ss, 'st', 'te')
         M[r['code']] = d
     assert len(M) == 6856 and eng, len(M)
     for key, d in (('p', P), ('s', S)):
         v = list(d.values()); eng[key] = {'f': pool(v, 'f', 'n'), 'pa': pool(v, 'pa', 'en'), 'r': pool(v, 'r', 'c')}
+    eng['s']['st'] = pool(list(S.values()), 'st', 'te')
+    with open(os.path.join(RAW, 'places', 'teaching.json'), encoding='utf-8') as f:
+        h = json.load(f)['hours']; eng['hours'] = {k: h[k] for k in ('Mathematics', 'English', 'Physics')}
     v = sorted(m['price'] for m in M.values()); eng['price_mid'] = v[len(v) // 2]
     v = sorted(m['inc'] for m in M.values()); eng['inc_mid'] = v[len(v) // 2]
     shutil.rmtree(OUT, ignore_errors=True)

@@ -86,3 +86,4 @@
 @media(max-width:900px){.tw-top{display:flex;flex-direction:column}.tw-l{display:contents}.tw-r{order:2;width:100%}.tw-how2{order:0;align-self:flex-start;margin-bottom:14px}.tw-kids,.tw-pick,.tw-err{order:1;width:100%;margin-bottom:12px}.tw-sum{order:3;margin-top:16px}.tw-map{height:min(380px,56vh)}}
 @media print{.tw-how2,.tw-r{display:none}.tw-top{display:block}.tw-kids button{color:#0B1A2E;border:0}}
 .tw-key2{font:400 14px/1.4 var(--sans);color:#A8B5C8;margin:8px 0 0}
+.tw-tag{font:600 14px/1.4 var(--sans);color:var(--ink-muted);margin:0 0 8px}.tw-la{box-shadow:inset 0 0 0 1px #C5CCD7}
