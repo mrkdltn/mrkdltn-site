@@ -41,7 +41,7 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
    - carried over: wording ≥ 0.70, or meaning ≥ 0.80 and wording ≥ 0.45
    - reworked: meaning ≥ 0.72, or meaning ≥ 0.58 and wording ≥ 0.20, or wording ≥ 0.50 (retuned on the hand check; was 0.75 / 0.62 and 0.30 / 0.50)
    - related only: meaning ≥ 0.55 or wording ≥ 0.30
-   - new (draft) / not in the draft (current): below that
+   - new (draft) / no close match found (current; labelled "Not in the draft" until 27 December 2026): below that
    Why both measures: bge-small separated true from false pairs poorly; MiniLM separates them well but, within one subject, almost everything scores 0.5 to 0.6 on meaning, so meaning alone overstates matches; wording alone misses rewording and can pair "joining conversations" with "joining clauses".
 5. **Shared content index**: harmonic mean of the two directions' share with a counterpart (carried over or reworked), 0 to 100.
 6. **Progression**: "builds on" = mean, over a key stage's statements, of the best meaning similarity to the key stage before (within one curriculum); "fresh" = share with nothing at meaning 0.62 or more in any earlier key stage. "Where content sits" = key stage of a draft statement against its counterpart's key stage today; worded as placement, not movement, because the draft often returns to earlier content (reading fluency at key stage 3).
