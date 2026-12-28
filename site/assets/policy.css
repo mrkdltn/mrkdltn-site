@@ -3,7 +3,7 @@
 .p-hero h1{font:400 clamp(44px,7vw,84px)/1.02 var(--display);margin:0 0 .25em;color:var(--ink)}
 .p-dek{font:400 20px/1.5 var(--serif-text);color:var(--ink-2);max-width:34em;margin:0 0 8px}
 .p-ics{font:400 16px/1.5 var(--sans);margin:14px 0 0}
-.p-ics a{color:var(--ink);text-decoration-color:var(--brass);display:inline-block;padding:10px 0}
+.p-ics a{color:var(--ink);text-decoration-color:var(--brass);display:inline-block;padding:10px 0;margin-right:24px}
 .p-nx{font:600 17px/1.3 var(--sans);color:var(--ink);margin:26px 0 10px}
 .p-next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
 .p-next a{display:block;height:100%;border-top:1px solid var(--brass);padding:14px 0 10px;color:var(--ink);text-decoration:none;font:400 17px/1.4 var(--sans)}

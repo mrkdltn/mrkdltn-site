@@ -8,6 +8,10 @@ const ok = (n, c, d) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + n
   const open = async (w, path, more) => { const p = await b.newPage({viewport: {width: w, height: 900}, ...more}); p.errs = []; p.on('pageerror', (x) => p.errs.push('' + x)); p.on('console', (m) => m.type() === 'error' && p.errs.push(m.text())); const day = /today=([\d-]+)/.exec(path); if (day) await p.clock.setFixedTime(new Date(day[1] + 'T12:00:00Z')); /* the live site ignores ?today= */ await p.goto(base + path); await p.waitForSelector('.p-fil:not([hidden])', {timeout: 15000}); return p; };
   const vis = (p, s) => p.locator(s + ':visible').count();
   await Promise.all([
+    (async () => {
+      const h = await (await fetch(base + '/policy/')).text(), r = await fetch(base + '/policy/what-changes-when.pdf'), b = Buffer.from(await r.arrayBuffer());
+      ok('wall chart: linked, and a PDF of one page', h.includes('href="/policy/what-changes-when.pdf"') && r.ok && b.subarray(0, 5).toString() === '%PDF-' && (b.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length === 1, r.status);
+    })(),
     ...[375, 768, 1100, 1900].map(async (w) => {
       const p = await open(w, '/policy/'); await p.evaluate(() => document.fonts.ready);
       const r = await p.evaluate(() => { const W = innerWidth, t = [...document.querySelectorAll('main p,main h1,main h2,main h3,main li,main select,main label')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < 14 || r.right > W - 14); }).map((e) => e.textContent.slice(0, 40)); const cut = [...document.querySelectorAll('.pg-c a span,.pg-r h3')].filter((e) => e.offsetWidth && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent); return {over: document.documentElement.scrollWidth - W, t, cut}; });

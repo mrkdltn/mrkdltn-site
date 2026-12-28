@@ -11,6 +11,7 @@ status  settled   in law, or decided, with its date fixed
 at      the date used for order and for "next" (the first day it could be, or the last for a deadline)
 until   the last day of a vague date, so that "summer 2027" is not called past on 2 June
 day     True only where the source gives an exact day
+wall    a fuller title for the wall chart, where the title alone would leave the reader guessing
 ph      P primary, S secondary, F sixth form and college
 """
 CHECKED = '2026-12-28'
@@ -174,11 +175,11 @@ UPCOMING = [
          what='Revised assessments are taken from spring 2029, in the first year the new curriculum is taught.',
          means='Pupils in Year 4 now would be the first Year 6 to sit them, with less than a year on the new curriculum unless their school starts early.', src='cur', chk=['curriculum assessments based on the new curriculum will be administered from spring']),
     dict(id='attendance-target', at='2029-07-01', until='2029-07-31', when='2028/29 school year', th='acc', ph='PS', st='planned', short='Absence target: 5.85%',
-         t='The government’s target year for attendance',
+         t='The government’s target year for attendance', wall='The government’s target year for attendance: overall absence of 5.85%',
          what='Its ambition is to cut overall absence from 7.15% in 2023/24 to 5.85% in 2028/29.',
          means='It is a target for England as a whole. The white paper does not set it as a target for each school.', src='wp', chk=['5.85% in the 2028 to 2029 academic year'], tool=('/attendance/', 'See absence for any school')),
     dict(id='new-gcses', at='2029-09-01', until='2029-09-30', when='September 2029', th='exam', ph='S', st='planned', short='First new GCSEs',
-         t='The first reformed GCSEs are taught',
+         t='The first reformed GCSEs are taught', wall='The first reformed GCSEs are taught, English and maths among them',
          what='Art and design, computing, English language, English literature, geography, mathematics, and combined and triple science, with natural history as a new subject. The first exams are in 2031.',
          means='Pupils in Year 7 now would be the first to take them, with other subjects still on the current courses.', src='ofq', chk=['first teaching from September 2029 (and with first assessments in 2031)'], src2='ofqn', chk2=['Natural history (a new GCSE)'], tool=('/curriculum/gcse/', 'Compare the draft GCSE content')),
     dict(id='new-send', at='2029-09-01', until='2029-09-30', when='September 2029', th='send', ph='PSF', st='planned', short='New SEND law',

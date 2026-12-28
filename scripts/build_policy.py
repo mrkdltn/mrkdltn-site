@@ -1,6 +1,7 @@
 """What changes when (/policy/): every dated change to schools in England that has a primary source.
 
-    python scripts/build_policy.py      writes site/policy/index.html, dates.ics and card.png (all committed)
+    python scripts/build_policy.py      writes site/policy/index.html, dates.ics, card.png and the wall chart,
+                                        what-changes-when.pdf (all committed; the wall chart needs node and playwright)
 
 Run by hand after editing scripts/policy_data.py, then scripts/check_policy.py, which looks for each entry's words in
 its source again. The page itself works out what is next and what has passed from the reader's own clock
@@ -11,7 +12,9 @@ import datetime as dt
 import html
 import os
 import re
+import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -220,6 +223,14 @@ def card():
     im.save(os.path.join(OUT, 'card.png'), optimize=True)
 
 
+def wall():
+    """The A3 wall chart (scripts/policy_wall.py draws it, policy_wall.cjs prints it)."""
+    with tempfile.TemporaryDirectory() as t:
+        sheet = os.path.join(t, 'wall.html')
+        subprocess.run([sys.executable, os.path.join(HERE, 'policy_wall.py'), sheet], check=True)
+        subprocess.run(['node', os.path.join(HERE, 'policy_wall.cjs'), sheet, os.path.join(OUT, 'what-changes-when.pdf')], check=True)
+
+
 def _font(F, name, size, weight):
     x = F.truetype(os.path.join(HERE, 'fonts', name + '.ttf'), size)
     if weight:
@@ -284,7 +295,7 @@ def page():
 <h1>What changes when</h1>
 <p class="p-dek">{n} dated changes to schools in England between now and {end:%B %Y}. Each one says how firm it is and links to its source.</p>
 <div data-md-actions="dark"></div>
-<p class="p-ics"><a href="/policy/dates.ics" download="what-changes-when.ics">Add the fixed dates to your calendar</a></p>
+<p class="p-ics"><a href="/policy/dates.ics" download="what-changes-when.ics">Add the fixed dates to your calendar</a> <a href="/policy/what-changes-when.pdf">Wall chart to print (PDF, A3)</a></p>
 <h2 class="p-nx" id="p-nx">Next</h2>
 <ol class="p-next" id="p-next">{first}</ol>
 </div></div>
@@ -329,4 +340,5 @@ if __name__ == '__main__':
     with open(os.path.join(OUT, 'dates.ics'), 'w', encoding='utf-8', newline='') as fh:
         fh.write(ics())
     card()
+    wall()
     print(f'policy: {len(UPCOMING)} dated, {len(UNDATED)} undated, {len(PAST)} past, {sum(1 for x in UPCOMING if x.get("day"))} in the calendar file')
