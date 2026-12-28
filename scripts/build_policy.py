@@ -19,7 +19,7 @@ from policy_data import CHECKED, PAST, SRC, THEMES, UNDATED, UPCOMING  # noqa: E
 
 SITE = os.path.normpath(os.path.join(HERE, '..', 'site'))
 OUT = os.path.join(SITE, 'policy')
-LIVE = False     # True once Mark says Go: lifts noindex
+LIVE = True      # Mark's Go, 28 December 2026; False puts noindex back
 e = lambda s: html.escape(s, quote=True)
 THEME = dict(THEMES)
 STATUS = {'settled': ('Settled', 'In law, or decided, with its date fixed.'),
