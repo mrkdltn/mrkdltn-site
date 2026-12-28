@@ -117,3 +117,7 @@ Brief: a subject lead should see what the draft changes for any subject and key 
 - **English statement view**: the existing Side by side tab already lists every English statement with its match and a CSV; the band names are now defined beside added, reworded and removed.
 - **Method**: change log and a "Tell me what you see" link to `/contact/` on both pages.
 - Draft spellings noticed in the Spanish list ("opportunidad", "en algún logar") are shown as published; for Mark to decide whether to raise them.
+
+## Plan your response (28 December 2026)
+
+`/curriculum/respond/` sets the DfE's consultation questions beside what changes in each subject. Statements, bands and counts are those of the Subjects page; the page suggests no answers and keeps notes in the browser only. `scripts/fetch_curriculum_consultation.py` reads the questions; `scripts/check_respond.cjs` uses the page as a visitor would. Ten questions are worded differently in the printed document, and the page follows the form. The consultation closes on 7 February 2027.
