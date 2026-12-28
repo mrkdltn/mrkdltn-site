@@ -16,7 +16,7 @@
     .map(function (s) { return { href: '/curriculum/?s=' + s[0], name: s[1], key: norm(s[1] + ' ' + s[2]) }; });
   var PAGES = [['/guess/', 'Educated Guess', 'game quiz daily three questions streak'], ['/working/', 'Show Your Working', 'my school story poster'], ['/explorer/week/', 'This week’s report cards', 'week report cards published ofsted'],
     ['/explorer/', 'Ofsted Explorer', 'ofsted report card results'], ['/attendance/', 'Attendance Explorer', 'attendance absence'], ['/attendance/areas/', 'Attendance by area, week by week', 'areas week in year'], ['/attendance/patterns/', 'Attendance patterns', 'disadvantage regions'],
-    ['/curriculum/', 'Curriculum Explorer', 'draft national curriculum review'], ['/guess/school/', 'How well do you know your school?', 'quiz school'], ['/writing/', 'Writing', 'articles analysis'], ['/about/', 'About', 'mark dalton who biography'], ['/about/#contact', 'Contact', 'email get in touch speaking press']]
+    ['/curriculum/', 'Curriculum Explorer', 'draft national curriculum review'], ['/curriculum/respond/', 'Plan your consultation response', 'draft national curriculum respond dfe questions'], ['/guess/school/', 'How well do you know your school?', 'quiz school'], ['/writing/', 'Writing', 'articles analysis'], ['/about/', 'About', 'mark dalton who biography'], ['/about/#contact', 'Contact', 'email get in touch speaking press']]
     .map(function (p) { return { href: p[0], name: p[1], key: norm(p[1] + ' ' + p[2]) }; });
 
   // ---------- the data, fetched once, when the search is first opened ----------

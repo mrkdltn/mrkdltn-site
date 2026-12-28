@@ -313,6 +313,8 @@
       const y = D.d.find((r) => (r.sj || [D.draft_subjects[0]]).includes(slug) && r._k.includes(st.ks) && r.y && r.y.length && (!st.y || r.y.includes(st.y)));
       path = y ? 'year' + y.y.map((v) => v.slice(1)).join('&') : st.ks.toLowerCase();
     }
+    // the parts of the DfE's form: food and nutrition has its own, sciences and drama do not; relationships education has none
+    $('cc-plan').href = '/curriculum/respond/' + (slug.startsWith('relationships') || D.key === 'rshe' ? '' : `?p=${slug === 'food-and-nutrition' ? slug : D.key}${st.ks === 'all' ? '' : '&ks=' + st.ks}`);
     const link = $('cc-draft-link');
     link.href = `https://nationalcurriculum.uk/subjects/${slug}/by-keystage/${path}`;
     link.textContent = `Read ${st.part ? partName().toLowerCase().replace('english', 'English') : subjIn()} in the draft ↗`;
