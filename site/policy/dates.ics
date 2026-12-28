@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mrkdltn.com//What changes when//EN
+X-WR-CALNAME:Schools: what changes when
+BEGIN:VEVENT
+UID:inclusion-strategy@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Every mainstream school publishes an inclusion strategy
+DESCRIPTION:The strategy should name common barriers to learning and say 
+ how pupils with SEND are supported without waiting for a formal assessme
+ nt. Source: https://assets.publishing.service.gov.uk/media/6a8d86b33b22f
+ b169dc18d1f/What_s_happening_now_to_support_children_and_young_people_wi
+ th_SEND_in_mainstream_education.pdf
+URL:https://mrkdltn.com/policy/#inclusion-strategy
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:safeguarding-partners@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Education joins local safeguarding arrangements in law
+DESCRIPTION:Look for how your local safeguarding partnership plans to inv
+ olve schools. Source: https://www.legislation.gov.uk/uksi/2026/1165/made
+URL:https://mrkdltn.com/policy/#safeguarding-partners
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:curriculum-closes@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:The national curriculum consultation closes
+DESCRIPTION:Answer as many or as few of the questions as you like. Source
+ : https://www.gov.uk/government/consultations/education-for-all-a-nation
+ al-curriculum-with-ambition-for-every-child
+URL:https://mrkdltn.com/policy/#curriculum-closes
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ofqual-closes@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Ofqual’s consultation on assessing new GCSEs closes
+DESCRIPTION:This is a separate consultation from the DfE’s\, with its o
+ wn form. Source: https://www.gov.uk/government/consultations/changes-to-
+ gcses-from-2029
+URL:https://mrkdltn.com/policy/#ofqual-closes
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:child-protection-teams@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Multi-agency child protection teams begin in every area
+DESCRIPTION:The way your area handles child protection referrals may chan
+ ge. The duty falls on local safeguarding partners. Source: https://www.l
+ egislation.gov.uk/uksi/2026/1165/made
+URL:https://mrkdltn.com/policy/#child-protection-teams
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sats-2027@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270514
+SUMMARY:Key stage 2 tests\, unchanged this year
+DESCRIPTION:Schools must keep the week free. The multiplication tables ch
+ eck is in the two weeks from 7 June and the phonics check in the week fr
+ om 14 June. Source: https://www.gov.uk/guidance/primary-assessments-futu
+ re-dates
+URL:https://mrkdltn.com/policy/#sats-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:qts-academies@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Teachers in most academies need qualified teacher status
+DESCRIPTION:It is not retrospective: a teacher without QTS already employ
+ ed by an academy is protected until they move to a different employer. U
+ niversity technical colleges and studio schools are outside the rule. So
+ urce: https://www.gov.uk/government/publications/qualified-teacher-statu
+ s-qts-requirements-to-teach/qts-requirements-to-teach-in-england
+URL:https://mrkdltn.com/policy/#qts-academies
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:academy-pay@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Academies must have regard to national pay and conditions
+DESCRIPTION:Academy trusts must have regard to the national conditions fo
+ r teachers when they set their own. Source: https://www.legislation.gov.
+ uk/uksi/2026/1165/made
+URL:https://mrkdltn.com/policy/#academy-pay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:school-food@mrkdltn.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:New school food standards apply
+DESCRIPTION:The DfE asks schools to review menus and contracts now\, name
+  a lead governor or trustee for school food\, and be ready to publish a 
+ food policy and menus online. Source: https://www.gov.uk/government/coll
+ ections/school-food-standards
+URL:https://mrkdltn.com/policy/#school-food
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

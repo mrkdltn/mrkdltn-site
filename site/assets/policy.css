@@ -1,0 +1,82 @@
+/* What changes when (/policy/, built by scripts/build_policy.py). How firm a date is shows by how full its mark is, never by colour. */
+.p-hero{border-bottom:2px solid var(--brass);padding:52px 0 48px}
+.p-hero h1{font:400 clamp(44px,7vw,84px)/1.02 var(--display);margin:0 0 .25em;color:var(--ink)}
+.p-dek{font:400 20px/1.5 var(--serif-text);color:var(--ink-2);max-width:34em;margin:0 0 8px}
+.p-ics{font:400 16px/1.5 var(--sans);margin:14px 0 0}
+.p-ics a{color:var(--ink);text-decoration-color:var(--brass);display:inline-block;padding:10px 0}
+.p-nx{font:600 17px/1.3 var(--sans);color:var(--ink);margin:26px 0 10px}
+.p-next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.p-next a{display:block;height:100%;border-top:1px solid var(--brass);padding:14px 0 10px;color:var(--ink);text-decoration:none;font:400 17px/1.4 var(--sans)}
+.p-next b{display:block;font:400 27px/1.2 var(--display);margin:0 0 6px}
+.p-next em{display:block;font-style:normal;color:var(--ink-muted);font-size:15px;margin:6px 0 0}
+.p-next a:hover span,.p-next a:focus-visible span{text-decoration:underline;text-decoration-color:var(--brass)}
+.p-body{padding-top:32px;padding-bottom:32px}
+.p-sheet{background:#fff;padding:36px 40px;margin:0 0 24px;scroll-margin-top:12px;font-family:var(--sans)}
+.p-sheet>h2{font:400 32px/1.18 var(--display);margin:0 0 10px;color:var(--ink)}
+.p-sheet p{font:400 17px/1.55 var(--sans);color:var(--ink-2);max-width:42em;margin:0 0 12px}
+.pol .pm{display:inline-block;flex:none;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:2px solid #0B1A2E;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pol .pm-settled{background:#0B1A2E}
+.pol .pm-planned{background:linear-gradient(90deg,#0B1A2E 50%,#fff 50%)}
+.p-key{list-style:none;margin:18px 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 32px;font:400 15px/1.45 var(--sans);color:var(--ink-2)}
+.p-key li{display:flex;gap:9px}.p-key .pm{margin-top:4px}
+/* six school years by eight subjects */
+.pg-r{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.pg-h{border-top:0;font:600 15px/1.3 var(--sans);color:var(--ink)}
+.pg-h span{padding:0 8px 10px}
+.pg-r h3{font:600 15px/1.35 var(--sans);color:var(--ink);margin:0;padding:12px 10px 12px 0}
+.pg-c{padding:6px 4px 6px 8px;border-left:1px solid var(--line)}
+.pg-c a{display:flex;gap:7px;align-items:flex-start;padding:5px 0;color:var(--ink);text-decoration:none;font:400 14px/1.3 var(--sans)}
+.pg-c .pm{margin-top:2px}
+.pg-c a:hover span,.pg-c a:focus-visible span{text-decoration:underline}
+.pg-c a.gone{opacity:.62}
+/* a year group's ladder */
+.pl-f,.p-fil label{display:block;font:600 15px/1.3 var(--sans);color:var(--ink)}
+.pl-f span,.p-fil span{display:block;margin:0 0 6px}
+.pol select{font:400 17px/1.2 var(--sans);min-height:48px;padding:0 12px;border:1px solid var(--line-control);border-radius:2px;background:#fff;color:var(--ink);width:100%;max-width:260px}
+.pl{list-style:none;margin:22px 0 0;padding:0}
+.pl[hidden]{display:none}
+.pl li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:0 24px}
+.pl .pl-y{margin:0;padding:12px 0;color:var(--ink);line-height:1.3}
+.pl-y:not(:empty),.pl-y:not(:empty)+.pl-t{border-top:1px solid var(--line)}
+.pl-y b{display:block;font:400 24px/1.15 var(--display)}
+.pl-y span{font-size:15px;color:var(--ink-muted)}
+.pl .pl-t{display:flex;gap:11px;margin:0;padding:12px 0;max-width:none;color:var(--ink)}
+.pl-t .pm{margin-top:6px}.pl-t a{font-size:15px;color:var(--ink-muted);white-space:nowrap;padding:4px 0}
+.p-fil{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:16px;margin:18px 0 10px}
+.p-fil[hidden]{display:none}
+.p-sheet .p-count{font-size:15px;color:var(--ink-muted);margin:0 0 6px;min-height:1.5em}
+.py h2{font:600 17px/1.3 var(--sans);color:var(--brass-text);margin:26px 0 0;padding:0 0 10px;border-bottom:2px solid var(--brass)}
+.pe{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 28px;padding:22px 0 14px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.pe[hidden],.py[hidden]{display:none}
+.pe:target{box-shadow:-40px 0 0 #F6F3EC,40px 0 0 #F6F3EC;background:#F6F3EC}
+.pe .pe-w{font:400 23px/1.22 var(--display);color:var(--ink);margin:0}
+.pe-w em{display:block;font:400 15px/1.4 var(--sans);color:var(--ink-muted);margin:6px 0 0}
+.p-sheet .pe-m{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:15px;line-height:1.4;color:var(--ink-muted);margin:0 0 7px}
+.p-st{display:inline-flex;gap:7px;align-items:center;font-weight:600;color:var(--ink)}
+.pe h3,.p-und h3{font:600 20px/1.3 var(--sans);color:var(--ink);margin:0 0 7px;max-width:32em}
+.pe-n b,.pe-v b{color:var(--ink);font-weight:600;margin-right:4px}
+.p-sheet .pe-l{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 4px}
+.pe-l a{padding:9px 0;color:var(--ink);text-decoration-color:var(--brass)}
+.p-sheet .pe-s{font-size:14.5px;line-height:1.5;color:var(--ink-muted);max-width:50em}
+.pe-s a,.p-past a{color:inherit;overflow-wrap:anywhere}
+.p-und,.p-past{list-style:none;margin:14px 0 0;padding:0}
+.p-und{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.p-und li{border-top:1px solid var(--line);padding:18px 0 8px}
+.p-past li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 28px;border-top:1px solid var(--line);padding:12px 0;font:400 16.5px/1.5 var(--sans);color:var(--ink-2)}
+.p-past b{font-weight:600;color:var(--ink)}
+@media(max-width:900px){.p-next{grid-template-columns:1fr}.p-next b{font-size:24px}.p-und{grid-template-columns:1fr}
+/* the grid keeps its shape: marks only, a tap opens the entry */
+.pg-r{grid-template-columns:repeat(6,minmax(0,1fr))}.pg-h span:first-child{display:none}.pg-h span{padding:0 0 8px;font-size:13.5px}
+.pg-r h3{grid-column:1/-1;padding:9px 0 0}.pg-c{padding:2px 0 6px 1px;display:flex;flex-wrap:wrap;align-content:flex-start}
+.pg-c a{padding:0;width:26px;height:36px;align-items:center;justify-content:center}.pg-c a span{display:none}.pg-c .pm{margin:0;width:16px;height:16px}}
+@media(max-width:700px){.p-hero{padding:32px 0 30px}.p-body{padding-left:0;padding-right:0;padding-top:16px}.p-sheet{padding:26px 20px;margin:0 0 14px}.p-sheet>h2{font-size:27px}
+.pe{grid-template-columns:1fr;gap:8px}.pe:target{box-shadow:-20px 0 0 #F6F3EC,20px 0 0 #F6F3EC}.pe-w em{display:inline;margin-left:10px}
+.pl li{grid-template-columns:86px minmax(0,1fr);gap:0 12px}.pl-y b{font-size:20px}
+.p-fil{grid-template-columns:1fr}.pol select{max-width:none}.p-past li{grid-template-columns:1fr;gap:2px}.p-key{grid-template-columns:1fr}
+.pe{padding:16px 0 10px}
+.pe h3 button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;align-items:flex-start;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.pe h3 button::after{content:"";flex:none;width:9px;height:9px;margin:11px 4px 0 0;border:solid #0B1A2E;border-width:0 2px 2px 0;transform:rotate(-135deg)}
+.pe.shut h3 button::after{transform:rotate(45deg);margin-top:6px}
+.pe.shut h3{margin:0}}
+@media screen and (max-width:700px){.pe.shut .pe-d{display:none}}
+@media print{.p-ics,.p-fil,.p-count,.md-acts,.site-head,.site-foot{display:none!important}.p-sheet{padding:0 0 12px}.pe,.p-und li{break-inside:avoid}}
