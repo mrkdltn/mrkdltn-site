@@ -5,7 +5,7 @@ let bad = 0;
 const ok = (n, c, d) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || d === undefined ? '' : ' ' + JSON.stringify(d))); };
 (async () => {
   const b = await chromium.launch();
-  const open = async (w, path, more) => { const p = await b.newPage({viewport: {width: w, height: 900}, ...more}); p.errs = []; p.on('pageerror', (x) => p.errs.push('' + x)); p.on('console', (m) => m.type() === 'error' && p.errs.push(m.text())); await p.goto(base + path); await p.waitForSelector('.p-fil:not([hidden])', {timeout: 15000}); return p; };
+  const open = async (w, path, more) => { const p = await b.newPage({viewport: {width: w, height: 900}, ...more}); p.errs = []; p.on('pageerror', (x) => p.errs.push('' + x)); p.on('console', (m) => m.type() === 'error' && p.errs.push(m.text())); const day = /today=([\d-]+)/.exec(path); if (day) await p.clock.setFixedTime(new Date(day[1] + 'T12:00:00Z')); /* the live site ignores ?today= */ await p.goto(base + path); await p.waitForSelector('.p-fil:not([hidden])', {timeout: 15000}); return p; };
   const vis = (p, s) => p.locator(s + ':visible').count();
   await Promise.all([
     ...[375, 768, 1100, 1900].map(async (w) => {
