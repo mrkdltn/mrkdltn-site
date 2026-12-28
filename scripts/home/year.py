@@ -2,8 +2,13 @@
 
 Called by home_data.py after draw.main, whose finished questions carry most of the figures, their sources and their
 answers in words; four charts are worked out here (report cards each week, grades in each area, where pupils went after
-Year 11, the length of the draft curriculum). Every headline is tested on the build's own data and the build stops if one
-is no longer true, so the words must be rewritten when that happens.
+Year 11, the length of the draft curriculum).
+
+The page is a record of 2026, so its figures are kept in data/raw/year_2026.json, committed, and a build reads that file and
+not the newest data: otherwise the first release of 2027 would put 2027 figures under these headings, or fail a test and stop
+the build of the whole site. The two charts counted from report cards take every card published by 31 December 2026. To take
+the figures again (a correction by the DfE, say): YEAR_FREEZE=1 python scripts/build_data.py. Every headline is tested when
+that is done and it stops if one is no longer true, so the words must be rewritten when that happens.
 
 Rules: national patterns only; no school, trust or local authority named; no cause claimed; no grade colour altered and
 grade shares drawn only as the whole-number shares a table would show, with any grade under 10 schools striped; data on a
@@ -34,10 +39,18 @@ BASE = f'/year/{YEAR}/'
 OUT = os.path.join(ROOT, 'site', 'year', str(YEAR))
 ORIGIN = 'https://mrkdltn.com'
 EMB = os.path.join(ROOT, 'site', 'embed', 'year', str(YEAR))          # the charts alone, for frames on other sites
+KEPT = os.path.join(ROOT, 'data', 'raw', f'year_{YEAR}.json')
+KEYS = ('cards-S-ach-low', 'fines-hol', 'time-S-pa', 'meals', 'gap1-group-S-fsm', 'results', 'ks2-fsm-rwm', 'weekday-S-abs')          # the questions used
 FRAME = os.path.join(ROOT, 'site', 'colophon', 'index.html')
 INK, SLATE, PALE, BRASS, STONE, IVORY, LINE, MUTED = '#0B1A2E', '#8A94A6', '#C9D0DB', '#C9A24B', '#F5F1E8', '#F5F1E8', '#E3E0D8', '#55627A'
 GRADES, GCOL, DARK = BW.GRADES, BW.COLOUR, {'Expected standard', 'Needs attention'}
 GSHORT = {'Exceptional': 'Exceptional', 'Strong standard': 'Strong', 'Expected standard': 'Expected', 'Needs attention': 'Needs attention', 'Urgent improvement': 'Urgent'}
+# what each chart measures, said above it on the page and on its picture, which people meet on its own
+MEASURE = {'every-week': 'Report cards published each week', 'grades': 'Share of report cards with each grade',
+           'deprivation': 'Secondary schools graded below Expected standard for achievement', 'fines': 'Holiday penalty notices for every 1,000 pupils, England',
+           'persistent': 'Secondary pupils who missed a tenth or more of sessions', 'meals': 'Secondary sessions missed, 2024/25', 'after-year-11': 'Share of pupils by destination, 2024/25 (provisional)',
+           'pupil-groups': 'Secondary pupils persistently absent, autumn and spring 2025/26', 'results': 'Attainment 8 at the typical school, 2025/26 (provisional)',
+           'curriculum': 'Words in the statutory statements', 'key-stage-2': 'Pupils at the expected standard in reading, writing and maths', 'fridays': 'Secondary sessions missed, 2025/26'}
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 
@@ -96,10 +109,10 @@ def svg_cols(c, W, cls, uid):
         if x[i]:
             nlab += 1
             if not (len(v) > 12 and W < 600 and nlab % 2 == 0):          # every other month on a phone
-                out.append(f'<text class="t" x="{r1(x0 + step / 2):.1f}" y="{bot + 30}" text-anchor="middle">{e(x[i])}</text>')
+                out.append(f'<text class="t" x="{0 if i == 0 and len(v) > 12 else r1(x0 + step / 2):.1f}" y="{bot + 30}" text-anchor="{"start" if i == 0 and len(v) > 12 else "middle"}">{e(x[i])}</text>')
     out.append(f'<line class="ax" x1="{l}" x2="{r}" y1="{bot + .5}" y2="{bot + .5}"/>')
     if c.get('e'):
-        out.append(f'<text class="t" x="{(l + r) / 2}" y="{H - 2}" text-anchor="middle">{e(c["e"])}</text>')
+        out.append(f'<text class="t{" s" if W < 600 and len(c["e"]) > 38 else ""}" x="{(l + r) / 2}" y="{H - 2}" text-anchor="middle">{e(c["e"])}</text>')
     return _wrap(W, H + 6, ''.join(out), c['alt'], cls)
 
 
@@ -162,7 +175,7 @@ def svg_hbar(c, W, cls, uid):
 
 def svg_pair(c, W, cls, uid):
     x, a, b = c['x'], c['a'], c['b']
-    row, r = 96, W - 100
+    row, r = 86 if W > 600 else 96, W - 100
     H = row * len(x) + 52
     peak = max(a + b) * 1.02
     out = [f'<rect x="0" y="0" width="22" height="16" fill="{INK}"/><text class="t" x="30" y="15">{e(c["la"])}</text>',
@@ -204,7 +217,7 @@ def svg_stack(c, W, cls, uid):
 
 # ---------- the same charts as pictures ----------
 
-def png(c, path, n, title, when):
+def png(c, path, n, title, when, measure):
     """1200 x 630: mrkdltn.com and the claim on midnight, the chart on a white sheet."""
     from PIL import Image, ImageDraw
     import week_viz as V
@@ -240,7 +253,11 @@ def png(c, path, n, title, when):
     # the white sheet
     sx, sy, sw, sh = 580, 40, 580, 550
     d.rectangle([sx * k, sy * k, (sx + sw) * k, (sy + sh) * k], fill='#FFFFFF')
-    box = (sx + 34, sy + 40, sx + sw - 34, sy + sh - 44)
+    size = 20
+    while d.textlength(measure, font=sans(size * k, 600)) > (sw - 68) * k:
+        size -= 1
+    d.text(((sx + 34) * k, (sy + 42) * k), measure, font=sans(size * k, 600), fill=INK, anchor='ls')
+    box = (sx + 34, sy + 72, sx + sw - 34, sy + sh - 40)
     {'cols': png_cols, 'line': png_line, 'hbar': png_hbar, 'pair': png_pair, 'stack': png_stack}[c['kind']](d, c, box, k, sans)
     im.resize((W, H), Image.LANCZOS).save(path, 'PNG', optimize=True)
 
@@ -354,8 +371,22 @@ def chart_q(q, kind, **kw):
     return {**dict(kind=kind, x=q['x'], v=q['v'], d=q['d'], u=q['u'], e=q.get('e', ''), alt=q['q']), **kw}
 
 
-def twelve(Q, recs):
-    C = []
+def figures(Q):
+    """Every figure the page takes from data that moves on after the year, in one record."""
+    eng = collections.defaultdict(collections.Counter)
+    for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'raw', 'ks4_destinations.csv'), encoding='utf-8')):
+        for g in json.loads(r['groups']):
+            if len(g[0]) == 1 and g[0][0] < 5:
+                eng[g[0][0]][g[2]] += 1
+    went = [eng[i].most_common(1)[0][0] for i in range(5)]
+    J, I = [json.load(open(os.path.join(ROOT, 'site', 'curriculum', 'data', f'{n}.json'), encoding='utf-8')) for n in ('change', 'index')]
+    S = [dict(name=s['name'], dw=s['stages']['all']['dw'], cw=s['stages']['all']['cw']) for s in J['subjects'] if s['key'] != 'rshe']
+    return dict(kept=BW.today_london().isoformat(), questions={k: {f: Q[k].get(f) for f in ('x', 'v', 'd', 'u', 'e', 'q', 's', 'l', 'n')} for k in KEYS},
+                destinations=went, curriculum=sorted(S, key=lambda s: -s['dw']), draft={f: I['draft'][f] for f in ('release', 'commit_date')})
+
+
+def twelve(K, recs):
+    C, Q = [], K['questions']
 
     def add(slug, title, chart, read, src, link, cta, when, note=''):
         C.append(dict(slug=slug, title=title, chart=chart, read=read, src=src, link=link, cta=cta, when=when, note=note))
@@ -388,7 +419,7 @@ def twelve(Q, recs):
     lo, hi = min(exp, key=lambda z: z[1]), max(exp, key=lambda z: z[1])
     add('grades', 'Expected standard was the most common grade in every area',
         dict(kind='stack', rows=rows, alt='The share of each grade in six evaluation areas, every report card to date'),
-        f'Its share ranged from {r0(lo[1])}% of grades for {lo[0].lower()} to {r0(hi[1])}% for {hi[0].lower()}. These are counts of published grades, not a judgement on any school.',
+        f'Its share ranged from {r0(lo[1])}% of grades for {lo[0].lower()} to {r0(hi[1])}% for {hi[0].lower()}. The chart counts published grades; it is not a judgement on any school.',
         f'Ofsted report cards published to {day(max(r["pub"] for r in recs))}; the Explorer’s own count', BW.BASE, 'See the grades week by week', 'All year',
         'Every report card since the first. Shares are whole numbers, so a row may not add to exactly 100%.')
     # 3. grades and deprivation
@@ -400,7 +431,7 @@ def twelve(Q, recs):
     q = Q['fines-hol']
     vals = [z for z in q['v'] if z is not None]
     need(q['v'][-1] == max(vals), 'holiday penalty notices at their highest in the years shown')
-    add('fines', 'Penalty notices for term-time holidays reached their highest rate yet',
+    add('fines', f'Penalty notices for term-time holidays were at their highest since at least {q["x"][0]}',
         chart_q(q, 'line', d=0, u='', mark=[q['x'].index('2018/19'), q['v'].index(min(vals))], ticks=[q['x'].index('2018/19')]),
         f'{r0(q["v"][-1])} penalty notices for term-time holidays for every 1,000 pupils in {q["x"][-1]}, against {r0(q["v"][q["x"].index("2018/19")])} in 2018/19 and {r0(min(vals))} in {q["x"][q["v"].index(min(vals))]}, a year of partial school closures.', q['s'], q['l'], 'See penalty notices by region', 'January', q['n'])
     # 5. persistent absence over time
@@ -408,22 +439,17 @@ def twelve(Q, recs):
     i18, ilast = q['x'].index('2018/19'), len(q['v']) - 1
     peak = max(z for z in q['v'] if z is not None)
     need(q['v'][-1] < q['v'][-2] < peak and q['v'][-1] > 1.4 * q['v'][i18], 'persistent absence falling but well above 2018/19')
-    add('persistent', 'Persistent absence in secondary schools is falling, but is still far above 2018/19',
+    add('persistent', 'Persistent absence in secondary schools fell again, but stayed far above 2018/19',
         chart_q(q, 'line', mark=[i18], ticks=[i18]),
         f'{r1(q["v"][-1]):.1f}% of secondary pupils were persistently absent in {q["x"][-1]}, down from {r1(peak):.1f}% in {q["x"][q["v"].index(peak)]} but against {r1(q["v"][i18]):.1f}% in 2018/19. A pupil is persistently absent who misses a tenth or more of sessions.', q['s'], q['l'], 'See absence over time', 'March', q['n'])
     # 6. absence and free school meals
     q = Q['meals']
     need(all(a < b for a, b in zip(q['v'], q['v'][1:])), 'absence higher at every step of free school meals')
-    add('meals', 'Absence is higher at every step as more pupils are eligible for free school meals',
+    add('meals', 'Absence was higher at every step as more pupils were eligible for free school meals',
         chart_q(q, 'cols', vals=True), f"In {re.search(r'\d{4}/\d\d', q['s']).group()}, {r1(q['v'][0]):.1f}% of sessions were missed in the fifth of secondary schools with the fewest pupils eligible for free school meals, and {r1(q['v'][-1]):.1f}% in the fifth with the most.", q['s'], q['l'], 'Explore the pattern', 'March', q['n'])
     # 7. after Year 11
     N = ['Further education college', 'School sixth form', 'Sixth-form college', 'Apprenticeship', 'Work']
-    eng = collections.defaultdict(collections.Counter)
-    for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'raw', 'ks4_destinations.csv'), encoding='utf-8')):
-        for g in json.loads(r['groups']):
-            if len(g[0]) == 1 and g[0][0] < 5:
-                eng[g[0][0]][g[2]] += 1
-    v = [eng[i].most_common(1)[0][0] for i in range(5)]
+    v = K['destinations']
     o = sorted(range(5), key=lambda i: -v[i])
     need(o[0] == 0 and v[0] + v[1] + v[2] > 75, 'most went on to a college or sixth form, a college first')
     add('after-year-11', 'Most young people went on to a college or a sixth form after Year 11',
@@ -445,16 +471,14 @@ def twelve(Q, recs):
     add('results', 'GCSE results were lower at every step as more of a year group was disadvantaged',
         chart_q(q, 'cols', vals=True), f"Attainment 8 at the typical school was {r1(q['v'][0]):.1f} in the fifth with the fewest disadvantaged pupils in the GCSE year group, and {r1(q['v'][-1]):.1f} in the fifth with the most (2025/26, provisional).", q['s'], q['l'], 'Explore every secondary school', 'October', q['n'])
     # 10. the draft curriculum
-    J = json.load(open(os.path.join(ROOT, 'site', 'curriculum', 'data', 'change.json'), encoding='utf-8'))
-    I = json.load(open(os.path.join(ROOT, 'site', 'curriculum', 'data', 'index.json'), encoding='utf-8'))
-    S = sorted((s for s in J['subjects'] if s['key'] != 'rshe'), key=lambda s: -s['stages']['all']['dw'])
-    need(all(s['stages']['all']['dw'] > s['stages']['all']['cw'] for s in S), 'the draft is longer in every subject')
-    x = max(S, key=lambda s: s['stages']['all']['dw'] / s['stages']['all']['cw'])
-    add('curriculum', 'The draft national curriculum is longer than today’s in every subject',
-        dict(kind='pair', x=[s['name'] for s in S], a=[s['stages']['all']['dw'] for s in S], b=[s['stages']['all']['cw'] for s in S], la='Draft (2028)', lb='Today', alt='Words in the statutory statements, draft and current, by subject'),
-        f'Counted in words of statutory statements, all key stages together. {x["name"]} grows most: {x["stages"]["all"]["dw"]:,} words against {x["stages"]["all"]["cw"]:,}. A word count measures length only, not difficulty or time in class.',
-        f"Draft national curriculum (2028), dataset version {I['draft']['release']} of {day(I['draft']['commit_date'])}; the national curriculum in England, gov.uk", '/curriculum/', 'Open the Curriculum Explorer', 'November',
-        'Relationships, sex and health education is left out, because today’s is guidance outside the national curriculum. Vocabulary lists and phonics are left out.')
+    S = K['curriculum']
+    need(all(s['dw'] > s['cw'] for s in S), 'the draft is longer in every subject')
+    x = max(S, key=lambda s: s['dw'] / s['cw'])
+    add('curriculum', 'The draft national curriculum was longer than the current one in every subject',
+        dict(kind='pair', x=[s['name'] for s in S], a=[s['dw'] for s in S], b=[s['cw'] for s in S], la='Draft (2028)', lb='Current', alt='Words in the statutory statements, draft and current, by subject'),
+        f'Counted in words of statutory statements, all key stages together. {x["name"]} grows most: {x["dw"]:,} words against {x["cw"]:,}. A word count measures length only, not difficulty or time in class.',
+        f"Draft national curriculum (2028), dataset version {K['draft']['release']} of {day(K['draft']['commit_date'])}; the national curriculum in England, gov.uk", '/curriculum/', 'Open the Curriculum Explorer', 'November',
+        'Relationships, sex and health education is left out, because the current version is guidance outside the national curriculum. Vocabulary lists and phonics are left out.')
     # 11. key stage 2
     q = Q['ks2-fsm-rwm']
     need(all(a > b for a, b in zip(q['v'], q['v'][1:])), 'key stage 2 lower at every step of free school meals')
@@ -466,10 +490,14 @@ def twelve(Q, recs):
     add('fridays', 'Friday was the most missed day of the week in secondary schools',
         dict(chart_q(q, 'cols', vals=True), hi=[4]), f"In 2025/26, {r1(q['v'][4]):.1f}% of secondary sessions were missed on Fridays, against {r1(min(q['v'][:4])):.1f}% to {r1(max(q['v'][:4])):.1f}% from Monday to Thursday.", q['s'], q['l'], 'See the school week, day by day', 'December', q['n'])
     for z in C:
-        z['note'] = z['note'].replace(', so your line is not measured there', '').replace(' your ', ' the ')
+        z['note'] = z['note'].replace(', so your line is not measured there', '').replace(' your ', ' the ').replace('eligible pupils today', 'eligible pupils in January 2026')
         assert not re.search(r'\b(your|draw|guess)\b', z['note'] + z['read'], re.I), 'year: words from the game in ' + z['slug']
     for z in C[3:]:
         z['date'] = pub(z['src'])
+        z['from'] = f'Source: DfE, {day(z["date"])}'
+    for z in C[:3]:
+        z['from'] = 'Source: Ofsted report cards, ' + day('2026-10-06' if z['slug'] == 'deprivation' else max(r['pub'] for r in recs))
+    assert '6 October 2026' in C[2]['src'], 'year: the date on the deprivation card'
     assert [z['date'] for z in C[3:]] == sorted(z['date'] for z in C[3:]), 'year: the charts after the first three are not in date order'
     return C
 
@@ -496,7 +524,7 @@ def frame(title, desc, canon, image, alt, robots=''):
     return head.replace('<body class="stone">', '<body class="stone yr">', 1) + '<main id="main">\n', foot
 
 
-def page(C, built):
+def page(C, built, kept):
     title = f'{YEAR} in twelve charts'
     desc = f'The school year in England in {YEAR}, read from the data published this year: report cards, absence, results, destinations and the draft curriculum. Every figure has its source.'
     head, foot = frame(title, desc, BASE, BASE + 'card.png', f'{title}: the school year in England, from mrkdltn.com')
@@ -509,15 +537,15 @@ def page(C, built):
     for i, c in enumerate(C, 1):
         h.append(f'<section class="yr-sheet" id="{c["slug"]}" aria-labelledby="{c["slug"]}-h">'
                  f'<p class="yr-k"><span>{i} of 12</span> · {e(c["when"])}</p><h2 id="{c["slug"]}-h">{e(c["title"])}</h2>'
-                 f'<figure class="yr-fig">{svg(c["chart"], i)}</figure>'
+                 f'<figure class="yr-fig"><figcaption>{e(MEASURE[c["slug"]])}</figcaption>{svg(c["chart"], i)}</figure>'
                  f'<p class="yr-read">{e(c["read"])}</p>'
                  + (f'<p class="yr-note">{e(c["note"])}</p>' if c['note'] else '')
                  + f'<p class="yr-src"><b>Source.</b> {e(c["src"])}.</p>'
                  f'<p class="yr-act"><a class="btn" href="{e(c["link"])}">{e(c["cta"])}</a>'
-                 f'<a class="btn quiet" href="{BASE}card-{c["slug"]}.png" download="mrkdltn-{YEAR}-{c["slug"]}.png">Download the picture</a>'
-                 f'<button type="button" class="btn quiet yr-copy" data-url="{ORIGIN}{BASE}{c["slug"]}/">Copy a link to this chart</button>'
-                 f'<button type="button" class="btn quiet yr-emb" data-path="/embed{BASE}{c["slug"]}/" data-title="{e(c["title"])}">Embed this chart</button></p></section>')
-    h.append(f'<p class="yr-foot">Built {day(built)} from the latest data at each build, so a figure can change when a source is revised. Independent of the DfE and Ofsted. '
+                 f'<a class="btn quiet" href="{BASE}card-{c["slug"]}.png" download="mrkdltn-{YEAR}-{c["slug"]}.png">Picture (PNG)</a>'
+                 f'<button type="button" class="btn quiet yr-copy" data-url="{ORIGIN}{BASE}{c["slug"]}/">Copy link</button>'
+                 f'<button type="button" class="btn quiet yr-emb" data-path="/embed{BASE}{c["slug"]}/" data-title="{e(c["title"])}">Embed</button></p></section>')
+    h.append(f'<p class="yr-foot">A record of {YEAR}: figures as published by {day(kept)}, and report cards published by the end of the year. Independent of the DfE and Ofsted. '
              'More on how the figures are made in each Explorer’s method section.</p></div>\n</main>')
     return ''.join(h) + foot
 
@@ -539,7 +567,7 @@ def embed(c, n):
             '<base target="_blank">\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="stylesheet" href="/assets/year.css">\n<link rel="stylesheet" href="/assets/embed.css">\n'
             '</head>\n<body class="yr md-emb">\n<main class="md-emb-sheet">\n'
             f'<p class="md-emb-k">{YEAR} in twelve charts · {n} of 12</p>\n<h1 class="md-emb-h">{e(c["title"])}</h1>\n'
-            f'<figure class="yr-fig">{svg(c["chart"], n)}</figure>\n<p class="yr-read">{e(c["read"])}</p>\n{note}\n<p class="yr-src"><b>Source.</b> {e(c["src"])}.</p>\n'
+            f'<figure class="yr-fig"><figcaption>{e(MEASURE[c["slug"]])}</figcaption>{svg(c["chart"], n)}</figure>\n<p class="yr-read">{e(c["read"])}</p>\n{note}\n<p class="yr-src"><b>Source.</b> {e(c["src"])}.</p>\n'
             f'<p class="md-emb-foot"><a href="{ORIGIN}{BASE}#{c["slug"]}">mrkdltn.com</a> · <a href="{ORIGIN}{BASE}">All twelve charts</a></p>\n'
             '</main>\n<script src="/assets/year.js" defer></script>\n<script src="/assets/embed.js" defer></script>\n</body>\n</html>\n')
 
@@ -566,12 +594,17 @@ def cover(path, C):
 
 
 def main(Q, rc=None, today=None):
-    recs, _ = BW.load(BW.RAW, rc)
-    C = twelve(Q, recs)
+    if os.environ.get('YEAR_FREEZE') or not os.path.exists(KEPT):
+        K = figures(Q)
+        with open(KEPT, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(K, f, ensure_ascii=False, indent=1)
+    K = json.load(open(KEPT, encoding='utf-8'))
+    recs = [r for r in BW.load(BW.RAW, rc)[0] if r['pub'][:10] <= f'{YEAR}-12-31']
+    C = twelve(K, recs)
     os.makedirs(OUT, exist_ok=True)
     built = today or BW.today_london()
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(page(C, built))
+        f.write(page(C, built, K['kept']))
     for n, c in enumerate(C, 1):
         os.makedirs(os.path.join(OUT, c['slug']), exist_ok=True)
         with open(os.path.join(OUT, c['slug'], 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
@@ -579,7 +612,7 @@ def main(Q, rc=None, today=None):
         d = os.path.join(EMB, c['slug']); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(embed(c, n))
-        png(c['chart'], os.path.join(OUT, f'card-{c["slug"]}.png'), n, c['title'], f'Ofsted report cards, {YEAR}' if n <= 3 else f'Data dated {day(c["date"])}')
+        png(c['chart'], os.path.join(OUT, f'card-{c["slug"]}.png'), n, c['title'], c['from'], MEASURE[c['slug']])
     cover(os.path.join(OUT, 'card.png'), C)
     print(f'year in charts: {len(C)} charts, {", ".join(c["slug"] for c in C)}')
     return C

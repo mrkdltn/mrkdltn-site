@@ -12,6 +12,7 @@
 .yr-k span{font-weight:700}
 .yr-sheet h2{font:400 30px/1.18 var(--display);margin:0 0 22px;color:var(--ink);max-width:24em}
 .yr-fig{margin:0 0 18px}
+.yr-fig figcaption{border:0;padding:0;font:600 16px/1.4 var(--sans);color:var(--ink);margin:0 0 14px}
 .yr-svg{display:block;width:100%;height:auto;max-width:720px;overflow:visible}
 .yr-svg.n{display:none}
 .yr-svg .t{font:500 22px var(--sans);fill:#55627A}
@@ -52,7 +53,13 @@
   .yr-sheet h2{font-size:24px}
   .yr-read{font-size:17.5px}
   .yr-foot{padding:0 16px}
-  .yr-act .btn{flex:1 1 100%;justify-content:center}
+  .yr-act .btn{flex:1 1 100%;justify-content:center;text-align:center}.yr-act .btn.quiet{flex:1 1 28%;padding-left:6px;padding-right:6px}
   .yr-svg.w{display:none}.yr-svg.n{display:block}
+}
+/* wide screens: the words beside the chart */
+@media (min-width:1100px){
+  .yr-sheet{max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto auto auto 1fr;column-gap:56px;align-items:start}
+  .yr-sheet>*{grid-column:1}
+  .yr-sheet>.yr-fig{grid-column:2;grid-row:1/7;margin:4px 0 0}
 }
 @media print{.yr-act{display:none}.yr-sheet{break-inside:avoid}}
