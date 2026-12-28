@@ -289,7 +289,7 @@ def hero():
     return """<section class="front midnight" id="front">
   <div class="field" id="field"><canvas aria-hidden="true"></canvas><span class="field-name" id="field-name" hidden></span></div>
   <div class="wrap front-in">
-    <p class="role">Secondary principal in the West Midlands</p>
+    <p class="role"><a href="/about/">Secondary principal in the West Midlands</a></p>
     <h1><span>Schools, led and read</span> <span>by the evidence.</span></h1>
     <div class="find" role="search">
       <label for="find">Find any school, area or subject</label>
@@ -428,7 +428,7 @@ def page():
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site-head band midnight"><div class="wrap">
   <a class="brand" href="/">Mark Dalton</a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="/about/">About</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
 </div></header><script src="/assets/sitefind.js" defer></script>
 <main id="main">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
@@ -457,16 +457,14 @@ def page():
     <p class="label">About</p>
     <h2>Leading schools.</h2>
     <p>I run a secondary school in the West Midlands, and I write about what national education policy looks like from inside one.</p>
-    <p>I lead a school that serves one of England's most deprived communities, through a period of substantial improvement that is the work I am proudest of. Across my career I have worked in both regional and national trusts, mostly in communities where disadvantage shapes the daily work, and that has taught me how much of a school's improvement depends on the system around it: how it is held to account, how it is supported, and how well it grows its own teachers.</p>
-    <p>Those are the problems I care most about. Accountability should be fair: measures ought to reward what matters, and context should sharpen judgement rather than lower expectations. Disadvantage should not decide a child's outcomes, and a real sense of belonging is part of how it stops doing so. And schools need more good teachers than the system currently trains and keeps.</p>
-    <p>I'm always glad to hear from school and trust leaders, researchers, policymakers and journalists working on the same questions.</p>
+    <p>Accountability should be fair: measures ought to reward what matters, and context should sharpen judgement rather than lower expectations. Disadvantage should not decide a child's outcomes, and a real sense of belonging is part of how it stops doing so. And schools need more good teachers than the system currently trains and keeps.</p>
     <p class="label">Secondary principal, West Midlands · Fellow of the Royal Society of Arts · Fellow of the Chartered College of Teaching · Teach First, 2003</p>
-    <p class="acts"><a class="btn quiet lin" href="%s">%s<span>Follow on LinkedIn</span></a></p>
+    <p class="acts"><a class="btn quiet" href="/about/">More about me</a> <a class="btn quiet" href="/about/#contact">Get in touch</a> <a class="btn quiet lin" href="%s">%s<span>Follow on LinkedIn</span></a></p>
   </div>
 </section>
 <footer class="site-foot"><div class="wrap">
   <span>© 2026 mrkdltn.com. Views are my own.</span>
-  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/curriculum/">Curriculum Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
+  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/curriculum/">Curriculum Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="%s">LinkedIn</a></span>
 </div></footer>
 </div>
 </main>

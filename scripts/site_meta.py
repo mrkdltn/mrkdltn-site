@@ -63,9 +63,9 @@ PAGES = [
          card_title='How this site is made',
          description='How mrkdltn.com is made: a static site with no cookies, set in open typefaces, with charts in '
                      "Ofsted's own colours and every figure linked to its primary source."),
-    dict(file='contact/index.html', slug='contact', art='assets/plates/01-corridor.webp', focus=0.5,
+    dict(file='about/index.html', slug='about', art='assets/plates/01-corridor.webp', focus=0.5,
          shows='a long school corridor in morning sun, a few pupils far down it seen from behind',
-         card_title='Contact', card_sub='Speaking, press, research and anything else'),
+         card_title='About', card_sub='Who writes this site, and how to get in touch'),
     dict(file='guess/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
          'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
     dict(file='guess/school/index.html', image=('/assets/home/draw/school.png', 1200, 630,

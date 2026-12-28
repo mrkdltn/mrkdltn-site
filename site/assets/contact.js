@@ -1,6 +1,6 @@
 /* Contact form: posts to /api/feedback as kind "contact" (private D1 store). Without JavaScript the form posts normally. */
 (function () {
-  var f = document.getElementById('contact'); if (!f || !window.fetch) return;
+  var f = document.getElementById('contact-form'); if (!f || !window.fetch) return;
   var status = document.getElementById('c-status'), btn = f.querySelector('button[type=submit]');
   var el = function (n) { return f.elements.namedItem(n); };   // not f.name: that is the form's own name
   function say(t, bad) { status.textContent = t; status.className = bad ? 'bad' : ''; }

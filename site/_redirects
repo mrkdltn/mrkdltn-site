@@ -7,3 +7,6 @@
 /draw /guess/ 301
 /draw/ /guess/ 301
 /draw/* /guess/:splat 301
+# Contact joined About on one page on 28 December 2026.
+/contact /about/#contact 301
+/contact/ /about/#contact 301
