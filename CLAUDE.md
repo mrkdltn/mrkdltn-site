@@ -76,7 +76,7 @@ node scripts/test_loader.mjs             # needs d3-dsv: npm i --no-save d3-dsv 
 python3 -m http.server 8765 -d site      # then open http://localhost:8765/explorer/
 ```
 
-Cloudflare Pages project `mrkdltn-site`: build command `python3 scripts/build_data.py`, output `site`. Push with `git -c push.negotiate=true push` if a plain push stalls.
+Cloudflare Pages project `mrkdltn-site`: build command `python3 scripts/build_data.py`, output `site`. Push with `git -c push.negotiate=true push` if a plain push stalls. Push `main` by itself: on 29 Dec one commit pushed to a preview branch and `main` in the same command was built for the preview only, and mrkdltn.com stayed on the old version until the next commit.
 
 ## Checks before any preview goes to Mark
 
