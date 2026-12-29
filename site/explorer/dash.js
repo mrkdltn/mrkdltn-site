@@ -7,6 +7,7 @@
    Data (16 November 2026 build): sources may be column-major JSON, and the similar-schools lists are loaded
    per school from nn/<urn % 32>.json before that school is drawn. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const sources = {}, calcs = {}, draws = {}, models = new Map(), onDataFns = [];
   let state = {}, cache = {}, loaded = false, defaults = {};
   let fresh = false, resizing = false, shown = null, rid = 0;
@@ -126,7 +127,7 @@
         const h = readHash(); if (inPath && h.urn) return; // typed into the address: hashchange, below, takes it
         const urn = inPath ? location.pathname.match(/\d+/)[0] : h.urn || window.OE_RANDOM;
         if (urn === state.urn || (!urn && !state.urn)) return; // a jump within the page
-        if (!inPath) { if (!onLanding || !urn) { location.reload(); return; } document.title = title; }
+        if (!inPath) { if (!onLanding || !urn) { location.reload(); return; } if (!window.ONE_AT) document.title = title; }
         KEEP.forEach((k) => { const v = k in h ? h[k] : defaults[k]; if (v === undefined || v === null) delete state[k]; else state[k] = v; });
         state.urn = String(urn); rid++; ensureNN(state.urn).then(() => render());
       });

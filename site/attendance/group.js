@@ -5,6 +5,7 @@
    Pooled values per period: [overall, unauthorised, persistent absence, schools]; rates in hundredths of a point.
    A school row: [urn, name, phase, town, enrolments, overall, persistent absence]. Nothing animates. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB', UNLIT = '#E3E6EB', BRASS = '#C9A24B';
   const ramp = d3.interpolateRgb('#E9EDF3', INK);
   const PH = {P: 'primary schools', S: 'secondary schools', X: 'special schools'}, PH1 = {P: 'Primary', S: 'Secondary', X: 'Special'};
@@ -98,7 +99,7 @@
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop();
     $('gx-kind').innerHTML = kind === 't' ? 'Trusts' : `<a href="/attendance/areas/">Areas</a> · <a href="/attendance/group/?k=${kind}">${KINDS[kind]}</a>`;      // a breadcrumb in place of the row of kinds
     if (window.AXtools) AXtools.setPlace({kind: 'group', id: kind + ':' + id, name: G.name, href: glink(kind, id)});
-    $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · mrkdltn.com';
+    $('gx-name').textContent = G.name; if (!window.ONE_AT) document.title = G.name + ': attendance · Attendance Explorer · mrkdltn.com';
     const by = d3.rollup(G.schools, (v) => v.length, (s) => s[2]);
     $('gx-meta').textContent = (random ? 'Chosen at random to start you off. ' : '') + KIND[kind] + ' · ' + (kind === 'y' ? G.n.toLocaleString('en-GB') + ' schools in ' + count(G.las.length) + (G.las.length === 1 ? ' local authority' : ' local authorities') : '') + ['P', 'S', 'X'].filter((p) => by.get(p)).map((p) => by.get(p) + ' ' + (by.get(p) === 1 ? PH[p].replace(/s$/, '') : PH[p])).join(', ');
     $('gx-period').textContent = 'Absence in the ' + period(L); $('gx-table-p').textContent = period(L);

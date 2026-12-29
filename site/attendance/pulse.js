@@ -2,6 +2,7 @@
    Data: /attendance/data/pulse.json (England by day and week, every area's year so far and latest week) and area/<code>.json (one area by day and week).
    Rates arrive as hundredths of a percentage point; null means withheld. Nothing animates. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', UNLIT = '#E3E6EB', GRID = '#EEF1F5', LAST = '#A9B2C1';
   const ramp = d3.interpolateRgb('#E9EDF3', INK);
   const PHASE = {A: 'all schools', P: 'primary schools', S: 'secondary schools', X: 'special schools'};

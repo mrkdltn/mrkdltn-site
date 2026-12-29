@@ -4,6 +4,7 @@
    A school's values per period: [enrolments, overall, unauthorised, persistent absence, illness, unauthorised holiday];
    benchmarks: [overall, unauthorised, persistent absence]. Nothing animates. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB';
   // added schools are slate lines told apart by dash and a number, never by extra hues
   const OTHERS = ['#33405A', '#55627A', '#33405A', '#55627A'], ODASH = ['7 3', '2 3', '10 3 2 3', '1 4'];

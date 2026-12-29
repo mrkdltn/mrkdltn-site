@@ -4,6 +4,7 @@
    authority at once (#px-enf). Enforcement is not absence, so nothing here is green or rust: the place is midnight,
    England and every other authority slate. A count of 1 to 9 arrives as -1 and is written "fewer than 10". */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const $ = (id) => document.getElementById(id), area = $('gx-enf'), all = $('px-enf'); if (!area && !all) return;
   const INK = '#0B1A2E', SLATE = '#55627A', SOFT = '#A8B5C8', GRID = '#E3E6EC', BRASS = '#C9A24B';
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

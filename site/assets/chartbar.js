@@ -35,6 +35,7 @@
    to show on the page: the bar keeps Download and loses its switch. */
 (function () {
   'use strict';
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const slug = (s) => String(s || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
   const save = (blob, name) => { const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
@@ -90,7 +91,7 @@
     const host = cfg.host; if (!host || host.dataset.chartbar) return null; host.dataset.chartbar = cfg.name;
     const root = el('div', 'md-bar noprint'), st = el('span', 'md-status', 'Download'), note = el('p', 'md-note'); st.setAttribute('role', 'status');          // the word Download gives way to what happened, then comes back
     let get = null, given = false, table = !!(cfg.keep && cfg.keep[cfg.name]);
-    const seg = el('div', 'md-seg'), bC = el('button', '', 'Chart'), bT = el('button', '', 'Table'), tw = el('div', 'md-tab'); tw.hidden = true; tw.id = 'md-t-' + cfg.name;
+    const seg = el('div', 'md-seg'), bC = el('button', '', 'Chart'), bT = el('button', '', 'Table'), tw = el('div', 'md-tab'); tw.hidden = true; tw.id = 'md-t-' + cfg.name; for (let i = 2; document.getElementById(tw.id); i++) tw.id = 'md-t-' + cfg.name + '-' + i;
     seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show as'); [bC, bT].forEach((b) => { b.type = 'button'; seg.append(b); }); bT.setAttribute('aria-controls', tw.id);
     tw.tabIndex = 0; tw.setAttribute('role', 'region');          // a wide table scrolls sideways inside itself, from the keyboard too
     const src = el('p', 'md-src'), dl = el('div', 'md-dl'); dl.append(st);

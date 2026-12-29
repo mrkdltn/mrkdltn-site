@@ -18,7 +18,7 @@ def rows(f, **w):
                 yield lambda k, r=r: r[ix[k]]
 
 
-def same(what, a, b, tol=.011):
+def same(what, a, b, tol=.0006):
     global n; n += 1
     if (a is None) != (b is None) or a is not None and abs(a - b) > tol:
         bad.append((what, a, b))
@@ -95,4 +95,14 @@ for u, (a, b) in C.items(): same(('fill', u), S[u]['v']['fill'][0], a / b * 100)
 for r in rows('schools-and-colleges-performance.csv', time_period='202425', disadvantage_status='Total', exam_cohort='A level'):
     u, a, c = r('school_urn'), F(r('aps_per_entry')), F(r('aps_per_entry_student_count'))
     if u in S and S[u]['p'] == 'S' and a is not None and c: same(('aps', u), S[u]['v'].get('aps', [None])[0], a if c >= 10 else None)
+# 7. what is shown: areas' absence as the Attendance Explorer shows it (stored to hundredths of a point, kept to two further places)
+import glob
+for f in glob.glob(os.path.join(R, '..', '..', 'site', 'attendance', 'data', 'grp', 'a-*.json')):
+    for z, r in json.load(open(f, encoding='utf8')).items():
+        for p in 'PS':
+            b = ((r.get('bench') or {}).get(p) or {}).get('2025AS')
+            if b and z in A and '2025' in (A[z].get(p) or {}).get('abs2', {}):
+                # a handful of middle schools are counted by one tool and not the other, so allow a hundredth, but never a different figure on screen
+                for k, i in (('abs2', 0), ('pa2', 2)):
+                    x, y = A[z][p][k]['2025'], b[i] / 100; same((k, z, p), x, y, .01); same((k, z, p, 'as shown'), int(x * 10 + .5), int(y * 10 + .5), 0)
 print(f'{n:,} figures recomputed, {len(bad)} differ'); print(bad[:12]); sys.exit(bool(bad))

@@ -1,5 +1,6 @@
 /* Explorer v2 additions: written commentary, similar-schools profile, map, table tools, printable profile. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const OE = window.OE, {GC, GORDER, num, f1, fs, P, motion} = OE;
   const ok = (v) => !(v === null || v === undefined || v === '' || isNaN(+v));
   const S = () => { const s = dash.data('school'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0] : null; };

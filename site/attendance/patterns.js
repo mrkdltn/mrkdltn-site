@@ -2,6 +2,7 @@
    Data: patterns.json (free school meal groups, yearly counts of schools by band of absence, regions, the match weights), dist_<phase>.json (every school),
    core.json (periods and sources). Pooled values are [overall, unauthorised, persistent]; rates in hundredths of a point. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB';
   // five groups in order, one navy ramp: these are categories, not readings, so they take no green or rust
   const SHADES = ['#B4BDCB', '#8C99AE', '#62728C', '#3D4C68', '#0B1A2E'];

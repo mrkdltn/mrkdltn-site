@@ -306,7 +306,7 @@ def hero():
     <p class="field-key"><span>Ofsted achievement grade</span>%s</p>
     <p class="field-src">%s secondary schools. DfE, Attainment 8, 2025/26 (provisional); Ofsted report cards to %s.</p>
   </div>
-</section>""" % (icon('search'), ' '.join('<a href="%s">%s</a>' % (h.replace('&', '&amp;'), t) for h, t in TRY),
+</section>""" % (icon('search'), ' '.join('<a%s href="%s">%s</a>' % ('' if t in ('Leeds', 'A school at random') else ' class="big"', h.replace('&', '&amp;'), t) for h, t in TRY),
                  ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('dots-n'), HM('cards-to'))
 
 
@@ -452,7 +452,7 @@ def page():
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site-head band midnight"><div class="wrap">
   <a class="brand" href="/">Mark Dalton</a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="/about/">About</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
 </div></header><script src="/assets/sitefind.js" defer></script>
 <main id="main" data-look="home">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)

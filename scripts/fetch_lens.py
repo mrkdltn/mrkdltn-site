@@ -323,7 +323,7 @@ def main():
 
     def val(k, a, b):
         k0 = k.rstrip('2')
-        return round(a / b * (100 if k0 in PCT else SCALE.get(k0, 1)), 2) if b else None
+        return round(a / b * (100 if k0 in PCT else SCALE.get(k0, 1)), 5) if b else None
     small = collections.Counter()
 
     def own(k, a, b, m=None, y=None):
@@ -384,7 +384,7 @@ def main():
                     r['t'][k] = [min(t), [t.get(y) for y in range(min(t), max(t) + 1)]]
         w, n = X['needs'].get(u), X['roll'].get(u)
         if w and n:
-            r['need'] = sorted(([k, round(c / n * 100, 1)] for k, c in w.items() if c >= 10), key=lambda q: -q[1])
+            r['need'] = sorted(([k, round(c / n * 100, 4)] for k, c in w.items() if c >= 10), key=lambda q: -q[1])
             r['more'] = any(0 < c < 10 for c in w.values())
         if u in X['unit']:
             r['unit'] = X['unit'][u]
@@ -403,7 +403,7 @@ def main():
             n = X['year11'][u]
             if n and n >= 10:
                 q = [g for g in grp if g in X['subj'] and X['year11'].get(g)]; N = sum(X['year11'][g] for g in q)
-                r['subj'] = [[k, round(c / n * 100, 1), round(sum(X['subj'][g].get(k, 0) for g in q) / N * 100, 1) if len(q) >= 10 else None] for k, c in sorted(X['subj'][u].items(), key=lambda q: -q[1]) if c >= 10][:24]
+                r['subj'] = [[k, round(c / n * 100, 4), round(sum(X['subj'][g].get(k, 0) for g in q) / N * 100, 4) if len(q) >= 10 else None] for k, c in sorted(X['subj'][u].items(), key=lambda q: -q[1]) if c >= 10][:24]
         out[u] = r
     ar = {}
     for (z, p, k, y), (a, b, n) in area.items():
@@ -433,10 +433,10 @@ def main():
             Q[z][0].update(w); Q[z][1] += X['year11'][u] or 0
     for (z, p), (w, n) in P.items():
         if n and p in ar.get(z, {}):
-            ar[z][p]['need'] = sorted(([k, round(c / n * 100, 2)] for k, c in w.items() if c >= 10), key=lambda q: -q[1])
+            ar[z][p]['need'] = sorted(([k, round(c / n * 100, 4)] for k, c in w.items() if c >= 10), key=lambda q: -q[1])
     for z, (w, n) in Q.items():
         if n and 'S' in ar.get(z, {}):
-            ar[z]['S']['subj'] = [[k, round(c / n * 100, 1)] for k, c in sorted(w.items(), key=lambda q: -q[1]) if c >= 10][:60]
+            ar[z]['S']['subj'] = [[k, round(c / n * 100, 4)] for k, c in sorted(w.items(), key=lambda q: -q[1]) if c >= 10][:60]
     for z, d in X['fore'].items():
         for p, v in d.items():
             ar.get(z, {}).get(p, {})['fore'] = v
@@ -446,7 +446,7 @@ def main():
                 ar[z][p]['cfr'] = v
     dist = {}
     for (k, p), v in spread.items():
-        v.sort(); dist.setdefault(p, {})[k] = [round(v[min(len(v) - 1, int(len(v) * q))], 2) for q in (.02, .1, .25, .5, .75, .9, .98)] + [len(v)]
+        v.sort(); dist.setdefault(p, {})[k] = [round(v[min(len(v) - 1, int(len(v) * q))], 5) for q in (.02, .1, .25, .5, .75, .9, .98)] + [len(v)]
     os.makedirs(os.path.join(RAW, 'lens'), exist_ok=True)
     for n, o in (('schools', out), ('areas', {'area': ar, 'dist': dist, 'last': last, 'src': SOURCES, 'names': {k: [a['name'], a['level'], a['region']] for k, a in A.items()}})):
         with open(os.path.join(RAW, 'lens', n + '.json.gz'), 'wb') as h, gzip.GzipFile(fileobj=h, mode='wb', mtime=0, filename='') as g:

@@ -4,6 +4,7 @@
    their context, and this page offers no way to list schools by grade (CLAUDE.md: no "unfairly graded" lists).
    The table starts in alphabetical order; sorting by a measure is for finding schools, not ranking them. */
 (() => {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const f1 = d3.format('.1f'), fs = d3.format('+.1f'), f2s = d3.format('+.2f'), int = d3.format(',');
   const ok = (v) => !(v === null || v === undefined || v === '' || isNaN(+v));
   const KS4 = 'DfE, Key stage 4 performance 2025/26 (provisional, 28 October 2026)';
@@ -85,7 +86,7 @@
   // /explorer/explore/<measure>/<region>/. The address bar is kept on that path; the other settings stay after '#'.
   const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   const vpath = (p) => '/explorer/explore/' + (p.m === 'a8' && !p.reg ? '' : p.m + '/' + (p.reg ? slug(p.reg) + '/' : ''));
-  const fixPath = () => { const p0 = P(); document.title = M[p0.m].lab.replace(/ \(%\)$/, '') + ': ' + (p0.reg ? 'secondary schools in ' + (p0.reg === 'London' || /^Yorkshire/.test(p0.reg) ? '' : 'the ') + p0.reg + ', against England' : 'every secondary school in England') + ' · Ofsted Explorer';
+  const fixPath = () => { const p0 = P(); if (!window.ONE_AT) document.title = M[p0.m].lab.replace(/ \(%\)$/, '') + ': ' + (p0.reg ? 'secondary schools in ' + (p0.reg === 'London' || /^Yorkshire/.test(p0.reg) ? '' : 'the ') + p0.reg + ', against England' : 'every secondary school in England') + ' · Ofsted Explorer';
     const want = vpath(p0), h = new URLSearchParams(location.hash.slice(1)); ['m', 'reg', 'v'].forEach((k) => h.delete(k)); const t = h.toString();
     if (location.pathname !== want || location.hash.slice(1) !== t) history.replaceState(null, '', want + location.search + (t ? '#' + t : '')); };
   const set = (o) => { LIMIT = 100; dash.setParams(o); fixPath(); };

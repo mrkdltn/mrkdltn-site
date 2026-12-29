@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'data', 'raw', 'ks2')
 API = 'https://api.education.gov.uk/statistics/v1/data-sets/'
 PERF, INFO, LA = '019afee4-e5d0-72f9-9a8f-d7a1a56eac1d', '019afee4-ba17-73cb-85e0-f88c101bb734', '019afee5-4791-7467-a788-c163fd9b57de'
+AREAS = 'c62e9901-7b35-7272-9fd1-30ab9a527e10'          # attainment by region and local authority, with counts
 UA = 'mrkdltn.com Ofsted Explorer (open data; https://mrkdltn.com/explorer/)'
 
 # (time period, subject, indicator) -> column
@@ -79,9 +80,23 @@ def meta(ds):
             'time_periods': v['timePeriods']}
 
 
+def national(it):
+    nat = {}
+    for r in it:
+        if r['geographic_level'] != 'National' or r['time_period'] not in ('202324', '202425', '202526') or r['establishment_type_group'] != 'All state funded' or r['sex'] != 'Total' or r['young_carer'] != 'Total':
+            continue
+        for ind, top, foot, m in (('expected_standard_pupil_percent', 'expected_standard_pupil_count', 'eligible_pupil_count', 100), ('higher_standard_pupil_percent', 'higher_standard_pupil_count', 'eligible_pupil_count', 100),
+                                  ('average_scaled_score', 'scaled_scores_total', 'scaled_scores_eligible_pupil_count', 1)):
+            try:
+                nat[(r['time_period'], r['subject'], ind)] = round(float(r[top]) / float(r[foot]) * m, 4)
+            except (ValueError, ZeroDivisionError):
+                nat[(r['time_period'], r['subject'], ind)] = r[ind]
+    return nat
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    release = {k: meta(ds) for k, ds in (('performance', PERF), ('school_information', INFO), ('national', LA))}
+    release = {k: meta(ds) for k, ds in (('performance', PERF), ('school_information', INFO), ('national', AREAS))}
     if release['performance']['time_periods']['end'] != '2025/26':
         raise SystemExit('the DfE file now ends in another year: change the years in this script first')
     res = {}
@@ -99,13 +114,9 @@ def main():
             x = res.get(r['school_urn'], {})
             w.writerow([r[s] for s, _ in INFO_COLS] + [x.get(c, '') for c in RES])
             n += 1
-    nat = {}
-    for r in rows(LA):
-        if r['geographic_level'] != 'National' or r['establishment_type_group'] != 'All state funded' \
-                or r['breakdown'] != 'Total' or r['breakdown_topic'] != 'All pupils':
-            continue
-        for ind in ('expected_standard_pupil_percent', 'higher_standard_pupil_percent', 'average_scaled_score'):
-            nat[(r['time_period'], r['subject'], ind)] = r[ind]
+    # England from the DfE's counts of pupils, not the performance tables' own England row, which is cut short and not rounded
+    # (63.8% is given as 63; see fetch_results_areas.py). A scaled score is the published total over the pupils with one.
+    nat = national(rows(AREAS))
     with open(os.path.join(OUT, 'ks2_national.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['time_period', 'subject', 'indicator', 'value'])
