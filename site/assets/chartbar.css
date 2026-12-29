@@ -26,6 +26,7 @@
 .md-src a{color:#0B1A2E;text-decoration-color:#C9A24B;text-underline-offset:3px}
 .md-off,.md-hid{display:none!important}
 .md-off.md-stage{display:block!important;position:absolute!important;left:-10000px;top:0;width:var(--md-w,800px)}
+.md-bar .md-use{margin-left:8px;border:1px solid #0B1A2E;border-radius:2px;padding:6px 13px;text-decoration:none;font-weight:600}.md-bar .md-use:hover{background:#0B1A2E;color:#fff}
 /* Embed (26 December 2026) */
 .md-right{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .md-bar .md-emb-b{padding:6px 9px;border-left:1px solid #D8DDE5;text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:3px;color:#55627A}

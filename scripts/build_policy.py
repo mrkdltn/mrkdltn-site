@@ -285,6 +285,7 @@ def page():
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/assets/policy.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="stone pol">

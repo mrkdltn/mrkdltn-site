@@ -74,7 +74,15 @@ def curriculum_figures():
         a, b = s['stages']['all']['dw'], s['stages']['all']['cw']
         if a and b:
             dw, cw = dw + a, cw + b
-    return {'cur-draft': f'{dw:,}', 'cur-now': f'{cw:,}'}
+    d = json.load(open(os.path.join(SITE, 'curriculum', 'data', 'english.json'), encoding='utf-8'))['stages']['KS3']['d']
+    return {'cur-draft': f'{dw:,}', 'cur-now': f'{cw:,}', 'cur-eng': f"{round((d['kept'] + d['reworked']) / d['n'] * 100)}%"}
+
+
+def grade_figures(rc):
+    """Achievement grades at every secondary school with a report card, lowest first, as the Ofsted Explorer's door shows them."""
+    colour = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02']
+    g = [GRADES.index(r['g_ach']) for r in rc if r['phase'] == 'Secondary' and r.get('g_ach') in GRADES]
+    return {'ach-n': f'{len(g):,}', 'ach-bar': ''.join(f'<i style="flex:{g.count(k)};background:{colour[k]}"></i>' for k in (4, 3, 2, 1, 0) if g.count(k))}
 
 
 def write(name, obj):
@@ -127,7 +135,8 @@ def main(ks4, rc):
     import know
     know.main(ks4, rc)
     figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
-            **week_figures(rc), **attendance_figures(), **curriculum_figures()}
+            **week_figures(rc), **attendance_figures(), **curriculum_figures(),
+            **grade_figures(rc)}
     stamp(figs)
     import working
     working.main(ks4, rc)

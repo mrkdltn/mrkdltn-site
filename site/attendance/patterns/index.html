@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="/assets/chartbar.css">
 <link rel="stylesheet" href="/attendance/patterns.css">
 <link rel="preload" href="/attendance/data/core.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 </head>
 <body class="explorer" data-ax-source="Source: Department for Education, Pupil absence in schools in England; Schools, pupils and their characteristics. Association, not cause.">
 <header class="site-head"><div class="wrap">
@@ -41,7 +43,7 @@
   </header>
 </div></div>
 <nav class="ax-secnav noprint" aria-label="Sections" data-carry="#px-title"><div class="in" id="ax-secnav"></div></nav>
-<main class="ax">
+<main class="ax" data-look="patterns">
 
   <section class="ax-controls" aria-label="Choose what to show">
     <div class="ax-field"><span id="px-phase-l">Schools</span>
@@ -73,6 +75,8 @@
     <div id="px-scat" class="ax-chart ax-pos"></div>
     <p class="ax-reading" id="px-scat-r"></p>
   </section>
+
+  <section class="lk" data-nav="In 3D" data-slot="ridge" aria-label="The years in 3D"></section>
 
   <section data-nav="Distribution" class="ax-card">
     <h2 id="px-ridge-h">How schools are spread, year by year</h2>
@@ -220,5 +224,6 @@
 <script src="/attendance/patterns.js"></script>
 <script src="/attendance/enforce.js"></script>
 <script src="/assets/carry.js"></script>
+<script src="/assets/look/look.js" defer></script>
 </body>
 </html>

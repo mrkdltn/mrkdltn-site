@@ -1,0 +1,66 @@
+/* The home page in the look (29 December 2026): the map and one search, three Explorers, one finding, this week, the latest
+   writing, one quiet row. Loaded after site.css, home.css and front.css; parts drawn by look.js are styled in look.css. */
+body.lk-home{background:#ECE9E1!important}
+.lk-home,.lk-home p,.lk-home h1,.lk-home h2{font-family:"Hanken Grotesk",Arial,sans-serif}
+.lk-home .front{min-height:720px;border-bottom:2px solid #C9A24B}
+.lk-home .front-in{padding-top:52px;padding-bottom:34px;pointer-events:none}.lk-home .front-in>*{pointer-events:auto;max-width:570px}
+.lk-home .front .role{margin:0 0 14px}
+.lk-home .front h1{font-size:clamp(42px,5.1vw,68px);line-height:1;letter-spacing:-.03em;font-weight:300;text-wrap:balance;pointer-events:none}
+.lk-home .find{max-width:570px;margin-top:28px}
+.lk-home .find label{font-weight:500}
+.lk-home .t2{margin:26px 0 16px}
+.lk-home .field-key{padding:0 0 6px;margin:0;font-size:15px;line-height:1.7;display:flex;flex-wrap:wrap;gap:0 16px;color:#DCE2EB}
+.lk-home .field-src{margin:0;font-size:14px;line-height:1.5;color:#A8B5C8}
+.lk-map{position:absolute;inset:0;z-index:1;overflow:hidden}.lk-map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.lk-map .tip{position:absolute;z-index:3;background:#F5F1E8;color:#0B1A2E;font:500 15px/1.35 "Hanken Grotesk",Arial,sans-serif;padding:8px 12px;max-width:260px}.lk-map .tip[hidden]{display:none}.lk-map .tip a{color:#0B1A2E}
+.lk-home main>section h2{font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+/* the Explorers */
+.doors{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:16px;padding-top:16px}
+.doors a,.tiles4 a{background:#fff;color:#0B1A2E;text-decoration:none;display:flex;flex-direction:column}
+.doors a{padding:26px 28px 24px;gap:10px}
+.doors a:hover,.tiles4 a:hover{box-shadow:inset 0 -5px #C9A24B;color:#0B1A2E}
+.doors h2{font-size:clamp(26px,2.1vw,30px)}.doors .d1 h2{font-size:clamp(40px,4.25vw,61px);letter-spacing:-.03em}
+.doors p{margin:0;font-size:17px;line-height:1.5;color:#33405A}
+.doors .pic{margin-top:auto;padding-top:18px}
+.doors .pic b{display:block;font-weight:300;font-size:56px;line-height:1;letter-spacing:-.04em;margin-bottom:8px}
+.doors small{display:block;font-size:14px;line-height:1.45;color:#55627A}
+.doors .stk{display:flex;height:48px;margin-bottom:9px}.doors .stk i{display:block}
+/* one finding */
+.lk-home .finding{background:none;border:0;padding-top:16px}
+.lk-home .finding .wrap{padding-top:0;padding-bottom:0}
+.lk-home .finding .wrap>*{background:#fff;margin:0;padding-left:44px;padding-right:44px}
+.lk-home .fd-k{padding-top:34px;padding-bottom:18px}.lk-home .fd-k b{color:#55627A;font-weight:500}
+.lk-home .fd{padding-bottom:36px;min-height:360px}
+.lk-home .fd-b{font-weight:300;letter-spacing:-.045em}
+.lk-home .finding .fd-t{font-weight:600;font-size:clamp(26px,2.7vw,36px);line-height:1.12;letter-spacing:-.02em}
+.lk-home .fd-d{font-size:17px}
+/* this week */
+.lk-home .week{background:none;border:0;padding:0}
+.lk-home .week .wrap{padding-top:16px;padding-bottom:0;gap:16px}.lk-home .week .wk{background:#fff;padding:26px 28px 24px;border:0;margin:0}.lk-home .week .wk:hover{box-shadow:inset 0 -5px #C9A24B}.lk-home .week .wk b{font-family:"Hanken Grotesk",Arial,sans-serif;font-weight:300;letter-spacing:-.04em}.lk-home .week .wk .k{font-weight:600}
+/* writing */
+.words{padding-top:56px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 16px}
+.lk-home .words>h2{grid-column:1/-1;font-size:clamp(30px,3.4vw,44px);margin-bottom:20px}
+.lk-home .words .wcard{transform:none}
+.words>.wcard .t{font-size:clamp(26px,2.8vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.words>.wcard .b{padding:24px 28px 28px}
+.words>.wcard .d{font-size:17px}
+.wlist{background:#fff;padding:10px 28px 22px;display:flex;flex-direction:column}
+.wlist .wcard{background:none;border-bottom:1px solid #D8DDE5;padding:18px 0;gap:4px;flex:1;justify-content:center}.wlist .wcard:hover .t{text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:4px}
+.wlist .t{font-size:21px!important;line-height:1.25!important;font-weight:600!important}
+.wlist .all{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+/* the quiet row */
+.tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:16px}
+.tiles4 a{padding:22px 22px 20px;min-height:220px;gap:6px}
+.tiles4 h2{font-size:clamp(23px,1.95vw,27px)}
+.tiles4 p{margin:0;font-size:16px;line-height:1.4;color:#33405A}
+.tiles4 svg,.tiles4 img{display:block;width:100%;height:72px;margin-top:auto;object-fit:contain;object-position:left bottom}
+.tiles4 .v,.tiles4 .v:hover{background:#1C4587;color:#fff}.tiles4 .v p,.tiles4 .v h2{color:#fff}
+/* about, in a line */
+.lk-home .about{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center;padding-top:56px;padding-bottom:56px}
+.lk-home .about img{width:120px;height:150px;object-fit:cover}
+.lk-home .about h2{font-size:28px;margin-bottom:8px}.lk-home .about p{margin:0;font-size:18px;line-height:1.5;color:#33405A;max-width:44em}
+.lk-home .about .acts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+@media(max-width:1060px){.lk-map{position:relative;inset:auto;height:410px}.lk-home .front{min-height:0;display:flex;flex-direction:column}.lk-home .front-in{order:-1;padding-top:30px;padding-bottom:10px}.doors{grid-template-columns:1fr 1fr}.doors .d1{grid-column:1/-1}.tiles4{grid-template-columns:1fr 1fr}.words{grid-template-columns:1fr}.wlist{margin-top:2px}}
+@media(max-width:600px){.lk-home .front-in{padding-top:22px}.lk-home .front h1{font-size:42px}.lk-map{height:390px}.doors{grid-template-columns:1fr;gap:12px;padding-top:12px}.doors a{padding:20px 20px 18px}.doors .d1 h2{font-size:43px}.lk-home .finding,.lk-home .week .wrap,.tiles4{padding-top:12px}.lk-home .finding .wrap>*{padding-left:20px;padding-right:20px}.lk-home .fd-k{padding-top:22px}.tiles4{gap:12px}.tiles4 a{padding:16px 16px 14px;min-height:176px}.tiles4 h2{font-size:20px}.tiles4 p{font-size:15px}.tiles4 svg,.tiles4 img{height:50px}.words{padding-top:40px}.words>.wcard{flex-direction:column}.words>.wcard img{width:100%;min-height:0;aspect-ratio:16/9}.words>.wcard .b,.wlist{padding-left:20px;padding-right:20px}.wlist .t{font-size:19px!important}.lk-home .about{grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start;padding-top:40px;padding-bottom:40px}.lk-home .about img{width:84px;height:105px}.lk-home .about p{font-size:17px}}
+/* the school day's own page */
+.lk-day .day-top{padding:44px 0 40px;border-bottom:2px solid #C9A24B}.lk-day .day-top h1{font-weight:600;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.03em;line-height:1.02}.lk-day .day-top p{font-size:18px;color:#DCE2EB;margin:12px 0 0}

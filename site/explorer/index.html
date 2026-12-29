@@ -36,6 +36,8 @@ html.loaded .oe-loading{display:none}
 <link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/explorer/opts.css">
 <link rel="stylesheet" href="/explorer/primary.css">
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 <script src="/explorer/opts.js"></script>
 </head>
 <body class="explorer">
@@ -129,7 +131,7 @@ html.loaded .oe-loading{display:none}
     <div><div class="oe-pills"><span class="oe-pill c">FREE TOOL</span><span class="oe-pill g">REPORT CARDS AND RESULTS</span></div>
     <h1>Ofsted Explorer</h1>
     <p class="lede">Look up any school in England with an Ofsted report card, any secondary school and any primary school with key stage 2 results. See each area of the report card beside comparable schools, and results read against the national average and the 50 most similar schools: GCSEs for secondaries, with a contextual model, and key stage 2 for primaries.</p>
-    <p class="lede-short">Report cards in context, and every secondary read four ways.</p></div>
+    <p class="lede-short">Any school’s report card and results, read beside schools like it.</p></div>
     <div class="oe-row" id="pick">
       <div class="oe-search">
         <input class="oe-input" id="oe-q" type="search" role="combobox" aria-expanded="false" aria-controls="oe-results" aria-autocomplete="list" autocomplete="off" aria-label="Search for a school" placeholder="Search by school, town, local authority, trust, postcode or URN">
@@ -141,28 +143,22 @@ html.loaded .oe-loading{display:none}
     <p class="oe-hint">Opens on a school chosen at random. <span class="oe-fresh" hidden></span> <span class="oe-loading">Loading schools…</span></p>
   </div>
 </div>
-<nav class="oe-nav noprint" aria-label="Sections" data-carry="[data-draw=sname]"><div class="in"><a href="#school" class="on">Profile</a><a href="#areas" title="Areas in context">Areas</a><a href="#ks2" title="Key stage 2 results">Results</a><a href="#lenses" title="Four readings">Readings</a><a href="#years" title="Two years side by side">Two years</a><a href="#strip" title="Its 50 similar schools">50 similar</a><a href="#neighbours" title="The 50 similar schools in a table">Table</a><a href="#map">Map</a><a href="#subjects" title="What pupils take at GCSE">GCSE subjects</a><a href="#official" title="Your IDSR list">IDSR</a><a href="#oe-more" title="National picture">National</a><a href="#method">Method</a><a href="#feedback">Feedback</a></div></nav>
-<main class="oe-main"><div class="oe">
+<nav class="oe-nav noprint" aria-label="Sections" data-carry="[data-draw=sname]"><div class="in"><a href="#school" class="on">Profile</a><a href="#ch-rc">Report card</a><a href="#ch-res">Results</a><a href="#ch-att">Attendance</a><a href="#ch-sim">Similar schools</a><a href="#ch-pup">Pupils and subjects</a><a href="#oe-more">National</a><a href="#ch-about">About these figures</a><a href="#feedback">Feedback</a></div></nav>
+<main class="oe-main" data-look="school"><div class="oe">
 <p class="print-only oe-printhead"><b>Ofsted Explorer</b> school profile · <span id="oe-printdate"></span></p>
 <section id="school" class="oe-card" data-source="school">
   <div class="oe-schoolhead"><div><p class="oe-school" data-draw="sname" role="heading" aria-level="2">—</p><p class="oe-meta" data-draw="smeta">—</p><nav class="md-switch noprint" id="oe-switch" aria-label="This school in"><span aria-current="page">Report card and results</span><a id="oe-att" href="/attendance/" title="The same school in the Attendance Explorer">Attendance</a></nav></div>
     <div class="oe-actions md-acts noprint"><button type="button" class="md-act md-act-share" id="oe-copy" title="A link to this school as you see it; on a phone, opens the share menu">Share</button><button type="button" class="md-act md-act-print" id="oe-print" title="The school profile on A4 pages: print it, or choose Save as PDF in the print window">Print or PDF</button><button type="button" class="md-act md-act-slide" id="oe-slide" title="A 1920×1080 image (16:9) for PowerPoint, Keynote or Google Slides">Slide (PNG)</button><span class="md-acts-own"><a class="md-act" id="oe-cmp" href="/explorer/compare/">Compare</a></span></div></div>
-  <div class="oe-kpis" data-draw="kpis"></div>
-  <div class="oe-story" data-draw="story" data-source="school neigh stats"></div>
-  <div class="oe-spinew"><h2>At a glance <span class="i" tabindex="0" data-tip="Each row is one results measure on its own scale. The grey bar is the spread across England's secondaries (5th to 95th percentile), with the middle half darker. The dark tick is England's average, the green tick the average of the 50 similar schools, the diamond this school. The reading against the similar schools is in colour only where the gap is larger than chance.">i</span></h2>
-    <p class="sub">Every results measure beside England and the 50 similar schools. Grey bar: the spread across England, middle half darker. Dark tick: England. Green tick: the 50 similar schools. Diamond: this school.</p>
-    <div class="oe-spine" data-draw="spine" data-source="school neigh"></div></div>
   <h2 class="oe-rch">Report card <span class="i" tabindex="0" data-tip="Ofsted's renewed framework (from November 2025) grades each evaluation area on five points: Exceptional, Strong standard, Expected standard, Needs attention and Urgent improvement. Safeguarding is Met or Not met. There is no overall grade.">i</span></h2>
   <div class="oe-grades" data-draw="sgrades"></div>
-  <div class="oe-it" id="oe-it">
-    <h2 id="oe-it-h">Inspection timing <span class="i" tabindex="0" data-tip="When Ofsted's published rules say this school's next full inspection would normally fall, and the latest date the law allows. A reading of policy, not a forecast: Ofsted does not publish its schedule and can inspect at any time. The rules and their sources are under Method, Inspection timing.">i</span></h2>
-    <p class="oe-it-s" id="oe-it-s" data-draw="timing" data-source="school"></p>
-    <div class="oe-it-fig"></div>
-    <div class="oe-it-more"></div>
-  </div>
-  <h2 class="oe-ks4h" style="margin-top:var(--cds-gap-lg)">Intake and context <span class="i" tabindex="0" data-tip="The public stand-ins for the factors in the DfE and Ofsted model. Prior attainment carries almost half the weight (0.46), then disadvantage (0.14). Hover over each for its weight and source.">i</span></h2>
-  <div class="oe-ctx" data-draw="sctx"></div>
+  <div class="oe-story" data-draw="story" data-source="school neigh stats"></div>
+  <div class="oe-kpis" data-draw="kpis"></div>
 </section>
+</div>
+<div class="lk lens noprint" data-slot="lens"></div>
+<section class="lk-chap" id="ch-rc" aria-labelledby="h-rc"><h2 class="lk-ch" id="h-rc">Report card</h2>
+<div class="lk" data-slot="rc"></div>
+<details class="lk-fold" id="f-areas"><summary><b>Each area beside comparable schools</b><small>Schools in the same phase, with similar deprivation, and the 50 most like it</small></summary><div class="oe">
 <section id="areas" class="oe-card" data-source="areas">
   <h2>Each area beside comparable schools <span class="i" tabindex="0" data-tip="How schools of the same phase are graded in each area: across England; in the same IDACI fifth (Ofsted's quintile of area deprivation, from pupils' home postcodes); and, for secondaries, in the same disadvantaged fifth (share of the GCSE year group, fifths across all secondaries with results) and among the 50 similar schools in the open replica that have a report card. Groups of fewer than 10 schools are not shown. It describes where the grade sits, not whether it is right.">i</span></h2>
   <p class="sub" data-draw="areasub" data-source="school"></p>
@@ -171,10 +167,27 @@ html.loaded .oe-loading{display:none}
   <p class="oe-vlink noprint">How report cards describe each grade in this area: <a id="oe-vlink" href="/explorer/verbatim/">Verbatim</a></p>
   <p class="oe-slidebtn noprint"><button type="button" class="oe-btn" id="oe-aslide">Download this area as a slide (PNG)</button><span>1920×1080, 16:9, ready for PowerPoint, Keynote or Google Slides</span></p>
 </section>
+</div></details>
+<details class="lk-fold" id="f-timing"><summary><b>Inspection timing</b><small data-read="#oe-it-s">When the published rules say the next full inspection would normally fall</small></summary><div class="oe">
+<section class="oe-card">
+  <div class="oe-it" id="oe-it">
+    <h2 id="oe-it-h">Inspection timing <span class="i" tabindex="0" data-tip="When Ofsted's published rules say this school's next full inspection would normally fall, and the latest date the law allows. A reading of policy, not a forecast: Ofsted does not publish its schedule and can inspect at any time. The rules and their sources are under Method, Inspection timing.">i</span></h2>
+    <p class="oe-it-s" id="oe-it-s" data-draw="timing" data-source="school"></p>
+    <div class="oe-it-fig"></div>
+    <div class="oe-it-more"></div>
+  </div>
+</section>
+</div></details>
+</section>
+<section class="lk-chap" id="ch-res" aria-labelledby="h-res"><h2 class="lk-ch" id="h-res">Results</h2>
+<div class="lk" data-slot="results"></div>
+<details class="lk-fold" id="f-ks2"><summary><b>Key stage 2 in full</b><small>Three readings, progress since key stage 1, each subject and the 50 one by one</small></summary><div class="oe">
 <section id="ks2" class="oe-card" hidden>
   <h2>Key stage 2 results <span class="i" tabindex="0" data-tip="Year 6 results in reading, writing and maths, read against England, 50 similar schools in an open replica of the DfE and Ofsted KS2 model, and last year, with the DfE's own progress scores. The readings are a reading of the data, not a judgement on the school.">i</span></h2>
   <div data-draw="ks2" data-source="school"></div>
 </section>
+</div></details>
+<details class="lk-fold" id="f-lenses"><summary><b>One set of results, read four ways</b><small>National average, 50 similar schools, the contextual model and Progress 8</small></summary><div class="oe">
 <section id="lenses" class="oe-card">
   <h2>One set of results, read four ways <span class="i" tabindex="0" data-tip="The same results look very different depending on what they are compared with. Hover over each row to see what that comparison controls for. For English and maths, the similar schools are the Attainment 8 replica's groups: a sensible approximation, not an official comparison.">i</span></h2>
   <div class="ar-mode oe-meas noprint" id="oe-meas" role="group" aria-label="Results measure"><span class="ml">Measure</span><button type="button" data-m="a8" aria-pressed="true">Attainment 8</button><button type="button" data-m="em5" aria-pressed="false">English and maths 5+</button></div>
@@ -184,6 +197,8 @@ html.loaded .oe-loading{display:none}
     <tbody data-draw="lenses"></tbody>
   </table></div>
 </section>
+</div></details>
+<details class="lk-fold" id="f-years"><summary><b>Two years side by side</b><small data-read="#oe-twonote">Last year’s final results beside this year’s, read the same way</small></summary><div class="oe">
 <section id="years" class="oe-card oe-two" data-source="school ks4">
   <h2>Two years side by side <span class="i" tabindex="0" data-tip="Last year's final results beside this year's provisional ones, read the same way. The 50 similar schools are the same in both years, so what changes is the results, not the comparison.">i</span></h2>
   <p class="sub" id="oe-twosub">Each year is read with the same rules as the four readings above, against the same 50 similar schools. 2025/26 is provisional; 2024/25 is final.</p>
@@ -193,16 +208,29 @@ html.loaded .oe-loading{display:none}
   </table></div>
   <p class="oe-read" id="oe-twonote"></p>
 </section>
+</div></details>
+<details class="lk-fold" id="f-spine"><summary><b>Every measure at a glance</b><small>Each results measure beside England and the 50 similar schools</small></summary><div class="oe">
+<section class="oe-card" id="glance">
+  <div class="oe-spinew"><h2>At a glance <span class="i" tabindex="0" data-tip="Each row is one results measure on its own scale. The grey bar is the spread across England's secondaries (5th to 95th percentile), with the middle half darker. The dark tick is England's average, the green tick the average of the 50 similar schools, the diamond this school. The reading against the similar schools is in colour only where the gap is larger than chance.">i</span></h2>
+    <p class="sub">Every results measure beside England and the 50 similar schools. Grey bar: the spread across England, middle half darker. Dark tick: England. Green tick: the 50 similar schools. Diamond: this school.</p>
+    <div class="oe-spine" data-draw="spine" data-source="school neigh"></div></div>
+</section>
+</div></details>
+</section>
+<section class="lk-chap" id="ch-att" aria-labelledby="h-att"><h2 class="lk-ch" id="h-att">Attendance</h2>
+<div class="lk" data-slot="att"></div>
+</section>
+<section class="lk-chap" id="ch-sim" aria-labelledby="h-sim"><h2 class="lk-ch" id="h-sim">Similar schools</h2>
+<div class="lk" data-slot="box"></div>
+<details class="lk-fold" id="f-strip"><summary><b>Where it sits among the 50</b><small data-read="[data-draw=stripnote]">Each similar school as a dot, on the results measure chosen</small></summary><div class="oe">
 <section id="strip" class="oe-card" data-source="school neigh">
   <h2>Where the school sits among its 50 similar schools <span class="i" tabindex="0" data-tip="Each dot is one similar school, coloured by its Achievement grade where it has a report card. The black bar is the group's average. The dark diamond is the selected school. Hover over a dot to see the school.">i</span></h2>
   <p class="sub" id="oe-ssub">Attainment 8, 2025/26. Dots are spread vertically only so they do not overlap.</p>
   <div class="oe-chart" data-draw="strip" style="min-height:130px"></div>
   <p class="oe-read" data-draw="stripnote" data-source="school neigh"></p>
-  <h2 style="margin-top:var(--cds-gap-lg)">How alike are they? <span class="i" tabindex="0" data-tip="A good match shows the diamond inside the shaded band, close to the group average. Prior attainment carries most weight, so it matches most tightly; lightly weighted factors can differ more.">i</span></h2>
-  <p class="sub">Each row is one factor in the model. The green band is the full range across the 50 similar schools and the green tick is their average. A factor where this school falls outside that range is marked.</p>
-  <div class="oe-plegend"><span><i class="me"></i>This school</span><span><i class="gm"></i>Average of the 50</span><span><i class="nm"></i>England average</span><span class="cols"><b>School</b><b>The 50</b><b>England</b></span></div>
-  <div class="oe-profile" data-draw="profile" data-source="school neigh stats"></div>
 </section>
+</div></details>
+<details class="lk-fold" id="f-neighbours"><summary><b>The 50, one by one</b><small>Sort, filter and download the table</small></summary><div class="oe">
 <section id="neighbours" class="oe-card">
   <h2>The 50 similar schools <span class="i" tabindex="0" data-tip="The 50 schools closest to the selected school on the weighted context factors, in the open replica. Click any row to open that school.">i</span></h2>
   <p class="sub">Click a heading to sort, a row to open that school. Choose which report card area the last column shows.</p>
@@ -216,6 +244,8 @@ html.loaded .oe-loading{display:none}
   <p class="oe-nallp noprint"><button type="button" class="oe-btn" id="oe-nall" aria-controls="oe-ntable" aria-expanded="false" hidden>Show all 50</button></p>
   <p class="oe-slidebtn noprint"><button type="button" class="oe-btn" id="oe-csv">Download CSV</button><span>This school and its 50 similar schools, every column. <a href="/explorer/data/">Get the data</a> has the full files and what each column means.</span></p>
 </section>
+</div></details>
+<details class="lk-fold" id="f-map"><summary><b>Where they are</b><small>The similar schools on a map, and the nearest of them</small></summary><div class="oe">
 <section id="map" class="oe-card">
   <h2>Where the similar schools are <span class="i" tabindex="0" data-tip="Locations come from school postcodes. Drag to move, use the buttons to zoom. Hover over a dot for the school, click to open it.">i</span></h2>
   <p class="sub">The dark diamond is this school; coloured dots are its 50 similar schools, joined by lines. Grey dots are every other secondary.</p>
@@ -225,6 +255,28 @@ html.loaded .oe-loading{display:none}
     <aside class="oe-geo" data-draw="geo" data-source="school neigh"></aside>
   </div>
 </section>
+</div></details>
+<details class="lk-fold" id="f-alike"><summary><b>How alike they are</b><small>Each factor in the match, with this school’s place in the range</small></summary><div class="oe">
+<section id="alike" class="oe-card" data-source="school neigh">
+  <h2>How alike are they? <span class="i" tabindex="0" data-tip="A good match shows the diamond inside the shaded band, close to the group average. Prior attainment carries most weight, so it matches most tightly; lightly weighted factors can differ more.">i</span></h2>
+  <p class="sub">Each row is one factor in the model. The green band is the full range across the 50 similar schools and the green tick is their average. A factor where this school falls outside that range is marked.</p>
+  <div class="oe-plegend"><span><i class="me"></i>This school</span><span><i class="gm"></i>Average of the 50</span><span><i class="nm"></i>England average</span><span class="cols"><b>School</b><b>The 50</b><b>England</b></span></div>
+  <div class="oe-profile" data-draw="profile" data-source="school neigh stats"></div>
+</section>
+</div></details>
+<details class="lk-fold" id="f-official"><summary><b>Check your official list</b><small>For your own school: paste the 50 from your IDSR</small></summary><div class="oe">
+<section id="official" class="oe-card noprint">
+  <h2>Check against your official similar schools <span class="i" tabindex="0" data-tip="Schools can see their official 50 similar schools in the IDSR and on the DfE schools platform. Paste their URNs here and the page averages their 2025/26 Attainment 8. Nothing you paste is saved or sent anywhere beyond this page's link.">i</span></h2>
+  <p class="sub">For your own school: if you can see its official 50 similar schools in the IDSR or on the DfE schools platform, paste their URNs here, separated in any way. The Explorer then adds a reading against your official group. The list stays on your device; nothing is uploaded.</p>
+  <textarea id="oe-idsr" aria-label="IDSR similar school URNs" placeholder="100001 100002 …"></textarea>
+  <p class="oe-note" data-draw="offnote">—</p>
+  <div class="oe-offviz" data-draw="offviz"></div>
+</section>
+</div></details>
+</section>
+<section class="lk-chap" id="ch-pup" aria-labelledby="h-pup"><h2 class="lk-ch" id="h-pup">Pupils and subjects</h2>
+<div class="lk" data-slot="who"></div>
+<details class="lk-fold" id="f-subjects"><summary><b>What pupils take at GCSE</b><small>Each subject’s entries beside similar schools and England</small></summary><div class="oe">
 <section id="subjects" class="oe-card" data-source="school" hidden>
   <h2>What pupils take at GCSE <span class="i" tabindex="0" data-tip="Each GCSE subject with 10 or more entries at this school in 2024/25, as a share of its pupils at the end of key stage 4. The diamond is this school, the black tick its similar schools taken together and the grey tick England's mainstream schools. GCSEs only: vocational qualifications such as BTECs and Cambridge Nationals are not included.">i</span></h2>
   <p class="sub">GCSE entries as a share of pupils at the end of key stage 4, 2024/25 (final). Entries are not pupils: a pupil entered twice in one subject counts twice. Subjects with fewer than 10 entries here are not named.</p>
@@ -234,13 +286,15 @@ html.loaded .oe-loading{display:none}
   <p class="oe-nallp noprint"><button type="button" class="oe-btn" id="oe-subj-more" aria-controls="oe-subj" aria-expanded="false" hidden></button></p>
   <div id="oe-subj-miss" hidden><h3>Entered at most similar schools, with no figure here</h3><p class="sub">Subjects at least half of the similar schools entered, for 5% or more of their pupils taken together, where this school had fewer than 10 entries or none.</p><ul class="oe-subj-miss"></ul></div>
 </section>
-<section id="official" class="oe-card noprint">
-  <h2>Check against your official similar schools <span class="i" tabindex="0" data-tip="Schools can see their official 50 similar schools in the IDSR and on the DfE schools platform. Paste their URNs here and the page averages their 2025/26 Attainment 8. Nothing you paste is saved or sent anywhere beyond this page's link.">i</span></h2>
-  <p class="sub">For your own school: if you can see its official 50 similar schools in the IDSR or on the DfE schools platform, paste their URNs here, separated in any way. The Explorer then adds a reading against your official group. The list stays on your device; nothing is uploaded.</p>
-  <textarea id="oe-idsr" aria-label="IDSR similar school URNs" placeholder="100001 100002 …"></textarea>
-  <p class="oe-note" data-draw="offnote">—</p>
-  <div class="oe-offviz" data-draw="offviz"></div>
+</div></details>
+<details class="lk-fold" id="f-context"><summary><b>Intake and context</b><small>The factors behind the similar-schools match</small></summary><div class="oe">
+<section class="oe-card" id="intake">
+  <h2 class="oe-ks4h" style="margin-top:var(--cds-gap-lg)">Intake and context <span class="i" tabindex="0" data-tip="The public stand-ins for the factors in the DfE and Ofsted model. Prior attainment carries almost half the weight (0.46), then disadvantage (0.14). Hover over each for its weight and source.">i</span></h2>
+  <div class="oe-ctx" data-draw="sctx"></div>
 </section>
+</div></details>
+</section>
+<div class="oe">
 <details id="oe-more" class="oe-more noprint">
 <summary><span class="t">The national picture</span><span class="s" id="oe-more-s">Every secondary on one chart, report card grades by deprivation, and how the replica checks out</span></summary>
 
@@ -285,6 +339,9 @@ html.loaded .oe-loading{display:none}
   </table></div>
 </section>
 </details>
+</div>
+<section class="lk-chap" id="ch-about" aria-labelledby="h-about"><h2 class="lk-ch" id="h-about">About these figures</h2>
+<details class="lk-fold" id="f-how"><summary><b>How to read this</b><small>What each comparison can and cannot say</small></summary><div class="oe">
 <section id="how" class="oe-card">
   <h2>How to read this</h2>
   <div class="oe-how">
@@ -294,6 +351,8 @@ html.loaded .oe-loading{display:none}
     <div><b>This is a replica</b>The official groups use pupil-level data that is not public. Treat these neighbours as a close approximation and check the IDSR.</div>
   </div>
 </section>
+</div></details>
+<details class="lk-fold" id="f-method"><summary><b>How the Explorer works</b><small>Method, sources, limits and how to cite it</small></summary><div class="oe">
 <section id="method" class="oe-card oe-method">
   <h2>How the Explorer works</h2>
   <p class="sub">Every comparison on this page, how it is made and where the data comes from. The figures below use the school you are looking at.</p>
@@ -451,6 +510,9 @@ html.loaded .oe-loading{display:none}
     <p>Changes are listed, with dates, on <a href="/explorer/updates/">What&rsquo;s new</a>. The data itself, with a dictionary of every column, its sources and checksums, is on <a href="/explorer/data/">Get the data</a>. How accessible the Explorer is, and its known problems, are on <a href="/explorer/accessibility/">Accessibility</a>.</p>
   </div>
 </section>
+</div></details>
+</section>
+<div class="oe">
 <section id="feedback" class="oe-card noprint" data-tool="Ofsted Explorer" data-ask="which school, which section, what you expected to see"></section>
 <p class="oe-note noprint oe-endnote">Read the analysis behind this tool: <a href="/writing/ofsted-report-cards/">I checked every Ofsted report card. Results alone don't explain the gap.</a><br><a href="/explorer/updates/">What&rsquo;s new, and what has been corrected</a>.<br>Each week: <a href="/explorer/week/">this week&rsquo;s report cards</a>, counted by phase and grade, with the list of schools.</p>
 <p class="print-only oe-note">These are replica figures built from public data, not the official IDSR groups. None of these measures is a judgement on a school. Method and sources: mrkdltn.com/explorer</p>
@@ -477,6 +539,7 @@ html.loaded .oe-loading{display:none}
 <script src="/explorer/subjects.js"></script>
 <script src="/explorer/timing.js"></script>
 <script src="/explorer/primary.js"></script>
+<script src="/assets/look/look.js"></script>
 <script src="/explorer/start.js"></script>
 <script src="/assets/carry.js"></script>
 </body>

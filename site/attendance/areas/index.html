@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="/assets/chartbar.css">
 <link rel="stylesheet" href="/attendance/brief.css">
 <link rel="preload" href="/attendance/data/pulse.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 </head>
 <body class="explorer" data-ax-source="Source: Department for Education, Pupil attendance in schools. A reading of the data, not a judgement.">
 <header class="site-head"><div class="wrap">
@@ -47,7 +49,7 @@
     </div>
 </div></div>
 <nav class="ax-secnav noprint" aria-label="Sections" data-carry="#ax-name"><div class="in" id="ax-secnav"></div></nav>
-<main class="ax">
+<main class="ax" data-look="areas">
 
   <section class="ax-controls" aria-label="Choose what to show">
     <label class="ax-field"><span>Area</span>
@@ -66,6 +68,8 @@
     <p class="ax-reading" id="ax-reading"></p>
     <div class="ax-kpis" id="ax-kpis"></div>
   </section>
+
+  <section class="lk" data-nav="In 3D" data-slot="year" aria-label="The school year in 3D"></section>
 
   <section data-nav="Day by day" class="ax-card">
     <h2>The year so far, one square a day</h2>
@@ -141,5 +145,6 @@
 <script src="/attendance/pulse.js"></script>
 <script src="/attendance/places.js"></script>
 <script src="/assets/carry.js"></script>
+<script src="/assets/look/look.js" defer></script>
 </body>
 </html>

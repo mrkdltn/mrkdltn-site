@@ -1,0 +1,109 @@
+/* The look on every page (29 December 2026): loaded last, after a page's own styles. One header, one midnight head with a
+   large plain heading, white sheets on stone, square buttons, headings set as sentences. Layout only: no grade colour,
+   reading colour or chart colour is touched here. The parts a page draws with look.js are in look.css. */
+body.explorer{--lk-pad:clamp(16px,4vw,64px);font-family:"Hanken Grotesk",Arial,sans-serif}
+
+/* the Ofsted Explorer's school page: chapters */
+.lk-ch{font:600 clamp(28px,3.4vw,44px)/1.08 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.022em;color:#0B1A2E;margin:0;padding:52px 0 18px}
+.lk-chap{scroll-margin-top:96px}
+.lk-none,.oe-nav a[hidden]{display:none!important}
+.lk-chap>.lk>.sheet:first-child{margin-top:0}
+.lk-fold{background:#fff;margin:2px 0 0}
+.lk-fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 24px;align-items:center;padding:18px clamp(24px,3.4vw,44px);min-height:60px}
+.lk-fold>summary::-webkit-details-marker{display:none}
+.lk-fold>summary b{font:600 19px/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.008em;color:#0B1A2E}
+.lk-fold>summary small{grid-column:1;font-size:15.5px;line-height:1.45;color:#55627A;max-width:82ch}
+.lk-fold>summary::after{content:"";grid-column:2;grid-row:1/span 2;width:11px;height:11px;border:solid #0B1A2E;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.lk-fold[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.lk-fold>summary:hover{background:#FBFAF7}
+.lk-fold>summary:focus-visible{outline:3px solid #C9A24B;outline-offset:-3px}
+body.explorer .lk-fold .oe-card{margin:0!important;padding-top:6px!important}
+.lk-fold .oe-card>h2.lk-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lk-how{max-width:80ch}
+.lk-chap+.oe,.lk-chap~.oe{margin-top:52px}
+@media(max-width:640px){.lk-ch{padding:34px 16px 12px}.lk-fold>summary{padding:16px}.lk-fold>summary b{font-size:18px}.lk-fold>summary small{font-size:15px}.lk-chap+.oe,.lk-chap~.oe{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){.lk-fold>summary::after{transition:none}}
+@media print{.lk-ch{padding:14px 0 4px;font-size:22px}.lk-fold>summary{display:none}.lk-fold .oe-card>h2.lk-said{position:static;width:auto;height:auto;clip-path:none;white-space:normal}.lk-how{display:none}}
+
+/* sections of the school page under two sticky bars */
+.oe-nav{z-index:20}
+.lk.lens{top:var(--lk-bar,48px);z-index:12}
+.lk [data-ex],.lk-fold,.oe-card{scroll-margin-top:calc(var(--lk-bar,48px) + 72px)}
+
+/* the school's head: name, report card, finding, figures */
+body.explorer .oe-school{font:600 clamp(30px,4vw,52px)/1.05 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.025em}
+body.explorer .oe-meta{font-size:16px;line-height:1.55;margin-top:8px}
+body.explorer #school{padding:40px clamp(24px,3.4vw,44px) 36px!important}
+body.explorer #school .oe-g span{font-size:14px;line-height:1.3}
+body.explorer #school .oe-g b{font-size:17px}
+body.explorer .oe-verdict{border-left:0!important;background:none!important;padding:26px 0 18px!important}
+body.explorer .oe-verdict h3{font:600 clamp(24px,2.6vw,34px)/1.12 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.02em}
+body.explorer .oe-verdict p{font-size:18px;line-height:1.55;max-width:66ch}
+body.explorer .oe-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 40px;margin:6px 0 10px}
+body.explorer .oe-point{background:none;border:0;padding:0}
+body.explorer .oe-point .tag{display:block;border:0;background:none;padding:0;margin:0 0 4px;font:600 16px/1.4 "Hanken Grotesk",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#0B1A2E}
+body.explorer .oe-point p{font-size:16px;line-height:1.55;color:#33405A;margin:0}
+body.explorer .oe-caveat{font-size:15px}
+body.explorer .oe-kpi span,body.explorer .oe-kpi small{font-size:14px}
+body.explorer .oe-kpi b{font-size:34px;letter-spacing:-.02em}
+@media(max-width:640px){body.explorer #school{padding:22px 16px 24px!important}body.explorer .oe-points{grid-template-columns:1fr;gap:18px}body.explorer .oe-school{font-size:32px}body.explorer .oe-meta{font-size:15px}body.explorer #school .oe-g span{font-size:13px}body.explorer #school .oe-g b{font-size:16px}}
+
+/* the national picture, folded like the rest */
+.oe-more>summary{padding:18px clamp(24px,3.4vw,44px)}
+.oe-more>summary .t{font:600 19px/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.008em}
+.oe-more>summary .s{font-size:15.5px}
+@media(max-width:640px){.oe-more>summary{padding:16px}.oe-more>summary .t{font-size:18px}}
+.oe-rconly #alike,.oe-rconly #intake,.oe-rconly #glance{display:none}
+
+/* the Ofsted Explorer's banner: heading and search side by side, so the school is on the first screen */
+body.explorer .oe-opts a,body.explorer .ax-nav a,body.explorer .ax-kinds a{font-size:15px}
+body.explorer .oe-hero .oe-pills{display:none}
+body.explorer .oe-hero h1{font:600 clamp(36px,4.6vw,64px)/1.02 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+body.explorer .oe-hero .lede{font-size:17px;line-height:1.5;max-width:58ch}
+body.explorer .oe-hero .lede{display:none}body.explorer .oe-hero .lede-short{display:block;margin:0;font-size:18px;line-height:1.45;color:#DCE2EB;max-width:44ch}
+body.explorer .oe-hero .oe-input{min-height:52px;font-size:17px}
+body.explorer .oe-hero .oe-btn{min-height:52px;font-size:16px;font-weight:600;padding:0 20px}
+body.explorer .oe-hero .oe-hint{font-size:14px}
+body.explorer .oe-hero .oe-alt{font-size:15px}
+@media(min-width:1000px){body.explorer .oe-hero-in{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:end;padding-top:34px!important;padding-bottom:36px!important}body.explorer .oe-hero-in>div:first-child{grid-row:1/4}body.explorer .oe-hero #pick{flex-wrap:nowrap}body.explorer .oe-hero .oe-hint{margin-top:4px}}
+
+/* Attendance and Curriculum: the same banner, menu, sheets and headings */
+body.explorer .ax-hero .ax-top h1{font:600 clamp(36px,4.4vw,60px)/1.03 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+body.explorer .ax-hero .ax-lede{font:400 18px/1.45 "Hanken Grotesk",Arial,sans-serif;color:#DCE2EB;max-width:46ch}
+body.explorer .ax-hero .ax-label{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:#A8B5C8;margin:0 0 8px}
+body.explorer .ax-hero .ax-label a{color:#A8B5C8}
+body.explorer .ax-hero .ax-date{font-size:14.5px}
+body.explorer .ax-hero .ax-nav{border:0;gap:8px}
+body.explorer .ax-hero .ax-nav a{border:1px solid #55627A;border-radius:2px;padding:9px 14px;font-size:15px;line-height:1.2;color:#D9DEE8;min-height:0}
+body.explorer .ax-hero .ax-nav a:hover{border-color:#F5F1E8;color:#F5F1E8}
+body.explorer .ax-hero .ax-nav a[aria-current=page]{background:#F5F1E8;color:#0B1A2E;border-color:#F5F1E8}
+body.explorer .ax-secnav a{font-size:15px}
+body.explorer .oe-nav a{font-size:15px}
+body.explorer .ax .ax-card{padding:34px clamp(24px,3.4vw,44px) 36px}
+body.explorer .ax .ax-card h2,body.explorer .ax #ax-name{font:600 clamp(25px,2.5vw,34px)/1.12 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.018em;text-wrap:balance}
+body.explorer .ax .ax-card h3.en-st{font-weight:600;letter-spacing:-.01em}
+body.explorer .ax .ax-kick,body.explorer .ax .cc-kick{font:500 15px/1.4 "Hanken Grotesk",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#55627A;margin:0 0 6px}
+body.explorer .ax .ax-kpi .v{font-weight:300;letter-spacing:-.035em;font-size:42px;line-height:1.15}
+body.explorer .ax .ax-kpi .k,body.explorer .ax .ax-kpi .d{font-size:14px}
+body.explorer .ax .ax-reading{font:400 17px/1.55 "Hanken Grotesk",Arial,sans-serif;background:none;border-left:0;padding:0;color:#33405A;max-width:72ch}
+body.explorer .ax .ax-sub{font-size:16px}
+body.explorer .ax .ax-field{font-size:15px}
+body.explorer .ax .lk .sheet{margin:0}
+@media(min-width:1000px){body.explorer .ax-hero-in:has(>.ax-hero-search){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:end;padding-bottom:36px}body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-nav,body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-kinds{grid-column:1/-1}body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-nav{grid-row:1}body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-kinds{grid-row:2}body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-top{grid-column:1;grid-row:3/6}body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-hero-search{grid-column:2;grid-row:3;max-width:none;width:100%}body.explorer .ax-hero-in:has(>.ax-hero-search)>:not(.ax-nav,.ax-kinds,.ax-top){grid-column:2}}
+@media(max-width:480px){body.explorer .ax-hero .ax-top h1{font-size:32px}body.explorer .ax-hero .ax-nav a{padding:0 12px;font-size:15px}body.explorer .ax .ax-card{padding:24px 16px}body.explorer .ax .ax-kpi .v{font-size:34px}}
+
+/* the reading pages: writing, About, Compare, This week, What's new and the rest */
+body.stone h1,body.stone .index-head h1{font-family:"Hanken Grotesk",Arial,sans-serif;font-weight:600;letter-spacing:-.028em;line-height:1.05;text-wrap:balance}
+body.stone main h2,body.stone .card .t{font-weight:600;letter-spacing:-.018em;text-wrap:balance}
+body.stone .label{letter-spacing:0;text-transform:none;font-size:15px;font-weight:500}
+#oe-more{scroll-margin-top:118px}
+/* my slides, the embed frame and the forwarding page */
+.lk-slides{padding-top:48px;padding-bottom:80px;min-height:50vh}
+.lk-slides h1{font-size:clamp(38px,4.8vw,64px);margin:0 0 12px}
+.lk-slides .lk-lede{font:400 18px/1.5 "Hanken Grotesk",Arial,sans-serif;max-width:60ch;color:#33405A;margin:0 0 28px}
+body.lk-emb{background:#fff;margin:0}
+.lk-emb .lk-emb-f{font:400 13px/1.5 "Hanken Grotesk",Arial,sans-serif;color:#55627A;margin:0;padding:0 22px 18px}
+/* a long single word in a school's name breaks and never widens the page */
+.oe-school,.ax-hero h1,.ax-card h2,.oe-head h1,.oe-head h2,body.stone h1{overflow-wrap:anywhere}
+@media(max-width:480px){.ax-hero h1{min-width:0}}
+.oe-school{min-width:0;max-width:100%}@media(max-width:600px){.lk-head>*,.oe-hd>*,div:has(>.oe-school){min-width:0;max-width:100%}}

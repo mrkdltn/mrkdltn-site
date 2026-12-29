@@ -237,7 +237,7 @@ document.querySelectorAll('.oe-nav a').forEach((a) => a.addEventListener('click'
 // link into the fold opens it first.
 (function () {
   const more = document.getElementById('oe-more'); if (!more) return;
-  if (window.matchMedia('(min-width: 641px)').matches) more.open = true;
+  // closed at every width since the new look (29 December 2026); a link to anything inside opens it
   more.addEventListener('toggle', () => { if (more.open) ['scatter', 'idaci', 'valid', 'offnote'].forEach((n) => dash.draw(n)); });
   document.querySelectorAll('.oe-nav a').forEach((a) => a.addEventListener('click', () => {
     const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && more.contains(t) && !more.open) more.open = true; }, true));

@@ -528,8 +528,8 @@ def page(C, built, kept):
     title = f'{YEAR} in twelve charts'
     desc = f'The school year in England in {YEAR}, read from the data published this year: report cards, absence, results, destinations and the draft curriculum. Every figure has its source.'
     head, foot = frame(title, desc, BASE, BASE + 'card.png', f'{title}: the school year in England, from mrkdltn.com')
-    head = head.replace('</head>', f'<meta name="dcterms.modified" content="{built.isoformat()}">\n<link rel="stylesheet" href="/assets/chartbar.css">\n</head>', 1)
-    foot = foot.replace('<script src="/assets/year.js" defer></script>', '<script src="/assets/chartbar.js" defer></script>\n<script src="/assets/year.js" defer></script>', 1)
+    head = head.replace('</head>', f'<meta name="dcterms.modified" content="{built.isoformat()}">\n<link rel="stylesheet" href="/assets/chartbar.css">\n<link rel="stylesheet" href="/assets/look/look.css">\n</head>', 1)
+    foot = foot.replace('<script src="/assets/year.js" defer></script>', '<script src="/assets/chartbar.js" defer></script>\n<script src="/assets/year.js" defer></script>\n<script src="/assets/look/look.js" defer></script>', 1)
     h = [head, f'<div class="band midnight yr-hero"><div class="wrap"><p class="label">mrkdltn.com</p><h1>{YEAR} in twelve charts</h1>'
          f'<p class="yr-dek">The school year in England, read from the data published in {YEAR}. Each chart states what the figures show, with its source and date. None of them names a school or says why.</p>'
          '<ol class="yr-toc">' + ''.join(f'<li><a href="#{c["slug"]}"><span>{i}</span>{e(c["title"])}</a></li>' for i, c in enumerate(C, 1)) + '</ol></div></div>',
