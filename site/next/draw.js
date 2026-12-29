@@ -2,12 +2,7 @@
 'use strict';
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const GN = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement'], GC = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02'], GT = ['#fff', '#fff', '#0B1A2E', '#0B1A2E', '#fff'];
-const INK = '#0B1A2E', VER = '#2F6F66', MUT = '#55627A', PALE = '#B4BDCB', TYPES = [['Cabin', 'cabin'], ['Hanken Grotesk', 'hanken-grotesk'], ['Red Hat Display', 'red-hat-display'], ['Jost', 'jost'], ['Familjen Grotesk', 'familjen-grotesk'], ['Ysabeau', 'ysabeau']];
-/* The typeface being tried: ?type=<file> in the address, else the last one chosen in this browser */
-let typeWas = null; try { typeWas = localStorage.getItem('next-type'); } catch { }
-const TYPE = TYPES.find(q => q[1] === (new URLSearchParams(location.search).get('type') || typeWas)) || TYPES[0], FF = `"${TYPE[0]}",Arial,sans-serif`;
-TYPES.forEach(q => document.fonts.add(new FontFace(q[0], `url(/next/type/${q[1]}.woff2) format("woff2")`, { weight: '100 900', display: 'swap' })));
-document.documentElement.style.setProperty('--ff', `"${TYPE[0]}"`);
+const INK = '#0B1A2E', VER = '#2F6F66', MUT = '#55627A', PALE = '#B4BDCB', FF = '"Hanken Grotesk",Arial,sans-serif';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';'), o1 = v => (+v).toFixed(1), num = v => (+v).toLocaleString('en-GB');
 const rd = v => Math.sign(v) * Math.round(Math.abs(v) * 10 + 1e-7) / 10, p1 = v => rd(v).toFixed(1) + '%';
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, lerp = (a, b, u) => a + (b - a) * u, ez = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
