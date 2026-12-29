@@ -31,7 +31,7 @@
           try { return await window.AXtools.savePng(at.closest('section'), {title: page.title(), source: 'Source: ' + (o.source || page.source)() + ' ' + (page.say || SAY), brand: {label: 'CURRICULUM EXPLORER', site: 'mrkdltn.com/curriculum', file: 'curriculum'},
             nodes: o.draw ? [extra] : [...extra.querySelectorAll('.cc-pair, .cc-chart, .cc-key')].filter((n) => !n.parentNode.closest('.cc-pair'))}); } finally { extra.remove(); }
         };
-        all[id] = window.MDchart.mount({host: fig, name, file: page.file, title: h2(at), source: o.source || page.source, about: page.links, hide: o.hide, redraw: page.redraw, images: {PNG: png}});
+        all[id] = window.MDchart.mount({host: fig, name, file: page.file, title: h2(at), source: o.source || page.source, about: page.links, hide: o.hide, redraw: page.redraw, images: {PNG: png}, print: () => window.CCprint && window.CCprint(at.closest('section'))});
       },
       list(id, name, o) { const at = $(id); all[id] = window.MDchart.mount({host: $(o.after) || at, from: at, data: o.data, name, file: page.file, source: o.source || page.source, about: o.links || page.links}); },
       csv(name, t) { window.MDchart.csv(name + ' ' + page.file(), t, page.source()); },

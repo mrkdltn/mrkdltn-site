@@ -110,22 +110,25 @@
         b.removeAttribute('aria-disabled'); st.textContent = ok ? label + ' saved' : 'Could not save the ' + label; clearTimeout(st._t); st._t = setTimeout(() => { st.textContent = 'Download'; }, 3000); }); };
     // an image is always of the chart: while the table is open the chart is drawn out of sight at the same width
     const staged = (f) => async () => { if (!table) return f(); host.style.setProperty('--md-w', root.clientWidth + 'px'); host.classList.add('md-stage'); try { if (cfg.redraw) cfg.redraw(); return await f(); } finally { host.classList.remove('md-stage'); host.style.removeProperty('--md-w'); } };
-    Object.keys(cfg.images || {}).forEach((k) => button(k, 'Download this chart as ' + (k === 'SVG' ? 'an SVG' : 'a ' + k) + ' image', staged(cfg.images[k])));
-    button('CSV', cfg.from ? 'Download this table as CSV' : 'Download this chart’s figures as CSV', () => { let rows;
+    // one way to take a chart away: where Use this is offered it holds the picture, the SVG, the figures and the embed (29 December 2026)
+    const use = (cfg.images || {}).PNG && !document.documentElement.hasAttribute('data-embed') && document.querySelector('link[href*="look/look"]');
+    if (!use) Object.keys(cfg.images || {}).forEach((k) => button(k, 'Download this chart as ' + (k === 'SVG' ? 'an SVG' : 'a ' + k) + ' image', staged(cfg.images[k])));
+    const saveCsv = () => { let rows;
       if (cfg.rows) { rows = cfg.rows(); if (!rows) return false; }
       else if (cfg.data) { const t = cfg.data(); if (!t) return false; rows = lines(t); }
       else if (cfg.from) { if (cfg.before) cfg.before(); rows = [...cfg.from.querySelectorAll('tr')].filter((r) => !r.hidden).map((r) => [...r.children].map(cellText)); }
       else { const t = read(); if (!t) return false; rows = lines(t); }
       if (rows.length < 2) return false;
-      csv(cfg.stem ? cfg.stem() : cfg.name + ' ' + (cfg.file ? cfg.file() : ''), rows, cfg.source ? cfg.source() : ''); return true; });
+      csv(cfg.stem ? cfg.stem() : cfg.name + ' ' + (cfg.file ? cfg.file() : ''), rows, cfg.source ? cfg.source() : ''); return true; };
+    if (use) st.remove(); else button('CSV', cfg.from ? 'Download this table as CSV' : 'Download this chart’s figures as CSV', saveCsv);
 
     if (!cfg.from && cfg.switch !== false) root.append(seg);
     /* Use this (29 December 2026): the look's one dialog for taking a chart away (/assets/look/look.js): a PowerPoint slide, a picture,
        the figures, an embed where there is one, or a place in the reader's own slides */
-    if ((cfg.images || {}).PNG && !document.documentElement.hasAttribute('data-embed') && document.querySelector('link[href*="look/look"]')) { const u = el('button', 'md-use', 'Use this'); u.type = 'button'; u.setAttribute('aria-label', 'Use this chart: PowerPoint, picture, data, link or embed'); dl.append(u);
-      u.addEventListener('click', async () => { if (!window.Look || u.getAttribute('aria-disabled') === 'true') return; u.setAttribute('aria-disabled', 'true'); try { const t = cfg.from ? (cfg.data ? cfg.data() : null) : read();
-        await window.Look.use({title: String((cfg.title && cfg.title()) || cfg.name).replace(/\s+/g, ' ').trim(), source: cfg.source ? cfg.source() : '', name: cfg.name + ' ' + (cfg.file ? cfg.file() : ''), table: t, png: staged(cfg.images.PNG), embed: cfg.embed ? cfg.embed() : ''}); } catch (e) { console.error(e); } u.removeAttribute('aria-disabled'); }); }
-    if (cfg.embed && !document.documentElement.hasAttribute('data-embed')) { const rt = el('div', 'md-right'), eb = el('button', 'md-emb-b', 'Embed'); eb.type = 'button'; eb.setAttribute('aria-label', 'Embed this chart on another website'); rt.append(dl, eb); root.append(rt); embed(eb, {url: cfg.embed, title: cfg.title, after: root}); }
+    if (use) { const u = el('button', 'md-use', 'Use this'); u.type = 'button'; u.setAttribute('aria-label', 'Use this chart: PowerPoint, picture, data, link or embed'); dl.append(u);
+      u.addEventListener('click', async () => { if (!window.Look) { saveCsv(); return; } if (u.getAttribute('aria-disabled') === 'true') return; u.setAttribute('aria-disabled', 'true'); try { const t = cfg.from ? (cfg.data ? cfg.data() : null) : read();
+        await window.Look.use({title: String((cfg.title && cfg.title()) || cfg.name).replace(/\s+/g, ' ').trim(), source: cfg.source ? cfg.source() : '', name: cfg.name + ' ' + (cfg.file ? cfg.file() : ''), table: t, png: staged(cfg.images.PNG), svg: cfg.images.SVG && staged(cfg.images.SVG), csv: saveCsv, print: cfg.print, embed: cfg.embed ? cfg.embed() : ''}); } catch (e) { console.error(e); } u.removeAttribute('aria-disabled'); }); }
+    if (cfg.embed && !use && !document.documentElement.hasAttribute('data-embed')) { const rt = el('div', 'md-right'), eb = el('button', 'md-emb-b', 'Embed'); eb.type = 'button'; eb.setAttribute('aria-label', 'Embed this chart on another website'); rt.append(dl, eb); root.append(rt); embed(eb, {url: cfg.embed, title: cfg.title, after: root}); }
     else root.append(dl);
     host.after(root, tw, note, src); press();
     const refresh = () => { const t = cfg.from ? null : read(), only = !!(t && t.only), has = cfg.from ? !cfg.data || !!(cfg.data() || {rows: []}).rows.length : !!t;

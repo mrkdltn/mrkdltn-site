@@ -107,3 +107,53 @@ body.lk-emb{background:#fff;margin:0}
 .oe-school,.ax-hero h1,.ax-card h2,.oe-head h1,.oe-head h2,body.stone h1{overflow-wrap:anywhere}
 @media(max-width:480px){.ax-hero h1{min-width:0}}
 .oe-school{min-width:0;max-width:100%}@media(max-width:600px){.lk-head>*,.oe-hd>*,div:has(>.oe-school){min-width:0;max-width:100%}}
+
+/* ===== One frame for the three Explorers (29 December 2026) =====
+   The same head on every page: the tool's pages, the tool's name, what is on screen, its details and actions on the left,
+   the search or the controls on the right. Then a short menu of chapters, chapter headings and white sheets. */
+.fr-tool,body.explorer .ax-hero .ax-top .ax-label{display:block;font:600 19px/1.3 "Hanken Grotesk",Arial,sans-serif!important;letter-spacing:-.01em!important;color:#F5F1E8!important;margin:0 0 14px!important;max-width:none}
+.fr-tool::before,body.explorer .ax-hero .ax-top .ax-label::before{content:"";display:inline-block;width:9px;height:9px;margin:0 11px 2px 1px;background:#C9A24B;transform:rotate(45deg)}
+.fr-tool span{font-weight:400;color:#A8B5C8;margin-left:10px;font-size:16px;letter-spacing:0}
+body.explorer .oe-hero h1.fr-tool{font-size:19px}
+body.explorer .oe-hero .oe-school,body.explorer .ax-hero .ax-top h1,body.explorer .cc-hero .ax-top h1{font:600 clamp(32px,4.2vw,56px)/1.04 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.028em;color:#F5F1E8;margin:0 0 10px;text-wrap:balance;overflow-wrap:anywhere}
+body.explorer .oe-hero .oe-meta,body.explorer .ax-hero .ax-top .ax-lede,body.explorer .ax-hero #sx-meta{font:400 16px/1.55 "Hanken Grotesk",Arial,sans-serif;color:#DCE2EB;max-width:62ch;margin:0}
+body.explorer .oe-hero .oe-meta a{color:#F5F1E8;text-decoration-color:#C9A24B;text-underline-offset:3px}
+.oe-hero .oe-schoolhead{display:block;margin:0}
+.oe-hero .oe-actions,.ax-hero .md-acts{margin-top:20px}
+body.explorer .oe-hero-in,body.explorer .ax-hero-in{max-width:1240px;margin:0 auto;padding:26px 40px 34px;box-sizing:border-box}
+body.explorer .oe-hero-in{gap:0}
+body.explorer .ax-hero .ax-top{margin-top:24px}
+body.explorer .oe-opts .wrap,body.explorer .oe-nav .in,body.explorer .ax-secnav .in{max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px;box-sizing:border-box}
+@media(min-width:1000px){
+body.explorer .oe-hero-in{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:start;padding-top:26px!important;padding-bottom:34px!important}
+body.explorer .oe-hero-in>.fr-top{grid-column:1;grid-row:1/9}
+body.explorer .oe-hero-in>:not(.fr-top){grid-column:2}
+body.explorer .oe-hero-in #pick{margin-top:38px}
+body.explorer .ax-hero-in:has(>.ax-hero-search){grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;padding-bottom:34px}
+body.explorer .ax-hero-in:has(>.ax-hero-search)>.ax-hero-search{margin-top:62px}
+body.explorer .ax-hero-in:has(>.cc-controls){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:start}
+body.explorer .ax-hero-in:has(>.cc-controls)>.ax-nav{grid-column:1/-1}
+body.explorer .ax-hero-in:has(>.cc-controls)>.ax-top{grid-column:1;grid-row:2/6}
+body.explorer .ax-hero-in:has(>.cc-controls)>.cc-controls{grid-column:2;margin-top:62px}
+}
+/* the search and its button share a line and never squeeze below a readable width */
+body.explorer .oe-hero #pick .oe-search{flex:1 1 200px;min-width:0}
+/* chapters */
+.ax-ch{padding:44px 0 4px;scroll-margin-top:60px}
+.ax-ch[hidden]{display:none}
+@media(max-width:640px){
+.fr-tool,body.explorer .ax-hero .ax-top .ax-label,body.explorer .oe-hero h1.fr-tool{font-size:16px!important;margin-bottom:10px!important}.fr-tool span{display:none}
+body.explorer .oe-hero-in,body.explorer .ax-hero-in{padding:14px 16px 18px}
+body.explorer .oe-hero .oe-school,body.explorer .ax-hero .ax-top h1,body.explorer .cc-hero .ax-top h1{font-size:31px}
+body.explorer .oe-hero .oe-meta,body.explorer .ax-hero #sx-meta{font-size:15px}
+body.explorer .oe-hero-in #pick{margin-top:16px}.oe-hero .oe-actions,.ax-hero .md-acts{margin-top:14px}
+body.explorer .oe-opts .wrap,body.explorer .oe-nav .in,body.explorer .ax-secnav .in{padding-left:16px;padding-right:16px}
+body.explorer .oe-opts .wrap{padding-left:0;padding-right:0}
+body.explorer .ax-hero .ax-top{margin-top:14px}
+.ax-ch{padding:28px 0 0}
+}
+/* one button on a card for taking it away */
+.cc-tools.lk{display:flex}
+.cc-tools .btn.use{font:600 15px/1.2 "Hanken Grotesk",Arial,sans-serif}
+/* the head on paper: the name and its details, in ink */
+@media print{body.explorer .oe-hero{background:none!important;border:0;color:#0B1A2E}body.explorer .oe-hero-in{padding:0!important;display:block!important}.oe-hero #pick,.oe-hero .oe-alt,.oe-hero .oe-hint{display:none!important}body.explorer .oe-hero .oe-school,body.explorer .oe-hero .oe-meta,.fr-tool{color:#0B1A2E!important}body.explorer .oe-hero .oe-school{font-size:26px}.fr-tool{font-size:12px!important;margin-bottom:4px!important}}

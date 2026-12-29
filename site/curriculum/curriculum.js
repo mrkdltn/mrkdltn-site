@@ -957,11 +957,13 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     document.querySelectorAll('#cc-main section.ax-card:not(#feedback)').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
-      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print" title="This card alone: print it, or choose Save as PDF in the print window">Print or PDF</button><button type="button" class="cc-tbtn" data-a="slide" title="A 1920×1080 image (16:9) for PowerPoint, Keynote or Google Slides">Slide (PNG)</button>';
-      t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : slide(sec, b); });
-      sec.prepend(t);
+      t.innerHTML = '<button type="button" class="btn use" aria-label="Use this card: PowerPoint, picture, link or print">Use this</button>';
+      t.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b || !window.Look || b.disabled) return; b.disabled = true; b.textContent = 'Opening'; const h = sec.querySelector('h2'), q = document.createElement('button'); try { await Look.use({title: (h && h.textContent || document.title).trim(), source: 'DfE draft national curriculum of 30 November 2026 and the current programmes of study. Matching by Curriculum Explorer', name: (h && h.textContent || 'card').trim().slice(0, 60), table: null, png: () => slide(sec, q), print: () => printOne(sec)}); } finally { b.disabled = false; b.textContent = 'Use this'; } });
+      if (sec.querySelector('.md-use')) return;          // its chart's own Use this holds the same choices, Print included
+      t.className = 'cc-tools lk noprint'; sec.prepend(t);
     });
   }
+  window.CCprint = printOne;
   /* ---------- statements with their match, as a table for a CSV ---------- */
   function statementsTable(rows) {
     const two = (t) => ({t, d: 2});

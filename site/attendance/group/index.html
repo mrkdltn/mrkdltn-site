@@ -64,13 +64,13 @@
   </section>
 
   <div id="gx-body" hidden>
-  <section data-nav="Summary" class="ax-card">
+  <section data-nav="Summary" data-ch="Summary" class="ax-card">
     <h2 id="gx-period"></h2>
     <p class="ax-reading" id="gx-reading"></p>
     <div class="ax-kpis" id="gx-kpis"></div>
   </section>
 
-  <section data-nav="Side by side" class="ax-card" id="gx-cmp-c" hidden>
+  <section data-nav="Side by side" data-ch="Summary" class="ax-card" id="gx-cmp-c" hidden>
     <h2>Side by side</h2>
     <p class="ax-sub ax-keep" id="gx-cmp-s"></p>
     <div class="ax-tablewrap"><table class="ax-table ax-cmp" id="gx-cmp"></table></div>
@@ -79,14 +79,14 @@
       <ul id="gx-list2" class="ax-pop" role="listbox" hidden></ul></label><div id="gx-chips" class="ax-chips"></div></div>
   </section>
 
-  <section data-nav="Year by year" class="ax-card" id="gx-hist-c">
+  <section data-nav="Year by year" data-ch="Over time" class="ax-card" id="gx-hist-c">
     <h2>Year by year</h2>
     <p class="ax-sub" id="gx-hist-s"></p>
     <div id="gx-hist" class="ax-chart"></div>
     <p class="ax-reading" id="gx-hist-r" hidden></p>
   </section>
 
-  <section data-nav="Compared" data-label="Other places" class="ax-card" id="gx-over-c">
+  <section data-nav="Compared" data-ch="Other places" data-label="Other places" class="ax-card" id="gx-over-c">
     <h2 id="gx-over-h"></h2>
     <p class="ax-sub" id="gx-over-s"></p>
     <div class="ax-seg" id="gx-mapview" role="group" aria-label="Kind of map" hidden><button type="button" data-v="geo">Real boundaries</button><button type="button" data-v="hex">Equal hexagons</button></div>
@@ -94,7 +94,7 @@
     <p class="ax-reading" id="gx-over-r"></p>
   </section>
 
-  <section data-nav="Pupil groups" class="ax-card" id="gx-pg-c" hidden>
+  <section data-nav="Pupil groups" data-ch="Pupils" class="ax-card" id="gx-pg-c" hidden>
     <h2>By pupil group</h2>
     <p class="ax-sub" id="gx-pg-s"></p>
     <div id="gx-pg" class="ax-chart"></div>
@@ -102,21 +102,21 @@
     <div class="ax-tablewrap"><table class="ax-table ax-pgt" id="gx-pgt"></table></div>
   </section>
 
-  <section data-nav="School by school" class="ax-card" id="gx-strip-c">
+  <section data-nav="School by school" data-ch="Schools" class="ax-card" id="gx-strip-c">
     <h2>School by school</h2>
     <p class="ax-sub">Each circle is one of its <span class="gx-phase-n"></span>, placed by <span class="gx-meas-n"></span>. A larger circle is a larger school. Tap a circle to name the school.</p>
     <div id="gx-strip" class="ax-chart"></div>
     <p class="ax-reading" id="gx-strip-r"></p>
   </section>
 
-  <section data-nav="School map" data-label="Map" class="ax-card" id="gx-lamap-c" hidden>
+  <section data-nav="School map" data-ch="Schools" data-label="Map" class="ax-card" id="gx-lamap-c" hidden>
     <h2>Its schools on a map</h2>
     <p class="ax-sub">Each dot is one of its <span class="gx-phase-n"></span>, where the school stands, over the outlines of the wards. A larger dot is a larger school. Tap a dot to name the school and open its page.</p>
     <div id="gx-lamap" class="ax-chart"></div>
     <p class="ax-reading" id="gx-lamap-r"></p>
   </section>
 
-  <section data-nav="The schools" class="ax-card">
+  <section data-nav="The schools" data-ch="Schools" class="ax-card">
     <h2 id="gx-table-h">The schools</h2>
     <p class="ax-sub">In alphabetical order, for the <span id="gx-table-p"></span>. A dash means no rate is shown.</p>
     <p class="ax-sub" id="gx-table-n" hidden></p>
@@ -124,13 +124,13 @@
     <button type="button" class="ax-btn ax-more" id="gx-more" hidden></button>
   </section>
 
-  <section data-nav="Enforcement" class="ax-card" id="gx-enf-c" hidden>
+  <section data-nav="Enforcement" data-ch="Enforcement" class="ax-card" id="gx-enf-c" hidden>
     <h2>Penalty notices and other legal measures</h2>
     <div id="gx-enf"></div>
   </section>
   </div>
 
-  <section data-nav="Method" class="ax-card ax-method">
+  <section data-nav="Method" data-ch="About these figures" class="ax-card ax-method">
     <h2>How this page works</h2>
     <p><b>Three measures.</b> Overall absence is the share of possible sessions that pupils missed. A session is a morning or an afternoon. Persistent absence is the share of pupils who missed a tenth or more of their sessions. Severe absence is the share who missed half or more.</p>
     <p><b>Its schools on a map.</b> For a local authority or a county, each school is placed by the easting and northing in the DfE’s Get Information about Schools (read 29 November 2026) over the outlines of its wards (Office for National Statistics, Wards May 2026, Open Government Licence v3.0). Dots are grey: the map shows where schools are and does not rank them.</p>
