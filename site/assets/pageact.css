@@ -38,3 +38,4 @@
 .md-switch.dark>a::after,.md-switch.dark>a::before{color:#C9A24B}
 @media (max-width:600px){.md-switch{display:flex}.md-switch>span,.md-switch>a{flex:1 1 50%;justify-content:center;padding:0 10px;white-space:normal;text-align:center;line-height:1.2}}
 @media print{.md-switch{display:none!important}}
+@media (max-width:600px){.md-acts #oe-cmp:not([hidden])+#oe-pack{grid-column:1/-1}}

@@ -143,3 +143,5 @@
 .lk .lk-more{background:#fff;margin-top:2px;padding:20px clamp(24px,3.4vw,44px) 24px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px}.lk .lk-more p{flex:1 0 100%;font-weight:600}.lk .lk-more a{padding:8px 0}
 @media(max-width:600px){.lk .sheet{margin:10px 0 0;padding:24px 16px}.lk .lk-more{padding:18px 16px 20px}.lk.lens .w{display:flex;gap:8px;padding:7px 16px}.lk.lens b,.lk.lens .btn{display:none}.lk.lens .seg{flex:1}.lk.lens .seg button{padding:0 9px;min-height:44px}.lk-emb .only{padding:14px}}
 @media print{.lk{display:none!important}.lk-emb .lk,.lk-emb.lk{display:block!important}}
+/* .wrap is also the site’s page width: a chart’s rows are never padded by it */
+.lk .rows.wrap{padding:0;margin:0;max-width:none;width:auto}
