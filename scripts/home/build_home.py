@@ -306,7 +306,7 @@ def hero():
     <p class="field-key"><span>Ofsted achievement grade</span>%s</p>
     <p class="field-src">%s secondary schools. DfE, Attainment 8, 2025/26 (provisional); Ofsted report cards to %s.</p>
   </div>
-</section>""" % (icon('search'), ' '.join('<a href="%s">%s</a>' % (h.replace('&', '&amp;'), t) for h, t in TRY),
+</section>""" % (icon('search'), ' '.join('<a%s href="%s">%s</a>' % ('' if t in ('Leeds', 'A school at random') else ' class="big"', h.replace('&', '&amp;'), t) for h, t in TRY),
                  ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('dots-n'), HM('cards-to'))
 
 
