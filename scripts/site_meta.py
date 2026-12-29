@@ -75,6 +75,9 @@ PAGES = [
          'Educated Guess: How well do you know your school? A hundred dots, one of them gold.')),
     dict(file='ask/index.html', image=('/assets/home/ask.png', 1200, 630,
          'Ask the evidence: type a question and get a published finding, its chart and its source.')),
+    dict(file='parents/index.html', image=('/assets/home/parents.png', 1200, 630,
+         'My child\u2019s school. Which year are they in? Boxes from Reception to Year 11, with Year 4 chosen. '
+         'Five plain answers, and what to ask next.')),
     dict(file='working/index.html', image=('/assets/home/working/card.png', 1200, 630,
          'Show your working. 2026 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
     dict(file='404.html', slug=None,

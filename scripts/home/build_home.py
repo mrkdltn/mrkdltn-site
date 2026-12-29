@@ -328,6 +328,7 @@ def finding():
 
 
 TILE = {
+    'c': '<svg viewBox="0 0 356 28" preserveAspectRatio="xMinYMax meet" fill="#0B1A2E" aria-hidden="true"><rect x="2" y="2" width="24" height="24"/><rect x="32" y="2" width="24" height="24"/><rect x="62" y="2" width="24" height="24"/><rect x="92" y="2" width="24" height="24"/><rect x="122" y="2" width="24" height="24" fill="#C9A24B"/><rect x="152" y="2" width="24" height="24"/><rect x="182" y="2" width="24" height="24"/><rect x="212" y="2" width="24" height="24"/><rect x="242" y="2" width="24" height="24"/><rect x="272" y="2" width="24" height="24"/><rect x="302" y="2" width="24" height="24"/><rect x="332" y="2" width="24" height="24"/></svg>',
     'g': '<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMax meet" fill="none" stroke="#0B1A2E" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 60 48 50 92 54 132 26"/><path d="M132 26 236 8" stroke="#C9A24B" stroke-dasharray="1 13"/></svg>',
     'p': '<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMax meet" stroke="#0B1A2E" stroke-width="5" aria-hidden="true">%s</svg>' % ''.join('<path d="M%d 72V%d"%s/>' % (6 + i * 20, y, ' stroke="#C9A24B"' if i in (3, 8) else '') for i, y in enumerate([50, 30, 56, 14, 40, 58, 26, 52, 8, 44, 56, 34])),
     'y': '<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMax meet" fill="#0B1A2E" aria-hidden="true">%s</svg>' % ''.join('<rect x="%d" y="%d" width="13" height="%d"%s/>' % (4 + i * 20, 72 - h, h, ' fill="#C9A24B"' if i == 7 else '') for i, h in enumerate([20, 34, 28, 46, 40, 54, 48, 66, 58, 44, 36, 26])),
@@ -337,6 +338,7 @@ TILE = {
 def tiles():
     """One quiet row: the games, the dates ahead and the year in charts."""
     return """<section class="wrap tiles4" id="more" aria-label="More to try">
+  <a class="wide" href="/parents/"><h2>My child&rsquo;s school</h2><p>For parents: one school, one year group, five plain answers</p>%(c)s</a>
   <a class="v" href="/working/"><h2>Show Your Working</h2><p>Guess a school’s figures, then see the sums</p><img src="/assets/home/working/dots.svg" width="1040" height="360" alt="" loading="lazy"></a>
   <a href="/guess/"><h2>Educated Guess</h2><p>Three questions a day</p>%(g)s</a>
   <a href="/policy/"><h2>What changes when</h2><p>Every policy date ahead, and a wall chart</p>%(p)s</a>

@@ -215,7 +215,27 @@ def years():
             'today': J('curriculum', 'data', 'index.json')['current']['url']}
 
 
+def card():
+    """The page's share picture: a year group to choose, and no figure, so it never goes out of date."""
+    import cards
+    import site_meta
+    from PIL import Image, ImageDraw
+    sans = site_meta.fonts()[1]
+    im = Image.new('RGB', (1200, 630), cards.MIDNIGHT)
+    d = ImageDraw.Draw(im)
+    d.text((70, 62), 'mrkdltn.com', font=sans(30, 600), fill=cards.IVORY)
+    d.text((66, 150), 'My child\u2019s school', font=sans(118, 600), fill=cards.IVORY)
+    d.text((70, 338), 'Which year are they in?', font=sans(36, 450), fill=cards.SLATE)
+    for i, t in enumerate(['R'] + [str(k) for k in range(1, 12)]):
+        x, on = 70 + i * 89, i == 4
+        d.rectangle([x, 398, x + 80, 478], fill=cards.BRASS if on else '#FFFFFF')
+        d.text((x + 40, 438), t, font=sans(36, 600), fill=cards.MIDNIGHT, anchor='mm')
+    d.text((70, 516), 'Five plain answers, and what to ask next', font=sans(36, 450), fill=cards.IVORY)
+    im.save(os.path.join(SITE, 'assets', 'home', 'parents.png'), optimize=True)
+
+
 def main():
+    card()
     S, meta = schools()
     Y = years()
     Y['m'] = meta
