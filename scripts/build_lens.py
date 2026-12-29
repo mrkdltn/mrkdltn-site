@@ -1,4 +1,4 @@
-"""The unified view's data (/one/, a mock-up): data/raw/lens/ and the report cards, cut into small files under site/one/data/."""
+"""The unified view's data (/one/): data/raw/lens/ and the report cards, cut into small files under site/one/data/."""
 import collections, glob, gzip, json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 RAW, OUT, OE = (os.path.join(ROOT, *p) for p in (('data', 'raw', 'lens'), ('site', 'one', 'data'), ('site', 'explorer', 'data')))
