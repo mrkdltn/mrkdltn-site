@@ -54,6 +54,24 @@ def explorers():
     return o, k, own
 
 
+def card(heads, last):
+    """The page's share picture: every local authority on four lenses, from the build's own figures. No place is named."""
+    from PIL import Image, ImageDraw
+    import site_meta
+    sans, L = site_meta.fonts()[1], 2          # drawn at twice the size, then made smaller, so the marks are smooth
+    im = Image.new('RGB', (1200 * L, 630 * L), '#0B1A2E'); d = ImageDraw.Draw(im); t = lambda x, y, s, z, w, c, a='la': d.text((x * L, y * L), s, font=sans(z * L, w), fill=c, anchor=a)
+    t(70, 50, 'mrkdltn.com', 30, 600, '#FBF7EF'); t(66, 104, 'Explore any school', 76, 600, '#FBF7EF'); t(66, 184, 'or area in England', 76, 600, '#FBF7EF')
+    las = [h for z, h in heads.items() if z[:3] in ('E06', 'E07', 'E08', 'E09')]
+    for i, (n, k) in enumerate((('Achievement', 'a8'), ('Attendance', 'abs2'), ('Staffing', 'ptr'), ('Money', 'nff'))):
+        v = sorted(x for h in las if (x := h.get('S', {}).get(k)) is not None); lo, hi = v[len(v) // 50], v[-1 - len(v) // 50]; y = 322 + i * 58; X = lambda q: 330 + 800 * min(1, max(0, (q - lo) / (hi - lo)))
+        t(70, y, n, 30, 500, '#FBF7EF', 'lm'); d.line([330 * L, y * L, 1130 * L, y * L], fill='#33405A', width=2 * L)
+        for q in v:
+            d.line([X(q) * L, (y - 13) * L, X(q) * L, (y + 13) * L], fill='#8E9BB0', width=2 * L)
+        x = X(heads[EN]['S'][k]); d.polygon([((x + a) * L, (y + b) * L) for a, b in ((0, -19), (15, 0), (0, 19), (-15, 0))], fill='#C9A24B')
+    t(70, 572, 'Each line is a local authority. The diamond is England.', 26, 450, '#B6C0CF', 'lm')
+    im.resize((1200, 630), Image.LANCZOS).save(os.path.join(OUT, 'card.png'), optimize=True)
+
+
 def main():
     S = json.load(gzip.open(os.path.join(RAW, 'schools.json.gz'))); A = json.load(gzip.open(os.path.join(RAW, 'areas.json.gz'))); E = json.load(open(os.path.join(RAW, 'early.json')))
     C, last, area, names = cards(), A['last'], A['area'], A['names']
@@ -105,6 +123,7 @@ def main():
             o['in'] = sorted(inside[z], key=lambda r: r[1].lower())
         dump(f'a/{z}.json', o)
     dump('core.json', {'names': names, 'dist': A['dist'], 'last': last, 'src': A['src'], 'heads': heads})
+    card(heads, last)
     las = sorted(z for z in names if names[z][1] == 'la')
     dump('list.json', {'la': las, 's': [[int(u), r['n'], las.index(r['la']) if r['la'] in las else -1, r['p']] for u, r in sorted(S.items(), key=lambda q: q[1]['n'])]})
     print('unified view:', len(S), 'schools,', len(heads), 'areas')

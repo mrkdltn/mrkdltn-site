@@ -2,6 +2,7 @@
    Data: scripts/build_lens.py. Every measure is drawn the same way (rule()), with neutral marks: nothing here says good or bad. */
 (() => {
   'use strict';
+  const HOME = document.title;          /* the page's own title, for England's overview: what a search engine lists */
   const EN = 'E92000001', SH = 256, $ = s => document.querySelector(s), D = '/one/data/';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const memo = {}, get = f => memo[f] || (memo[f] = fetch(D + f).then(r => { if (!r.ok) throw Error(f); return r.json(); }).catch(e => { delete memo[f]; throw e; }));
@@ -306,7 +307,7 @@
     $('#on-name').textContent = P.n;
     $('#on-sub').textContent = P.lv === 'school' ? `${P.r.pl ? num(P.r.pl[2], 0) + ' pupils. ' : ''}${P.r.k ? `Read beside ${P.r.k} similar schools, ${nm(P.la)} and England.` : `Read beside ${nm(P.la)} and England.`}` : P.lv === 'la' ? `Every state primary and secondary school in the area, read beside ${nm(P.rg)} and England.` : P.lv === 'region' ? 'Its local authorities, read beside the other regions and England.' : 'Choose a level, then a lens. Change either and the other stays.';
     $('#on-act').innerHTML = P.lv === 'school' && hasPage() ? `${P.ph === 'S' ? `<a href="/explorer/compare/#u=${P.id}">Compare</a>` : ''}<a href="/explorer/pack/?school=${P.id}">Meeting pack</a><a href="/working/${P.id}/">Show Your Working</a>` : P.lv === 'school' ? '' : '<a href="/explorer/updates/">What’s new</a><a href="/yours/">Your saved places</a>';
-    acts(); document.title = `${P.n}${l ? ': ' + l.n : ''} · mrkdltn.com`;
+    acts(); document.title = P.lv === 'en' && (!l || l.id === 'all') ? HOME : `${P.n}${l ? ': ' + l.n : ''} · mrkdltn.com`;
     const a = q => `<a href="${url(P.id, q.id, P.ph)}"${q.id === id ? ' aria-current="page"' : ''}>${q.s || q.n}</a>`;
     $('#on-lens').innerHTML = `<div class="on-g"><b>&nbsp;</b><div>${a({ id: 'all', n: 'Overview' })}</div></div><div class="on-g"><b>${O}</b><div>${L.filter(q => !q.h && !q.more && fits(q)).map(a).join('')}</div></div><div class="on-g"><b>${H}</b><div>${L.filter(q => q.h).map(a).join('')}</div></div>${L.some(q => q.more && fits(q)) ? `<div class="on-g"><b>Going further</b><div>${L.filter(q => q.more && fits(q)).map(a).join('')}</div></div>` : ''}`;
     const cur = $('#on-lens [aria-current]'), bx = $('#on-lens'); bx.scrollLeft = cur.offsetLeft - bx.offsetLeft - bx.clientWidth / 2 + cur.offsetWidth / 2;

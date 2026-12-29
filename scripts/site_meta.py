@@ -73,6 +73,9 @@ PAGES = [
          'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
     dict(file='guess/school/index.html', image=('/assets/home/draw/school.png', 1200, 630,
          'Educated Guess: How well do you know your school? A hundred dots, one of them gold.')),
+    # every place through every lens: its picture is drawn from the build's own figures (build_lens.py, card())
+    dict(file='one/index.html', image=('/one/data/card.png', 1200, 630,
+         'Every local authority in England placed on four measures, achievement, attendance, staffing and money, with England marked')),
     dict(file='ask/index.html', image=('/assets/home/ask.png', 1200, 630,
          'Ask the evidence: type a question and get a published finding, its chart and its source.')),
     dict(file='parents/index.html', image=('/assets/home/parents.png', 1200, 630,
