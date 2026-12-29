@@ -296,7 +296,7 @@ def load_fonts():
     def disp(size):
         k = ('d', size)
         if k not in cache:
-            cache[k] = ImageFont.truetype(os.path.join(FONTS, 'libre-caslon-display.ttf'), size)
+            cache[k] = ImageFont.truetype(os.path.join(FONTS, 'hanken-display.ttf'), size)
         return cache[k]
 
     def sans(size, weight=450):

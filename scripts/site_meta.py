@@ -8,7 +8,7 @@ PAGES is the one record of each page's share card, type and dates. Titles and de
 read from the page itself (<title>, og:title, meta description), so the head stays the source for
 those unless an entry below overrides them.
 
-Cards are 1200 x 630 JPG: the page's illustration, with its title set in Libre Caslon Display on a
+Cards are 1200 x 630 JPG: the page's illustration, with its title set in Hanken Grotesk on a
 midnight band. Never WebP: LinkedIn will not show it. The Explorer keeps its own data image
 (no generated imagery on data pages, CLAUDE.md rule 7), but gets the same full set of tags.
 
@@ -226,7 +226,7 @@ def fonts():
     from PIL import ImageFont
 
     def disp(size):
-        return ImageFont.truetype(os.path.join(FONTS, 'libre-caslon-display.ttf'), size)
+        return ImageFont.truetype(os.path.join(FONTS, 'hanken-display.ttf'), size)
 
     def sans(size, weight=450):
         f = ImageFont.truetype(os.path.join(FONTS, 'hanken-grotesk.ttf'), size)

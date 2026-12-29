@@ -24,7 +24,7 @@
   // fonts, embedded in exported images so they render the same anywhere
   let FONTS = null;
   const b64 = (buf) => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
-  const fonts = () => FONTS || (FONTS = Promise.all([['Hanken Grotesk', 'hanken-grotesk', '100 900'], ['Libre Caslon Display', 'libre-caslon-display', '400']].map(([f, file, w]) =>
+  const fonts = () => FONTS || (FONTS = Promise.all([['Hanken Grotesk', 'hanken-grotesk', '100 900'], ['Hanken Display', 'hanken-display', '400']].map(([f, file, w]) =>
     fetch('/assets/fonts/' + file + '.woff2').then((r) => r.arrayBuffer()).then((b) => '@font-face{font-family:"' + f + '";src:url(data:font/woff2;base64,' + b64(b) + ') format("woff2");font-weight:' + w + '}').catch(() => ''))).then((a) => a.join('')));
 
   // copy the page's computed styles onto a cloned SVG, so it looks the same outside the page
@@ -52,7 +52,7 @@
     const st = document.createElementNS(NS, 'style'); st.textContent = await fonts(); svg.append(st);
     const bg = document.createElementNS(NS, 'rect'); bg.setAttribute('width', '100%'); bg.setAttribute('height', '100%'); bg.setAttribute('fill', '#FFFFFF'); svg.append(bg);
     const text = (str, x, y, size, fam, weight, fill) => { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('style', `font-family:${fam};font-size:${size}px;font-weight:${weight};fill:${fill}`); t.textContent = str; svg.append(t); };
-    let y = pad + 20; tl.forEach((l) => { text(l, pad, y, 22, '"Libre Caslon Display",Georgia,serif', 400, '#0B1A2E'); y += 28; });
+    let y = pad + 20; tl.forEach((l) => { text(l, pad, y, 22, '"Hanken Display",Arial,sans-serif', 400, '#0B1A2E'); y += 28; });
     y -= 4; sl.forEach((l) => { text(l, pad, y + 14, 14, '"Hanken Grotesk",Arial,sans-serif', 600, '#0B1A2E'); y += 19; });
     kl.forEach((l) => { text(l, pad, y + 14, 13, '"Hanken Grotesk",Arial,sans-serif', 400, '#33405A'); y += 18; });
     const g = document.createElementNS(NS, 'svg'); g.setAttribute('x', pad); g.setAttribute('y', top); g.setAttribute('width', FW); g.setAttribute('height', FH); g.setAttribute('viewBox', `0 0 ${fig.w} ${fig.h}`); g.setAttribute('overflow', 'hidden');

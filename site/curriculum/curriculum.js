@@ -978,7 +978,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     print();
     setTimeout(done, 1500);
   }
-  const SERIF = '"Libre Caslon Display", Georgia, serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
+  const SERIF = '"Hanken Display",Arial,sans-serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
   function svgImage(svgEl) {
     const clone = svgEl.cloneNode(true), src = svgEl.querySelectorAll('text'), dst = clone.querySelectorAll('text');
     src.forEach((t, i) => { const cs = getComputedStyle(t); ['fill', 'font-size', 'font-weight'].forEach((k) => dst[i].setAttribute(k, cs.getPropertyValue(k))); dst[i].setAttribute('font-family', SANS); });

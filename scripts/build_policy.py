@@ -199,7 +199,7 @@ def card():
     im = Image.new('RGB', (1200, 630), '#0B1A2E')
     d = ImageDraw.Draw(im)
     f = lambda n, s, w=None: _font(ImageFont, n, s, w)
-    d.text((70, 62), 'What changes when', font=f('libre-caslon-display', 92), fill='#F5F1E8')
+    d.text((70, 62), 'What changes when', font=f('hanken-display', 92), fill='#F5F1E8')
     d.text((72, 184), f'{len(UPCOMING)} dated changes to schools in England, each with its source', font=f('hanken-grotesk', 31, 450), fill='#DCE2EB')
     x0, x1, y0 = 72, 1128, 268
     years = list(range(2026, 2032)); w = (x1 - x0) / 6
@@ -281,7 +281,7 @@ def page():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
 <meta name="theme-color" content="#0B1A2E">
-<link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/assets/policy.css">

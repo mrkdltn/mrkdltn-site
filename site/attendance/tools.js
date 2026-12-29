@@ -4,8 +4,8 @@
   'use strict';
   const INK = '#0B1A2E', MUTED = '#55627A', LINE = '#D8DDE5', BRASS_TEXT = '#7A5C14';
   const SANS = '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
-  const SERIF = '"Source Serif 4", Georgia, serif';
-  const DISPLAY = '"Libre Caslon Display", Georgia, serif';
+  const SERIF = '"Hanken Grotesk",Arial,sans-serif';
+  const DISPLAY = '"Hanken Display",Arial,sans-serif';
   const W = 800, PAD = 40, CW = W - PAD * 2, SCALE = 2, MAX_H = 8000;
   const PIN_KEY = 'ax-pins', SEEN_KEY = 'ax-seen', PIN_MAX = 12;
   const KIND = {school: 'School', group: 'Area', area: 'Area, week by week'};
@@ -53,7 +53,7 @@
     if (fontCss != null) return Promise.resolve(fontCss);
     let url = '/assets/fonts/hanken-grotesk.woff2', range = '100 900';
     try { Array.from(document.styleSheets).forEach((sh) => { let rules; try { rules = sh.cssRules; } catch (e) { return; }
-      Array.from(rules || []).forEach((r) => { if (r.type !== 5 || !/Hanken Grotesk/i.test(r.style.getPropertyValue('font-family'))) return;
+      Array.from(rules || []).forEach((r) => { if (r.type !== 5 || !/Hanken Grotesk/i.test(r.style.getPropertyValue('font-family')) || /italic/.test(r.style.getPropertyValue('font-style'))) return;          // the upright face, not the italic
         const m = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(r.style.getPropertyValue('src')); if (m) { url = new URL(m[1], sh.href || location.href).href; range = r.style.getPropertyValue('font-weight') || range; } }); }); } catch (e) { /* default path */ }
     return fetch(url).then((r) => { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); })
       .then((buf) => (fontCss = '@font-face{font-family:"Hanken Grotesk";src:url(data:font/woff2;base64,' + b64(buf) + ') format("woff2");font-weight:' + range + ';font-style:normal}'))
@@ -183,7 +183,7 @@
 
   /* ---------- compose a card ---------- */
   function fontsReady() {
-    const want = ['400 30px "Libre Caslon Display"', '600 20px "Hanken Grotesk"', '400 13px "Hanken Grotesk"', '400 17px "Source Serif 4"'];
+    const want = ['400 30px "Hanken Display"', '600 20px "Hanken Grotesk"', '400 13px "Hanken Grotesk"', '400 17px "Hanken Grotesk"'];
     let p = Promise.resolve();
     try { if (document.fonts) p = Promise.all(want.map((f) => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready); } catch (e) { /* draw with fallbacks */ }
     return Promise.resolve(p).catch(() => null).then(loadFontCss);

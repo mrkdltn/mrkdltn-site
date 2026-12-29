@@ -234,7 +234,7 @@ body.explorer{background:#ECE9E1}
 @media (max-width:480px){.en-ctl .ax-seg button{flex:1 1 auto}}
 .en-strands{gap:22px 36px;align-items:start}
 .en-strand{min-width:0;border-top:3px solid var(--ink);padding-top:12px}
-.en-st{font:400 20px/1.25 var(--display, "Libre Caslon Display", serif);color:var(--ink);margin:0}
+.en-st{font:400 20px/1.25 var(--display, "Hanken Display", Arial, sans-serif);color:var(--ink);margin:0}
 .en-k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .en-k3 .ax-kpi{padding:10px}.en-k3 .ax-kpi .v{font-size:22px}
 .en-strand .en-mini{margin-top:16px}.en-lines{display:block}
@@ -282,7 +282,7 @@ body.explorer{background:#ECE9E1}
 /* ---- Aligned with the Ofsted Explorer (27 November 2026) -------------------------------------------------------------
    The two tools share three typefaces and one palette; this makes them use them the same way. Values are the Ofsted
    Explorer's own (explorer.css), measured on the live page. The colour rules and the tabs stay as Mark set them for
-   this tool. Libre Caslon Display has no bold, so a heading in it is always weight 400: a heavier weight is a fake. */
+   this tool. Hanken Display (the 600 cut of Hanken Grotesk) is one weight, declared as 400: never set a heavier one on it. */
 .ax{max-width:1240px;padding:20px 40px 64px;gap:14px}
 .ax-hero-in,.ax-secnav .in{max-width:1240px;padding-left:40px;padding-right:40px}
 #sx-body:not([hidden]),#gx-body:not([hidden]){gap:14px}
@@ -292,7 +292,7 @@ body.explorer{background:#ECE9E1}
 .ax .ax-card h3.en-st{font-weight:400;font-size:24px;line-height:1.15}
 .ax .ax-kick{margin-bottom:8px}
 .ax .ax-sub{font-size:15px;line-height:1.5;max-width:672px;margin:0 0 14px}
-/* headline figures: paper tiles, Caslon figures */
+/* headline figures: paper tiles, display figures */
 .ax .ax-kpis{gap:10px}
 .ax .ax-kpi{background:#F6F3EC;border:0;border-radius:0;padding:16px 18px}
 .ax .ax-kpi .k{font-size:12px;line-height:1.35}
@@ -363,7 +363,7 @@ th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
 .ax-guess p{flex:1 1 100%;margin:0}
 .ax-guess input{width:84px;min-height:44px;font:inherit;padding:0 10px;border:1px solid #55627A;border-radius:2px;margin-left:8px}
 .ax-slide{display:block;font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:#0B1A2E;margin:10px 0 4px}
-.ax-slide b{font:400 30px/1 "Libre Caslon Display",Georgia,serif;margin-left:6px}
+.ax-slide b{font:400 30px/1 "Hanken Display",Arial,sans-serif;margin-left:6px}
 .ax-slide input{display:block;width:100%;max-width:560px;min-height:44px;accent-color:#0B1A2E;margin-top:6px}
 .ax-near td:first-child{width:auto}
 #sx-near th:first-child,#sx-near td:first-child{width:auto;padding-right:8px;color:inherit}

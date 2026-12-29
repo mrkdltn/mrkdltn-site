@@ -53,7 +53,7 @@ def sheet():
     key = ''.join(f'<li>{mark(k)}<span><b>{a}</b> {b}</span></li>' for k, (a, b) in STATUS.items())
     und = ''.join(f'<li>{e(x["t"])}</li>' for x in UNDATED)
     return f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>What changes when in England’s schools: wall chart</title><style>
-@font-face{{font-family:Cas;src:url("file:///{FONTS}/libre-caslon-display.woff2")}}
+@font-face{{font-family:Cas;src:url("file:///{FONTS}/hanken-display.woff2")}}
 @font-face{{font-family:Han;src:url("file:///{FONTS}/hanken-grotesk.woff2");font-weight:100 900}}
 @page{{size:420mm 297mm;margin:0}}
 *{{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
