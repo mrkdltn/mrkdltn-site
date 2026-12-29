@@ -79,3 +79,12 @@
 @media(max-width:640px){.on{font-size:16.5px}.on-head{padding:14px 0 22px}.on-tiles{margin-left:-16px;margin-right:-16px}.on-s{margin-left:-16px;margin-right:-16px;padding:22px 16px}.on-tile{min-height:0;padding:18px 16px;flex-basis:100%}.on-tile .vv{padding-top:10px}.on-say{padding:26px 0 18px}.on-b{grid-template-columns:minmax(0,1fr) 64px;grid-auto-flow:row dense}.on-b>span{grid-column:1}.on-b>b{grid-column:2}.on-b>div{grid-column:1/-1;height:14px;margin-bottom:8px;order:0}.on-hide{display:none}.on-x{margin:0 -16px;padding:0 16px}.on-ph{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.on .slide{animation:none}.on summary::before{transition:none}}
 @media print{.on-lens,.on-find,.on-mock,.on-ph,.on-btn{display:none}.on-head{background:none;color:#000}.on h1,#on-sub,#on-crumb span,#on-crumb a{color:#000}.on-s,.on-tile{break-inside:avoid}}
+/* the merge mock-up: the Explorers' sections in place */
+#on-act{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0}#on-act a{color:#fff;padding:8px 0;text-decoration-color:var(--brass);text-underline-offset:5px;text-decoration-thickness:2px}
+.on-full{margin:34px 0 14px}.on-fr{margin:0 calc(-1*clamp(16px,4vw,40px));min-height:120px}.on-fr iframe{display:block;width:100%;height:600px;border:0;opacity:0}.on-fr.in iframe{opacity:1;transition:opacity .25s}
+.on-wait{margin:0;padding:20px clamp(16px,4vw,40px);color:var(--mut)}
+.on-fold{border-top:1px solid #CFC8B8;margin:0}.on-fold+.on-fold{border-bottom:1px solid #CFC8B8}.on-fold>summary{font-size:22px;font-weight:600;min-height:64px;width:100%}
+.on-doors{margin-top:26px}.on-doors .on-tile{min-height:0}.on-doors p{margin:0}
+@media print{.on-fr{display:none}}
+@media(min-width:1000px){#on-lens{gap:13px}.on-g>div{gap:13px}.on-g+.on-g{padding-left:13px}.on-g a{font-size:15px}}
+.on .on-mv th,.on .on-mv td{text-align:left;padding-left:0;padding-right:24px}.on .on-mv td{width:50%}

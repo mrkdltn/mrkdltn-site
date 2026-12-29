@@ -5,7 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var mq = function (q) { return window.matchMedia && matchMedia(q).matches; };
   var local = /^(localhost|127\.)/.test(location.hostname);   // the school pages are served by Cloudflare functions
-  var oePage = function (u) { return local ? '/explorer/#urn=' + u : '/explorer/school/' + u + '/'; };
+  var oePage = function (u) { return '/one/?p=' + u; };
   var axPage = function (u) { return local ? '/attendance/school/?urn=' + u : '/attendance/school/' + u + '/'; };
   var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
 
@@ -80,7 +80,7 @@
         var d = r[0].data, g = r[1].data; oe = new Set(r[2].urn);
         schools = d.urn.map(function (u, i) { return { u: +u, name: d.name[i], sub: [PH[d.ph[i]], d.town[i], d.pc[i]].filter(Boolean).join(' · '), pc: d.pc[i], ax: 1, nk: norm(d.name[i]), key: norm(d.name[i] + ' ' + d.town[i]) + ' ' + (d.pc[i] + ' ' + d.pc[i].replace(' ', '')).toLowerCase() }; })
           .concat(r[2].only.map(function (o) { return { u: o[0], name: o[1], sub: [o[2], o[3]].filter(Boolean).join(' · '), pc: o[3], ax: 0, nk: norm(o[1]), key: norm(o[1] + ' ' + o[2]) + ' ' + (o[3] + ' ' + o[3].replace(' ', '')).toLowerCase() }; }));
-        areas = g.id.map(function (id, i) { return { k: g.k[i], id: id, name: g.name[i], n: g.n[i], href: '/attendance/group/?k=' + g.k[i] + '&id=' + encodeURIComponent(id), key: norm(g.name[i]) }; });
+        areas = g.id.map(function (id, i) { return { k: g.k[i], id: id, name: g.name[i], n: g.n[i], href: g.k[i] === 'a' ? '/one/?p=' + id : '/attendance/group/?k=' + g.k[i] + '&id=' + encodeURIComponent(id), key: norm(g.name[i]) }; });
       });
       loading.catch(function () { loading = null; });
       return loading;
