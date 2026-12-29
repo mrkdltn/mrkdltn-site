@@ -86,6 +86,9 @@
   const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief') || !window.MDactions) return;
   const top = hero.querySelector('.ax-top') || hero, row = top.querySelector('.ax-head-row');
   const own = row ? [row.querySelector('#ax-pin'), row.querySelector('[id$="-another"]')].filter(Boolean) : [];
+  // a school: its meeting pack, and its whole page (report card, results and attendance together)
+  if (document.getElementById('sx-cmp-c')) { const a = (id, text, title) => { const e = document.createElement('a'); e.className = 'ax-btn'; e.id = id; e.textContent = text; e.title = title; e.href = '/explorer/'; return e; };
+    const w = a('sx-whole', 'Whole school page', 'This school’s report card, results and attendance on one page'); w.hidden = true; own.splice(1, 0, a('oe-pack', 'Meeting pack', 'Report card, results and attendance on A4 pages, ready to print'), w); }
   // a school page's Compare is eight screens down on a phone: a button here goes straight to it (docs/ux-tasks-2026-12.md, T6)
   const cmp = document.getElementById('sx-cmp-c');
   if (cmp) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn'; b.id = 'sx-cmp-go'; b.textContent = 'Compare';
@@ -131,7 +134,7 @@
    the chart shows, that paragraph is folded under "How to read this" and opens on a tap. Nothing is removed, the same element
    is kept (so pages go on writing to it), and it is opened for printing. Summary and Method keep their text in the open. */
 (function () {
-  const main = document.querySelector('main.ax'); if (!main || document.documentElement.classList.contains('ax-brief')) return;
+  const main = document.querySelector('main.ax, .att-in'); if (!main || document.documentElement.classList.contains('ax-brief')) return;
   const chartAfter = (p) => { let n = p.nextElementSibling, i = 0; while (n && i++ < 3) { if (n.matches('.ax-chart, .ax-multi, .ax-tablewrap, .en-pair') || n.querySelector('.ax-chart')) return true; if (!n.matches('.ax-seg, .ax-field, .ax-controls, .en-ctl')) return false; n = n.nextElementSibling; } return false; };
   const fold = () => { main.querySelectorAll('section[data-nav] p.ax-sub').forEach((p) => { const sec = p.closest('section[data-nav]'), nav = sec.dataset.nav;
       if (nav === 'Summary' || nav === 'Method' || p.classList.length > 1 || p.parentNode.classList.contains('ax-how')) return;

@@ -157,3 +157,34 @@ body.explorer .ax-hero .ax-top{margin-top:14px}
 .cc-tools .btn.use{font:600 15px/1.2 "Hanken Grotesk",Arial,sans-serif}
 /* the head on paper: the name and its details, in ink */
 @media print{body.explorer .oe-hero{background:none!important;border:0;color:#0B1A2E}body.explorer .oe-hero-in{padding:0!important;display:block!important}.oe-hero #pick,.oe-hero .oe-alt,.oe-hero .oe-hint{display:none!important}body.explorer .oe-hero .oe-school,body.explorer .oe-hero .oe-meta,.fr-tool{color:#0B1A2E!important}body.explorer .oe-hero .oe-school{font-size:26px}.fr-tool{font-size:12px!important;margin-bottom:4px!important}}
+
+/* the attendance folds on a school's page (att.js) */
+body.explorer .att-in{display:block!important;max-width:none;margin:0;padding:0}
+.att-h{font:600 20px/1.3 "Hanken Grotesk",Arial,sans-serif;color:#0B1A2E;margin:0;padding:34px 0 12px}
+.att-wait{font:400 15px/1.5 "Hanken Grotesk",Arial,sans-serif;color:#55627A;margin:0;padding:0 clamp(24px,3.4vw,44px) 24px}
+body.explorer .att-in .ax-card{margin:0;padding-top:8px;box-shadow:none;border:0}
+@media(max-width:640px){.att-h{padding:24px 16px 10px;font-size:18px}.att-wait{padding:0 16px 18px}}
+
+/* Saved, at the end of each tool's row of pages */
+@media(min-width:900px){.oe-opts-in .fr-saved,body.explorer .ax-hero .ax-nav .fr-saved{margin-left:auto}}
+/* the Ofsted Explorer's reading pages take the same head */
+.article-band:has(.fr-tool){padding-top:12px!important;padding-bottom:40px!important}.article-band:has(.fr-tool) .article-head{padding-top:0;margin-top:0}
+.article-band:has(.fr-tool) h1,.ar-hero:has(.fr-tool) h1,.rl-hero:has(.fr-tool) h1{font:600 clamp(32px,4.2vw,56px)/1.04 "Hanken Grotesk",Arial,sans-serif!important;letter-spacing:-.028em!important;margin:0 0 12px!important;max-width:22ch}
+.article-band:has(.fr-tool) .standfirst{font-size:17px;line-height:1.5;margin:0;max-width:62ch}
+.article-band:has(.fr-tool) .md-acts{margin-top:20px}
+body.stone:has(.oe-opts) .article-band>.wrap,body.stone:has(.oe-opts) main>.wrap{max-width:1240px;padding-left:40px;padding-right:40px;box-sizing:border-box}
+body.stone:has(.oe-opts) .prose-sheet{max-width:none;margin-left:0;margin-right:0;margin-top:20px}
+@media(max-width:700px){body.stone:has(.oe-opts) .article-band>.wrap{padding-left:16px;padding-right:16px}body.stone:has(.oe-opts) main>.wrap{padding-left:0;padding-right:0}body.stone:has(.oe-opts) .prose-sheet{margin-top:10px;padding-left:16px;padding-right:16px}.article-band:has(.fr-tool) h1,.ar-hero:has(.fr-tool) h1,.rl-hero:has(.fr-tool) h1{font-size:31px!important}}
+/* Areas and Verbatim take the midnight head too, edge to edge */
+.ar-hero:has(.fr-tool),.rl-hero:has(.fr-tool){position:relative;padding:14px 0 38px!important;margin-bottom:26px}
+.ar-hero:has(.fr-tool)::before,.rl-hero:has(.fr-tool)::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0B1A2E;border-bottom:2px solid #C9A24B}
+main:has(.ar-hero .fr-tool),main:has(.rl-hero .fr-tool){position:relative;z-index:0;padding-top:0!important}body:has(.ar-hero .fr-tool),body:has(.rl-hero .fr-tool){overflow-x:clip}
+.ar-hero:has(.fr-tool) h1,.rl-hero:has(.fr-tool) h1{color:#F5F1E8!important}.ar-hero:has(.fr-tool) p,.rl-hero:has(.fr-tool) p{color:#D5DAE3!important;font-size:17px}.ar-hero:has(.fr-tool) p.asof,.rl-hero:has(.fr-tool) p.asof{font-size:14.5px;color:#B9C1CE!important}
+.ar-hero:has(.fr-tool) p a,.rl-hero:has(.fr-tool) :is(p,.rl-jump) a{color:#F5F1E8!important}.rl-hero:has(.fr-tool) .rl-jump{margin-top:18px}
+.ar-hero:has(.fr-tool) .fr-tool,.rl-hero:has(.fr-tool) .fr-tool{color:#F5F1E8!important}
+.ar,.rl{max-width:1160px}
+@media(max-width:640px){.ar-hero:has(.fr-tool),.rl-hero:has(.fr-tool){padding:14px 16px 28px!important;margin-bottom:12px}}
+/* the row of pages sits in the same place, at the same size, in every tool */
+.oe-opts-in a{font-size:15px!important}
+@media(min-width:701px){.ax-hero .ax-hero-in:has(>.ax-nav){padding-top:0!important}.ax-hero .ax-nav{padding-top:14px!important}.ax-hero .ax-nav a{padding:8px 12px!important;min-height:36px;box-sizing:border-box}}
+@media(max-width:700px){.ax-hero .ax-hero-in:has(>.ax-nav){padding-top:0!important}.ax-hero .ax-nav{padding:11px 0 6px!important}.ax-hero .ax-nav a{padding:8px 9px!important;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}}

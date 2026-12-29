@@ -45,7 +45,7 @@
   // School pages live at /attendance/school/<urn>/ where the site runs on Cloudflare Pages; a plain file server needs ?urn=.
   const local = /^(localhost|127\.)/.test(location.hostname);
   AXsearch.href = (urn, extra) => (local ? '/attendance/school/?urn=' + urn : '/attendance/school/' + urn + '/') + (extra || '');
-  AXsearch.urn = () => { const m = location.pathname.match(/\/attendance\/school\/(\d{5,7})\/?$/); return m ? m[1] : new URLSearchParams(location.search).get('urn'); };
+  AXsearch.urn = () => { if (window.AXembed) return AXembed();          /* drawn inside the school's own page (look/att.js) */ const m = location.pathname.match(/\/attendance\/school\/(\d{5,7})\/?$/); return m ? m[1] : new URLSearchParams(location.search).get('urn'); };
   AXsearch.ghref = (kind, id) => '/attendance/group/?k=' + kind + '&id=' + encodeURIComponent(id);
   // one handler for pages that search everything: go to the school or the group
   AXsearch.go = (r) => { location.href = r.kind ? AXsearch.ghref(r.kind, r.id) : AXsearch.href(r.urn); };

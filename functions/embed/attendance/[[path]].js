@@ -4,7 +4,7 @@
 // it always does and then shows only the card that holds the chart (embed.js). The rest of the site still refuses to be
 // framed (_headers); only these answers allow it. No bindings, nothing stored, nothing about the reader read.
 // The pages' scripts find their kind of page by matching /attendance/<page>/ anywhere in the address, so the prefix is harmless.
-const PAGES = /^(areas\/|group\/)$/;          // area charts first; schools, patterns and the rest follow if Mark wants them
+const PAGES = /^(areas\/|group\/|patterns\/|school\/)$/;          // every page of the tool with charts (schools and Patterns since 29 December 2026)
 const CARD = /^[A-Za-z][\w-]{0,60}$/;
 
 async function get({env, request}) {

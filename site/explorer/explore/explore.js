@@ -101,6 +101,7 @@
     const head = ['urn', 'school', 'local_authority', 'region', p.m, 'gcse_cohort', 'source', 'data_version'];
     const body = [head].concat(r.data.map((x) => [x.urn, x.name, x.la, x.region, x[p.m], x.pupils, M[p.m].src, VER])).map((row) => row.map(q).join(',')).join('\n') + '\n';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type: 'text/csv;charset=utf-8'})); a.download = 'ofsted-explorer-' + p.m + (p.reg ? '-' + p.reg.toLowerCase().replace(/[^a-z]+/g, '-') : '') + (VER ? '-' + VER : '') + '.csv'; document.body.append(a); a.click(); a.remove(); });
+  window.MDsaveName = () => M[P().m].lab + (P().reg ? ', ' + P().reg : '');
   if (window.OEshare) { OEshare.button($('xm-share'), {url: () => location.href, title: () => M[P().m].lab + (P().reg ? ', ' + P().reg : '') + ' · Ofsted Explorer'});
     OEshare.check({host: '.xm'}); }
   const xv = document.querySelector('meta[name="oe-xview"]'); let view = {}; try { view = xv ? JSON.parse(xv.content) : {}; } catch (e) { view = {}; }

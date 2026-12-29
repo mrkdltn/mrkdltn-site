@@ -27,8 +27,8 @@
     // and penalty notices follow none of the controls (the same rules the tabs of 25 November applied)
     var SKIP = {'gx-strip': ['gx-pg-f', 'gx-view-f'], 'gx-lamap': ['gx-pg-f', 'gx-view-f'], 'gx-table': ['gx-pg-f', 'gx-view-f']}, none = !!card.closest('[data-nav="Enforcement"], [data-nav="Method"]');
     // say what the chart is of: the place, and every choice made above it on the page (a chart without them could be misread)
-    var said = [], name = document.getElementById('gx-name'), ctl = document.querySelector('.ax-controls');
-    if (name && name.textContent.trim()) said.push(name.textContent.trim() + (name.getAttribute('data-carry-place') ? ', ' + name.getAttribute('data-carry-place').toLowerCase() : ''));
+    var said = [], name = document.getElementById('gx-name') || document.getElementById('sx-name'), ctl = document.querySelector('.ax-controls');
+    if (name && name.textContent.trim()) said.push(name.textContent.trim() + (name.getAttribute('data-carry-place') ? ', ' + (name.id === 'sx-name' ? name.getAttribute('data-carry-place') : name.getAttribute('data-carry-place').toLowerCase()) : ''));
     if (ctl && !none) [].forEach.call(ctl.querySelectorAll('.ax-field'), function (f) {
       if (f.hidden || (SKIP[id] || []).indexOf(f.id) > -1) return;
       var l = f.querySelector('label, .ax-lab, span'), b = f.querySelector('[aria-pressed=true]'), s = f.querySelector('select');
@@ -52,6 +52,7 @@
     var b = document.createElement('a'); b.href = full(); b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Open the full page';
     f.append(a, ' · Attendance Explorer · ', b); card.append(f);
     root.classList.add('md-isolated');
+    dispatchEvent(new Event('scroll'));          // a school's lower charts wait until they are near
     dispatchEvent(new Event('ax-redraw'));          // charts that measured the full page draw again at the frame's width
     setTimeout(tell, 200);
   }

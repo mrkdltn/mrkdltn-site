@@ -1,0 +1,20 @@
+/* /yours/: what a reader has saved in the three tools. One white sheet for each kind of thing. */
+.yr{padding-top:28px;padding-bottom:72px;font-family:"Hanken Grotesk",Arial,sans-serif;color:#0B1A2E}
+.yr section{background:#fff;padding:30px clamp(20px,3.4vw,44px) 32px;margin:0 0 14px}
+.yr h2{font:600 clamp(23px,2.3vw,30px)/1.15 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.018em;margin:0 0 4px}
+.yr p{font-size:16px;line-height:1.55;color:#33405A;margin:0;max-width:68ch}
+.yr ul{list-style:none;margin:14px 0 0;padding:0}
+.yr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:14px 0;border-top:1px solid #D8DDE5}
+.yr .n{font-weight:600;font-size:18px;line-height:1.3;color:#0B1A2E;text-decoration-color:#C9A24B;text-underline-offset:3px;overflow-wrap:anywhere}
+.yr .f{grid-column:1;font-size:15px;color:#55627A}
+.yr .new{color:#0B1A2E;font-weight:600}
+.yr .do{grid-column:2;grid-row:1/span 2;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.yr .do a,.yr .do button,.yr .row a,.yr .row button{font:500 15px/1.2 "Hanken Grotesk",Arial,sans-serif;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 14px;background:#fff;color:#0B1A2E;border:1px solid #55627A;border-radius:2px;text-decoration:none;cursor:pointer}
+.yr .do a:hover,.yr .do button:hover,.yr .row a:hover,.yr .row button:hover{border-color:#0B1A2E;background:#F5F1E8}
+.yr :focus-visible{outline:2px solid #C9A24B;outline-offset:2px}
+.yr .row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.yr .row .p{background:#0B1A2E;color:#fff;border-color:#0B1A2E}.yr .row .p:hover{background:#1B2C45}
+.yr .st{min-height:22px;margin-top:10px;font-size:15px}
+.yr .ask{border-left:4px solid #C9A24B}
+@media(max-width:640px){.yr{padding:14px 0 48px}.yr section{padding:22px 16px 24px;margin-bottom:10px}.yr li{grid-template-columns:1fr}.yr .do{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:6px}}
+@media print{.yr .do,.yr .row,.yr .st{display:none}}

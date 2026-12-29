@@ -301,10 +301,11 @@ const ready = async (u, l) => { const [s, b] = await Promise.all([school(u), J('
 const wire = () => { for (const k of cardsOn()) $$(`[data-ex="${k}"] .dep button`).forEach((q, i) => { q.type = 'button'; q.onclick = () => { dep[k] = i; body(k); }; }); };
 async function schoolPage(u) {
   const n = ++asked, ok = await ready(u, S ? lens : START || 'sim').catch(e => { console.error(e); return false; }); if (n !== asked) return; const fill = (k, h) => { const e = slot(k); if (e) { e.innerHTML = h; e.hidden = !h; } };
-  document.documentElement.classList.add('lk-in'); if (!ok) { if ($('#oe-pack')) $('#oe-pack').hidden = true; ['lens', 'rc', 'results', 'att', 'who', 'box'].forEach(k => fill(k, '')); chapters(); return; }
+  document.documentElement.classList.add('lk-in'); if (!ok) { if ($('#oe-pack')) $('#oe-pack').hidden = true; ['lens', 'rc', 'results', 'att', 'who', 'box'].forEach(k => fill(k, '')); if (window.AttFolds) AttFolds.set(u, false); chapters(); return; }
   fill('lens', `<div class="w"><b>Compared with</b><div class="seg" id="ln" role="group" aria-label="Compared with">${Object.values(S.lens).map(q => `<button type="button">${esc(q[0])}</button>`).join('')}</div><button type="button" class="btn" id="lk-all">Make slides</button></div>`);
   const on = k => Object.keys(S.ms).filter(q => S.ms[q].sec === k); fill('rc', S.card ? cardOf('rc') : ''); fill('results', on('Results').map(k => cardOf(k)).join('')); const A = on('Attendance');
-  fill('att', A.map(k => cardOf(k)).join('') + (A.length ? `<nav class="lk-more" aria-label="More on attendance"><p>More on this school’s attendance</p>${[['Kinds of absence', 'kinds-of-absence', 'sx-kind-c'], ['What would it take', '', 'sx-what-c'], ['Its place over time', '', 'sx-rank-c'], ['Year by year', 'year-by-year'], ['Schools near here', '', 'sx-near-c'], ['Compare schools', '', 'sx-cmp-c']].map(([t, a, id]) => `<a href="${LOCAL ? '/attendance/school/?urn=' + u : `/attendance/school/${u}/`}#${id || 'sec-' + a}">${t}</a>`).join('')}</nav>` : ''));
+  fill('att', A.map(k => cardOf(k)).join(''));;
+  if (window.AttFolds) AttFolds.set(u, !!A.length);
   fill('who', S.me ? cardOf('who') : ''); fill('box', S.nn.size && S.box.some(d => d.u === u) ? boxOf() : ''); wire(); $$('#ln button').forEach((q, i) => q.onclick = () => set(order()[i])); const show = QS.get('show'), hash = (location.hash.match(/^#c-([a-z0-9]+)$/) || [])[1]; if (show && hash && !shownCard && DP(hash)) dep[hash] = Math.max(0, DP(hash).indexOf(show));
   const pk = $('#oe-pack'); if (pk) { pk.hidden = false; const at = () => { pk.href = `/explorer/pack/?school=${S.u}&with=${lens}`; }; at(); pk.onfocus = pk.onpointerenter = pk.onpointerdown = pk.onclick = at; }
   settle(); press($$('#ln button'), order().indexOf(lens)); cardsOn().forEach(body); if ($('#c-box')) boxDraw(); $('#lk-all').onclick = () => { const keep = { ...dep }; dep = {}; let c = 0; cardsOn().forEach(k => { if (add(spec(k))) c++; }); dep = keep; toast(c ? `${c} slides added. Open them from the strip below.` : 'These are already in your slides.'); }; chapters(); tray();
@@ -312,7 +313,7 @@ async function schoolPage(u) {
 }
 /* Chapters: one with nothing in it for this school is put away, with its link in the section bar */
 const onPage = e => !e.hidden && getComputedStyle(e).display !== 'none', filled = c => onPage(c) && [...c.children].some(q => !q.matches('h2, .sub, .lk-how') && onPage(q) && (q.childElementCount || q.textContent.trim()));
-const chapters = () => $$('.lk-chap').forEach(c => { $$('.lk-fold', c).forEach(d => { const on = $$('.oe-card', d).some(filled); d.classList.toggle('lk-none', !on); }); const has = $$(':scope > .lk:not([hidden]) > *, :scope > .lk-fold:not(.lk-none), :scope > .oe > .oe-card', c).some(onPage); c.classList.toggle('lk-none', !has); const a = $(`.oe-nav a[href="#${c.id}"]`); if (a) a.hidden = !has; });
+const chapters = () => $$('.lk-chap').forEach(c => { $$('.lk-fold', c).forEach(d => { const on = $$('.oe-card', d).some(filled); if (!d.dataset.att) d.classList.toggle('lk-none', !on); }); const has = $$(':scope > .lk:not([hidden]) > *, :scope > .lk-fold:not(.lk-none), :scope > .oe > .oe-card', c).some(onPage); c.classList.toggle('lk-none', !has); const a = $(`.oe-nav a[href="#${c.id}"]`); if (a) a.hidden = !has; });
 
 /* Folds: a link into one opens it, its charts draw when it opens, and all of them open for printing */
 const drawIn = d => { if (window.dash) $$('[data-draw]', d).forEach(e => dash.draw(e.dataset.draw)); d.dispatchEvent(new CustomEvent('lk-open', { bubbles: true })); };

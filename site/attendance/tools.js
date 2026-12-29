@@ -258,7 +258,7 @@
     if (!btn) { host.textContent = ''; btn = el('button', 'ax-pinbtn'); btn.type = 'button';
       btn.appendChild(el('i', 'ax-pinmark')).setAttribute('aria-hidden', 'true'); btn.appendChild(el('span'));
       btn.addEventListener('click', () => { if (place) toggle(place); }); host.appendChild(btn); }
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.lastChild.textContent = on ? 'Saved to your places' : 'Save to your places';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.lastChild.textContent = on ? 'Saved' : 'Save';
     btn.title = on ? 'Remove ' + place.name + ' from your places' : 'Keep ' + place.name + ' in your places on this device';
   }
   function setPlace(item) { place = item == null ? null : norm(item); renderPinButton(); }
@@ -296,7 +296,8 @@
      several charts; from (a table's id or element), after (what its bar follows) and data, for a table with no chart. */
   // Embed (26 December 2026): the chart as a frame for another site, at /embed/ + this page's own address (functions/embed/attendance/).
   // Area pages only for now; the page's state goes with it, so the frame shows what is on screen when the code is made.
-  const embedAt = (id) => (id && /^\/attendance\/(areas|group)\/$/.test(location.pathname) ? () => { const u = new URL(location.href); u.pathname = '/embed' + u.pathname; u.searchParams.set('card', id); return u.toString(); } : null);
+  const embedAt = (id) => (id && (window.AXembed || /^\/attendance\/(areas|group|patterns|school|$)/.test(location.pathname)) ? () => { const u = new URL(location.href), sch = document.getElementById('sx-cmp-c');
+    if (sch) { const vs = window.AXembed ? u.searchParams.get('vs') : (u.hash.match(/vs=([\d,]+)/) || [])[1]; u.pathname = '/embed/attendance/school/'; u.search = '?urn=' + (place ? place.id : ''); const m = document.querySelector('.sx-meas [aria-pressed=true]'); if (m && m.dataset.m !== 'abs') u.searchParams.set('m', m.dataset.m); u.hash = vs ? 'vs=' + vs : ''; } else u.pathname = '/embed' + u.pathname; u.searchParams.set('card', id); return u.toString(); } : null);
   function bars(page) {
     const all = {}, get = (x) => (typeof x === 'string' ? document.getElementById(x) : x);
     const about = document.querySelector('main.ax section[data-nav="Method"]') ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); const m = document.querySelector('main.ax section[data-nav="Method"]'); if (m) m.scrollIntoView({block: 'start'}); }} : null;

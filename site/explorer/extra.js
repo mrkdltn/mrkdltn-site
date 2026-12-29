@@ -219,6 +219,7 @@
   // ---------- actions ----------
   const pr = document.getElementById('oe-print'); if (pr) pr.addEventListener('click', () => { const s = S(); const d = document.getElementById('oe-printdate'); if (d) d.textContent = (s ? s.name + ' · ' : '') + 'generated ' + d3.timeFormat('%-d %B %Y')(new Date()) + ' · mrkdltn.com/explorer/#urn=' + (s ? s.urn : ''); const t = document.title; if (s) document.title = 'Ofsted Explorer - ' + s.name; window.print(); document.title = t; });
   // share this view: the school's own address (its share image) with the view settings and a data stamp (share.js)
+  addEventListener('DOMContentLoaded', () => { const b = document.getElementById('oe-save'); if (b && window.MDactions) { MDactions.save(b, () => { const sc = S(); return sc && sc.urn ? {kind: 'school', id: String(sc.urn), name: sc.name, href: '/explorer/school/' + sc.urn + '/'} : null; }); dash.onData(() => b.mdShow()); } });
   { const cmp = document.getElementById('oe-cmp'); if (cmp) dash.onData(() => { const sc = S(); cmp.hidden = !(sc && !sc.rc_only && sc.a8 !== ''); if (sc) cmp.href = '/explorer/compare/#u=' + sc.urn; }); }  // Compare opens with this school
   if (window.OEshare) { const schoolUrl = () => { const sc = S(); const h = new URLSearchParams(location.hash.slice(1)); h.delete('urn'); h.delete('v'); const t = h.toString();
       return (sc && sc.urn ? location.origin + '/explorer/school/' + sc.urn + '/' : location.origin + location.pathname) + (t ? '#' + t : ''); };

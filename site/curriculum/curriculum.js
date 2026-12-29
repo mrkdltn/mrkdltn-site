@@ -128,7 +128,13 @@
   function stamp() {
     const q = new URLSearchParams();
     q.set('s', st.s); q.set('ks', st.ks); if (st.y) q.set('y', st.y); if (st.part) q.set('p', st.part);
-    history.replaceState(null, '', location.pathname + '?' + q.toString());
+    history.replaceState(null, '', location.pathname + '?' + q.toString()); packLink();
+  }
+  /* the subject pack, for one key stage at a time */
+  function packLink() {
+    let a = $('cc-pack'); const own = document.querySelector('.cc-hero .md-acts-own'); if (!a && !own) return;
+    if (!a) { a = document.createElement('a'); a.id = 'cc-pack'; a.className = 'md-act'; a.textContent = 'Subject pack'; a.title = 'A4 pages for a subject meeting, to print or save as a PDF'; own.append(a); }
+    a.href = `/curriculum/pack/?s=${st.s}&ks=${st.ks === 'all' ? 'KS3' : st.ks}`;
   }
 
   /* ---------- sections: one scrolling page, with a menu that travels and shows where you are ---------- */

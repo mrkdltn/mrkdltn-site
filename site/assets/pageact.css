@@ -39,3 +39,10 @@
 @media (max-width:600px){.md-switch{display:flex}.md-switch>span,.md-switch>a{flex:1 1 50%;justify-content:center;padding:0 10px;white-space:normal;text-align:center;line-height:1.2}}
 @media print{.md-switch{display:none!important}}
 @media (max-width:600px){.md-acts #oe-cmp:not([hidden])+#oe-pack{grid-column:1/-1}}
+/* the mark on Save: hollow until saved */
+.ax-pinmark{display:inline-block;flex:none;box-sizing:border-box;width:9px;height:9px;border:1.5px solid #C9A24B;transform:rotate(45deg)}
+.ax-pinbtn[aria-pressed=true]{font-weight:600}.ax-pinbtn[aria-pressed=true] .ax-pinmark{background:#C9A24B}
+/* phones: a dark head keeps its actions on one line that scrolls sideways, so the first figures come sooner */
+@media (max-width:600px){.md-acts.dark{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.md-acts.dark::-webkit-scrollbar{display:none}.md-acts.dark .md-act,.md-acts.dark .ax-pinbtn{width:auto;flex:none;white-space:nowrap;padding:0 14px}}
+/* room for the row before the script draws it */
+[data-md-actions]{min-height:44px;margin-top:20px}

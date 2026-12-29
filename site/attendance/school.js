@@ -34,7 +34,7 @@
   const tipOn = (sel, html) => sel.on('pointerenter pointermove', (ev, d) => showTip(ev, html(d))).on('pointerleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); showTip(ev, html(d)); });
   document.addEventListener('click', hideTip); addEventListener('scroll', hideTip, {passive: true});
 
-  let B, S, urn, meas = 'abs', vs = [], dist = null, random = false;
+  let B, S, urn, meas = new URLSearchParams(location.search).get('m') === 'pa' ? 'pa' : 'abs', vs = [], dist = null, random = false;
   const shards = new Map(), dists = new Map();
   const school = (u) => { const k = (+u) % B.shards; if (!shards.has(k)) shards.set(k, d3.json('/attendance/data/sch/' + k + '.json')); return shards.get(k).then((j) => j[u] || null); };
   // the school's local authority, for comparison: its figures join England's in B
@@ -81,7 +81,7 @@
     $('sx-hint').hidden = !random;
     const link = (t, k, id) => (id ? `<a href="${AXsearch.ghref(k, id)}">${esc(t)}</a>` : esc(t));
     $('sx-meta').innerHTML = [esc(PH[S.ph].replace(/s$/, '').replace(/^./, (c) => c.toUpperCase())), esc(S.town), esc(la), S.trust ? esc(S.tname || S.trust) + (S.tj ? esc(', joined ' + month(S.tj) + (S.tprev ? ' from ' + S.tprev : '')) : '') : '', S.pcon ? link(S.pcon + ' constituency', 'c', S.pc_code) : ''].filter(Boolean).join(' · ');
-    document.title = S.n + ': attendance · Attendance Explorer · mrkdltn.com';
+    if (!window.AXembed) document.title = S.n + ': attendance · Attendance Explorer · mrkdltn.com';
     { const cmp = [['England', e && e[0]], [la || 'its local authority', l && l[3] >= 3 ? l[0] : null], ['similar schools', S.sim ? S.sim[0] : null]].filter((c) => c[1] != null), groups = [];
       if (now && now[1] != null) cmp.forEach((c) => { const t = gap(now[1], c[1]), w = Math.abs(t) < 3 ? 'close to' : t > 0 ? 'higher than' : 'lower than',          /* 'close to' is a gap shown as 0.2 points or less, so the word never sits beside a figure of 0.3 */ g = groups.find((x) => x.w === w); if (g) g.names.push(c[0]); else groups.push({w, names: [c[0]]}); });
       const parts = groups.map((g) => g.w + ' ' + joinAnd(g.names));
@@ -100,7 +100,7 @@
         ['Unauthorised absence', pc(now[2]), e ? 'England ' + pc(e[1]) : ''], [la + ' ' + PH[S.ph], l ? pc(l[0]) : '–', l ? 'persistent ' + pc(l[2]) : ''], ['England ' + PH[S.ph], e ? pc(e[0]) : '–', e ? 'persistent ' + pc(e[2]) : '']];
       K.innerHTML = k.map((x) => `<div class="ax-kpi"><div class="k">${esc(x[0])}</div><div class="v">${x[1]}</div><div class="d">${x[2] || '&nbsp;'}</div></div>`).join('');
     }
-    $('sx-switch').hidden = !S.oe; $('sx-switch-a').href = `/explorer/school/${urn}/`;
+    { const w = $('sx-whole'); if (w) { w.hidden = !S.oe; w.href = whole(urn).replace('?view=attendance', '').replace('/attendance/school/', '/explorer/school/'); } const pk = $('oe-pack'); if (pk && !embed) pk.href = '/explorer/pack/?school=' + urn; }
     const O = $('sx-ofsted');
     if (S.g) { const g = GRADES[S.g[0]]; O.innerHTML = `Ofsted graded attendance and behaviour <span class="ax-grade"><i style="background:${g[1]}"></i>${g[0]}</span>` + (S.g[1] ? ` at the inspection of ${date(S.g[1])}.` : '.') + ` <a href="/explorer/school/${urn}/">See the full report card in the Ofsted Explorer</a>.`; O.hidden = false; }
     else { O.hidden = true; O.innerHTML = ''; }
@@ -434,20 +434,26 @@
       return ` <b>By chance alone</b>, a school of this size with persistent absence of ${pc(now[3])} would be expected to vary by about <b>${half.toFixed(1)}</b> points either way from one group of pupils to the next (19 times in 20). Its gap of ${pts(gap(now[3], S.sim[2]))} points from its similar schools is ${Math.round(g * 10) === Math.round(half * 10) ? 'about the same as that' + (g > half ? ', just beyond it' : ', just within it') : g > half ? 'larger than that' : 'within that, so it could be chance'}.` + (() => { const r = paReading(); return r ? ' ' + r.text : ''; })(); })();
     clockLine(); mapCard(); nearCard(); whatIf(); movedCard(); }
   function more() { if (!S) return; kindsCard(); amongCard(); simTable(); resultsCard(); rankCard(); extras(); }
-  function go() { random = false; const h = vs.length ? '#vs=' + vs.join(',') : ''; history.replaceState(null, '', AXsearch.href(urn, h)); stamp(); draw(); }
+  /* the address names the school on screen, and the schools beside it. Inside the school's own page (look/att.js) the page keeps its address and only the schools beside it are added */
+  const embed = !!window.AXembed, brief = /[?&]brief=/.test(location.search);
+  const address = (push) => { if (embed) { const q = new URLSearchParams(location.search); vs.length ? q.set('vs', vs.join(',')) : q.delete('vs'); const s = String(q).replace(/%2C/g, ','); history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash); return; }
+    history[push ? 'pushState' : 'replaceState'](null, '', AXsearch.href(urn, vs.length ? '#vs=' + vs.join(',') : '')); };
+  const whole = (u) => (/^(localhost|127\.)/.test(location.hostname) ? `/explorer/school/${u}/?view=attendance` : `/attendance/school/${u}/`);          // one page a school: the site sends the second address to the first
+  function go() { random = false; address(false); stamp(); draw(); }
   function open(u, push) {
     school(u).then((s) => s && withLa(s)).then((s) => { if (!s) { $('sx-name').textContent = 'School not found'; $('sx-meta').textContent = 'No school with that number is in the newest release of attendance figures. It may have closed, joined a trust under a new number, or have too few pupils to show. Search for it by name below.'; $('sx-body').hidden = true; return; }
+      if (push && s.oe && !embed && !brief) { location.assign(whole(u)); return; }          // a school the reader chose opens on its one page
       urn = String(u); S = s; if (push) random = false;
       // the address always names the school on screen, so a copied link opens the same school for the next person
-      if (!push) history.replaceState(null, '', AXsearch.href(urn, vs.length ? '#vs=' + vs.join(',') : '')); vs = vs.filter((x) => x !== urn); $('sx-body').hidden = false; dist = null;
-      if (push) history.pushState(null, '', AXsearch.href(urn, vs.length ? '#vs=' + vs.join(',') : ''));
+      if (!push && !embed) address(false); vs = vs.filter((x) => x !== urn); $('sx-body').hidden = false; dist = null;
+      if (push) address(true);
       stamp(); draw(); getDist(S.ph).then((d) => { if (urn === String(u)) { dist = d; position(); changed(); more(); } }); })
       .catch((e) => { console.error(e); $('sx-meta').textContent = 'The school data could not be loaded. Please try again shortly.'; });
   }
 
   (window.AXcore = d3.json('/attendance/data/core.json')).then((j) => {          // shared with places.js, whose line on how fresh the figures are must be in place before the page shows
     B = j; mountBars(); const u = AXsearch.urn(); if (window.AXtools && $('ax-places')) AXtools.renderPins($('ax-places'));
-    vs = (new URLSearchParams(location.hash.slice(1)).get('vs') || '').split(',').filter((x) => /^\d{5,7}$/.test(x)).slice(0, 4);
+    vs = ((embed ? new URLSearchParams(location.search) : new URLSearchParams(location.hash.slice(1))).get('vs') || '').split(',').filter((x) => /^\d{5,7}$/.test(x)).slice(0, 4);
     AXsearch($('sx-q'), $('sx-list'), (r) => { if (r.kind) { AXsearch.go(r); return; } open(r.urn, true); scrollTo({top: 0}); }, true);
     AXsearch($('sx-q2'), $('sx-list2'), (r) => { const k = String(r.urn); if (k !== urn && !vs.includes(k) && vs.length < 4) { vs.push(k); go(); } });
     document.addEventListener('click', (e) => { const b = e.target.closest('.sx-meas button'); if (b && b.dataset.m !== meas) { meas = b.dataset.m; draw(); } });          // the choice sits beside each chart it changes
@@ -461,10 +467,11 @@
     $('sx-guess').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const v = $('sx-guess-n').value; guessFor = urn; guessVal = b.dataset.g === 'go' && v !== '' ? Math.max(0, Math.round(+v)) : null; if (meas !== 'abs' && guessVal != null) meas = 'abs'; amongCard(); });
     $('sx-what').addEventListener('input', whatIf);
     $('sx-simt-more').addEventListener('click', () => { simAll = !simAll; simTable(); });
-    addEventListener('popstate', () => { const p = AXsearch.urn(); if (p) open(p, false); });
+    if (!embed) addEventListener('popstate', () => { const p = AXsearch.urn(); if (p) open(p, false); });
     // with no school chosen, open on a secondary picked at random, as the Ofsted Explorer does; the address stays unchanged until someone chooses
     const another = () => d3.json('/attendance/data/open.json').then((l) => { random = true; vs = []; open(l[Math.floor(Math.random() * l.length)], false); });          // every secondary school's number and nothing else
     $('sx-another').addEventListener('click', another);
+    window.AXschool = {open: (v) => { vs = []; random = false; if (embed) address(false); open(v, false); }};
     if (u) open(u, false); else another();
   }).catch((e) => { console.error(e); $('sx-meta').textContent = 'The school data could not be loaded. Please try again shortly.'; });
 })();
