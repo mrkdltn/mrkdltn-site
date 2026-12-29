@@ -1,0 +1,287 @@
+/* The unified view (/one/, a mock-up). A place (England, a region, a council, a school) seen through one lens; changing either keeps the other.
+   Data: scripts/build_lens.py. Every measure is drawn the same way (rule()), with neutral marks: nothing here says good or bad. */
+(() => {
+  'use strict';
+  const EN = 'E92000001', SH = 256, $ = s => document.querySelector(s), D = '/one/data/';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const memo = {}, get = f => memo[f] || (memo[f] = fetch(D + f).then(r => { if (!r.ok) throw Error(f); return r.json(); }).catch(e => { delete memo[f]; throw e; }));
+  const GC = { 'Exceptional': ['#0176E0', '#fff'], 'Strong standard': ['#33903C', '#fff'], 'Expected standard': ['#5CD168', '#0B1A2E'], 'Needs attention': ['#FF8341', '#0B1A2E'], 'Urgent improvement': ['#CE1E02', '#fff'] };
+  /* n name, say the finding's opening, d decimals, a before, z after, s source, w what it is, t the measure whose years are drawn, y how a year is written */
+  const M = {
+    a8: { n: 'Attainment 8', say: v => `An average Attainment 8 score of ${v}`, d: 1, s: 'ks4', w: 'The average score across eight GCSE-level subjects. 2025/26 figures are provisional.' },
+    em5: { n: 'Grade 5 or above in English and maths', say: v => `${v} reached grade 5 in English and maths`, d: 1, z: '%', s: 'ks4', w: 'Pupils at the end of key stage 4. 2025/26 figures are provisional.' },
+    rwm: { n: 'Expected standard in reading, writing and maths', say: v => `${v} met the expected standard in reading, writing and maths`, d: 0, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2, all three subjects.' },
+    read: { n: 'Reading, expected standard', d: 0, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2.' }, writ: { n: 'Writing, expected standard', d: 0, z: '%', s: 'ks2', w: 'Teacher assessment at the end of key stage 2.' }, mat: { n: 'Maths, expected standard', d: 0, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2.' },
+    abs2: { n: 'Absence, all reasons', say: v => `${v} of sessions were missed`, d: 1, z: '%', s: 'abs', t: 'abs', w: 'Share of half-day sessions missed in the autumn and spring terms of 2025/26. The line shows full school years, to 2024/25.' },
+    pa2: { n: 'Persistent absence', d: 1, z: '%', s: 'abs', t: 'pa', w: 'Pupils missing a tenth or more of their sessions, autumn and spring terms of 2025/26. The line shows full school years, to 2024/25.' },
+    susp: { n: 'Suspensions for every 100 pupils', d: 1, s: 'exc', w: 'One pupil can be suspended more than once, so this can pass 100. A school’s figure is shown only where at least 10 pupils were suspended.' },
+    once: { n: 'Pupils suspended at least once', d: 1, z: '%', s: 'exc', w: 'Shown for a school only where at least 10 pupils were suspended.' },
+    perm: { n: 'Permanent exclusions for every 10,000 pupils', d: 1, s: 'exc', area: 1, w: 'Shown for areas only. At one school the number is almost always too small to publish safely.' },
+    ppp: { n: 'Eligible for the pupil premium', say: v => `${v} of pupils are eligible for the pupil premium`, d: 1, z: '%', s: 'pp', yr: 1, w: 'Pupils eligible for free school meals at any time in the past six years.' },
+    sup: { n: 'SEN support', d: 1, z: '%', s: 'sen', w: 'Pupils receiving special educational needs support without a plan, January 2026.' },
+    ehc: { n: 'Education, health and care plan', d: 1, z: '%', s: 'sen', w: 'Pupils with a plan, January 2026.' },
+    gld: { n: 'Good level of development at 5', say: v => `${v} of children reached a good level of development`, d: 1, z: '%', s: 'early', area: 1, w: 'End of the reception year.' },
+    ph: { n: 'Phonics check, year 1', d: 1, z: '%', s: 'early', area: 1, w: 'Pupils who met the expected standard.' }, mtc: { n: 'Times tables check, average mark', d: 1, s: 'early', area: 1, w: 'Year 4 pupils, out of 25.' },
+    aps: { n: 'Average points for each A level entry', say: v => `${v} points for each A level entry`, d: 1, s: 'p16', w: 'An A* is 60 points, a C is 30. The latest school-level figures are for 2024/25. Schools with a sixth form only, not colleges.' },
+    ret: { n: 'Stayed to the end of their course', d: 1, z: '%', s: 'p16', w: 'A level students, 2024/25.' },
+    he: { n: 'Went on to higher education', d: 1, z: '%', s: 'dest', w: 'Students who finished 16 to 19 study at the school and stayed in higher education for at least two terms.' },
+    app: { n: 'Went on to an apprenticeship', d: 1, z: '%', s: 'dest', w: 'Shown where at least 10 students did.' }, job: { n: 'Went into work', d: 1, z: '%', s: 'dest', w: 'Shown where at least 10 students did.' },
+    ptr: { n: 'Pupils for every teacher', say: v => `${v} pupils for every teacher`, d: 1, s: 'work', w: 'Full-time equivalent pupils and teachers, November 2025. It is not the size of a class.' },
+    ta: { n: 'Teaching assistants for every 100 teachers', d: 0, s: 'work', w: 'Full-time equivalent, November 2025.' },
+    stay: { n: 'Teachers still at the school a year later', d: 1, z: '%', s: 'work', w: 'The latest three years added together, because one or two teachers move a single year a long way. Shown where that makes 30 or more teacher-years.' },
+    left: { n: 'Teachers who left state schools in the year', d: 1, z: '%', s: 'work', w: 'The latest three years added together. Includes retirement.' },
+    vac: { n: 'Unfilled or temporarily filled posts for every 100 teachers', d: 2, s: 'work', area: 1, w: 'On the day of the census in November 2025, which is the quietest time of year for vacancies. Areas only.' },
+    sick: { n: 'Days of sickness for each teacher', d: 1, s: 'work', w: 'Working days lost for each teacher in 2024/25, counting those with none. Shown where there are at least 10 teachers.' },
+    pay: { n: 'Average teacher pay', d: 0, a: '£', s: 'work', w: 'Mean pay, leaders included, November 2025. Shown where there are at least 10 teachers. Pay is higher in and around London.' },
+    qts: { n: 'Teachers without qualified teacher status', d: 1, z: '%', s: 'work', area: 1, w: 'Full-time equivalent, November 2025. Areas only.' },
+    fill: { n: 'Places not filled', say: v => `${v} of places are not filled`, d: 1, z: '%', s: 'cap', w: 'The difference between a building’s capacity and its pupils in May 2025.' },
+    first: { n: 'First choices for each place offered', d: 2, s: 'off', w: 'Families naming the school first for September 2026, for each place offered on national offer day. Shown where at least 10 places were offered.' },
+    met: { n: 'First choices met', d: 1, z: '%', s: 'off', w: 'Of the families who named a school first for September 2026, the share offered it on national offer day.' },
+    nff: { n: 'Core funding for each pupil', say: v => `${v} of core funding for each pupil`, d: 0, a: '£', s: 'nff', yr: 1, w: 'The national funding formula’s notional amount for 2026-27. The local authority sets the real budget with its own formula, so this is not what the school receives. Pupil premium, high needs and sixth form funding are separate.' }
+  };
+  const O = 'Ofsted’s areas', H = 'School leadership';
+  const L = [
+    { id: 'achievement', g: 'ach', n: 'Achievement', q: 'What pupils achieve', S: ['a8', 'em5'], P: ['rwm', 'read', 'writ', 'mat'] },
+    { id: 'curriculum', g: 'ct', n: 'Curriculum and teaching', s: 'Curriculum', q: 'What pupils study', S: [], P: [], x: 'subj', none: { P: 'Nothing is published on what a primary school teaches. The national curriculum it works from is in the Curriculum Explorer.' } },
+    { id: 'attendance', g: 'ab', n: 'Attendance and behaviour', s: 'Attendance', q: 'Who is in school, and who is sent home', S: ['abs2', 'pa2', 'susp', 'once', 'perm'], P: ['abs2', 'pa2', 'susp', 'once', 'perm'] },
+    { id: 'inclusion', g: 'inc', n: 'Inclusion', q: 'Who comes here and what support they have', S: ['ppp', 'sup', 'ehc'], P: ['ppp', 'sup', 'ehc'], x: 'need' },
+    { id: 'personal', g: 'pd', n: 'Personal development and well-being', s: 'Personal development', q: 'Clubs, character, careers and well-being', S: [], P: [], none: 'No figures are published for this at any school, so this lens holds the report card grade and nothing else.' },
+    { id: 'leadership', g: 'lg', n: 'Leadership and governance', s: 'Leadership', q: 'How the school is led', S: [], P: [], none: 'No figures are published on the quality of leadership. Staffing, places and money are what leaders work with, and each has its own lens.', x: 'lead' },
+    { id: 'early', g: 'ey', n: 'Early years', q: 'The first years of school', P: ['gld', 'ph', 'mtc'], S: null, up: 'The DfE does not publish these for a school. These are the figures for its local authority.' },
+    { id: 'post16', g: 'p16', n: 'Post-16', q: 'Sixth form results and next steps', S: ['aps', 'ret', 'he', 'app', 'job'], P: null, x: 'va' },
+    { id: 'staffing', h: 1, n: 'Staffing', q: 'Who teaches here and who stays', S: ['ptr', 'ta', 'stay', 'left', 'sick', 'pay', 'vac', 'qts'], P: ['ptr', 'ta', 'stay', 'left', 'sick', 'pay', 'vac', 'qts'] },
+    { id: 'places', h: 1, n: 'Places and pupils', s: 'Places', q: 'Room, demand and what is coming', S: ['fill', 'first', 'met'], P: ['fill', 'first', 'met'], x: 'pl' },
+    { id: 'money', h: 1, n: 'Money', q: 'What the school is funded for', S: ['nff', 'ppp'], P: ['nff', 'ppp'], x: 'cfr' }
+  ];
+  const NEED = { asd: 'Autism', hi: 'Hearing impairment', mld: 'Moderate learning difficulty', msi: 'Multi-sensory impairment', pd: 'Physical disability', pmld: 'Profound and multiple learning difficulty', sld: 'Severe learning difficulty', semh: 'Social, emotional and mental health', spld: 'Specific learning difficulty, such as dyslexia', slcn: 'Speech, language and communication', vi: 'Vision impairment', oth: 'Another difficulty or disability', nsa: 'No specialist assessment yet' };
+  const UNIT = { spld: 'specific learning difficulties', mld: 'moderate learning difficulties', sld: 'severe learning difficulties', pmld: 'profound and multiple learning difficulties', semh: 'social, emotional and mental health needs', slcn: 'speech, language and communication needs', hi: 'hearing impairment', vi: 'vision impairment', msi: 'multi-sensory impairment', pd: 'physical disability', asd: 'autism', oth: 'other needs' };
+  const num = (v, d) => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const F = (k, v) => v == null ? '–' : (M[k].a || '') + num(v, M[k].d) + (M[k].z || '');
+  const Y = (y, k) => M[k] && M[k].yr ? `${y}-${String(y + 1).slice(2)}` : `${y}/${String(y + 1).slice(2)}`;
+  const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  let C, P, tok = 0;                         /* core figures; the place on screen */
+  const st = () => { const q = new URLSearchParams(location.search); return { p: q.get('p') || EN, l: q.get('l') || 'all', ph: q.get('ph') === 'P' ? 'P' : 'S' }; };
+  const url = (p, l, ph) => { const q = new URLSearchParams(); if (p !== EN) q.set('p', p); if (l && l !== 'all') q.set('l', l); if (ph === 'P' && !/^\d/.test(p)) q.set('ph', 'P'); const s = q.toString(); return '/one/' + (s ? '?' + s : ''); };
+  const narrow = () => innerWidth < 640;
+  const nm = c => (C.names[c] || [c])[0], hd = (c, k) => ((C.heads[c] || {})[P.ph] || {})[k];
+
+  async function place(s) {
+    if (/^\d+$/.test(s.p)) {
+      const r = (await get(`s/${s.p % SH}.json`))[s.p]; if (!r) throw Error('none');
+      return { id: s.p, lv: 'school', ph: r.p, r, n: r.n, la: r.la, rg: (C.names[r.la] || [])[2] };
+    }
+    if (!C.names[s.p]) throw Error('none');
+    const a = await get(`a/${s.p}.json`), [n, l, rg] = C.names[s.p];
+    return { id: s.p, lv: { la: 'la', region: 'region', national: 'en' }[l], ph: s.ph, a, n, rg };
+  }
+  const own = k => P.lv === 'school' ? (P.r.v[k] || [])[0] : hd(P.id, k);
+  const held = k => P.lv === 'school' && P.r.v[k] && P.r.v[k][0] == null;
+  /* what a figure is read against, nearest first */
+  function against(k) {
+    const o = [];
+    if (P.lv === 'school') { const s = (P.r.v[k] || [])[1]; if (s != null) o.push(['sim', 'Similar schools', s]); if (hd(P.la, k) != null) o.push(['la', nm(P.la), hd(P.la, k)]); }
+    if (P.lv === 'la' && hd(P.rg, k) != null) o.push(['la', nm(P.rg), hd(P.rg, k)]);
+    if (P.lv !== 'en' && hd(EN, k) != null) o.push(['en', 'England', hd(EN, k)]);
+    return o;
+  }
+  const mark = { me: (x, y, r = 9) => `<path d="M${x} ${y - r}l${r} ${r}l${-r} ${r}l${-r} ${-r}z" fill="#0B1A2E"/>`, sim: (x, y, r = 6.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2F6F66"/>`, la: (x, y, r = 5.5) => `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="#fff" stroke="#55627A" stroke-width="2.4"/>`, en: (x, y, r = 13) => `<path d="M${x} ${y - r}v${2 * r}" stroke="#55627A" stroke-width="3"/>` };
+  const icon = k => `<svg viewBox="0 0 14 14" aria-hidden="true">${mark[k](7, 7, k === 'me' ? 6.5 : k === 'en' ? 7 : 5)}</svg>`;
+
+  /* one form of chart for every measure: where this place sits among schools (or councils, or regions) */
+  function rule(k, small) {
+    const v = own(k), ag = against(k), W = small ? 300 : narrow() ? 345 : 640, h = small ? 34 : 62, y = small ? 16 : 24, sc = P.lv === 'school';
+    let q = sc ? (C.dist[P.ph] || {})[k] : null, ticks = null;
+    if (!sc) { const lv = P.lv === 'region' ? 'region' : 'la'; ticks = Object.keys(C.names).filter(c => C.names[c][1] === lv).map(c => [c, hd(c, k)]).filter(t => t[1] != null); if (ticks.length < 4) return ''; }
+    if (sc && !q) return '';
+    const all = [v, ...ag.map(a => a[2]), ...(ticks ? ticks.map(t => t[1]) : [q[0], q[6]])].filter(z => z != null), lo = Math.min(...all), hi = Math.max(...all), sp = hi - lo || 1, X = z => +(12 + (z - lo) / sp * (W - 24)).toFixed(1);
+    let s = `<path d="M6 ${y}H${W - 6}" stroke="#C4CBD6" stroke-width="1.5"/>`;
+    if (sc) s += `<rect x="${X(q[1])}" y="${y - 7}" width="${X(q[5]) - X(q[1])}" height="14" fill="#E9EDF2"/><rect x="${X(q[2])}" y="${y - 7}" width="${Math.max(2, X(q[4]) - X(q[2]))}" height="14" fill="#C9D1DD"/>`;
+    else s += ticks.map(t => `<path d="M${X(t[1])} ${y - 7}v14" stroke="#9AA6B8" stroke-width="${ticks.length < 12 ? 3 : 1.6}"${small ? '' : `><title>${esc(nm(t[0]))}: ${F(k, t[1])}</title></path`}${small ? '/>' : '>'}`).join('');
+    for (const a of ag.slice().reverse()) if (!small || a[0] !== 'la') s += mark[a[0]](X(a[2]), y, small && a[0] === 'en' ? 9 : undefined);
+    if (v != null) s += `<g class="slide" style="--from:${(W / 2 - X(v)).toFixed(0)}px">${mark.me(X(v), y, small ? 8 : 10)}</g>`;
+    if (!small) s += `<text x="2" y="${h - 6}">${F(k, lo)}</text><text x="${W - 2}" y="${h - 6}" text-anchor="end">${F(k, hi)}</text>`;
+    const who = sc ? `The middle half of England’s ${P.ph === 'P' ? 'primary' : 'secondary'} schools runs from ${F(k, q[2])} to ${F(k, q[4])}.` : `${ticks.length} ${P.lv === 'region' ? 'regions' : 'local authorities'} shown as lines.`;
+    return `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(`${M[k].n}: ${v == null ? 'not shown' : F(k, v)}. ${ag.map(a => a[1] + ' ' + F(k, a[2])).join(', ')}. ${who}`)}">${s}</svg>`;
+  }
+  const comp = k => { const a = against(k); return a.length ? `<p class="on-c">${a.map(q => `<span>${icon(q[0])}${esc(q[1])} <b>${F(k, q[2])}</b></span>`).join('')}</p>` : ''; };
+  function row(k, up) {
+    const m = M[k], v = own(k), y = C.last[k], when = k === 'stay' || k === 'left' ? `${Y(y - 2)} to ${Y(y)}` : k === 'fill' ? 'May 2025' : k === 'first' || k === 'met' ? 'September 2026 entry' : k === 'abs2' || k === 'pa2' ? 'Autumn and spring, 2025/26' : Y(y, k);
+    if (v == null && !held(k)) return '';
+    return `<div class="on-m"><div><h4>${m.n}</h4>${v == null ? `<p class="v no">${m.s === 'exc' || k === 'app' || k === 'job' ? 'Fewer than 10, or none' : 'Not shown: too few people'}</p>` : `<p class="v">${F(k, v)}</p>`}<small>${when}${up ? ', ' + up : ''}</small></div><div class="rl">${rule(k)}${comp(k)}</div><details data-k="${k}"><summary>Over time, and what this counts</summary><div class="on-t"></div></details></div>`;
+  }
+  async function trend(d) {
+    const k = d.dataset.k, m = M[k], t = m.t || k, box = d.querySelector('.on-t'); if (box.firstChild) return;
+    const [e, l] = await Promise.all([get(`a/${EN}.json`), P.lv === 'school' ? get(`a/${P.la}.json`) : null]), A = o => o && o[P.ph] && o[P.ph][t] ? Object.entries(o[P.ph][t]).filter(q => q[0] !== 'h' && q[0] >= 2014 && q[1] != null).map(q => [+q[0], q[1]]) : [];
+    let me = P.lv === 'school' ? ((P.r.t[t] || [0, []])[1].map((v, i) => [P.r.t[t][0] + i, v]).filter(q => q[1] != null)) : A(P.a);
+    const ln = [[P.n, me, '#0B1A2E', 4, '']]; if (l) ln.push([nm(P.la), A(l), '#7C8AA2', 2.4, '7 5']); if (P.lv !== 'en') ln.push(['England', A(e), '#7C8AA2', 2.6, '']);
+    const pts = ln.flatMap(q => q[1]), W = narrow() ? 350 : 700, h = 250; let s = '';
+    if (new Set(pts.map(q => q[0])).size > 1) {
+      const y0 = Math.min(...pts.map(q => q[0])), y1 = Math.max(...pts.map(q => q[0])); let lo = Math.min(...pts.map(q => q[1])), hi = Math.max(...pts.map(q => q[1])); const pad = (hi - lo || 1) * .12; lo = Math.max(0, lo - pad); hi += pad;
+      const X = y => 64 + (y - y0) / (y1 - y0) * (W - 84), Q = v => 14 + (hi - v) / (hi - lo) * (h - 50);
+      for (let i = 0; i < 4; i++) { const v = lo + (hi - lo) * i / 3; s += `<path d="M64 ${Q(v)}H${W - 10}" stroke="#E3E7ED"/><text x="54" y="${Q(v) + 5}" text-anchor="end">${F(k, v)}</text>`; }
+      const step = Math.ceil((y1 - y0 + 1) / (narrow() ? 4 : 7)); for (let y = y1; y >= y0; y -= step) s += `<text x="${X(y)}" y="${h - 8}" text-anchor="middle">${Y(y, k)}</text>`;
+      for (const q of ln.slice().reverse()) { let p = '', pr = null; for (const [y, v] of q[1]) { p += (pr != null && y - pr === 1 ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Q(v).toFixed(1); pr = y; } s += `<path d="${p}" fill="none" stroke="${q[2]}" stroke-width="${q[3]}"${q[4] ? ` stroke-dasharray="${q[4]}"` : ''} stroke-linejoin="round"/>` + (q[2] === '#0B1A2E' ? q[1].map(([y, v]) => `<circle cx="${X(y).toFixed(1)}" cy="${Q(v).toFixed(1)}" r="4.5" fill="#0B1A2E"><title>${Y(y, k)}: ${F(k, v)}</title></circle>`).join('') : ''); }
+      s = `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(m.n)} by year. ${esc(me.map(([y, v]) => Y(y, k) + ' ' + F(k, v)).join(', '))}">${s}</svg><p class="on-c">${ln.filter(q => q[1].length).map(q => `<span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M0 7h14" stroke="${q[2]}" stroke-width="${q[3]}"${q[4] ? ' stroke-dasharray="4 3"' : ''}/></svg>${esc(q[0])}</span>`).join('')}</p>`;
+      if (P.lv === 'school' && !me.length) s += '<p style="margin-top:10px">Single years at one school rest on too few people to draw.</p>';
+    } else s = '<p>One year has been published in this form, so there is no line to draw yet.</p>';
+    const so = C.src[m.s]; box.innerHTML = `<div>${s}</div><div><p>${m.w}</p><p><a href="${so[2]}">${esc(so[0])}</a></p></div>`;
+  }
+  /* bars with a tick for the comparison */
+  const bars = (r, tick, d, a = '', z = '%') => { const mx = Math.max(...r.flatMap(q => [q[1], q[2] || 0])) || 1; return `<div class="on-b${tick === 'England' ? ' en' : ''}">${r.map(q => `<span>${esc(q[0])}</span><b>${a}${num(q[1], d)}${z}</b><div><i style="width:${(q[1] / mx * 100).toFixed(1)}%"></i>${q[2] != null ? `<u style="left:${(q[2] / mx * 100).toFixed(1)}%" title="${esc(tick)} ${a}${num(q[2], d)}${z}"></u>` : ''}</div>`).join('').replace(/(<b>.*?<\/b>)(<div>.*?<\/div>)/g, '$2$1')}</div>`; };
+  const key = t => `<p class="on-c" style="margin:0 0 12px"><span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M0 2h14v10H0z" fill="#0B1A2E"/></svg>${esc(P.n)}</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0v14" stroke="${t === 'England' ? '#7C8AA2' : '#2F6F66'}" stroke-width="3"/></svg>${esc(t)}</span></p>`;
+  const sheet = (h, b) => `<section class="on-s"><h3>${h}</h3>${b}</section>`;
+
+  const X = {
+    async subj() {
+      if (P.ph !== 'S') return '';
+      const e = await get(`a/${EN}.json`), en = Object.fromEntries(e.S.subj || []), sc = P.lv === 'school'; let r = sc ? P.r.subj : (P.a.S || {}).subj; if (!r) return '';
+      const sim = sc && r.some(q => q[2] != null), t = sim ? 'Similar schools' : 'England';
+      r = r.filter(q => !['Mathematics', 'English Language', 'English Literature'].includes(q[0])).slice(0, 16).map(q => [q[0], q[1], P.lv === 'en' ? null : sim ? q[2] : en[q[0]] || 0]);
+      return sheet('What pupils take at GCSE', `<p>Entries for every 100 pupils at the end of key stage 4 in 2025/26, leaving out English and maths, which almost everyone takes. ${sc ? 'A subject with fewer than 10 entries is not shown. ' : ''}Provisional.</p>${P.lv === 'en' ? '' : key(t)}${bars(r, t, 0, '', '')}`);
+    },
+    async need() {
+      const e = await get(`a/${EN}.json`), en = Object.fromEntries((e[P.ph] || {}).need || []), r = P.lv === 'school' ? P.r.need : (P.a[P.ph] || {}).need; let o = '';
+      if (r && r.length) o = sheet('The needs behind that support', `<p>Pupils with each main type of need, as a share of all pupils, SEN support and plans together. ${P.lv === 'school' && P.r.more ? 'Other needs are recorded here, each for fewer than 10 pupils, and are not named.' : ''}</p>${P.lv === 'en' ? '' : key('England')}${bars(r.map(q => [NEED[q[0]], q[1], P.lv === 'en' ? null : en[q[0]]]), 'England', 1)}`);
+      if (P.r && P.r.unit) o += sheet('Specialist provision', `<p style="margin:6px 0 0">The school has a unit or resourced provision for ${and(P.r.unit.map(u => UNIT[u] || u))}.</p>`);
+      return o;
+    },
+    lead: () => `<div class="on-tiles">${L.filter(l => l.h).map(tile).join('')}</div>`,
+    va() {
+      const v = P.lv === 'school' && P.r.p16; if (!v) return '';
+      const [a, lo, hi] = v.va || [], p = v.va && (lo > 0 ? 'Students did better here than others in England who started with the same GCSE results: the whole range is above zero.' : hi < 0 ? 'Students did less well here than others in England who started with the same GCSE results: the whole range is below zero.' : 'The range includes zero, so the figure cannot be told apart from the England average.');
+      const sg = z => (z > 0 ? '+' : z < 0 ? '−' : '') + num(Math.abs(z), 2);
+      return sheet('A levels, allowing for where students started', `${v.g ? `<p>The average A level grade was ${esc(v.g)}.</p>` : ''}${p ? `<p style="margin:0">Value added is ${sg(a)} of a grade for each entry, with a likely range from ${sg(lo)} to ${sg(hi)}. ${p}</p>` : ''}`);
+    },
+    async pl() {
+      let o = '';
+      if (P.r && P.r.pl) { const [, a, b] = P.r.pl; o += sheet('The building and the entry year', `<p style="margin:6px 0 0">${num(b, 0)} pupils in a school built for ${num(a, 0)}, counted in May 2025.${P.r.of ? P.r.of[1] == null ? ` It offered ${P.r.of[0]} places for September 2026, too few to show how many families named it first.` : ` ${num(P.r.of[1], 0)} families named it first for September 2026, and it offered ${num(P.r.of[0], 0)} places.` : ''}</p>`); }
+      const c = P.lv === 'school' ? P.la : P.id, f = ((await get(`a/${c}.json`))[P.ph] || {}).fore;
+      if (f && f.length > 3) {
+        const W = narrow() ? 350 : 700, h = 230, lo = Math.min(...f.map(q => q[1])) * .96, hi = Math.max(...f.map(q => q[1])) * 1.02, x = i => 74 + i / (f.length - 1) * (W - 114), y = v => 16 + (hi - v) / (hi - lo) * (h - 52), a = f[0], z = f[f.length - 1], ch = (z[1] / a[1] - 1) * 100;
+        o += sheet(`${esc(nm(c))} expects ${Math.abs(ch) < .5 ? 'about the same number of' : num(Math.abs(ch), 0) + '% ' + (ch < 0 ? 'fewer' : 'more')} ${P.ph === 'P' ? 'primary' : 'secondary'} pupils by ${Y(z[0])}`, `<p>${P.lv === 'en' ? 'Local authorities’ own forecasts added together' : P.lv === 'school' ? 'The local authority’s own forecast for its whole area. There is no forecast for one school' : 'The local authority’s own forecast'}, made in 2025. ${num(a[1], 0)} pupils in ${Y(a[0])}; ${num(z[1], 0)} in ${Y(z[0])}.</p><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="Pupils forecast by year: ${f.map(q => Y(q[0]) + ' ' + num(q[1], 0)).join(', ')}">${[0, 1, 2].map(i => { const v = lo + (hi - lo) * i / 2; return `<path d="M70 ${y(v)}H${W - 20}" stroke="#E3E7ED"/><text x="62" y="${y(v) + 5}" text-anchor="end">${num(Math.round(v / 100) * 100, 0)}</text>`; }).join('')}<path d="${f.map((q, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(q[1]).toFixed(1)).join('')}" fill="none" stroke="#0B1A2E" stroke-width="3.5" stroke-dasharray="8 5"/><circle cx="${x(0)}" cy="${y(a[1])}" r="6" fill="#0B1A2E"/>${f.map((q, i) => i % (narrow() ? 3 : f.length > 6 ? 2 : 1) ? '' : `<text x="${x(i)}" y="${h - 8}" text-anchor="middle">${Y(q[0])}</text>`).join('')}</svg>`);
+      }
+      return o;
+    },
+    async cfr() {
+      let o = '';
+      if (P.lv === 'school') {
+        const n = P.r.nff, p = P.r.pp;
+        if (n) o += sheet('In pounds', `<p style="margin:6px 0 0">The formula gives a notional £${num(n[0], 0)} for 2026-27${n[1] != null ? `, ${Math.abs(n[1]) < .05 ? 'the same for each pupil as' : num(Math.abs(n[1]), 1) + '% ' + (n[1] > 0 ? 'more' : 'less') + ' for each pupil than'} the year before` : ''}.${p ? ` The pupil premium for disadvantaged pupils adds £${num(p, 0)}.` : ''} Neither figure allows for rising costs.</p>`);
+        o += sheet('What the school spends', '<p style="margin:6px 0 0">Still to come. The DfE publishes income, spending and reserves for each school on its financial benchmarking site, which is closed until 5 January 2027.</p>');
+      }
+      const c = P.lv === 'school' ? P.la : P.id, z = await get(`a/${c}.json`), e = await get(`a/${EN}.json`), f = (z[P.ph] || {}).cfr, g = (e[P.ph] || {}).cfr; if (!f || !f.n) return o;
+      const G = { 'Teaching staff': ['E01'], 'Education support staff': ['E03'], 'Supply teaching': ['E02', 'E10', 'E26'], 'Office, premises, catering and other staff': ['E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E11'], 'Learning resources and ICT': ['E19', 'E20'], 'Energy': ['E16'], 'Other running of the building': ['E12', 'E13', 'E14', 'E15', 'E17', 'E18'], 'Bought-in services': ['E27', 'E28a/b'] };
+      const code = q => (q[1].match(/\((E[0-9]+[A-Za-z/]*)\)/) || [])[1], sum = (s, cs) => (s || []).filter(q => cs.includes(code(q))).reduce((t, q) => t + q[2], 0);
+      const r = Object.entries(G).map(([n, cs]) => [n, sum(f.sp, cs), c === EN ? null : sum(g && g.sp, cs)]).filter(q => q[1]);
+      const y = Object.keys(f.def || {}).pop(), w = P.ph === 'P' ? 'primary' : 'secondary';
+      const o2 = P.n; if (P.lv === 'school') P.n = nm(c);
+      if (r.length) o += sheet(`What ${esc(nm(c))}’s maintained ${w} schools spend on each pupil`, `<p>Pounds for each pupil in 2024-25, across the ${num(f.n, 0)} ${w} schools ${c === EN ? 'that local authorities maintain' : 'that the local authority maintains'}. Academies report separately and are not included.</p>${c === EN ? '' : key('England')}${bars(r, 'England', 0, '£', '')}`);
+      P.n = o2;
+      if (y && f.def[y] != null) o += sheet('Reserves', `<p style="margin:6px 0 0">${num(f.def[y], 1)}% of those schools ended 2024-25 in deficit${c === EN ? '' : `, against ${num(g.def[y], 1)}% in England`}. Together their reserves were worth ${num(f.res[y], 1)}% of a year’s income${c === EN ? '' : ` (${num(g.res[y], 1)}% in England)`}.</p>`);
+      return o;
+    }
+  };
+  function grade(l) {
+    if (P.lv === 'school') { const c = P.r.card, g = c && c[1][l.g]; return g ? { g, d: new Date(c[0] + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) } : null; }
+    const c = ((P.a.cards || {})[P.ph] || {})[l.g]; return c ? { n: c[0], c: Object.keys(GC).filter(g => c[1][g]).map(g => [g, c[1][g], c[1][g] / c[0] * 100]) } : null;
+  }
+  const seg = (q, t) => `<i style="flex:${q[1]} 0 0;background:${GC[q[0]][0]};color:${GC[q[0]][1]}">${t && q[2] >= 7 ? Math.round(q[2]) + '%' : ''}</i>`;
+  function card(l) {
+    if (!l.g) return ''; const g = grade(l), note = 'Inspectors weigh far more than the figures below, which neither explain the grade nor test it.';
+    if (P.lv === 'school') return `<section class="on-s"><div class="on-card">${g ? `<span class="g"><i style="background:${GC[g.g][0]}"></i>${g.g}</span><p>Ofsted’s grade for ${esc(l.n.toLowerCase().replace('post', 'post'))}, inspected ${g.d}. ${note}</p>` : `<p>Ofsted has not yet published a report card grade for ${esc(l.n.toLowerCase())} here.</p>`}</div></section>`;
+    return g ? sheet(`Ofsted’s grades for ${esc(l.n.toLowerCase())}`, `<p>${num(g.n, 0)} ${P.ph === 'P' ? 'primary' : 'secondary'} schools with a report card. Schools inspected so far are not a fair sample of all schools.</p><div class="on-bar" role="img" aria-label="${g.c.map(q => `${q[0]} ${Math.round(q[2])}%`).join(', ')}">${g.c.map(q => seg(q, 1)).join('')}</div><div class="on-key">${g.c.map(q => `<span><i style="background:${GC[q[0]][0]}"></i>${q[0]} ${Math.round(q[2])}%</span>`).join('')}</div>`) : `<section class="on-s"><div class="on-card"><p>Fewer than 10 ${P.ph === 'P' ? 'primary' : 'secondary'} schools here have a report card grade for this so far, so no pattern is drawn.</p></div></section>`;
+  }
+  const fits = l => l[P.ph] !== null && !(l.id === 'post16' && P.lv === 'school' && !P.r.v.aps && !(P.r.card && P.r.card[1].p16) && !P.r.v.he);
+  const lk = l => url(P.id, l.id, P.ph);
+  function lead(l) { const ks = l[P.ph] || []; return ks.find(k => own(k) != null) || (P.lv === 'school' && l.up && ks[0]) || null; }
+  function tile(l) {
+    let k = lead(l), at = ''; const g = l.g && grade(l), up = P.lv === 'school' && l.up && k; let v = k && own(k);
+    if (up) { v = hd(P.la, k); at = ', ' + nm(P.la); }
+    let gg = ''; if (l.g) gg = `<span class="gg">${P.lv === 'school' ? g ? `<i style="background:${GC[g.g][0]}"></i>${g.g}` : 'No report card grade yet' : g ? `<span class="mb" aria-hidden="true">${g.c.map(q => seg(q)).join('')}</span>${num(g.n, 0)} graded` : 'Too few report cards yet'}</span>`;
+    let b = `<p style="margin-top:auto">${l.q}</p>`; if (k && v != null) b = `<span class="vv">${F(k, v)}</span><p>${M[k].n}${esc(at)}</p>${up ? '' : rule(k, 1)}`;
+    else if (l.x === 'subj' && P.ph === 'S') { const r = P.lv === 'school' ? P.r.subj : (P.a.S || {}).subj; if (r) { const c = r.filter(q => !/^(Math|English|Combined)/.test(q[0])).slice(0, 3).map(q => q[0]); b = `<span class="vv" style="font-size:23px;line-height:1.2">${esc(and(c))}</span><p>Most often taken at GCSE, after English, maths and combined science</p>`; } }
+    return `<a class="on-tile" href="${lk(l)}"><h3>${l.n}</h3>${gg}${b}</a>`;
+  }
+  function inside(l) {
+    if (P.lv === 'school') return '';
+    const ks = (l[P.ph] || []).filter(k => P.lv !== 'la' || !M[k].area); if (!ks.length) return '';
+    const sc = P.lv === 'la', rows = sc ? P.a.in.filter(r => r[2] === P.ph).map(r => [r[0], r[1], r[3]]) : Object.keys(C.names).filter(c => P.lv === 'en' ? C.names[c][1] === 'region' : C.names[c][1] === 'la' && C.names[c][2] === P.id).map(c => [c, nm(c), (C.heads[c] || {})[P.ph] || {}]).sort((a, b) => a[1].localeCompare(b[1]));
+    const use = ks.filter(k => rows.some(r => r[2][k] != null)).slice(0, 5); if (!use.length || !rows.length) return '';
+    const tr = r => `<tr><td><a href="${url(r[0], l.id, P.ph)}">${esc(r[1])}</a></td>${use.map((k, i) => `<td${i > 1 ? ' class="on-hide"' : ''}>${F(k, r[2][k])}</td>`).join('')}</tr>`;
+    return `<section class="on-s"><h3>${sc ? `${rows.length} ${P.ph === 'P' ? 'primary' : 'secondary'} schools in ${esc(P.n)}` : P.lv === 'en' ? 'The nine regions' : `Local authorities in ${esc(P.n)}`}</h3><p>In alphabetical order. Choose one to see it through this lens.${sc ? ' A dash means nothing was published or too few people to show.' : ''}</p>${rows.length > 20 ? '<label><span class="on-hide" style="position:absolute;clip-path:inset(50%);height:1px;overflow:hidden">Filter this list</span><input class="on-fil" type="search" placeholder="Filter this list" aria-label="Filter this list"></label>' : ''}<div class="on-x"><table><thead><tr><th scope="col">${sc ? 'School' : 'Area'}</th>${use.map((k, i) => `<th scope="col"${i > 1 ? ' class="on-hide"' : ''}>${M[k].n}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => i < 15 ? tr(r) : tr(r).replace('<tr>', '<tr hidden>')).join('')}</tbody></table></div>${rows.length > 15 ? `<button class="on-btn" data-all>Show all ${rows.length}</button>` : ''}</section>`;
+  }
+  function deeper(l) {
+    const o = [];
+    if (P.lv === 'school') { if (P.r.card || P.r.v.a8 || P.r.v.rwm) o.push([`/explorer/school/${P.id}/`, 'The school’s full page as it is today']); }
+    if (l.id === 'attendance') P.lv === 'la' ? o.push([`/attendance/group/?k=a&id=${P.id}`, 'Attendance in full for this local authority']) : P.lv !== 'school' && o.push(['/attendance/areas/', 'Attendance week by week']);
+    if (l.id === 'curriculum') o.push(['/curriculum/', 'The draft national curriculum beside today’s']);
+    if (l.id === 'personal' || l.id === 'leadership') o.push(['/explorer/verbatim/', 'What inspectors write about this']);
+    if (l.g && P.lv !== 'school') o.push(['/explorer/areas/', 'Report cards area by area']);
+    return o.length ? `<p>${o.map(q => `<a class="on-btn" href="${q[0]}">${q[1]}</a>`).join('')}</p>` : '';
+  }
+  const phase = () => P.lv === 'school' ? '' : `<div class="on-ph" role="group" aria-label="Phase">${[['S', 'Secondary schools'], ['P', 'Primary schools']].map(q => `<button type="button" data-ph="${q[0]}" aria-pressed="${P.ph === q[0]}">${q[1]}</button>`).join('')}</div>`;
+  const few = () => `<section class="on-s"><p style="margin:0">No figures are given for an area with fewer than three ${P.ph === 'P' ? 'primary' : 'secondary'} schools.${P.lv === 'la' && P.a.in.length ? ` Its schools: ${P.a.in.map(r => `<a href="${url(r[0], 'all', r[2])}">${esc(r[1])}</a>`).join(', ')}.` : ''}</p></section>`;
+  function overview() {
+    const sg = P.lv === 'school' && P.r.card && P.r.card[1].sg, c = P.lv === 'school' && P.r.card;
+    const t = P.lv === 'school' ? c ? 'The report card, and everything published around it' : 'No report card yet, but plenty is published' : `${P.lv === 'en' ? 'England’s' : esc(P.n) + '’s'} ${P.ph === 'P' ? 'primary' : 'secondary'} schools, lens by lens`;
+    const kk = `<p class="on-c"><span>${icon('me')}${esc(P.n)}</span>${P.lv === 'school' ? `<span>${icon('sim')}Similar schools</span>` : ''}${P.lv === 'en' ? '' : `<span>${icon('en')}England</span>`}<span><svg viewBox="0 0 14 14" aria-hidden="true">${P.lv === 'school' ? '<path d="M0 3h14v8H0z" fill="#C9D1DD"/>' : '<path d="M2 2v10M7 2v10M12 2v10" stroke="#9AA6B8" stroke-width="1.8"/>'}</svg>${P.lv === 'school' ? `The middle half of ${P.ph === 'P' ? 'primary' : 'secondary'} schools` : P.lv === 'region' ? 'Each region' : 'Each local authority'}</span></p>`;
+    return `${phase()}<div class="on-say"><h2 class="w">${t}</h2>${c ? `<p>Inspected ${grade({ g: Object.keys(c[1]).find(k => k !== 'sg') || 'ach' })?.d || ''}.${sg ? ` Safeguarding standards: ${sg.toLowerCase()}.` : ''}</p>` : ''}${kk}</div>${P.lv === 'la' && !Object.keys(C.heads[P.id][P.ph] || {}).length ? few() : ''}<h3 class="on-gh">${O}</h3><div class="on-tiles">${L.filter(l => !l.h && fits(l)).map(tile).join('')}</div><h3 class="on-gh">${H}</h3><div class="on-tiles">${L.filter(l => l.h).map(tile).join('')}</div>${P.lv === 'en' ? `<h3 class="on-gh">Choose a region</h3><div class="on-tiles">${Object.keys(C.names).filter(c => C.names[c][1] === 'region').sort((a, b) => nm(a).localeCompare(nm(b))).map(c => `<a class="on-tile" style="min-height:0" href="${url(c, 'all', P.ph)}"><h3>${nm(c)}</h3></a>`).join('')}</div>` : P.lv === 'region' ? inside(L[0]) : P.lv === 'la' ? inside(L[0]) : deeper({})}`;
+  }
+  async function lens(l) {
+    const ks = l[P.ph] || [], k = lead(l), up = P.lv === 'school' && l.up; let h = l.q;
+    if (k && !up && M[k].say && own(k) != null) { const a = against(k)[0]; h = M[k].say(F(k, own(k))) + (a ? `, against ${F(k, a[2])} ${a[0] === 'sim' ? 'in similar schools' : 'in ' + a[1]}` : ''); }
+    let rows;
+    if (up) { const q = P; P = { id: P.la, lv: 'la', ph: P.ph, n: nm(P.la), rg: P.rg, a: await get(`a/${P.la}.json`) }; rows = ks.map(z => row(z, P.n)).join(''); P = q; } else rows = ks.map(z => row(z)).join('');
+    const none = l.none && (typeof l.none === 'string' ? l.none : l.none[P.ph]), ex = l.x ? await X[l.x]() : '', so = [...new Set([...(l.g ? ['card'] : []), ...ks.map(z => M[z].s), ...({ subj: P.ph === 'S' ? ['subj'] : [], need: ['sen'], cfr: ['cfr'], pl: ['cap'] }[l.x] || [])])];
+    return `${phase()}<div class="on-say"><h2>${h}</h2><p>${h === l.q ? l.n + '.' : `${l.n}: ${l.q[0].toLowerCase() + l.q.slice(1)}.`}${up ? ' ' + l.up : ''}</p></div>${card(l)}${rows ? `<section class="on-s">${rows}</section>` : ''}${!rows && !none && !ex && P.lv !== 'school' ? few() : ''}${none ? `<section class="on-s"><p style="margin:0">${none}</p></section>` : ''}${ex}${inside(l)}${deeper(l)}<section class="on-s on-src"><details><summary>Sources and how figures are worked out</summary><p>Every figure for a group adds the counts for its schools and divides once, so a large school counts for more than a small one. Similar schools are the 50 matched to this one on the Ofsted Explorer. Nothing is shown for a group of fewer than 10 pupils. These totals cover mainstream state schools and can differ slightly from the DfE’s own headlines.</p><ul>${so.map(s => C.src[s]).map(s => `<li><a href="${s[2]}">${esc(s[0])}</a>${s[1] ? `, published ${s[1].length > 7 ? new Date(s[1] + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : new Date(s[1] + '-15T12:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}` : ''}</li>`).join('')}</ul></details></section>`;
+  }
+  async function draw(top) {
+    const s = st(), t = ++tok, body = $('#on-body');
+    try {
+      C = C || await get('core.json'); const p = await place(s); if (t !== tok) return; P = p;
+    } catch (e) { if (t !== tok) return; $('#on-name').textContent = 'That place is not here'; $('#on-sub').textContent = 'Search for a school, local authority or region.'; $('#on-crumb').innerHTML = '<a href="/one/">England</a>'; body.innerHTML = ''; $('#on-lens').innerHTML = ''; return; }
+    let l = L.find(q => q.id === s.l); if (l && !fits(l)) l = null;
+    const id = l ? l.id : 'all', cr = [[EN, 'England']]; if (P.rg && P.rg !== EN) cr.push([P.rg, nm(P.rg)]); if (P.lv === 'school') cr.push([P.la, nm(P.la)]);
+    $('#on-crumb').innerHTML = (P.lv === 'en' ? '' : cr.map(c => `<a href="${url(c[0], id, P.ph)}">${esc(c[1])}</a><i aria-hidden="true">›</i>`).join('')) + `<span>${{ en: 'England', region: 'Region', la: 'Local authority', school: P.ph === 'P' ? 'Primary school' : 'Secondary school' }[P.lv]}</span>`;
+    $('#on-name').textContent = P.n;
+    $('#on-sub').textContent = P.lv === 'school' ? `${P.r.pl ? num(P.r.pl[2], 0) + ' pupils. ' : ''}${P.r.k ? `Read beside ${P.r.k} similar schools, ${nm(P.la)} and England.` : `Read beside ${nm(P.la)} and England.`}` : P.lv === 'la' ? `Every state primary and secondary school in the area, read beside ${nm(P.rg)} and England.` : P.lv === 'region' ? 'Its local authorities, read beside the other regions and England.' : 'Choose a level, then a lens. Change either and the other stays.';
+    document.title = `${P.n}${l ? ': ' + l.n : ''} · mrkdltn.com`;
+    const a = q => `<a href="${url(P.id, q.id, P.ph)}"${q.id === id ? ' aria-current="page"' : ''}>${q.s || q.n}</a>`;
+    $('#on-lens').innerHTML = `<div class="on-g"><b>&nbsp;</b><div>${a({ id: 'all', n: 'Overview' })}</div></div><div class="on-g"><b>${O}</b><div>${L.filter(q => !q.h && fits(q)).map(a).join('')}</div></div><div class="on-g"><b>${H}</b><div>${L.filter(q => q.h).map(a).join('')}</div></div>`;
+    const cur = $('#on-lens [aria-current]'), bx = $('#on-lens'); bx.scrollLeft = cur.offsetLeft - bx.offsetLeft - bx.clientWidth / 2 + cur.offsetWidth / 2;
+    const html = l ? await lens(l) : overview(); if (t !== tok) return; body.innerHTML = html; body.dataset.at = P.id + id + P.ph;
+    if (top) { const y = $('.on-lens').offsetTop; if (top === 'place') scrollTo(0, 0); else if (scrollY > y) scrollTo(0, y); }
+  }
+  const go = (u, how) => { history.pushState(null, '', u); draw(how); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.on a[href^="/one/"]'), b = e.target.closest('.on button');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); shut(); $('#on-q').value = ''; const now = st().p, u = a.getAttribute('href'); go(u, (new URLSearchParams(u.split('?')[1] || '').get('p') || EN) === now ? 'lens' : 'place'); return; }
+    if (b && b.dataset.ph) { const s = st(); go(url(s.p, s.l, b.dataset.ph)); }
+    if (b && 'all' in b.dataset) { b.closest('.on-s').querySelectorAll('tr[hidden]').forEach(r => { r.hidden = false; }); b.remove(); }
+    if (!e.target.closest('.on-find')) shut();
+  });
+  document.addEventListener('toggle', e => { if (e.target.open && e.target.dataset && e.target.dataset.k) trend(e.target); }, true);
+  document.addEventListener('input', e => { if (!e.target.classList.contains('on-fil')) return; const q = e.target.value.toLowerCase(), s = e.target.closest('.on-s'), b = s.querySelector('[data-all]'); if (b) b.remove(); s.querySelectorAll('tbody tr').forEach(r => { r.hidden = !r.cells[0].textContent.toLowerCase().includes(q); }); });
+  addEventListener('popstate', () => draw());
+  /* search: every word must begin a word of the name or its council */
+  const q = $('#on-q'), box = $('#on-r'); let at = -1;
+  const shut = () => { box.hidden = true; at = -1; q.setAttribute('aria-expanded', 'false'); };
+  const words = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  q.addEventListener('focus', () => { get('list.json').catch(() => {}); });
+  q.addEventListener('input', async () => {
+    const w = words(q.value).split(' ').filter(Boolean); if (!w.length) return shut();
+    const d = await get('list.json'), v = q.value; if (!d.w) d.w = d.s.map(r => ' ' + words(r[1] + ' ' + (r[2] < 0 ? '' : nm(d.la[r[2]]))));
+    if (v !== q.value) return; const hit = t => w.every(x => t.includes(' ' + x)), s = st(), ph = P ? P.ph : 'S';
+    const ar = Object.keys(C.names).filter(c => hit(' ' + words(nm(c)))).slice(0, 5).map(c => `<a role="option" href="${url(c, s.l, ph)}">${esc(nm(c))}<small>${{ la: 'Local authority', region: 'Region', national: 'Country' }[C.names[c][1]]}</small></a>`), f = words(q.value), sc = [];
+    d.w.forEach((t, i) => { if (hit(t) || String(d.s[i][0]) === f) sc.push(i); });
+    sc.sort((a, b) => (d.w[b].startsWith(' ' + f) - d.w[a].startsWith(' ' + f)) || d.s[a][1].localeCompare(d.s[b][1]));
+    box.innerHTML = ar.concat(sc.slice(0, 12).map(i => { const r = d.s[i]; return `<a role="option" href="${url(String(r[0]), s.l, r[3])}">${esc(r[1])}<small>${r[3] === 'P' ? 'Primary' : 'Secondary'}${r[2] < 0 ? '' : ', ' + esc(nm(d.la[r[2]]))}</small></a>`; })).join('') || '<p>Nothing by that name. Special schools and colleges are not in this mock-up.</p>';
+    box.hidden = false; at = -1; q.setAttribute('aria-expanded', 'true');
+  });
+  q.addEventListener('keydown', e => {
+    const o = [...box.querySelectorAll('a')]; if (e.key === 'Escape') return shut(); if (box.hidden || !o.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + o.length) % o.length; o.forEach((x, i) => x.classList.toggle('at', i === at)); o[at].scrollIntoView({ block: 'nearest' }); }
+    if (e.key === 'Enter') { e.preventDefault(); (o[at] || o[0]).click(); q.blur(); }
+  });
+  draw();
+})();
