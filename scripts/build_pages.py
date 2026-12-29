@@ -215,7 +215,7 @@ def card(r, nat_mean, fonts):
         if k2.get('ss'):
             rows.append(('50 similar schools', f"{k2['ss'][0]:.1f}%"))
         if r.get('ks2_nat') is not None:
-            rows.append(('England', f"{r['ks2_nat']:g}%"))
+            rows.append(('England', f"{round(r['ks2_nat'], 1):g}%"))
         ry = yy + 138
         for lab, v in rows:
             d.text((x, ry), lab, font=sans(21, 450), fill=MUTED)
