@@ -303,25 +303,32 @@ def main(ks4, rc):
     print(f'show your working: {len(S):,} schools, {size // 1024:,} KB; strengths found: ' + ', '.join(f'{k} for {n[k]:,}' for k in sorted(n)))
 
 
+def fitted(sans, text, size, width):
+    """The heaviest weight at the largest size that keeps the text inside the width."""
+    while size > 40 and sans(size, 900).getlength(text) > width:
+        size -= 5
+    return sans(size, 900)
+
+
 def card():
     """1200 x 630: the edition's year written in dots, the way the story opens"""
     from PIL import Image, ImageDraw
     import cards as C
     _, sans = C.site_meta.fonts()
     k = 2
-    im = Image.new('RGB', (C.W * k, C.H * k), '#5A35E8')
+    im = Image.new('RGB', (C.W * k, C.H * k), '#1C4587')
     d = ImageDraw.Draw(im)
     mask = Image.new('L', (C.W, C.H), 0)
-    ImageDraw.Draw(mask).text((600, 316), EDITION[-4:], font=sans(470, 900), fill=255, anchor='mm')
+    ImageDraw.Draw(mask).text((600, 316), EDITION[-4:], font=fitted(sans, EDITION[-4:], 470, 1130), fill=255, anchor='mm')
     step = 17
     for j, y in enumerate(range(20, C.H, step)):
         for i, x in enumerate(range(20, C.W, step)):
             if mask.getpixel((x, y)) > 120:
-                c = ('#FFC531', '#FFC531', '#FFC531', '#FF7FAE', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]
+                c = ('#EDBB3C', '#EDBB3C', '#EDBB3C', '#9CCBEA', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]
                 d.ellipse([(x - 7) * k, (y - 7) * k, (x + 7) * k, (y + 7) * k], fill=c)
     d.text((64 * k, 92 * k), 'Show your working.', font=sans(64 * k, 800), fill='#FFFFFF', anchor='ls')
     d.text((64 * k, 584 * k), 'Pick any school in England. Guess, then see the sums.', font=sans(28 * k, 600), fill='#FFFFFF', anchor='ls')
-    d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/working', font=sans(26 * k, 600), fill='#FFC531', anchor='rs')
+    d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/working', font=sans(26 * k, 600), fill='#EDBB3C', anchor='rs')
     im.resize((C.W, C.H), Image.LANCZOS).quantize(128).save(os.path.join(OUT, 'card.png'), optimize=True)
 
     door()
@@ -333,12 +340,12 @@ def door():
     import cards as C
     _, sans = C.site_meta.fonts()
     mask = Image.new('L', (1040, 360), 0)
-    ImageDraw.Draw(mask).text((520, 180), EDITION[-4:], font=sans(455, 900), fill=255, anchor='mm')
+    ImageDraw.Draw(mask).text((520, 180), EDITION[-4:], font=fitted(sans, EDITION[-4:], 455, 1010), fill=255, anchor='mm')
     col = collections.defaultdict(str)
     for j, y in enumerate(range(9, 360, 17)):
         for i, x in enumerate(range(9, 1040, 17)):
             if mask.getpixel((x, y)) > 120:
-                col[('#FFC531', '#FFC531', '#FFC531', '#FF7FAE', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]] += f'M{x} {y}h0'
+                col[('#EDBB3C', '#EDBB3C', '#EDBB3C', '#9CCBEA', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]] += f'M{x} {y}h0'
     with open(os.path.join(OUT, 'dots.svg'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" fill="none" stroke-width="14" stroke-linecap="round">' + ''.join(f'<path stroke="{c}" d="{d}"/>' for c, d in col.items()) + '</svg>')
 

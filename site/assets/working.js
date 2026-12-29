@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), nav = $('.y-n'), back = $('#y-back'), next = $('#y-next'), anew = $('#y-new'), bar = $('.y-bar'), say = $('.y-say[role]'), wipe = $('.y-wipe'), cv = $('.y-dots');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)'), INK = '#0B1A2E', WHITE = '#FFFFFF', GOLD = '#FFC531', PINK = '#FF7FAE', VIOLET = '#5A35E8', MINT = '#B9F3DD', PAPER = '#F8F3E8', LILAC = '#CDBEFF';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), INK = '#0B1A2E', WHITE = '#FFFFFF', GOLD = '#EDBB3C', PINK = '#9CCBEA', VIOLET = '#1C4587', MINT = '#CFE4E0', PAPER = '#F8F3E8', LILAC = '#C9D6EC';
   var GN = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement'], GC = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02'], GT = [WHITE, WHITE, INK, INK, WHITE];
   var AREA = ['Achievement', 'Curriculum and teaching', 'Inclusion', 'Attendance and behaviour', 'Personal development and wellbeing', 'Leadership and governance'];
   var local = /^(localhost|127\.)/.test(location.hostname), M = null, S = null, ID = '', cards = [], at = 0, scores = [], moment = { tag: '', own: '' }, tap = null;
