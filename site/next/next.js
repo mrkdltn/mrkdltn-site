@@ -168,11 +168,13 @@ const R = {
     $$('[data-rm]').forEach(b => b.onclick = () => { deck.splice(+b.dataset.rm, 1); store('next-deck', deck); R.slides(); }); if (!deck.length) return; $('#clr').onclick = () => { deck = []; store('next-deck', deck); R.slides(); }; $('#dlp').onclick = e => busy(e.target, 'Making the file', () => deckFile(deck, 'slides-from-mrkdltn')); const I = $$('.deck .shot'); for (let i = 0; i < I.length; i++) I[i].src = (await picture(deck[i], 960)).toDataURL('image/webp', .9);
   }
 };
-let no = 0;
+let no = 0; document.fonts.load(`600 40px ${FF}`).then(() => settle()).catch(() => {});
 async function show() {
   const h = (EMB ? QS.get('at') || '' : location.hash.slice(1)).split('/').map(decodeURIComponent), p = R[h[0]] && h[0] in R ? h[0] : 'home', n = ++no; if ($('#dg').open) $('#dg').close(); let a = h.slice(1); if (p === 'school' && !+a[0]) a = [(store('next-last') || {}).u || 139148]; const was = cur; cur = p === 'school' ? 'school-' + +a[0] : p; document.title = 'The new look, a working preview | mrkdltn.com'; tray(); if (was !== cur) scrollTo(0, 0);
   try { await R[p](...a); if (EMB && n === no) { const k = QS.get('card'), e = $(`[data-ex="${CSS.escape(k || '')}"]`); if (e) { e.classList.add('only'); const f = document.createElement('p'); f.className = 'src emb-f'; f.innerHTML = `<a href="/next/#${esc(h.join('/'))}" target="_blank" rel="noopener">Open on mrkdltn.com</a>`; e.after(f); settle(e); } } } catch (e) { console.error(e); if (n === no) { const w = $('.wait'); (w || $('#m')).insertAdjacentHTML(w ? 'afterbegin' : 'beforeend', '<p class="w" style="padding-top:20px">Some of the figures did not load. Please reload the page.</p>'); } } settle();
 }
 if (EMB && parent !== window) { let h = 0; new ResizeObserver(() => { const n = Math.ceil(document.body.getBoundingClientRect().height); if (Math.abs(n - h) > 1) { h = n; parent.postMessage({ mdEmbed: 1, h: n + 2 }, '*'); } }).observe(document.body); }
+if (!EMB) { const n = document.createElement('div'); n.className = 'types'; n.setAttribute('role', 'group'); n.setAttribute('aria-label', 'Typeface'); n.innerHTML = '<b>Typeface</b>' + TYPES.map((q, i) => `<button aria-pressed="${q === TYPE}" style='font-family:"${q[0]}",Arial'>${i + 1}. ${q[0]}</button>`).join(''); document.body.prepend(n);
+  $$('button', n).forEach((b, i) => b.onclick = () => { if (TYPES[i] === TYPE) return; try { localStorage.setItem('next-type', TYPES[i][1]); } catch { } location.href = `/next/?type=${TYPES[i][1]}${location.hash}`; }); n.scrollLeft = $('[aria-pressed=true]', n).offsetLeft - 90; }
 document.addEventListener('click', e => { const u = e.target.closest('[data-use]'); if (u) busy(u, 'Opening', () => useIt(u.dataset.use)).then(() => {}); }); addEventListener('hashchange', show); show();
 }

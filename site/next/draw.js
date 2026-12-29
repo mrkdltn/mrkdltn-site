@@ -2,7 +2,12 @@
 'use strict';
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const GN = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement'], GC = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02'], GT = ['#fff', '#fff', '#0B1A2E', '#0B1A2E', '#fff'];
-const INK = '#0B1A2E', VER = '#2F6F66', MUT = '#55627A', PALE = '#B4BDCB', FF = 'Archivo,Arial,sans-serif';
+const INK = '#0B1A2E', VER = '#2F6F66', MUT = '#55627A', PALE = '#B4BDCB', TYPES = [['Cabin', 'cabin'], ['Hanken Grotesk', 'hanken-grotesk'], ['Red Hat Display', 'red-hat-display'], ['Jost', 'jost'], ['Familjen Grotesk', 'familjen-grotesk'], ['Ysabeau', 'ysabeau']];
+/* The typeface being tried: ?type=<file> in the address, else the last one chosen in this browser */
+let typeWas = null; try { typeWas = localStorage.getItem('next-type'); } catch { }
+const TYPE = TYPES.find(q => q[1] === (new URLSearchParams(location.search).get('type') || typeWas)) || TYPES[0], FF = `"${TYPE[0]}",Arial,sans-serif`;
+TYPES.forEach(q => document.fonts.add(new FontFace(q[0], `url(/next/type/${q[1]}.woff2) format("woff2")`, { weight: '100 900', display: 'swap' })));
+document.documentElement.style.setProperty('--ff', `"${TYPE[0]}"`);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';'), o1 = v => (+v).toFixed(1), num = v => (+v).toLocaleString('en-GB');
 const rd = v => Math.sign(v) * Math.round(Math.abs(v) * 10 + 1e-7) / 10, p1 = v => rd(v).toFixed(1) + '%';
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, lerp = (a, b, u) => a + (b - a) * u, ez = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
@@ -123,7 +128,7 @@ function layers(box) {
 /* A chart as a picture: the same drawing for the preview, the PNG and my slides */
 const loadImg = s => new Promise((y, n) => { const i = new Image(); i.onload = () => y(i); i.onerror = n; i.src = s; });
 async function picture(s, W = 1600) {
-  await document.fonts.load(`600 60px Archivo`); await document.fonts.load(`500 30px Archivo`); const c = document.createElement('canvas'), H = W * 9 / 16, g = c.getContext('2d'), z = W / 1600; c.width = W; c.height = H; g.scale(z, z); g.fillStyle = '#fff'; g.fillRect(0, 0, 1600, 900); g.fillStyle = '#C9A24B'; g.fillRect(80, 70, 96, 9);
+  await document.fonts.load(`600 60px ${FF}`); await document.fonts.load(`500 30px ${FF}`); const c = document.createElement('canvas'), H = W * 9 / 16, g = c.getContext('2d'), z = W / 1600; c.width = W; c.height = H; g.scale(z, z); g.fillStyle = '#fff'; g.fillRect(0, 0, 1600, 900); g.fillStyle = '#C9A24B'; g.fillRect(80, 70, 96, 9);
   const wrap = (t, w) => { const o = []; let l = ''; for (const q of t.split(' ')) { const n = l ? l + ' ' + q : q; if (l && g.measureText(n).width > w) { o.push(l); l = q; } else l = n; } o.push(l); return o; }; let z1 = 62, L; do { g.font = `600 ${z1}px ${FF}`; if ('letterSpacing' in g) g.letterSpacing = (-z1 * .018) + 'px'; L = wrap(s.t, 1440); z1 -= 3; } while (L.length > 2 && z1 > 38); g.fillStyle = INK; L.forEach((t, i) => g.fillText(t, 80, 152 + i * (z1 + 3) * 1.1)); if ('letterSpacing' in g) g.letterSpacing = '0px'; const y0 = 152 + (L.length - 1) * (z1 + 3) * 1.1 + 50, y1 = 800;
   const labs = (a, w) => { let f = 31, m; do { g.font = `600 ${f}px ${FF}`; m = Math.max(...a.map(t => g.measureText(t).width)); f--; } while (m > w && f > 17); return [f + 1, m]; };
   if (s.kind === 'bars') { const [f, m] = labs(s.rows.map(r => r[0]), 480), x = 80 + m + 30, h = Math.min(104, (y1 - y0) / s.rows.length), mx = Math.max(...s.rows.map(r => r[1])), w = 1440 - m - 30 - 150; s.rows.forEach((r, i) => { const y = y0 + i * h; g.fillStyle = INK; g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = `${r[2] ? 600 : 450} ${f}px ${FF}`; g.fillText(r[0], 80, y + h / 2); g.fillStyle = r[2] === 'me' ? INK : r[2] ? VER : PALE; g.fillRect(x, y + h * .17, r[1] / mx * w, h * .66); g.fillStyle = INK; g.textAlign = 'right'; g.font = `${r[2] ? 600 : 450} ${f + 5}px ${FF}`; g.fillText(r[3], 1520, y + h / 2); }); }
