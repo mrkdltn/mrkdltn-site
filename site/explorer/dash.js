@@ -21,13 +21,14 @@
   // A chosen school lives at /explorer/school/URN/ (its own title and share image); other view settings stay in the hash.
   // The school picked at random on /explorer/ stays in the hash, so the landing address is unchanged until someone chooses.
   const schoolPath = /^\/explorer\/school\/\d+\/?$/;
-  const writeHash = () => {
+  // Choosing another school adds a step to the browser's history, so Back returns to the one before; everything else rewrites the step it is on.
+  const writeHash = (step) => {
     const keep = {}; KEEP.forEach((k) => { if (state[k] && state[k] !== defaults[k]) keep[k] = state[k]; });
     const usePath = state.urn && (schoolPath.test(location.pathname) || String(state.urn) !== String(window.OE_RANDOM || ''));
     if (usePath) delete keep.urn;
     const s = new URLSearchParams(keep).toString();
     const path = usePath ? '/explorer/school/' + state.urn + '/' : location.pathname;
-    history.replaceState(null, '', path + location.search + (s ? '#' + s : ''));
+    history[step ? 'pushState' : 'replaceState'](null, '', path + location.search + (s ? '#' + s : ''));
   };
 
   const data = (name) => {
@@ -97,10 +98,10 @@
     resizing: () => resizing,
     params: () => Object.assign({}, state),
     setParams: (p) => {
-      const changed = [];
+      const changed = [], from = state.urn;
       Object.entries(p).forEach(([k, v]) => { if (v === null || v === undefined || v === '') { if (k in state) { delete state[k]; changed.push(k); } } else if (state[k] !== String(v)) { state[k] = String(v); changed.push(k); } });
       if (!changed.length) return;
-      writeHash();
+      writeHash(loaded && !!from && changed.includes('urn'));
       if (changed.includes('urn') && loaded) { rid++; ensureNN(state.urn).then(() => render()); return; }
       render(changed.every((k) => k === 'q') ? ['results'] : null);
     },
@@ -118,6 +119,17 @@
         document.documentElement.classList.remove('oe-prd', 'oe-pre', 'oe-rconly', 'oe-ks2only', 'oe-nonsec');
         document.querySelectorAll('[data-pre]').forEach((el) => { delete el.dataset.pre; el.textContent = el.dataset.draw === 'story' ? '' : '—'; });
       }
+      // Back and Forward: the address says which school. On /explorer/ it is the one in the hash, or the one picked for this visit.
+      const landing = /^\/explorer\/?$/, onLanding = landing.test(location.pathname), title = document.title;
+      window.addEventListener('popstate', () => {
+        const inPath = schoolPath.test(location.pathname); if (!inPath && !landing.test(location.pathname)) return;
+        const h = readHash(); if (inPath && h.urn) return; // typed into the address: hashchange, below, takes it
+        const urn = inPath ? location.pathname.match(/\d+/)[0] : h.urn || window.OE_RANDOM;
+        if (urn === state.urn || (!urn && !state.urn)) return; // a jump within the page
+        if (!inPath) { if (!onLanding || !urn) { location.reload(); return; } document.title = title; }
+        KEEP.forEach((k) => { const v = k in h ? h[k] : defaults[k]; if (v === undefined || v === null) delete state[k]; else state[k] = v; });
+        state.urn = String(urn); rid++; ensureNN(state.urn).then(() => render());
+      });
       window.addEventListener('hashchange', () => { if (!location.hash.includes('=')) return; /* a jump link such as #main is not a view */ const h = readHash(); if (h.urn && h.urn !== state.urn) { state = Object.assign(state, h); writeHash(); rid++; ensureNN(state.urn).then(() => render()); return; }
         // other view settings in the address (measure, chart options) also apply when only they change
         const ch = {}; KEEP.filter((k) => k !== 'urn').forEach((k) => { const v = k in h ? h[k] : (defaults[k] ?? null); if ((v ?? null) !== (state[k] ?? null)) ch[k] = v; /* a key taken out of the address clears it */ }); if (Object.keys(ch).length) window.dash.setParams(ch); });

@@ -275,6 +275,8 @@ const useBar = async o => { const t = o.table, C = t ? t.cols : [], N = C.map((c
   if (!one && !img) { toast('This one has figures to download but no picture to take away.'); return; } openUse(s, o.embed || '', fileName('mrkdltn ' + o.name)); };
 
 /* A school: the page's own code draws everything else and says when the school changes */
+/* Back and Forward bring back the comparison that step was read with */
+if (PAGE === 'school') addEventListener('popstate', () => { if (!S) return; const here = (location.pathname.match(/school\/(\d+)/) || [])[1], same = !here || +here === S.u; let l = new URLSearchParams(location.search).get('with') || 'sim'; if (same && !S.lens[l]) l = order()[0]; if (l === lens) return; lens = l; if (same) { press($$('#ln button'), order().indexOf(l)); cardsOn().forEach(body); } });
 const START = QS.get('with'); let asked = 0, shownCard = 0;
 const cardOf = (k, name) => ex(k, name, k === 'rc' ? `Ofsted, report cards to ${longDate(year.pub)}` : k === 'who' ? 'DfE, school census, January 2026' : S.ms[k].src);
 const boxOf = () => toy('box', '', `Why these ${S.nn.size} schools?`, `Each dot is a ${PH[S.ph][0].toLowerCase()} school, placed by three intake measures used in the match. The green ones are the ${S.nn.size}, and the diamond is this school. This year’s results play no part in choosing them.`, ['In 3D', 'Face on', 'On the map'], 'Similar schools by three intake measures', 'DfE, 2025/26. Drag to turn, tap a dot to read it.');
