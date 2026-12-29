@@ -29,7 +29,7 @@ body.lk-home{background:#ECE9E1!important}
 .lk-home .finding{background:none;border:0;padding-top:16px}
 .lk-home .finding .wrap{padding-top:0;padding-bottom:0}
 .lk-home .finding .wrap>*{background:#fff;margin:0;padding-left:44px;padding-right:44px}
-.lk-home .fd-k{padding-top:34px;padding-bottom:18px}.lk-home .fd-k b{color:#55627A;font-weight:500}
+.lk-home .fd-k{padding-top:34px;padding-bottom:18px}.lk-home .fd-k b{color:#55627A;font-weight:500}.lk-home .fd-k a{font-weight:600;color:#0B1A2E;text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:4px;padding:10px 0}
 .lk-home .fd{padding-bottom:36px;min-height:360px}
 .lk-home .fd-b{font-weight:300;letter-spacing:-.045em}
 .lk-home .finding .fd-t{font-weight:600;font-size:clamp(26px,2.7vw,36px);line-height:1.12;letter-spacing:-.02em}

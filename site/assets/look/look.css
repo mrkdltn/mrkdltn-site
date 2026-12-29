@@ -145,3 +145,14 @@
 @media print{.lk{display:none!important}.lk-emb .lk,.lk-emb.lk{display:block!important}}
 /* .wrap is also the site’s page width: a chart’s rows are never padded by it */
 .lk .rows.wrap{padding:0;margin:0;max-width:none;width:auto}
+
+/* an answer from /ask/, there and in an embed */
+.lk .ans{margin-top:0}
+.lk .ans .tt{outline:0}
+.lk .ans .body{margin-top:22px}
+.lk .ans .rows.wrap .r{min-height:38px}
+.lk .ans .same .t>i{background:#7C8AA2}
+.ans-b{font:600 clamp(64px,9vw,120px)/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.04em;margin:0}
+.lk .ans-e{font-size:15px;color:#55627A;margin:10px 0 0}
+.lk .ans-d{font-size:17px;line-height:1.55;max-width:76ch;margin:18px 0 0;color:#33405A}
+.lk .ans .body{min-height:0}

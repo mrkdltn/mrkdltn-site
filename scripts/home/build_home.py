@@ -322,7 +322,7 @@ def doors():
 def finding():
     """One of several hundred findings (scripts/home/findings.py), a different one each visit: site/assets/finding.js."""
     return """<section class="finding" id="finding" aria-label="A finding from the data"><div class="wrap">
-  <p class="fd-k"><b>A new finding every visit</b><span id="fd-n">One of %s, worked out from the Explorers’ data</span></p>
+  <p class="fd-k"><b>A new finding every visit</b><span id="fd-n">One of %s, worked out from the Explorers’ data</span><a href="/ask/">Ask your own question</a></p>
   <div class="fd" id="fd" aria-live="polite">%s</div>
 </div></section>""" % (HM('find-n'), HM('find'))
 

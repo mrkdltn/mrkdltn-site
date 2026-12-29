@@ -130,6 +130,8 @@ def main(ks4, rc):
     mine.main(ks4, rc)
     import draw
     Q = draw.main(ks4, rc)
+    import ask
+    ask.main(Q)
     import year
     year.main(Q, rc)
     import know
