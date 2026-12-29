@@ -17,7 +17,7 @@ def one(k):
         c0=(r.get('new_la_code') or '') if r['geographic_level']=='Local authority' else r.get('region_code') if r['geographic_level']=='Regional' else 'E92000001' if r['geographic_level']=='National' else ''
         try:v=float(r[a])/float(r[b])*100 if b else float(r[a])
         except Exception:continue
-        if c0: o.setdefault(c0,{}).setdefault(r['time_period'][:4],[]).append(round(v,2))
+        if c0: o.setdefault(c0,{}).setdefault(r['time_period'][:4],[]).append(round(v,5))
     return k,d.get('release',{}).get('title'),str(d.get('published'))[:10],o
 with c.ThreadPoolExecutor(3) as x: R=list(x.map(one,J))
 for k,a,b,o in R: print(k,a,b,len(o),{z:o.get(z) for z in ('E92000001','E12000005','E08000026')})
