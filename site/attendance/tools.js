@@ -2,6 +2,7 @@
    Exposed as window.AXtools. No dependencies; nothing leaves the device. */
 (function () {
   'use strict';
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', LINE = '#D8DDE5', BRASS_TEXT = '#7A5C14';
   const SANS = '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
   const SERIF = '"Hanken Grotesk",Arial,sans-serif';

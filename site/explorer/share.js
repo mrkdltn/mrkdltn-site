@@ -6,6 +6,7 @@
    data are unchanged, shows nothing.
    OEshare.button(el, {url, title, insp}) turns a button into the page's Share button; OEshare.check({insp, host}) shows the notice. */
 (() => {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const got = new URLSearchParams(location.hash.slice(1)).get('v') || '';  // read before the page rewrites its address
   if (got) { const h = new URLSearchParams(location.hash.slice(1)); h.delete('v'); const t = h.toString(); history.replaceState(null, '', location.pathname + location.search + (t ? '#' + t : '')); }  // the stamp is read once; a copied address is not stale
   const build = fetch('/explorer/data/build.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : null)).catch(() => null);

@@ -10,8 +10,8 @@
   const M = {
     a8: { n: 'Attainment 8', say: v => `An average Attainment 8 score of ${v}`, d: 1, s: 'ks4', w: 'The average score across eight GCSE-level subjects. 2025/26 figures are provisional.' },
     em5: { n: 'Grade 5 or above in English and maths', say: v => `${v} reached grade 5 in English and maths`, d: 1, z: '%', s: 'ks4', w: 'Pupils at the end of key stage 4. 2025/26 figures are provisional.' },
-    rwm: { n: 'Expected standard in reading, writing and maths', say: v => `${v} met the expected standard in reading, writing and maths`, d: 0, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2, all three subjects.' },
-    read: { n: 'Reading, expected standard', d: 0, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2.' }, writ: { n: 'Writing, expected standard', d: 0, z: '%', s: 'ks2', w: 'Teacher assessment at the end of key stage 2.' }, mat: { n: 'Maths, expected standard', d: 0, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2.' },
+    rwm: { n: 'Expected standard in reading, writing and maths', say: v => `${v} met the expected standard in reading, writing and maths`, d: 0, w1: 1, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2, all three subjects.' },
+    read: { n: 'Reading, expected standard', d: 0, w1: 1, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2.' }, writ: { n: 'Writing, expected standard', d: 0, w1: 1, z: '%', s: 'ks2', w: 'Teacher assessment at the end of key stage 2.' }, mat: { n: 'Maths, expected standard', d: 0, w1: 1, z: '%', s: 'ks2', w: 'Pupils at the end of key stage 2.' },
     abs2: { n: 'Absence, all reasons', say: v => `${v} of sessions were missed`, d: 1, z: '%', s: 'abs', t: 'abs', w: 'Share of half-day sessions missed in the autumn and spring terms of 2025/26. The line shows full school years, to 2024/25.' },
     pa2: { n: 'Persistent absence', d: 1, z: '%', s: 'abs', t: 'pa', w: 'Pupils missing a tenth or more of their sessions, autumn and spring terms of 2025/26. The line shows full school years, to 2024/25.' },
     susp: { n: 'Suspensions for every 100 pupils', d: 1, s: 'exc', w: 'One pupil can be suspended more than once, so this can pass 100. A school’s figure is shown only where at least 10 pupils were suspended.' },
@@ -58,7 +58,7 @@
   const NEED = { asd: 'Autism', hi: 'Hearing impairment', mld: 'Moderate learning difficulty', msi: 'Multi-sensory impairment', pd: 'Physical disability', pmld: 'Profound and multiple learning difficulty', sld: 'Severe learning difficulty', semh: 'Social, emotional and mental health', spld: 'Specific learning difficulty, such as dyslexia', slcn: 'Speech, language and communication', vi: 'Vision impairment', oth: 'Another difficulty or disability', nsa: 'No specialist assessment yet' };
   const UNIT = { spld: 'specific learning difficulties', mld: 'moderate learning difficulties', sld: 'severe learning difficulties', pmld: 'profound and multiple learning difficulties', semh: 'social, emotional and mental health needs', slcn: 'speech, language and communication needs', hi: 'hearing impairment', vi: 'vision impairment', msi: 'multi-sensory impairment', pd: 'physical disability', asd: 'autism', oth: 'other needs' };
   const num = (v, d) => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const F = (k, v) => v == null ? '–' : (M[k].a || '') + num(v, M[k].d) + (M[k].z || '');
+  const F = (k, v) => v == null ? '–' : (M[k].a || '') + num(v, M[k].w1 ? (Number.isInteger(v) ? 0 : 1) : M[k].d) + (M[k].z || '');          /* w1: a school's figure is published whole, an area's is worked out */
   const Y = (y, k) => M[k] && M[k].yr ? `${y}-${String(y + 1).slice(2)}` : `${y}/${String(y + 1).slice(2)}`;
   const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   let C, P, tok = 0;                         /* core figures; the place on screen */
@@ -212,17 +212,16 @@
     const tr = r => `<tr><td><a href="${url(r[0], l.id, P.ph)}">${esc(r[1])}</a></td>${use.map((k, i) => `<td${i > 1 ? ' class="on-hide"' : ''}>${F(k, r[2][k])}</td>`).join('')}</tr>`;
     return `<section class="on-s"><h3>${sc ? `${rows.length} ${P.ph === 'P' ? 'primary' : 'secondary'} schools in ${esc(P.n)}` : P.lv === 'en' ? 'The nine regions' : `Local authorities in ${esc(P.n)}`}</h3><p>In alphabetical order. Choose one to see it through this lens.${sc ? ' A dash means nothing was published or too few people to show.' : ''}</p>${rows.length > 20 ? '<label><span class="on-hide" style="position:absolute;clip-path:inset(50%);height:1px;overflow:hidden">Filter this list</span><input class="on-fil" type="search" placeholder="Filter this list" aria-label="Filter this list"></label>' : ''}<div class="on-x"><table><thead><tr><th scope="col">${sc ? 'School' : 'Area'}</th>${use.map((k, i) => `<th scope="col"${i > 1 ? ' class="on-hide"' : ''}>${M[k].n}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => i < 15 ? tr(r) : tr(r).replace('<tr>', '<tr hidden>')).join('')}</tbody></table></div>${rows.length > 15 ? `<button class="on-btn" data-all>Show all ${rows.length}</button>` : ''}</section>`;
   }
-  /* The Explorers' own sections, opened in place (the merge mock-up). Each is the page as it stands, in a frame of the same site, with everything but the
-     named parts put away: its controls, charts and Use this buttons all work. A finished version would draw them here without a frame. */
+  /* The Explorers' own sections, drawn in place by their own scripts (site/one/host.js). */
   const hasPage = () => P.lv === 'school' && (P.r.card || (P.r.v.a8 || [])[0] != null || (P.r.v.rwm || [])[0] != null);
   const SLUG = n => n.toLowerCase().replace(/[^a-z]+/g, '-');
   function full(id) {
     const o = [], ex = `/explorer/school/${P.id}/`, F1 = (n, src, keep, w) => o.push({ n, src, keep, w });
     if (P.lv === 'school') {
       const ar = P.r.card ? ['#f-areas'] : 0, part = { all: ['#ch-rc'], achievement: ['#ch-res'], curriculum: P.ph === 'S' ? ['#f-subjects'] : 0, inclusion: P.ph === 'S' ? ['#f-context'] : ['#ch-pup'], personal: ar, leadership: ar, early: ar, post16: ar, attendance: ['#ch-att'], similar: ['#ch-sim'], about: ['#ch-about'] }[id];
-      const nm1 = { all: 'The report card in full', achievement: 'Results in full', curriculum: 'Subject by subject', inclusion: 'The school’s intake, beside others', attendance: 'Attendance in full', similar: 'The 50 similar schools', about: 'How the figures are worked out' }[id] || 'This grade beside comparable schools';
+      const nm1 = { all: 'The report card in full', achievement: 'Results in full', curriculum: 'Every subject beside England, final figures for 2024/25', inclusion: 'The school’s intake, beside others', attendance: 'Attendance in full', similar: 'The 50 similar schools', about: 'How the figures are worked out' }[id] || 'This grade beside comparable schools';
       if (part && hasPage()) F1(nm1, ex, part, ['similar', 'attendance', 'about', 'achievement'].includes(id));
-      else if (id === 'attendance' && !hasPage()) F1('Attendance in full', `/attendance/school/${P.id}/`, 0, 1);
+      else if (id === 'attendance') F1('Attendance in full', ex, ['#ch-att'], 1);
       return o;
     }
     const ph = P.ph;
@@ -235,28 +234,35 @@
     if (id === 'all' && P.lv === 'en') { F1('Report cards this week', '/explorer/week/', 0); F1('Report cards, results and deprivation', '/explorer/areas/', 0); }
     return o;
   }
-  const frames = id => { const f = full(id); return f.map((q, i) => q.w ? `<section class="on-full">${id === 'similar' || id === 'about' ? '' : `<h3 class="on-gh">${esc(q.n)}</h3>`}<div class="on-fr" data-src="${esc(q.src)}" data-keep="${(q.keep || []).join(',')}" data-n="${esc(q.n)}"></div></section>` : `<details class="on-full on-fold"><summary>${esc(q.n)}</summary><div class="on-fr" data-src="${esc(q.src)}" data-keep="${(q.keep || []).join(',')}" data-n="${esc(q.n)}"></div></details>`).join(''); };
-  const HIDE = '.site-head,.site-foot,.ax-hero,.on-keep>.lk-ch,.oe-opts,.oe-nav,.ax-secnav,.ax-nav,.ax-hero-search,.oe-hero,.article-band,.feedback,#feedback,.md-fb,[data-tool]{display:none!important}html,body{background:#ECE9E1!important;min-height:0!important;overflow-x:hidden}body{padding-bottom:4px!important}.on-path>:not(.on-path):not(.on-keep):not(dialog){display:none!important}.on-keep{margin-top:0!important;padding-top:0!important;border-top:0!important}';
+  const frames = id => { const f = full(id); return f.map((q, i) => q.w ? `<section class="on-full">${id === 'similar' || id === 'about' ? '' : `<h3 class="on-gh">${esc(q.n)}</h3>`}<div class="on-fr" data-src="${esc(q.src)}" data-keep="${(q.keep || []).join(',')}"></div></section>` : `<details class="on-full on-fold"><summary>${esc(q.n)}</summary><div class="on-fr" data-src="${esc(q.src)}" data-keep="${(q.keep || []).join(',')}"></div></details>`).join(''); };
+  /* which page holds a section, and the address the tool should think it is at */
+  const FILE = [[/^\/explorer\/school\//, '/explorer/school/'], [/^\/attendance\/group\//, '/attendance/group/'], [/^\/attendance\/areas\//, '/attendance/areas/']];
   function open(box) {
-    if (box.firstChild) return; const f = document.createElement('iframe'), keep = box.dataset.keep, mine = P.id;
-    f.title = box.dataset.n; f.src = box.dataset.src; box.innerHTML = '<p class="on-wait">Opening…</p>'; box.append(f); let tries = 0, seen = null;
-    const prep = () => {
-      let d; try { d = f.contentDocument; } catch (e) { return; } if (!f.isConnected) return; if (!d || !d.body || d.URL === 'about:blank' || !d.querySelector('main')) { if (tries++ < 200) setTimeout(prep, 60); return; }
-      if (seen === d) return; seen = d;
-      const s = d.createElement('style'); s.textContent = HIDE; d.head.append(s);
-      if (keep) for (const e of d.querySelectorAll(keep)) { e.classList.add('on-keep'); if (e.tagName === 'DETAILS') e.open = true; for (let n = e.parentElement; n && n !== d.body; n = n.parentElement) { n.classList.add('on-path'); if (n.tagName === 'DETAILS') n.open = true; } if (e.closest('main')) for (const c of d.body.children) if (!c.contains(e) && !/^(SCRIPT|STYLE|LINK|DIALOG)$/.test(c.tagName) && !/tip|toast/.test(c.className + c.id)) c.style.setProperty('display', 'none', 'important'); }
-      let h = 0; const fit = () => { if (!d.body) return; const n = Math.ceil(d.body.getBoundingClientRect().height); if (Math.abs(n - h) > 2 && n > 40) { h = n; f.style.height = n + 'px'; f.contentWindow.dispatchEvent(new Event('scroll')); } };
-      new f.contentWindow.ResizeObserver(fit).observe(d.body); fit(); f.contentWindow.dispatchEvent(new Event('resize'));
-      const show = () => { box.classList.add('in'); const w = box.querySelector('.on-wait'); if (w) w.remove(); }; setTimeout(show, 700);
-      d.addEventListener('click', e => {
-        const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || a.hasAttribute('download')) return; const u = new URL(a.href, d.URL); if (u.origin !== location.origin) { a.target = '_blank'; return; }
-        if (u.pathname === new URL(d.URL).pathname && u.hash) return;
-        const m = u.pathname.match(/^\/(?:explorer|attendance)\/school\/(\d+)\//) || (/^\/(explorer|attendance\/school|attendance)\/$/.test(u.pathname) && (u.search + u.hash).match(/[?#](?:urn=|u=)(\d{6})\b/)), g = u.pathname === '/attendance/group/' && u.searchParams.get('k') === 'a' && u.searchParams.get('id'), to = m ? m[1] : C.names[g] ? g : null;
-        e.preventDefault(); if (to && to !== mine) go(url(to, st().l, P.ph), 'place'); else if (!to) location.href = u.href;
-      });
-    };
-    f.addEventListener('load', prep); prep();
+    if (box.firstChild) return; const src = box.dataset.src, f = FILE.find(q => q[0].test(src)), sch = /^\/explorer\/school\//.test(src);
+    ONEhost.open(box, { id: src.replace(/[?#].*/, ''), file: f ? f[1] : src, at: src + (sch ? '#urn=' + P.id : ''), keep: box.dataset.keep || '', bare: sch && !hasPage() }).then(() => same(P.ph)).catch(() => {});
   }
+  /* the lens bar's choice of phase, passed to a tool's own */
+  const same = ph => { for (const s of ['#gx-phase', '#ax-phase']) { const b = document.querySelector(`.on-host ${s} [data-p="${ph}"]`); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); } };
+  /* where an address of the Explorers lives here: a school, a council, a region or England */
+  const here = u => {
+    const s = u.pathname.match(/^\/(?:explorer|attendance)\/school\/(\d+)\//) || (/^\/(explorer|attendance\/school|attendance)\/$/.test(u.pathname) && (u.search + u.hash).match(/[?#](?:urn=|u=)(\d{6})\b/)); if (s) return s[1];
+    const g = u.pathname === '/attendance/group/' && u.searchParams.get('k') === 'a' && u.searchParams.get('id'); return g && C.names[g] ? g : null;
+  };
+  const visit = u => { const to = here(u); if (to && to !== P.id) go(url(to, st().l, P.ph), 'place'); else if (!to) location.href = u.href; };
+  ONEhost.leave = visit;
+  /* a link inside a section: a place opens here in the same lens, a section of another lens opens that lens, the rest leaves */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.on-host a[href]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.hasAttribute('download')) return; const h = a.getAttribute('href');
+    if (h[0] === '#' || a.protocol === 'javascript:') { e.preventDefault(); if (h.length > 1) reveal(h.slice(1), e); return; }
+    if (a.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (e.defaultPrevented || a.target === '_blank') return; e.preventDefault(); visit(new URL(a.href));
+  }, true);
+  const reveal = (id, e) => {
+    const f = ONEhost.holds(id); if (!f) return; const [H, el] = f, on = !H.keep || el.closest('.on-keep') || el.querySelector('.on-keep');
+    const to = () => { for (let d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; if (window.Look) Look.reveal(id); else el.scrollIntoView(); };
+    if (on) { to(); if (e) e.stopImmediatePropagation(); return; } if (e) e.stopImmediatePropagation();
+    const l = L.find(q => fits(q) && full(q.id).some(z => z.keep && el.closest(z.keep.join(',')))) || (el.closest('#ch-rc') ? { id: 'all' } : null); if (l) { go(url(P.id, l.id, P.ph), 'lens'); setTimeout(to, 700); }
+  };
   const watch = 'IntersectionObserver' in window ? new IntersectionObserver(l => l.forEach(q => { if (q.isIntersecting) { watch.unobserve(q.target); open(q.target); } }), { rootMargin: '500px 0px' }) : null;
   const doors = id => {
     const c = [];
@@ -281,8 +287,13 @@
     let rows;
     if (up) { const q = P; P = { id: P.la, lv: 'la', ph: P.ph, n: nm(P.la), rg: P.rg, a: await get(`a/${P.la}.json`) }; rows = ks.map(z => row(z, P.n)).join(''); P = q; } else rows = ks.map(z => row(z)).join('');
     const none = l.none && (typeof l.none === 'string' ? l.none : l.none[P.ph]), ex = l.x ? await X[l.x]() : '', so = [...new Set([...(l.g ? ['card'] : []), ...ks.map(z => M[z].s), ...({ subj: P.ph === 'S' ? ['subj'] : [], need: ['sen'], cfr: ['cfr'], pl: ['cap'] }[l.x] || [])])];
-    return `${phase()}<div class="on-say"><h2>${h}</h2><p>${h === l.q ? l.n + '.' : `${l.n}: ${l.q[0].toLowerCase() + l.q.slice(1)}.`}${up ? ' ' + l.up : ''}</p></div>${card(l)}${rows ? `<section class="on-s">${rows}</section>` : ''}${!rows && !none && !ex && P.lv !== 'school' ? few() : ''}${none ? `<section class="on-s"><p style="margin:0">${none}</p></section>` : ''}${ex}${inside(l)}${frames(l.id)}${doors(l.id)}${l.more ? '' : `<section class="on-s on-src"><details><summary>Sources and how figures are worked out</summary><p>Every figure for a group adds the counts for its schools and divides once, so a large school counts for more than a small one. Similar schools are up to 50 matched to this one on the Ofsted Explorer; any with no figure to compare are left out. Nothing is shown for a group of fewer than 10 pupils. These totals cover mainstream state schools and can differ slightly from the DfE’s own headlines.</p><ul>${so.filter(s => C.src[s]).map(s => C.src[s]).map(s => `<li><a href="${s[2]}">${esc(s[0])}</a>${s[1] ? `, published ${s[1].length > 7 ? new Date(s[1] + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : new Date(s[1] + '-15T12:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}` : ''}</li>`).join('')}</ul></details></section>`}`;
+    return `${phase()}<div class="on-say"><h2>${h}</h2><p>${h === l.q ? l.n + '.' : `${l.n}: ${l.q[0].toLowerCase() + l.q.slice(1)}.`}${up ? ' ' + l.up : ''}</p></div>${card(l)}${rows ? `<section class="on-s">${rows}</section>` : ''}${!rows && !none && !ex && P.lv !== 'school' ? few() : ''}${none ? `<section class="on-s"><p style="margin:0">${none}</p></section>` : ''}${ex}${inside(l)}${frames(l.id)}${doors(l.id)}${l.more ? '' : `<section class="on-s on-src"><details><summary>Sources and how figures are worked out</summary><p>Every figure for a group adds the counts for its schools and divides once, so a large school counts for more than a small one. Similar schools are up to 50 matched to this one on the Ofsted Explorer; any with no figure to compare are left out. Nothing is shown for a group of fewer than 10 pupils. Primary test results for an area are the DfE’s own counts of pupils in all state-funded schools. Attainment 8 and English and maths cover mainstream schools, which is what makes a fair comparison for a school: with special schools and other state-funded settings included, the DfE gives England as 46.2 and 46.3%.</p><ul>${so.filter(s => C.src[s]).map(s => C.src[s]).map(s => `<li><a href="${s[2]}">${esc(s[0])}</a>${s[1] ? `, published ${s[1].length > 7 ? new Date(s[1] + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : new Date(s[1] + '-15T12:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}` : ''}</li>`).join('')}</ul></details></section>`}`;
   }
+  /* Share, Print and Save, the same as on every tool; a school or a council is saved as a place, the rest as a page */
+  let saveB = null;
+  const item = () => { if (!P) return null; const s = st(); return P.lv === 'school' ? { kind: 'school', id: P.id, name: P.n, sub: nm(P.la), href: `/one/?p=${P.id}` } : P.lv === 'la' ? { kind: 'group', id: 'a:' + P.id, name: P.n, sub: 'Local authority', href: `/one/?p=${P.id}` } : { kind: 'page', id: url(P.id, s.l, P.ph), name: document.title.replace(/ · mrk.*/, ''), sub: 'Explore', href: url(P.id, s.l, P.ph) }; };
+  const acts = () => { if (!window.MDactions) return; if (saveB) { setTimeout(saveB.mdShow, 0); return; } saveB = document.createElement('button'); MDactions.save(saveB, item); MDactions.row($('#on-pa'), { dark: true, own: [saveB] }); };
+  window.MDfeedbackUrn = () => P && P.lv === 'school' ? P.id : '';
   async function draw(top) {
     const s = st(), t = ++tok, body = $('#on-body');
     try {
@@ -295,24 +306,26 @@
     $('#on-name').textContent = P.n;
     $('#on-sub').textContent = P.lv === 'school' ? `${P.r.pl ? num(P.r.pl[2], 0) + ' pupils. ' : ''}${P.r.k ? `Read beside ${P.r.k} similar schools, ${nm(P.la)} and England.` : `Read beside ${nm(P.la)} and England.`}` : P.lv === 'la' ? `Every state primary and secondary school in the area, read beside ${nm(P.rg)} and England.` : P.lv === 'region' ? 'Its local authorities, read beside the other regions and England.' : 'Choose a level, then a lens. Change either and the other stays.';
     $('#on-act').innerHTML = P.lv === 'school' && hasPage() ? `${P.ph === 'S' ? `<a href="/explorer/compare/#u=${P.id}">Compare</a>` : ''}<a href="/explorer/pack/?school=${P.id}">Meeting pack</a><a href="/working/${P.id}/">Show Your Working</a>` : P.lv === 'school' ? '' : '<a href="/explorer/updates/">What’s new</a><a href="/yours/">Your saved places</a>';
-    document.title = `${P.n}${l ? ': ' + l.n : ''} · mrkdltn.com`;
+    acts(); document.title = `${P.n}${l ? ': ' + l.n : ''} · mrkdltn.com`;
     const a = q => `<a href="${url(P.id, q.id, P.ph)}"${q.id === id ? ' aria-current="page"' : ''}>${q.s || q.n}</a>`;
     $('#on-lens').innerHTML = `<div class="on-g"><b>&nbsp;</b><div>${a({ id: 'all', n: 'Overview' })}</div></div><div class="on-g"><b>${O}</b><div>${L.filter(q => !q.h && !q.more && fits(q)).map(a).join('')}</div></div><div class="on-g"><b>${H}</b><div>${L.filter(q => q.h).map(a).join('')}</div></div>${L.some(q => q.more && fits(q)) ? `<div class="on-g"><b>Going further</b><div>${L.filter(q => q.more && fits(q)).map(a).join('')}</div></div>` : ''}`;
     const cur = $('#on-lens [aria-current]'), bx = $('#on-lens'); bx.scrollLeft = cur.offsetLeft - bx.offsetLeft - bx.clientWidth / 2 + cur.offsetWidth / 2;
-    const html = l ? await lens(l) : overview(); if (t !== tok) return; body.innerHTML = html; body.dataset.at = P.id + id + P.ph; body.querySelectorAll('.on-full:not(details) .on-fr').forEach(q => watch ? watch.observe(q) : open(q));
+    const html = l ? await lens(l) : overview(); if (t !== tok) return; $('#on-park').append(...body.querySelectorAll('.on-host'));          /* kept in the page, out of sight, so a tool can always find its own parts */ body.innerHTML = html; body.dataset.at = P.id + id + P.ph; body.querySelectorAll('.on-full:not(details) .on-fr').forEach(q => watch ? watch.observe(q) : open(q));
     if (top) { const y = $('.on-lens').offsetTop; if (top === 'place') scrollTo(0, 0); else if (scrollY > y) scrollTo(0, y); }
   }
-  const go = (u, how) => { history.pushState(null, '', u); draw(how); };
+  /* the sections of one place cannot be mixed with another's, so once any are loaded a new place is a new page */
+  const pOf = u => new URLSearchParams(u.split('?')[1] || '').get('p') || EN;
+  const go = (u, how) => { if (ONEhost.busy && P && pOf(u) !== P.id) { location.assign(u); return; } history.pushState(null, '', u); draw(how); };
   document.addEventListener('click', e => {
     const a = e.target.closest('.on a[href^="/one/"]'), b = e.target.closest('.on button');
-    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); shut(); $('#on-q').value = ''; const now = st().p, u = a.getAttribute('href'); go(u, (new URLSearchParams(u.split('?')[1] || '').get('p') || EN) === now ? 'lens' : 'place'); return; }
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); shut(); $('#on-q').value = ''; const now = st().p, u = a.getAttribute('href'); go(u, pOf(u) === now ? 'lens' : 'place'); return; }
     if (b && b.dataset.ph) { const s = st(); go(url(s.p, s.l, b.dataset.ph)); }
     if (b && 'all' in b.dataset) { b.closest('.on-s').querySelectorAll('tr[hidden]').forEach(r => { r.hidden = false; }); b.remove(); }
     if (!e.target.closest('.on-find')) shut();
   });
   document.addEventListener('toggle', e => { if (e.target.open && e.target.dataset && e.target.dataset.k) trend(e.target); if (e.target.open && e.target.classList.contains('on-fold')) open(e.target.querySelector('.on-fr')); }, true);
   document.addEventListener('input', e => { if (!e.target.classList.contains('on-fil')) return; const q = e.target.value.toLowerCase(), s = e.target.closest('.on-s'), b = s.querySelector('[data-all]'); if (b) b.remove(); s.querySelectorAll('tbody tr').forEach(r => { r.hidden = !r.cells[0].textContent.toLowerCase().includes(q); }); });
-  addEventListener('popstate', () => draw());
+  addEventListener('popstate', () => { if (ONEhost.busy && P && st().p !== P.id) location.reload(); else draw(); });
   /* search: every word must begin a word of the name or its council */
   const q = $('#on-q'), box = $('#on-r'); let at = -1;
   const shut = () => { box.hidden = true; at = -1; q.setAttribute('aria-expanded', 'false'); };

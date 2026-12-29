@@ -1,6 +1,7 @@
 /* Attendance Explorer: school search, shared by the pulse and school pages.
    AXsearch(input, list, onPick) attaches a typeahead; the index (schools.json) loads on first focus. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   let idx = null, grp = [], loading = null;
   const load = () => loading || (loading = Promise.all([fetch('/attendance/data/schools.json').then((r) => r.json()), fetch('/attendance/data/groups.json').then((r) => r.json()).catch(() => null)]).then(([j, g]) => {
     if (g) grp = g.data.id.map((id, i) => ({kind: g.data.k[i], id, name: g.data.name[i], n: g.data.n[i], key: ' ' + g.data.name[i].toLowerCase().replace(/[^a-z0-9 ]+/g, ' ')}));

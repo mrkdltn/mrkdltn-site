@@ -1,5 +1,5 @@
 """The unified view's data (/one/, a mock-up): data/raw/lens/ and the report cards, cut into small files under site/one/data/."""
-import collections, gzip, json, os
+import collections, glob, gzip, json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 RAW, OUT, OE = (os.path.join(ROOT, *p) for p in (('data', 'raw', 'lens'), ('site', 'one', 'data'), ('site', 'explorer', 'data')))
 SHARDS = 256          # the same number is in site/one/one.js
@@ -29,6 +29,31 @@ def dump(p, o):
         json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
 
 
+def explorers():
+    """{urn: {measure: figure for its similar schools}} {urn: how many} and each school's own absence, as the two Explorers show them. A chart and a headline on one page
+    must not differ, and pooling the group again here did (by up to 4 points for a primary: the Explorer averages the 50 schools, this pooled pupils)."""
+    o, k, own = collections.defaultdict(dict), {}, {}
+    d = json.load(open(os.path.join(OE, 'ks4.json'), encoding='utf-8'))['data']
+    for i, u in enumerate(d['urn']):
+        for m, c in (('a8', 'ss_mean'), ('em5', 'em5_ss')):
+            if d[c][i] is not None:
+                o[str(u)][m] = d[c][i]; k[str(u)] = 50
+    for f in glob.glob(os.path.join(OE, 'ks2', '[0-9]*.json')):
+        for u, r in json.load(open(f, encoding='utf-8')).items():
+            if r.get('ss'):
+                o[u]['rwm'] = r['ss'][0]; k[u] = len(r['nn'])
+                o[u].update({m: r[c] for m, c in (('read', 'srd'), ('writ', 'swr'), ('mat', 'sma')) if r.get(c) is not None})
+    for f in glob.glob(os.path.join(ROOT, 'site', 'attendance', 'data', 'sch', '*.json')):
+        for u, r in json.load(open(f, encoding='utf-8')).items():
+            if u in k:          # a school the Attendance Explorer matches in its own way (20 schools) is another group, so no figure is given
+                s = r['sim'] if r.get('sim') and r.get('ofs') else [None] * 3
+                o[u].update(abs2=s[0] and round(s[0] / 100, 6), pa2=s[2] and round(s[2] / 100, 6))
+            h = r['h'].get('2025AS')
+            if h:
+                own[u] = {'abs2': round(h[1] / 100, 6), 'pa2': round(h[3] / 100, 6)}
+    return o, k, own
+
+
 def main():
     S = json.load(gzip.open(os.path.join(RAW, 'schools.json.gz'))); A = json.load(gzip.open(os.path.join(RAW, 'areas.json.gz'))); E = json.load(open(os.path.join(RAW, 'early.json')))
     C, last, area, names = cards(), A['last'], A['area'], A['names']
@@ -37,10 +62,29 @@ def main():
         for z, t in d['v'].items():
             if z in area and z in names:
                 area[z].setdefault('P', {})[k] = t
+    R = json.load(open(os.path.join(RAW, 'results.json'), encoding='utf-8'))          # primary results: the DfE's own figure for an area
+    for z, ys in R['P'].items():
+        if z in names:
+            d = area.setdefault(z, {}).setdefault('P', {})
+            for k in ('rwm', 'read', 'writ', 'mat'):
+                t = {y: v[k] for y, v in sorted(ys.items()) if k in v}
+                if t:
+                    d[k] = t if k == 'rwm' else {str(last[k]): t[str(last[k])]} if str(last[k]) in t else d.get(k, {})
+    # one file of area results for the Ofsted Explorer's comparisons, so both tools show the same number
+    top = lambda z, p, k: area.get(z, {}).get(p, {}).get(k, {}).get(str(last[k]))
+    dump(os.path.join('..', '..', 'explorer', 'data', 'areas.json'), {z: {k: v for p, k in (('P', 'rwm'), ('S', 'a8'), ('S', 'em5')) if (v := top(z, p, k)) is not None} for z in names})
     A['src']['early'] = ['Early years foundation stage profile, phonics and multiplication tables check, 2025/26', E['mtc']['pub'], 'https://explore-education-statistics.service.gov.uk/find-statistics/early-years-foundation-stage-profile-results']
     A['src']['card'] = ['Ofsted report cards published since November 2025', None, 'https://reports.ofsted.gov.uk/']
     shard, inside, tally = collections.defaultdict(dict), collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
+    SIM, SIZE, OWN = explorers()
     for u, r in S.items():
+        for m, v in SIM.get(u, {}).items():
+            if m in r['v']:
+                r['v'][m][1] = v
+        for m, v in OWN.get(u, {}).items():
+            if m in r['v'] and r['v'][m][0] is not None:
+                r['v'][m][0] = v
+        r['k'] = SIZE.get(u, r.get('k', 0))
         c = C.get(u)
         if c:
             r['card'] = c

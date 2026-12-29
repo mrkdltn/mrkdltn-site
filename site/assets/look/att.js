@@ -5,6 +5,7 @@
    A new section on the attendance page needs a line in FOLDS (scripts/test_frame.cjs fails without one). */
 (() => {
 'use strict';
+const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
 const chap = document.getElementById('ch-att'); if (!chap) return;
 const FOLDS = [
   ['Summary', 'The summary', 'Its figures this year and last, beside England, its local authority and similar schools'],

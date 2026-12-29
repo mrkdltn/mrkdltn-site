@@ -5,6 +5,7 @@
 /* A page shows its moving parts once its first figures are drawn (attendance.css, 11 December 2026): each page calls AXready(). */
 window.AXready = () => { if (window.AXready.done) return; window.AXready.done = true; setTimeout(() => dispatchEvent(new Event('ax-drawn')), 0); setTimeout(() => document.documentElement.classList.add('ax-ready'), 120); };
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const q = new URLSearchParams(location.search), h = location.hash.replace(/^#tab-/, ''), part = q.get('tab') || (location.hash.startsWith('#tab-') ? h : '');
   if (!part) return;
   const FIRST = {overview: 'Summary', similar: 'Among similar', compare: 'Position', time: 'Year by year', method: 'Method', pupils: 'Pupil groups', schools: 'School by school',

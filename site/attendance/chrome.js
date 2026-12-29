@@ -2,7 +2,7 @@
    It lists the page's chapters (data-ch; a section without one stands for itself), each with a heading before its first
    section on screen, keeps the current one underlined, and rebuilds itself when a view shows or hides a section. */
 (function () {
-  const host = document.getElementById('ax-secnav'); if (!host) return;
+  const host = document.getElementById('ax-secnav'); if (!host || !document.querySelector('main.ax')) return;          /* inside /one/ the lenses are the menu */
   let sig = '', io = null, links = [];
   const secs = () => [...document.querySelectorAll('main.ax section[data-nav]')].filter((s) => !s.hidden && s.offsetParent !== null);
   const chOf = (s) => s.dataset.ch || s.dataset.label || s.dataset.nav, heads = {}, brief = document.documentElement.classList.contains('ax-brief');
@@ -55,9 +55,12 @@
    Once the controls scroll out of sight, a one-line "Showing" strip under the section menu says what is chosen and
    leads back to them. A skip link takes keyboard users past the navigation. */
 (function () {
-  const main = document.querySelector('main.ax'); if (!main) return;
-  if (!main.id) main.id = 'ax-main';
-  const skip = document.createElement('a'); skip.className = 'ax-skip'; skip.href = '#' + main.id; skip.textContent = 'Skip to the figures'; document.body.insertBefore(skip, document.body.firstChild);
+  // in a lens of the merged page (/one/) there is no main.ax and no skip link: only the controls need their phone form
+  const main = document.querySelector('main.ax'); if (!main && !window.ONE_AT) return;
+  if (main) {
+    if (!main.id) main.id = 'ax-main';
+    const skip = document.createElement('a'); skip.className = 'ax-skip'; skip.href = '#' + main.id; skip.textContent = 'Skip to the figures'; document.body.insertBefore(skip, document.body.firstChild);
+  }
   const bar = document.querySelector('.ax-controls'); if (!bar) return;
   const segs = () => [...bar.querySelectorAll('.ax-seg')];
   const sync = () => { segs().forEach((seg) => { const btns = [...seg.querySelectorAll('button')]; let sel = seg.parentNode.querySelector('select.ax-msel');
