@@ -10,7 +10,7 @@ const PL = ['E92000001', 'E12000005', 'E08000026', 'E06000053', 'E09000001', '13
     p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && er.push(m.text()));
     for (const l of LN) {
       er = []; await p.goto(`${B}/one/?p=${pl}&l=${l}&ph=${ph}`); const at = [w, pl, ph, l].join(' '); if (!await p.waitForSelector('#on-body[data-at]', { timeout: 6000 }).catch(() => 0)) { bad.push(at + ' nothing drawn ' + er[0]); continue; }
-      for (const s of await p.$$('#on-body details > summary')) await s.click(); await p.waitForTimeout(90);
+      for (const s of await p.$$('#on-body details > summary')) await s.click(); await p.waitForFunction(() => [...document.querySelectorAll('.on-t')].every(d => d.textContent.trim()), null, { timeout: 5000 }).catch(() => 0);
       const r = await p.evaluate(() => { const T = document.querySelector('main').innerText; return { o: document.documentElement.scrollWidth - innerWidth, h: document.querySelector('#on-body h2').textContent, x: /undefined|NaN|\[object|null|Infinity/.exec(T), e: [...document.querySelectorAll('.on-t')].filter(d => !d.textContent.trim()).length, small: [...document.querySelectorAll('main svg text')].filter(e => e.getBoundingClientRect().height < 11).length }; });
       t(!er.length, at + ' error ' + er[0]); t(r.o <= 0, at + ' sideways ' + r.o); t(r.h && !r.x, at + ' text ' + r.x); t(!r.e, at + ' empty trend'); t(!r.small, at + ' small labels ' + r.small);
       if (['137181', 'E08000026', 'E92000001'].includes(pl) && ph === 'S') { const a = (await new Axe({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations; t(!a.length, at + ' axe ' + a.map(v => v.id + ' ' + v.nodes[0].target).join('; ')); }
