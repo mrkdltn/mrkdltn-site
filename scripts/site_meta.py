@@ -76,6 +76,8 @@ PAGES = [
     # every place through every lens: its picture is drawn from the build's own figures (build_lens.py, card())
     dict(file='one/index.html', image=('/one/data/card.png', 1200, 630,
          'Every local authority in England placed on four measures, achievement, attendance, staffing and money, with England marked')),
+    dict(file='progress-8/index.html', image=('/progress-8/card.png', 1200, 630,
+         'Which subjects would count? The eight slots of Progress 8 today and as proposed, joined by lines')),
     dict(file='ask/index.html', image=('/assets/home/ask.png', 1200, 630,
          'Ask the evidence: type a question and get a published finding, its chart and its source.')),
     dict(file='parents/index.html', image=('/assets/home/parents.png', 1200, 630,

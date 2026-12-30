@@ -32,7 +32,7 @@ def dump(p, o):
 def explorers():
     """{urn: {measure: figure for its similar schools}} {urn: how many} and each school's own absence, as the two Explorers show them. A chart and a headline on one page
     must not differ, and pooling the group again here did (by up to 4 points for a primary: the Explorer averages the 50 schools, this pooled pupils)."""
-    o, k, own = collections.defaultdict(dict), {}, {}
+    o, k, own, was, joined = collections.defaultdict(dict), {}, {}, {}, {}          # was: the same two terms a year earlier; joined: its trust and the month it joined
     d = json.load(open(os.path.join(OE, 'ks4.json'), encoding='utf-8'))['data']
     for i, u in enumerate(d['urn']):
         for m, c in (('a8', 'ss_mean'), ('em5', 'em5_ss')):
@@ -51,7 +51,12 @@ def explorers():
             h = r['h'].get('2025AS')
             if h:
                 own[u] = {'abs2': round(h[1] / 100, 6), 'pa2': round(h[3] / 100, 6)}
-    return o, k, own
+                b = r['h'].get('2024AS')
+                if b:
+                    was[u] = {'abs2': round(b[1] / 100, 6), 'pa2': round(b[3] / 100, 6)}
+            if r.get('tname') and r.get('tj'):
+                joined[u] = [r['tname'], r['tj']]
+    return o, k, own, was, joined
 
 
 def card(heads, last):
@@ -92,9 +97,12 @@ def main():
     top = lambda z, p, k: area.get(z, {}).get(p, {}).get(k, {}).get(str(last[k]))
     dump(os.path.join('..', '..', 'explorer', 'data', 'areas.json'), {z: {k: v for p, k in (('P', 'rwm'), ('S', 'a8'), ('S', 'em5')) if (v := top(z, p, k)) is not None} for z in names})
     A['src']['early'] = ['Early years foundation stage profile, phonics and multiplication tables check, 2025/26', E['mtc']['pub'], 'https://explore-education-statistics.service.gov.uk/find-statistics/early-years-foundation-stage-profile-results']
+    for k, n, s in (('gld', 'Early years foundation stage profile, 2025/26', 'early-years-foundation-stage-profile-results'), ('ph', 'Phonics screening check, 2025/26', 'phonics-screening-check-attainment'),
+                    ('mtc', 'Multiplication tables check, 2025/26', 'multiplication-tables-check-attainment')):          # three releases on three days, for What changed here
+        A['src'][k] = [n, E[k]['pub'], 'https://explore-education-statistics.service.gov.uk/find-statistics/' + s]
     A['src']['card'] = ['Ofsted report cards published since November 2025', None, 'https://reports.ofsted.gov.uk/']
     shard, inside, tally = collections.defaultdict(dict), collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
-    SIM, SIZE, OWN = explorers()
+    SIM, SIZE, OWN, WAS, JOINED = explorers()
     for u, r in S.items():
         for m, v in SIM.get(u, {}).items():
             if m in r['v']:
@@ -102,6 +110,11 @@ def main():
         for m, v in OWN.get(u, {}).items():
             if m in r['v'] and r['v'][m][0] is not None:
                 r['v'][m][0] = v
+        for m, v in WAS.get(u, {}).items():          # for What changed here
+            if (r['v'].get(m) or [None])[0] is not None:
+                r['t'][m] = [2024, [v, r['v'][m][0]]]
+        if u in JOINED:
+            r['tr'] = JOINED[u]
         r['k'] = SIZE.get(u, r.get('k', 0))
         c = C.get(u)
         if c:

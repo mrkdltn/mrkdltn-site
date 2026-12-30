@@ -53,6 +53,7 @@
     { id: 'staffing', h: 1, n: 'Staffing', q: 'Who teaches here and who stays', S: ['ptr', 'ta', 'stay', 'left', 'sick', 'pay', 'vac', 'qts'], P: ['ptr', 'ta', 'stay', 'left', 'sick', 'pay', 'vac', 'qts'] },
     { id: 'places', h: 1, n: 'Places and pupils', s: 'Places', q: 'Room, demand and what is coming', S: ['fill', 'first', 'met'], P: ['fill', 'first', 'met'], x: 'pl' },
     { id: 'money', h: 1, n: 'Money', q: 'What the school is funded for', S: ['nff', 'ppp'], P: ['nff', 'ppp'], x: 'cfr' },
+    { id: 'changes', more: 1, any: 1, n: 'What changed here', s: 'What changed', q: 'The newest figures, beside the ones before them', S: [], P: [], x: 'chg' },
     { id: 'similar', more: 1, n: 'Similar schools', q: 'The schools most like this one', S: [], P: [] },
     { id: 'about', more: 1, n: 'About these figures', s: 'Method', q: 'How the figures are worked out', S: [], P: [] }
   ];
@@ -184,6 +185,38 @@
       return o;
     }
   };
+  /* What changed here: each release that moved a figure, newest first. A change is taken from the stored figures and rounded once, never from the two on screen. */
+  const day = s => new Date(s + (s.length > 7 ? '' : '-15') + 'T12:00').toLocaleDateString('en-GB', s.length > 7 ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' });
+  function moved(k, now, was) {
+    const m = M[k], v = Math.abs(now - was), d = m.w1 && Number.isInteger(now) && Number.isInteger(was) ? 0 : m.w1 ? 1 : m.d, r = +v.toFixed(d); if (!r) return v ? 'little change' : 'no change';
+    return (now > was ? 'up ' : 'down ') + (m.a || '') + num(r, d) + (m.z ? r === 1 ? ' point' : ' points' : '');
+  }
+  const runs = (o, k) => { const y = C.last[k], a = o && o[k]; if (!a) return []; return (Array.isArray(a) ? a[1].map((v, i) => [a[0] + i, v]) : Object.entries(a).filter(q => q[0] !== 'h').map(q => [+q[0], q[1]])).filter(q => q[1] != null && q[0] >= y - 9 && q[0] <= y).sort((a, b) => a[0] - b[0]); };
+  function spark(p, y) {
+    if (p.length < 3) return ''; const lo = Math.min(...p.map(q => q[1])), hi = Math.max(...p.map(q => q[1])), y0 = p[0][0], X = q => (6 + (q[0] - y0) / (y - y0) * 108).toFixed(1), Q = q => (28 - (q[1] - lo) / (hi - lo || 1) * 22).toFixed(1); let d = '';
+    p.forEach((q, i) => { d += (i && q[0] - p[i - 1][0] === 1 ? 'L' : 'M') + X(q) + ' ' + Q(q); }); const z = p[p.length - 1];
+    return `<svg viewBox="0 0 120 34" aria-hidden="true"><path d="${d}" fill="none" stroke="#7C8AA2" stroke-width="2.2" stroke-linejoin="round"/>${mark.me(+X(z), +Q(z), 5)}</svg>`;
+  }
+  async function released() {
+    const e = P.lv === 'en' ? null : (await get(`a/${EN}.json`))[P.ph], o = P.lv === 'school' ? P.r.t : P.a[P.ph], by = {};
+    for (const k of new Set(L.flatMap(l => l[P.ph] || []))) {
+      if (k === 'stay' || k === 'left' || (M[k].area && P.lv === 'school')) continue;          /* given for three years together, so no single year is set beside another */
+      const p = runs(o, k), y = C.last[k], z = p[p.length - 1], b = p[p.length - 2]; if (!z || !b || z[0] !== y || b[0] !== y - 1) continue;
+      const q = runs(e, k), f = q[q.length - 1], g = q[q.length - 2];
+      const s = C.src[k] ? k : M[k].s; (by[s] = by[s] || []).push({ k, now: z[1], was: b[1], y, p, en: f && g && f[0] === y && g[0] === y - 1 ? moved(k, f[1], g[1]) : '' });
+    }
+    return Object.keys(by).filter(s => C.src[s][1]).map(s => ({ s, d: C.src[s][1], r: by[s] })).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  }
+  const span = q => q.k === 'abs2' || q.k === 'pa2' ? 'autumn and spring terms, 2024/25 and 2025/26' : q.k === 'first' || q.k === 'met' ? 'September 2025 and September 2026 entry' : q.k === 'fill' ? 'May 2024 and May 2025' : M[q.k].s === 'work' && q.k !== 'sick' ? 'November 2024 and November 2025' : `${Y(q.y - 1, q.k)} and ${Y(q.y, q.k)}`;
+  X.chg = async () => {
+    const o = (await released()).map(g => { const w = [...new Set(g.r.map(span))]; return { d: g.d, h: `<p class="on-day">${day(g.d)}</p><h3><a href="${C.src[g.s][2]}">${esc(C.src[g.s][0])}</a></h3>${w.length === 1 ? `<p>Comparing ${w[0]}.</p>` : ''}<ul class="on-chg">${g.r.map(q => `<li><span class="n">${M[q.k].n}${w.length > 1 ? `<small>${span(q)}</small>` : ''}</span>${spark(q.p, q.y)}<span class="f">${F(q.k, q.was)} <i aria-hidden="true">→</i><span class="on-vh"> then </span><b>${F(q.k, q.now)}</b></span><span class="c">${moved(q.k, q.now, q.was).replace(/^./, c => c.toUpperCase())}${q.en ? `<small>England ${q.en}</small>` : ''}</span></li>`).join('')}</ul>` }; });
+    if (P.lv === 'school') {
+      if (P.r.card) { const c = P.r.card, g = L.filter(l => l.g && c[1][l.g]); o.push({ d: c[0], h: `<p class="on-day">${day(c[0])}</p><h3>Inspected by Ofsted</h3><p>${c[1].sg ? `Safeguarding standards: ${c[1].sg.toLowerCase()}. ` : ''}The report card gave these grades.</p><ul class="on-gr">${g.map(l => `<li><i style="background:${GC[c[1][l.g]][0]}"></i><b>${c[1][l.g]}</b><span>${l.n}</span></li>`).join('')}</ul>` }); }
+      if (P.r.tr) o.push({ d: P.r.tr[1], h: `<p class="on-day">${day(P.r.tr[1])}</p><h3>Joined ${esc(P.r.tr[0])}</h3><p>The date the DfE’s register gives for joining this trust.</p>` });
+    }
+    o.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+    return (o.length ? o.map(q => `<section class="on-s">${q.h}</section>`).join('') : few()) + `<section class="on-s on-src"><details><summary>How to read these changes</summary><p>Each line sets the newest figure beside the one a year before it. The small line shows up to ten years, on its own scale, with the diamond at the latest. ${P.lv === 'school' ? 'A single year group at one school is small, so a figure can move several points by chance, and one year’s change is not a trend. ' : ''}A change says nothing about its cause.</p><p>Changes are worked out before rounding, so they can differ by one in the last digit from the two figures shown. Measures with only one published year, or with a year missing or withheld, are left out. So are teachers staying and leaving, which are given for three years together. ${P.lv === 'school' ? 'Joining a trust is listed where the DfE holds a date for it.' : ''}</p></details></section>`;
+  };
   function grade(l) {
     if (P.lv === 'school') { const c = P.r.card, g = c && c[1][l.g]; return g ? { g, d: new Date(c[0] + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) } : null; }
     const c = ((P.a.cards || {})[P.ph] || {})[l.g]; return c ? { n: c[0], c: Object.keys(GC).filter(g => c[1][g]).map(g => [g, c[1][g], c[1][g] / c[0] * 100]) } : null;
@@ -194,7 +227,7 @@
     if (P.lv === 'school') return `<section class="on-s"><div class="on-card">${g ? `<span class="g"><i style="background:${GC[g.g][0]}"></i>${g.g}</span><p>Ofsted’s grade for ${esc(l.n.toLowerCase().replace('post', 'post'))}, inspected ${g.d}. ${note}</p>` : `<p>Ofsted has not yet published a report card grade for ${esc(l.n.toLowerCase())} here.</p>`}</div></section>`;
     return g ? sheet(`Ofsted’s grades for ${esc(l.n.toLowerCase())}`, `<p>${num(g.n, 0)} ${P.ph === 'P' ? 'primary' : 'secondary'} schools with a report card. Schools inspected so far are not a fair sample of all schools.</p><div class="on-bar" role="img" aria-label="${g.c.map(q => `${q[0]} ${Math.round(q[2])}%`).join(', ')}">${g.c.map(q => seg(q, 1)).join('')}</div><div class="on-key">${g.c.map(q => `<span><i style="background:${GC[q[0]][0]}"></i>${q[0]} ${Math.round(q[2])}%</span>`).join('')}</div>`) : `<section class="on-s"><div class="on-card"><p>Fewer than 10 ${P.ph === 'P' ? 'primary' : 'secondary'} schools here have a report card grade for this so far, so no pattern is drawn.</p></div></section>`;
   }
-  const fits = l => !(l.more && !hasPage()) && l[P.ph] !== null && !(l.id === 'post16' && P.lv === 'school' && !P.r.v.aps && !(P.r.card && P.r.card[1].p16) && !P.r.v.he);
+  const fits = l => !(l.more && !l.any && !hasPage()) && l[P.ph] !== null && !(l.id === 'post16' && P.lv === 'school' && !P.r.v.aps && !(P.r.card && P.r.card[1].p16) && !P.r.v.he);
   const lk = l => url(P.id, l.id, P.ph);
   function lead(l) { const ks = l[P.ph] || []; return ks.find(k => own(k) != null) || (P.lv === 'school' && l.up && ks[0]) || null; }
   function tile(l) {
@@ -278,7 +311,7 @@
     const sg = P.lv === 'school' && P.r.card && P.r.card[1].sg, c = P.lv === 'school' && P.r.card;
     const t = P.lv === 'school' ? c ? 'The report card, and everything published around it' : 'No report card yet, but plenty is published' : `${P.lv === 'en' ? 'England’s' : esc(P.n) + '’s'} ${P.ph === 'P' ? 'primary' : 'secondary'} schools, lens by lens`;
     const kk = `<p class="on-c"><span>${icon('me')}${esc(P.n)}</span>${P.lv === 'school' ? `<span>${icon('sim')}Similar schools</span>` : ''}${P.lv === 'en' ? '' : `<span>${icon('en')}England</span>`}<span><svg viewBox="0 0 14 14" aria-hidden="true">${P.lv === 'school' ? '<path d="M0 3h14v8H0z" fill="#C9D1DD"/>' : '<path d="M2 2v10M7 2v10M12 2v10" stroke="#9AA6B8" stroke-width="1.8"/>'}</svg>${P.lv === 'school' ? `The middle half of ${P.ph === 'P' ? 'primary' : 'secondary'} schools` : P.lv === 'region' ? 'Each region' : 'Each local authority'}</span></p>`;
-    return `${phase()}<div class="on-say"><h2 class="w">${t}</h2>${c ? `<p>Inspected ${grade({ g: Object.keys(c[1]).find(k => k !== 'sg') || 'ach' })?.d || ''}.${sg ? ` Safeguarding standards: ${sg.toLowerCase()}.` : ''}</p>` : ''}${kk}</div>${P.lv === 'la' && !Object.keys(C.heads[P.id][P.ph] || {}).length ? few() : ''}<h3 class="on-gh">${O}</h3><div class="on-tiles">${L.filter(l => !l.h && !l.more && fits(l)).map(tile).join('')}</div><h3 class="on-gh">${H}</h3><div class="on-tiles">${L.filter(l => l.h).map(tile).join('')}</div>${P.lv === 'en' ? `<h3 class="on-gh">Choose a region</h3><div class="on-tiles">${Object.keys(C.names).filter(c => C.names[c][1] === 'region').sort((a, b) => nm(a).localeCompare(nm(b))).map(c => `<a class="on-tile" style="min-height:0" href="${url(c, 'all', P.ph)}"><h3>${nm(c)}</h3></a>`).join('')}</div>` : P.lv === 'region' ? inside(L[0]) : P.lv === 'la' ? inside(L[0]) : ''}${frames('all')}${doors('all')}`;
+    return `${phase()}<div class="on-say"><h2 class="w">${t}</h2>${c ? `<p>Inspected ${grade({ g: Object.keys(c[1]).find(k => k !== 'sg') || 'ach' })?.d || ''}.${sg ? ` Safeguarding standards: ${sg.toLowerCase()}.` : ''}</p>` : ''}${kk}<p><a href="${url(P.id, 'changes', P.ph)}">What changed here in the newest figures</a></p></div>${P.lv === 'la' && !Object.keys(C.heads[P.id][P.ph] || {}).length ? few() : ''}<h3 class="on-gh">${O}</h3><div class="on-tiles">${L.filter(l => !l.h && !l.more && fits(l)).map(tile).join('')}</div><h3 class="on-gh">${H}</h3><div class="on-tiles">${L.filter(l => l.h).map(tile).join('')}</div>${P.lv === 'en' ? `<h3 class="on-gh">Choose a region</h3><div class="on-tiles">${Object.keys(C.names).filter(c => C.names[c][1] === 'region').sort((a, b) => nm(a).localeCompare(nm(b))).map(c => `<a class="on-tile" style="min-height:0" href="${url(c, 'all', P.ph)}"><h3>${nm(c)}</h3></a>`).join('')}</div>` : P.lv === 'region' ? inside(L[0]) : P.lv === 'la' ? inside(L[0]) : ''}${frames('all')}${doors('all')}`;
   }
   /* measures the Explorer's own chart, opened below, already gives for a school: one figure for each measure on a page, never two */
   const DUP = ['a8', 'em5', 'rwm', 'read', 'writ', 'mat', 'abs2', 'pa2'];
@@ -287,6 +320,7 @@
     if (k && !up && M[k].say && own(k) != null) { const a = against(k)[0]; h = M[k].say(F(k, own(k))) + (a ? `, against ${F(k, a[2])} ${a[0] === 'sim' ? 'in similar schools' : 'in ' + a[1]}` : ''); }
     let rows;
     if (up) { const q = P; P = { id: P.la, lv: 'la', ph: P.ph, n: nm(P.la), rg: P.rg, a: await get(`a/${P.la}.json`) }; rows = ks.map(z => row(z, P.n)).join(''); P = q; } else rows = ks.map(z => row(z)).join('');
+    if (l.id === 'changes') { const g = await released(); if (g.length) h = `The newest figures here came out ${g[0].d.length > 7 ? 'on' : 'in'} ${day(g[0].d)}`; }
     const none = l.none && (typeof l.none === 'string' ? l.none : l.none[P.ph]), ex = l.x ? await X[l.x]() : '', so = [...new Set([...(l.g ? ['card'] : []), ...ks.map(z => M[z].s), ...({ subj: P.ph === 'S' ? ['subj'] : [], need: ['sen'], cfr: ['cfr'], pl: ['cap'] }[l.x] || [])])];
     return `${phase()}<div class="on-say"><h2>${h}</h2><p>${h === l.q ? l.n + '.' : `${l.n}: ${l.q[0].toLowerCase() + l.q.slice(1)}.`}${up ? ' ' + l.up : ''}</p></div>${card(l)}${rows ? `<section class="on-s">${rows}</section>` : ''}${!rows && !none && !ex && P.lv !== 'school' ? few() : ''}${none ? `<section class="on-s"><p style="margin:0">${none}</p></section>` : ''}${ex}${inside(l)}${frames(l.id)}${doors(l.id)}${l.more ? '' : `<section class="on-s on-src"><details><summary>Sources and how figures are worked out</summary><p>Every figure for a group adds the counts for its schools and divides once, so a large school counts for more than a small one. Similar schools are up to 50 matched to this one on the Ofsted Explorer; any with no figure to compare are left out. Nothing is shown for a group of fewer than 10 pupils. Primary test results for an area are the DfE’s own counts of pupils in all state-funded schools. Attainment 8 and English and maths cover mainstream schools, which is what makes a fair comparison for a school: with special schools and other state-funded settings included, the DfE gives England as 46.2 and 46.3%.</p><ul>${so.filter(s => C.src[s]).map(s => C.src[s]).map(s => `<li><a href="${s[2]}">${esc(s[0])}</a>${s[1] ? `, published ${s[1].length > 7 ? new Date(s[1] + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : new Date(s[1] + '-15T12:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}` : ''}</li>`).join('')}</ul></details></section>`}`;
   }
