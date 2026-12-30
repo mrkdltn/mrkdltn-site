@@ -534,6 +534,8 @@ def main():
     build_attendance.schools()
     import build_lens          # the unified view (/one/)
     build_lens.main()
+    import build_alike         # Imagine a school and England by likeness
+    build_alike.main()
     # Verbatim: how Ofsted writes report cards (/explorer/verbatim/): figures and search shards from committed tables
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'language'))
     import build_page as language_page

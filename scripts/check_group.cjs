@@ -38,6 +38,7 @@ let ok = 0, bad = 0; const T = (c, m) => { c ? ok++ : (bad++, console.log('FAIL'
     /* a pasted list: this school's own 50 as URNs, then as names, then with things that are not schools */
     const some = N.u.map((u, i) => i).filter(i => i !== me && i % 60 === 7).slice(0, 50), put = async t => { await p.evaluate(() => { document.querySelector('.on-gp').open = true; document.querySelector('.on-gt').open = true; }); await p.fill('#on-gx', t); await p.click('[data-g=paste]'); await rd(); return p.textContent('#on-gm'); };
     await p.goto(O + '/one/?p=' + U); await p.waitForSelector('#on-near');
+    await p.click('[data-gs="0"]'); await rd(); await p.click('[data-g=mine50]'); T(await p.evaluate(() => document.activeElement.id) === 'on-gx' && await p.isVisible('#on-gx'), W + ' the official 50 is one press away');
     let m2 = await put('URN\tSchool\n' + some.map(i => N.u[i] + '\t' + N.n[i]).join('\n') + '\n' + U); T(/^50 schools found/.test(m2) && /50 schools chosen by name/.test(await p.textContent('.on-how')), W + ' 50 pasted: ' + m2);
     T(await p.locator('#on-nd svg circle.dot').count() === some.filter(i => V[i] != null).length, W + ' a dot for each pasted'); T(await p.inputValue('[data-gr=w]') === '', W + ' rules put away');
     { const k = await p.$eval('[data-g=paste]', q => { const z = getComputedStyle(q); return [z.color, z.backgroundColor]; }); T(k[0] !== k[1] && k[0] === 'rgb(255, 255, 255)', W + ' button can be read ' + k); }

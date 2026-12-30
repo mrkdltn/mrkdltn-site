@@ -77,6 +77,8 @@ PAGES = [
     dict(file='one/index.html', image=('/one/data/card.png', 1200, 630,
          'Every local authority in England placed on four measures, achievement, attendance, staffing and money, with England marked')),
     dict(file='class/index.html', image=('/class/card.png', 1200, 630, 'Thirty figures standing in a row, some of them stepped forward')),
+    dict(file='imagine/index.html', image=('/imagine/card.png', 1200, 630, 'England drawn as dots, one for each secondary school, with 50 of them picked out')),
+    dict(file='likeness/index.html', image=('/likeness/card.png', 1200, 630, 'Every secondary school in England as a dot, placed so that schools with similar pupils sit together')),
     dict(file='progress-8/index.html', image=('/progress-8/card.png', 1200, 630,
          'Which subjects would count? The eight slots of Progress 8 today and as proposed, joined by lines')),
     dict(file='ask/index.html', image=('/assets/home/ask.png', 1200, 630,
