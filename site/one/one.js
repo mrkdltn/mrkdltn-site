@@ -216,12 +216,31 @@
   }
   const mid = l => { const s = l.slice().sort((a, b) => a - b), n = s.length; return n < 3 ? null : n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
   const groupLink = () => location.origin + '/one/' + url(P.id, st().l, P.ph).slice(5) + '#g=' + code(G);
-  const panel = () => `<details class="on-gp"${has() ? '' : ' open'}><summary>${has() ? 'Change your group' : 'Choose your group'}</summary><div class="on-gr">${Object.keys(RULE).filter(k => k !== 'ad' || P.ph === 'S').map(k => `<label><span>${RULE[k][0]}</span><select data-gr="${k}"><option value="">Any</option>${Object.entries(RULE[k][1]).map(([v, t]) => `<option value="${v}"${G.c[k] === v ? ' selected' : ''}>${t[0]}</option>`).join('')}</select></label>`).join('')}</div><div class="on-ga"><label for="on-gq">Add a school by name</label><input id="on-gq" type="search" autocomplete="off" placeholder="${P.ph === 'P' ? 'Primary' : 'Secondary'} school or town"><div id="on-gl"></div></div><p class="on-gn">Each choice is set against ${esc(P.n)}. Results are not among them, so a group cannot be picked for its results. It is kept in this browser only.</p><p class="on-gb"><button type="button" class="btn" data-g="link">Copy a link to this group</button><button type="button" class="btn" data-g="clear">Start again</button></p></details>`;
+  const panel = () => `<details class="on-gp"${has() ? '' : ' open'}><summary>${has() ? 'Change your group' : 'Choose your group'}</summary><div class="on-gr">${Object.keys(RULE).filter(k => k !== 'ad' || P.ph === 'S').map(k => `<label><span>${RULE[k][0]}</span><select data-gr="${k}"><option value="">Any</option>${Object.entries(RULE[k][1]).map(([v, t]) => `<option value="${v}"${G.c[k] === v ? ' selected' : ''}>${t[0]}</option>`).join('')}</select></label>`).join('')}</div><div class="on-ga"><label for="on-gq">Add a school by name</label><input id="on-gq" type="search" autocomplete="off" placeholder="${P.ph === 'P' ? 'Primary' : 'Secondary'} school or town"><div id="on-gl"></div></div><details class="on-gt"><summary>Paste a list, such as your official 50</summary><p>Schools can see their official 50 similar schools in Ofsted’s IDSR and on the DfE’s schools platform. Copy that list, URNs or names, and paste it here. It takes the place of any group you have set.</p><textarea id="on-gx" rows="4" spellcheck="false" aria-label="The schools on your list, by URN or name"></textarea><button type="button" class="btn" data-g="paste">Compare with this list</button><div id="on-gm" role="status"></div></details><p class="on-gn">Each choice is set against ${esc(P.n)}. Results are not among them, so a group cannot be picked for its results. It is kept in this browser only, and so is a list you paste.</p><p class="on-gb"><button type="button" class="btn" data-g="link">Copy a link to this group</button><button type="button" class="btn" data-g="clear">Start again</button></p></details>`;
   async function addList() {
     const q = $('#on-gq'), out = $('#on-gl'), w = words(q.value).split(' ').filter(Boolean); if (!w.length) { out.innerHTML = ''; return; } const v = q.value, N = await names(), m = await members(); if (!q.isConnected || q.value !== v) return;
     if (!N.w) N.w = N.n.map((n, i) => ' ' + words(n + ' ' + (N.la[i] < 0 ? '' : nm(N.las[N.la[i]])))); const inn = new Set(m.ix), hit = [];
     N.w.forEach((t, i) => { if (N.u[i] !== +P.id && !inn.has(i) && w.every(x => t.includes(' ' + x))) hit.push(i); }); hit.sort((a, b) => N.w[b].startsWith(' ' + words(v)) - N.w[a].startsWith(' ' + words(v)) || N.n[a].localeCompare(N.n[b]));
     out.innerHTML = hit.slice(0, 8).map(i => `<button type="button" data-ga="${N.u[i]}"><b>Add</b> ${esc(N.n[i])}<small>${N.la[i] < 0 ? '' : esc(nm(N.las[N.la[i]]))}</small></button>`).join('') || '<p>No other school by that name in this phase.</p>';
+  }
+  /* a pasted list: URNs anywhere in it, or names one to a line (with the local authority to tell two of a name apart). Only what matches a school here is kept. */
+  async function pasteList() {
+    const x = $('#on-gx'), raw = x.value, N = await names(), got = new Set(), lost = new Set(), twice = []; if (!x.isConnected) return;
+    if (!N.by) { N.by = new Map(); N.n.forEach((n, i) => { const w = words(n); N.by.set(w, (N.by.get(w) || []).concat(i)); }); }
+    let miss = 0; const all = raw.match(/(?<!\d)\d{6}(?!\d)/g) || [];
+    all.forEach(u => { if (+u === +P.id) return; N.at.has(+u) ? got.add(+u) : lost.add(u); });
+    if (!all.length) raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
+      const cell = [l, ...l.split('\t'), ...l.split(/[;,]/)].find(c => N.by.has(words(c))); if (!cell) { miss++; return; }
+      let f = N.by.get(words(cell)); if (f.length > 1) f = f.filter(i => N.la[i] >= 0 && (' ' + words(l) + ' ').includes(' ' + words(nm(N.las[N.la[i]])) + ' ')); if (f.length !== 1) twice.push(cell.trim()); else if (N.u[f[0]] !== +P.id) got.add(N.u[f[0]]);
+    });
+    const kind = P.ph === 'P' ? 'primary' : 'secondary', say = [];
+    if (!got.size) say.push(raw.trim() ? `No ${kind} school was found in that. Paste each school’s URN, the six-digit number, or its full name on a line of its own.` : 'Paste a list first.');
+    else say.push(`${got.size === 1 ? 'One school' : got.size + ' schools'} found and used.${got.size > MOST ? ` Only the first ${MOST} are compared.` : ''}`);
+    if (lost.size) say.push(`${lost.size === 1 ? 'One number is' : lost.size + ' numbers are'} not a ${kind} school listed here: ${[...lost].slice(0, 12).join(', ')}${lost.size > 12 ? ' and others' : ''}. A school that has closed or become an academy has a new number.`);
+    if (twice.length) say.push(`More than one school is called ${and([...new Set(twice)].slice(0, 6).map(esc))}. Use the URN, or put the local authority on the same line.`);
+    if (miss && got.size) say.push(`${miss === 1 ? 'One line' : miss + ' lines'} matched no school.`);
+    if (got.size) { G = blank(); G.add = [...got].slice(0, MOST); $('#on-gw').innerHTML = panel(); const d = $('.on-gp'); d.open = true; d.querySelector('.on-gt').open = true; $('#on-gx').value = raw; await changeG(); }
+    const m = $('#on-gm'); if (m) m.innerHTML = say.map(t => `<p>${t}</p>`).join(''); const b = $('[data-g="paste"]'); if (b) b.focus();
   }
   const changeG = () => { gOn = true; keepG(); const s = $('#on-near .on-gp summary'); if (s) s.textContent = has() ? 'Change your group' : 'Choose your group'; return near(); };
 
@@ -525,6 +544,7 @@
     if (b && b.dataset.gs) { gOn = b.dataset.gs === '1'; keepG(); document.querySelectorAll('[data-gs]').forEach(q => q.setAttribute('aria-pressed', q === b)); const w = $('#on-gw'); w.hidden = !gOn; if (gOn && !w.firstChild) w.innerHTML = panel(); near(); }
     if (b && b.dataset.ga) { const u = +b.dataset.ga; G.del = G.del.filter(q => q !== u); if (!G.add.includes(u)) G.add.push(u); $('#on-gq').value = ''; $('#on-gl').innerHTML = `<p role="status">Added ${esc(b.childNodes[1].textContent.trim())}.</p>`; $('#on-gq').focus(); changeG(); }
     if (b && b.dataset.gd) { const u = +b.dataset.gd; G.add = G.add.filter(q => q !== u); if (!G.del.includes(u)) G.del.push(u); changeG().then(() => { const q = $('#on-near .on-who summary'); if (q) q.focus(); }); }
+    if (b && b.dataset.g === 'paste') pasteList().catch(() => { $('#on-gm').innerHTML = '<p>The schools did not load. Please try again.</p>'; });
     if (b && b.dataset.g === 'clear') { G = blank(); keepG(); $('#on-gw').innerHTML = panel(); near(); $('#on-gw select').focus(); }
     if (b && b.dataset.g === 'link') { if (!has()) { b.textContent = 'Choose a group first'; } else navigator.clipboard.writeText(groupLink()).then(() => { b.textContent = 'Link copied'; }, () => { b.textContent = 'Could not copy'; }); setTimeout(() => { b.textContent = 'Copy a link to this group'; }, 2500); }
     if (b && b.dataset.ph) { const s = st(); go(url(s.p, s.l, b.dataset.ph)); }

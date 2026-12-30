@@ -35,6 +35,18 @@ let ok = 0, bad = 0; const T = (c, m) => { c ? ok++ : (bad++, console.log('FAIL'
     T(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), W + ' sideways');
     await p.click('[data-gs="0"]'); await rd(); T(/similar schools/.test(await h()), W + ' back to the 50');
     await p.click('[data-gs="1"]'); await p.evaluate(() => { document.querySelector('.on-gp').open = true; }); await p.click('[data-g=clear]'); await p.selectOption('[data-gr=w]', 'mi40'); await rd(); T(/too many/.test(await h()), W + ' too many: ' + await h());
+    /* a pasted list: this school's own 50 as URNs, then as names, then with things that are not schools */
+    const some = N.u.map((u, i) => i).filter(i => i !== me && i % 60 === 7).slice(0, 50), put = async t => { await p.evaluate(() => { document.querySelector('.on-gp').open = true; document.querySelector('.on-gt').open = true; }); await p.fill('#on-gx', t); await p.click('[data-g=paste]'); await rd(); return p.textContent('#on-gm'); };
+    await p.goto(O + '/one/?p=' + U); await p.waitForSelector('#on-near');
+    let m2 = await put('URN\tSchool\n' + some.map(i => N.u[i] + '\t' + N.n[i]).join('\n') + '\n' + U); T(/^50 schools found/.test(m2) && /50 schools chosen by name/.test(await p.textContent('.on-how')), W + ' 50 pasted: ' + m2);
+    T(await p.locator('#on-nd svg circle.dot').count() === some.filter(i => V[i] != null).length, W + ' a dot for each pasted'); T(await p.inputValue('[data-gr=w]') === '', W + ' rules put away');
+    { const k = await p.$eval('[data-g=paste]', q => { const z = getComputedStyle(q); return [z.color, z.backgroundColor]; }); T(k[0] !== k[1] && k[0] === 'rgb(255, 255, 255)', W + ' button can be read ' + k); }
+    await p.locator('.on-gp').screenshot({ path: `${out}/own_${W}_c.png` });
+    try { const v = await p.evaluate(async s => { if (!window.axe) (0, eval)(s); return (await axe.run('#on-near')).violations.map(q => q.id); }, require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')); T(!v.length, W + ' axe, list ' + v); } catch (e) { console.log('axe not run'); }
+    const one = some.filter(i => N.n.filter(n => n.toLowerCase() === N.n[i].toLowerCase()).length === 1).slice(0, 20); m2 = await put(one.map(i => N.n[i]).join('\r\n') + '\nNot a school at all'); T(m2.startsWith(one.length + ' schools found') && /One line matched no school/.test(m2), W + ' names: ' + m2);
+    const c = {}; N.n.forEach((n, i) => (c[n] = c[n] || []).push(i)); const tw = Object.keys(c).find(n => c[n].length > 1); m2 = await put(tw); T(/More than one school is called/.test(m2), W + ' same name: ' + m2);
+    m2 = await put('999999 <img src=x>'); T(/No secondary school was found/.test(m2) && /999999/.test(m2), W + ' nothing found: ' + m2); T((await p.textContent('.on-how')).startsWith(one.length + ' schools'), W + ' a bad list leaves the group alone');
+    T(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), W + ' sideways, list');
     T(!er.length, W + ' errors ' + er.join(' | '));
   }));
   await b.close(); console.log(ok + ' ok, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
