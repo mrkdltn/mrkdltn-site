@@ -3,6 +3,7 @@
   site/assets/home/dots.json    every secondary school as a point: its Attainment 8, its 50 similar schools'
                                 average, and its achievement grade where it has a report card
   site/assets/home/names.json   the same schools' names, in the same order, fetched only when a dot is pointed at
+  site/assets/home/open.json    the opening section's dots and England's outline (opening.py)
   site/assets/home/oe.json      which schools have an Ofsted Explorer page, for the home page's search; the few
                                 that the attendance search list lacks carry their name, town and postcode
 
@@ -138,7 +139,8 @@ def main(ks4, rc):
     know.main(ks4, rc)
     import parents
     parents.main()
-    figs = {'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
+    import opening
+    figs = {**opening.main(), 'find': findings.first(), 'find-n': f'{len(findings.F):,}', 'dots-n': f'{n:,}', 'secondaries': f'{len(ks4):,}',
             **week_figures(rc), **attendance_figures(), **curriculum_figures(),
             **grade_figures(rc)}
     stamp(figs)

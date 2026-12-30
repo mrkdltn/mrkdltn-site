@@ -272,12 +272,11 @@ def card(st):
     return '<div class="pc %s %s">%s</div>' % (st.get('side', 'left'), st['tone'], ''.join(out))
 
 
-TRY = [('/attendance/group/?k=a&id=E08000035', 'Leeds'), ('/attendance/group/?k=y&id=cornwall', 'Cornwall'),
-       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random'),
+TRY = [('/one/?p=random', 'A school at random'), ('/one/?p=E08000035', 'Leeds'), ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'),
        ('/guess/', 'Today’s Educated Guess'), ('/year/2026/', '2026 in twelve charts'),
        ('/policy/', 'What changes when')]          # the daily game had no way in from the first screen (docs/ux-tasks-2026-12.md, T8)
 KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', 'Expected standard'),
-       ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement'), ('#5E78A8', 'No report card yet')]
+       ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement')]
 
 
 def mine():
@@ -287,9 +286,9 @@ def mine():
 
 
 def hero():
-    """England as dots, by achievement grade: a map, lifted by results, or a chart (site/assets/look/look.js), and one search."""
+    """The opening: one search, then every inspected secondary school beside its 50 similar schools, as a hill that turns into
+    a map with height (site/assets/look/opening.js; its data and sentence are written by scripts/home/opening.py on every build)."""
     return """<section class="front midnight" id="front">
-  <div class="lk-map" id="hc"><canvas aria-label="Every secondary school in England, as a map, lifted by results, or as a chart" role="img"></canvas><span class="tip" hidden></span></div>
   <div class="wrap front-in">
     <p class="role"><a href="/about/">Secondary principal in the West Midlands</a></p>
     <h1>Schools, led and read by the evidence.</h1>
@@ -302,20 +301,28 @@ def hero():
       <p class="mine-ask"><button type="button" id="mine-ask-b">Choose your school or area</button> <span>This page will then open with its latest figures.</span></p>
       <p class="mine-stop"><button type="button" id="mine-stop-b">Back to the full search</button></p>
     </div>
-    <div class="lk night t2 noprint"><div class="st" role="group" aria-label="Show the schools"><button type="button">On the map</button><button type="button">Lifted by results</button><button type="button">As a chart</button></div></div>
-    <p class="field-key"><span>Ofsted achievement grade</span>%s</p>
-    <p class="field-src">%s secondary schools. DfE, Attainment 8, 2025/26 (provisional); Ofsted report cards to %s.</p>
   </div>
-</section>""" % (icon('search'), ' '.join('<a%s href="%s">%s</a>' % ('' if t in ('Leeds', 'A school at random') else ' class="big"', h.replace('&', '&amp;'), t) for h, t in TRY),
-                 ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('dots-n'), HM('cards-to'))
+  <div class="op" id="op">
+    <div class="wrap op-h">
+      <div class="op-fd" aria-live="polite"><p data-v="hill">%s</p><p data-v="map" hidden>Above the map, results higher than the 50 similar schools. Below it, lower. <span>Drag to turn it.</span></p></div>
+      <div class="lk night op-sw noprint"><div class="st" role="group" aria-label="Show the schools"><button type="button" data-v="hill" aria-pressed="true">As a hill</button><button type="button" data-v="map" aria-pressed="false">On the map</button></div></div>
+    </div>
+    <canvas role="img" aria-label="Every secondary school with a report card, as a dot"></canvas><div class="tip" hidden></div>
+  </div>
+  <div class="wrap op-f">
+    <p class="field-key"><span>Ofsted achievement grade</span>%s</p>
+    <p class="field-src">%s secondary schools with a report card and results. DfE, Attainment 8, 2025/26 (provisional); Ofsted report cards, inspections to %s. Similar schools: the 50 most like each school in the pupils it takes. Press a school to open it.</p>
+  </div>
+</section>""" % (icon('search'), ' '.join('<a%s href="%s">%s</a>' % (' class="rnd"' if t == 'A school at random' else '' if t == 'Leeds' else ' class="big"', h.replace('&', '&amp;'), t) for h, t in TRY),
+                 HM('open-fd'), ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('open-n'), HM('open-to'))
 
 
 def doors():
     """The three Explorers, the Ofsted Explorer first and largest, each with one figure stamped at build."""
     return """<section class="wrap doors" id="tools" aria-label="The Explorers">
-  <a class="d1" href="/explorer/"><h2>Ofsted Explorer</h2><p>Any school’s report card, results, attendance and intake, beside schools like it.</p><span class="pic"><span class="stk" aria-hidden="true">%s</span><small>Achievement grades at %s secondary schools</small></span></a>
-  <a href="/attendance/"><h2>Attendance Explorer</h2><p>Absence for any school or area, day by day.</p><span class="pic"><b>%s</b><small>of secondary sessions missed this school year, to %s</small></span></a>
-  <a href="/curriculum/"><h2>Curriculum Explorer</h2><p>The draft curriculum beside today’s, every subject.</p><span class="pic"><b>%s</b><small>of the draft’s key stage 3 English carries over or reworks today’s</small></span></a>
+  <a class="d1" href="/one/"><h2>Any place, through any lens</h2><p>From England to a single school: Ofsted’s areas, staffing, places and money.</p><span class="pic"><span class="stk" aria-hidden="true">%s</span><small>Achievement grades at %s secondary schools</small></span></a>
+  <a href="/one/?p=E92000001&amp;l=attendance"><h2>Attendance</h2><p>Absence for any school or area, day by day.</p><span class="pic"><b>%s</b><small>of secondary sessions missed this school year, to %s</small></span></a>
+  <a href="/curriculum/"><h2>Curriculum</h2><p>The draft curriculum beside today’s, every subject.</p><span class="pic"><b>%s</b><small>of the draft’s key stage 3 English carries over or reworks today’s</small></span></a>
 </section>""" % (HM('ach-bar'), HM('ach-n'), HM('abs-now'), HM('abs-to'), HM('cur-eng'))
 
 
@@ -440,7 +447,7 @@ def page():
 <meta property="og:title" content="Mark Dalton">
 <meta property="og:description" content="Schools, led and read by the evidence. Writing and open tools on school accountability in England.">
 <meta name="theme-color" content="#0B1A2E">
-<link rel="preload" href="/assets/fonts/hanken-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/mine.js" as="script">
 %s
 <link rel="stylesheet" href="/assets/site.css">
@@ -478,6 +485,7 @@ def page():
 <script src="/assets/front.js" defer></script>
 <script src="/assets/finding.js" defer></script>
 <script src="/assets/look/look.js" defer></script>
+<script src="/assets/look/opening.js" defer></script>
 </body>
 </html>
 ''' % (LINKEDIN, LINKEDIN)
