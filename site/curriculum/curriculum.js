@@ -825,7 +825,7 @@
     // sizes: dumbbell
     const host = $('cc-size'), W = width(host), list = IDX.families.slice().sort((a, b) => b.d.n - a.d.n);
     X.put('cc-size', () => ({cols: [{t: 'Subject'}, cnt('Statements today'), cnt('Statements in the draft')], rows: list.map((f) => ({me: f.key === st.s, cells: [f.name, f.c.n || null, f.d.n]})), note: 'A dash means the subject has no programme of study today.'}));
-    const L = Math.min(190, W * 0.38), R = 40, rh = 30, H = rh * list.length + 30, max = Math.max(...list.map((f) => Math.max(f.d.n, f.c.n)));
+    const L = Math.min(W < 500 ? 190 : 260, W * 0.38), R = 40, rh = 30, H = rh * list.length + 30, max = Math.max(...list.map((f) => Math.max(f.d.n, f.c.n)));
     const s = svg(host, W, H), x = (v) => L + (W - L - R) * v / max;
     niceTicks(max).forEach((t) => { el('line', {x1: x(t), x2: x(t), y1: 0, y2: H - 22, stroke: '#EEF1F5'}, s); text(s, x(t), H - 6, n0(t), {'text-anchor': 'middle'}); });
     list.forEach((f, i) => {

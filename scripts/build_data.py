@@ -546,6 +546,9 @@ def main():
     import home_data
     home_data.main(ks4, rc)
 
+    import build_embeds        # one chart of a tool, for a frame on another site: copies of the tools' own pages
+    build_embeds.main()
+
     # share cards for the main site, then fail the build if any page lacks its share tags
     import site_meta
     import check_meta

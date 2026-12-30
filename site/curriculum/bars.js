@@ -19,11 +19,16 @@
     return c;
   }
 
+  // Embed (30 December 2026): the chart as a frame for another site, at /embed/ + this page's own address (scripts/build_embeds.py)
+  const embedAt = (id) => (/^\/curriculum\/(gcse\/|threads\/)?$/.test(location.pathname) ? () => { const u = new URL(location.href); u.pathname = '/embed' + u.pathname; u.hash = ''; u.searchParams.set('card', id); return u.toString(); } : null);
+
   function make(page) {
     const all = {}; redraw = page.redraw;
     const h2 = (at) => () => at.closest('section').querySelector('h2').textContent;
+    const own = document.documentElement.dataset.embed;
     return {
       add(id, name, o) {
+        if (own === id) window.MDembedSay = page.title;
         o = o || {}; const at = $(o.host || id), fig = document.createElement('div'); fig.className = 'cc-fig'; at.before(fig);
         const key = at.nextElementSibling; fig.append(at); if (key && key.classList.contains('cc-key')) fig.append(key);
         const png = async () => {
@@ -31,7 +36,7 @@
           try { return await window.AXtools.savePng(at.closest('section'), {title: page.title(), source: 'Source: ' + (o.source || page.source)() + ' ' + (page.say || SAY), brand: {label: 'CURRICULUM EXPLORER', site: 'mrkdltn.com/curriculum', file: 'curriculum'},
             nodes: o.draw ? [extra] : [...extra.querySelectorAll('.cc-pair, .cc-chart, .cc-key')].filter((n) => !n.parentNode.closest('.cc-pair'))}); } finally { extra.remove(); }
         };
-        all[id] = window.MDchart.mount({host: fig, name, file: page.file, title: h2(at), source: o.source || page.source, about: page.links, hide: o.hide, redraw: page.redraw, images: {PNG: png}, print: () => window.CCprint && window.CCprint(at.closest('section'))});
+        all[id] = window.MDchart.mount({host: fig, name, file: page.file, title: h2(at), source: o.source || page.source, about: page.links, hide: o.hide, redraw: page.redraw, images: {PNG: png}, embed: embedAt(id), print: () => window.CCprint && window.CCprint(at.closest('section'))});
       },
       list(id, name, o) { const at = $(id); all[id] = window.MDchart.mount({host: $(o.after) || at, from: at, data: o.data, name, file: page.file, source: o.source || page.source, about: o.links || page.links}); },
       csv(name, t) { window.MDchart.csv(name + ' ' + page.file(), t, page.source()); },

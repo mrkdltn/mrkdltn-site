@@ -79,7 +79,11 @@
       const cv = el('canvas'); cv.width = o.w * k; cv.height = o.h * k; const x = cv.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
       save(await new Promise((r) => cv.toBlob(r, 'image/png')), fname(cfg, 'png')); return true; };
     if (kinds.includes('SVG')) images.SVG = async () => { const f = await figure(cfg); if (!f) return false; const o = await compose(cfg, f); save(new Blob([o.str], {type: 'image/svg+xml'}), fname(cfg, 'svg')); return true; };
-    const X = MDchart.mount({host, name: cfg.name, images, hide: cfg.hideAlso || [], redraw: cfg.onChart, switch: !cfg.noTable,
+    // Embed (30 December 2026): the chart as a frame for another site, with this school and the choices on screen (scripts/build_embeds.py)
+    const embed = () => { const s = school(), p = dash.params(), q = new URLSearchParams(); if (!s) return ''; ['x', 'area', 'phase', 'area2', 'meas'].forEach((k) => { if (p[k]) q.set(k, p[k]); }); q.set('urn', s.urn); return window.location.origin + '/embed/explorer/school/?card=' + cfg.name + '#' + q; };
+    if (document.documentElement.dataset.embed === cfg.name) window.MDembedSay = () => { const s = school(); return cfg.noSchool || !s ? cfg.title() : s.name + ' · ' + cfg.title(); };
+    if (document.documentElement.dataset.embed === cfg.name) (cfg.hideAlso || []).forEach((k) => { if (k) k.dataset.exhibitKey = cfg.name; });
+    const X = MDchart.mount({host, name: cfg.name, images, embed: kinds.includes('PNG') ? embed : null, hide: cfg.hideAlso || [], redraw: cfg.onChart, switch: !cfg.noTable,
       title: () => (last && last.caption) || cfg.title(), source,
       about: {text: 'About this data', href: '/explorer/data/'},
       stem: () => fname(cfg, 'csv').replace(/\.csv$/, ''),

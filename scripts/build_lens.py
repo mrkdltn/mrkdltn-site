@@ -1,5 +1,5 @@
 """The unified view's data (/one/): data/raw/lens/ and the report cards, cut into small files under site/one/data/."""
-import collections, glob, gzip, json, os
+import collections, csv, glob, gzip, json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 RAW, OUT, OE = (os.path.join(ROOT, *p) for p in (('data', 'raw', 'lens'), ('site', 'one', 'data'), ('site', 'explorer', 'data')))
 SHARDS = 256          # the same number is in site/one/one.js
@@ -170,10 +170,16 @@ def main():
     dump('core.json', {'names': names, 'dist': A['dist'], 'last': last, 'src': A['src'], 'heads': heads})
     card(heads, last)
     las = sorted(z for z in names if names[z][1] == 'la')
+    GEO = {r['urn']: (int(r['e']), int(r['n'])) for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'raw', 'attendance', 'school_geo.csv'), encoding='utf-8')) if r['e'] and r['n']}
+    SELECT = {r['urn'] for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'raw', 'ks4_model_v3.csv'), encoding='utf-8')) if r['selective'].lower() == 'selective'}
     # the 50 similar schools: names once for each phase, then a file for each measure, fetched when it is looked at
     for p, ks in (('S', ('a8', 'em5', 'abs2', 'pa2', 'susp', 'ppp', 'sup', 'ehc', 'ptr', 'stay', 'nff')), ('P', ('rwm', 'read', 'writ', 'mat', 'abs2', 'pa2', 'ppp', 'sup', 'ehc', 'ptr', 'stay', 'nff'))):
         us = sorted((u for u in S if S[u]['p'] == p), key=int)
         dump(f'near/{p}.json', {'u': [int(u) for u in us], 'n': [S[u]['n'] for u in us], 'la': [las.index(S[u]['la']) if S[u]['la'] in las else -1 for u in us], 'las': las})
+        at = {'e': [GEO.get(u, (None, None))[0] for u in us], 'n': [GEO.get(u, (None, None))[1] for u in us], 'sz': [(S[u].get('pl') or [None] * 3)[2] for u in us]}          # for a reader's own group: where (100 m on the National Grid) and how many pupils
+        if p == 'S':
+            at['sel'] = [1 if u in SELECT else 0 for u in us]
+        dump(f'near/{p}_at.json', at)
         for k in ks:
             dump(f'near/{p}_{k}.json', [(S[u]['v'].get(k) or [None])[0] for u in us])
     # where the page opens: a secondary school with a report card, results and similar schools, picked at random
