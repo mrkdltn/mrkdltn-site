@@ -85,6 +85,16 @@ def main():
         for z, t in d['v'].items():
             if z in area and z in names:
                 area[z].setdefault('P', {})[k] = t
+    W = json.load(open(os.path.join(RAW, 'more.json')))          # neighbourhoods, class sizes and children outside school (fetch_lens_more.py)
+    for k, v in W['v'].items():
+        k, ps = (k[:-1], k[-1]) if k[-1] in 'PS' else (k, 'PS')
+        last[k] = 2025
+        for z, t in v.items():
+            for p in ps:
+                area.setdefault(z, {}).setdefault(p, {})[k] = t
+    for p in 'PS':
+        v = sorted(W['nb'][u][0] for u, r in S.items() if r['p'] == p and u in W['nb'])
+        A['dist'][p]['idaci'] = [round(v[min(len(v) - 1, int(len(v) * q))], 5) for q in (.02, .1, .25, .5, .75, .9, .98)] + [len(v)]
     R = json.load(open(os.path.join(RAW, 'results.json'), encoding='utf-8'))          # primary results: the DfE's own figure for an area
     for z, ys in R['P'].items():
         if z in names:
@@ -100,6 +110,10 @@ def main():
     for k, n, s in (('gld', 'Early years foundation stage profile, 2025/26', 'early-years-foundation-stage-profile-results'), ('ph', 'Phonics screening check, 2025/26', 'phonics-screening-check-attainment'),
                     ('mtc', 'Multiplication tables check, 2025/26', 'multiplication-tables-check-attainment')):          # three releases on three days, for What changed here
         A['src'][k] = [n, E[k]['pub'], 'https://explore-education-statistics.service.gov.uk/find-statistics/' + s]
+    ees = 'https://explore-education-statistics.service.gov.uk/find-statistics/'
+    A['src'].update(imd=['English Indices of Deprivation 2025, MHCLG', '2025-10-30', 'https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025'], cls=['Schools, pupils and their characteristics: class sizes, 2025/26', '2026-06-04', ees + 'school-pupils-and-their-characteristics'],
+                    ehe=['Elective home education, autumn term 2025/26', '2026-01-15', ees + 'elective-home-education'], cme=['Children missing education, autumn term 2025/26', '2026-01-15', ees + 'children-missing-education'],
+                    nnk=['Participation in education, training and NEET age 16 to 17, 2025/26', '2026-07-02', ees + 'participation-in-education-training-and-neet-age-16-to-17-by-local-authority'])
     A['src']['card'] = ['Ofsted report cards published since November 2025', None, 'https://reports.ofsted.gov.uk/']
     shard, inside, tally = collections.defaultdict(dict), collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
     SIM, SIZE, OWN, WAS, JOINED = explorers()
@@ -115,6 +129,8 @@ def main():
                 r['t'][m] = [2024, [v, r['v'][m][0]]]
         if u in JOINED:
             r['tr'] = JOINED[u]
+        if u in W['nb']:
+            r['nb'] = W['nb'][u][1:2] + W['nb'][u][3:]; r['v']['idaci'] = [W['nb'][u][0], None]          # the tenth overall, then for each of the seven domains
         r['k'] = SIZE.get(u, r.get('k', 0))
         c = C.get(u)
         if c:
@@ -132,6 +148,8 @@ def main():
         heads[z] = {p: {k: v.get('h', v.get(str(last.get(k)))) for k, v in m.items() if k in last and isinstance(v, dict)} for p, m in d.items()}
         o = {p: m for p, m in d.items()}
         o['cards'] = {p: {k: [sum(c.values()), dict(c)] for k, c in q.items() if sum(c.values()) >= 10} for p, q in tally[z].items()}
+        if z in W['tenths']:
+            o['nb'] = W['tenths'][z]
         if names[z][1] == 'la':
             o['in'] = sorted(inside[z], key=lambda r: r[1].lower())
         dump(f'a/{z}.json', o)

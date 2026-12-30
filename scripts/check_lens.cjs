@@ -1,7 +1,7 @@
 /* Uses the unified view (/one/) as a visitor would, at 1,300 and 375 px: node scripts/check_lens.cjs [address]. Needs playwright and @axe-core/playwright. */
 const req = m => { try { return require(m); } catch { return require(require('path').join(process.env.LENS_MODULES || '', m)); } };
 const { chromium } = req('playwright'), Axe = (m => m.default || m)(req('@axe-core/playwright')), B = process.argv[2] || 'http://127.0.0.1:8767';
-const LN = ['all', 'achievement', 'curriculum', 'attendance', 'inclusion', 'personal', 'leadership', 'early', 'post16', 'staffing', 'places', 'money', 'changes', 'similar', 'about'];
+const LN = ['all', 'achievement', 'curriculum', 'attendance', 'inclusion', 'personal', 'leadership', 'early', 'post16', 'staffing', 'classes', 'places', 'money', 'neighbourhood', 'outside', 'changes', 'similar', 'about'];
 const PL = ['E92000001', 'E12000005', 'E08000026', 'E06000053', 'E09000001', '137181', '100000', '117823', '148585'];
 (async () => {
   const b = await chromium.launch(); let ok = 0; const bad = [], t = (c, m) => c ? ok++ : bad.push(m);

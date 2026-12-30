@@ -108,3 +108,12 @@ main.on{--ink:#0B1A2E;--ink2:#33405A;--mut:#55627A;--line:#D8DDE5;--ver:#2F6F66;
 .on-gr{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 26px}
 .on-gr li{display:grid;grid-template-columns:18px 1fr;gap:0 10px;align-items:center}.on-gr li>span{grid-column:2;color:var(--ink2)}.on-gr i{width:18px;height:18px;flex:none}
 @media(max-width:760px){.on-chg li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.on-chg .n{grid-column:1/-1}.on-chg svg{grid-column:2;grid-row:3;justify-self:end}.on-chg .f{grid-column:1;grid-row:2}.on-chg .c{grid-column:1;grid-row:3}.on-gr{grid-template-columns:1fr}}
+/* ten steps, from the most deprived tenth of small areas to the least */
+.on-ten{display:grid;grid-template-columns:minmax(170px,280px) minmax(0,1fr) 170px;grid-auto-flow:dense;gap:6px 18px;align-items:center;font-size:16px}
+.on-ten>span{grid-column:1}.on-ten>b{grid-column:3;font-weight:550}.on-ten .all,.on-ten .all+b{font-weight:650}
+.on-ten>p{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin:0;font-size:15px;color:var(--mut)}.on-ten>p i{font-style:normal;grid-column:2;grid-row:1}.on-ten>p i+i{justify-self:end}
+.on-ten>div{grid-column:2;display:grid;grid-template-columns:repeat(10,1fr);gap:2px}.on-ten>div i{height:26px;background:#E9EDF2;display:flex;align-items:center;justify-content:center}
+.on-ten svg{width:18px;height:18px}
+@media(max-width:640px){.on-ten{grid-template-columns:1fr auto;grid-auto-flow:row;gap:2px 12px}.on-ten>b{grid-column:2}.on-ten>p,.on-ten>div{grid-column:1/-1}.on-ten>p i{grid-column:1/-1}.on-ten>div{margin-bottom:10px}}
+/* wide screens: every lens in view at once, the group's name beside its lenses */
+@media(min-width:1200px){#on-lens{flex-wrap:wrap;gap:0 20px;padding-top:4px;overflow:visible}.on-g{display:flex;align-items:baseline;gap:12px}.on-g>b{height:auto}.on-g:first-child>b{display:none}.on-g+.on-g{padding-left:20px}.on-g:nth-child(3){border-left:0;padding-left:0}.on-g a{padding:7px 0 7px}}
