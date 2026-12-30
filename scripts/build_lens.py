@@ -32,16 +32,18 @@ def dump(p, o):
 def explorers():
     """{urn: {measure: figure for its similar schools}} {urn: how many} and each school's own absence, as the two Explorers show them. A chart and a headline on one page
     must not differ, and pooling the group again here did (by up to 4 points for a primary: the Explorer averages the 50 schools, this pooled pupils)."""
-    o, k, own, was, joined = collections.defaultdict(dict), {}, {}, {}, {}          # was: the same two terms a year earlier; joined: its trust and the month it joined
+    o, k, own, was, joined, near = collections.defaultdict(dict), {}, {}, {}, {}, {}          # near: which schools they are; was: the same two terms a year earlier; joined: its trust and the month it joined
     d = json.load(open(os.path.join(OE, 'ks4.json'), encoding='utf-8'))['data']
     for i, u in enumerate(d['urn']):
         for m, c in (('a8', 'ss_mean'), ('em5', 'em5_ss')):
             if d[c][i] is not None:
                 o[str(u)][m] = d[c][i]; k[str(u)] = 50
+    for f in glob.glob(os.path.join(OE, 'nn', '*.json')):
+        near.update((u, [int(q) for q in v]) for u, v in json.load(open(f, encoding='utf-8')).items() if u in k)
     for f in glob.glob(os.path.join(OE, 'ks2', '[0-9]*.json')):
         for u, r in json.load(open(f, encoding='utf-8')).items():
             if r.get('ss'):
-                o[u]['rwm'] = r['ss'][0]; k[u] = len(r['nn'])
+                o[u]['rwm'] = r['ss'][0]; k[u] = len(r['nn']); near[u] = [q[0] for q in r['nn']]
                 o[u].update({m: r[c] for m, c in (('read', 'srd'), ('writ', 'swr'), ('mat', 'sma')) if r.get(c) is not None})
     for f in glob.glob(os.path.join(ROOT, 'site', 'attendance', 'data', 'sch', '*.json')):
         for u, r in json.load(open(f, encoding='utf-8')).items():
@@ -56,7 +58,7 @@ def explorers():
                     was[u] = {'abs2': round(b[1] / 100, 6), 'pa2': round(b[3] / 100, 6)}
             if r.get('tname') and r.get('tj'):
                 joined[u] = [r['tname'], r['tj']]
-    return o, k, own, was, joined
+    return o, k, own, was, joined, near
 
 
 def card(heads, last):
@@ -95,6 +97,12 @@ def main():
     for p in 'PS':
         v = sorted(W['nb'][u][0] for u, r in S.items() if r['p'] == p and u in W['nb'])
         A['dist'][p]['idaci'] = [round(v[min(len(v) - 1, int(len(v) * q))], 5) for q in (.02, .1, .25, .5, .75, .9, .98)] + [len(v)]
+    DD = json.load(open(os.path.join(RAW, 'double.json')))          # disadvantage and special educational needs together (fetch_double.py)
+    last['both'] = last['fsen'] = 2025
+    for z, d in DD.items():
+        for p, t in d.items():
+            if 'who' in t and z in names:
+                area.setdefault(z, {}).setdefault(p, {}).update(both={'2025': t['who'][0]}, fsen={'2025': t['fsm'][0]})
     R = json.load(open(os.path.join(RAW, 'results.json'), encoding='utf-8'))          # primary results: the DfE's own figure for an area
     for z, ys in R['P'].items():
         if z in names:
@@ -114,9 +122,11 @@ def main():
     A['src'].update(imd=['English Indices of Deprivation 2025, MHCLG', '2025-10-30', 'https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025'], cls=['Schools, pupils and their characteristics: class sizes, 2025/26', '2026-06-04', ees + 'school-pupils-and-their-characteristics'],
                     ehe=['Elective home education, autumn term 2025/26', '2026-01-15', ees + 'elective-home-education'], cme=['Children missing education, autumn term 2025/26', '2026-01-15', ees + 'children-missing-education'],
                     nnk=['Participation in education, training and NEET age 16 to 17, 2025/26', '2026-07-02', ees + 'participation-in-education-training-and-neet-age-16-to-17-by-local-authority'])
+    A['src'].update(dd=['Special educational needs in England: free school meals by type of provision, January 2026', '2026-06-11', ees + 'special-educational-needs-in-england'],
+                    ddP=['Key stage 2 attainment by disadvantage and SEN, 2025/26 revised', '2026-12-10', ees + 'key-stage-2-attainment'], ddS=['Key stage 4 performance by disadvantage and SEN, 2025/26 provisional', '2026-10-15', ees + 'key-stage-4-performance'])
     A['src']['card'] = ['Ofsted report cards published since November 2025', None, 'https://reports.ofsted.gov.uk/']
     shard, inside, tally = collections.defaultdict(dict), collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
-    SIM, SIZE, OWN, WAS, JOINED = explorers()
+    SIM, SIZE, OWN, WAS, JOINED, NEAR = explorers()
     for u, r in S.items():
         for m, v in SIM.get(u, {}).items():
             if m in r['v']:
@@ -132,6 +142,8 @@ def main():
         if u in W['nb']:
             r['nb'] = W['nb'][u][1:2] + W['nb'][u][3:]; r['v']['idaci'] = [W['nb'][u][0], None]          # the tenth overall, then for each of the seven domains
         r['k'] = SIZE.get(u, r.get('k', 0))
+        if u in NEAR:
+            r['nn'] = NEAR[u]
         c = C.get(u)
         if c:
             r['card'] = c
@@ -148,6 +160,8 @@ def main():
         heads[z] = {p: {k: v.get('h', v.get(str(last.get(k)))) for k, v in m.items() if k in last and isinstance(v, dict)} for p, m in d.items()}
         o = {p: m for p, m in d.items()}
         o['cards'] = {p: {k: [sum(c.values()), dict(c)] for k, c in q.items() if sum(c.values()) >= 10} for p, q in tally[z].items()}
+        if z in DD:
+            o['dd'] = DD[z]
         if z in W['tenths']:
             o['nb'] = W['tenths'][z]
         if names[z][1] == 'la':
@@ -156,6 +170,14 @@ def main():
     dump('core.json', {'names': names, 'dist': A['dist'], 'last': last, 'src': A['src'], 'heads': heads})
     card(heads, last)
     las = sorted(z for z in names if names[z][1] == 'la')
+    # the 50 similar schools: names once for each phase, then a file for each measure, fetched when it is looked at
+    for p, ks in (('S', ('a8', 'em5', 'abs2', 'pa2', 'susp', 'ppp', 'sup', 'ehc', 'ptr', 'stay', 'nff')), ('P', ('rwm', 'read', 'writ', 'mat', 'abs2', 'pa2', 'ppp', 'sup', 'ehc', 'ptr', 'stay', 'nff'))):
+        us = sorted((u for u in S if S[u]['p'] == p), key=int)
+        dump(f'near/{p}.json', {'u': [int(u) for u in us], 'n': [S[u]['n'] for u in us], 'la': [las.index(S[u]['la']) if S[u]['la'] in las else -1 for u in us], 'las': las})
+        for k in ks:
+            dump(f'near/{p}_{k}.json', [(S[u]['v'].get(k) or [None])[0] for u in us])
+    # where the page opens: a secondary school with a report card, results and similar schools, picked at random
+    dump('open.json', [int(u) for u, r in S.items() if r['p'] == 'S' and len((r.get('card') or [0, {}])[1]) > 5 and 'nn' in r and (r['v'].get('a8') or [None])[0] is not None])
     dump('list.json', {'la': las, 's': [[int(u), r['n'], las.index(r['la']) if r['la'] in las else -1, r['p']] for u, r in sorted(S.items(), key=lambda q: q[1]['n'])]})
     print('unified view:', len(S), 'schools,', len(heads), 'areas')
 

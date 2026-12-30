@@ -127,8 +127,8 @@
   /* ---------- address ---------- */
   function stamp() {
     const q = new URLSearchParams();
-    q.set('s', st.s); q.set('ks', st.ks); if (st.y) q.set('y', st.y); if (st.part) q.set('p', st.part);
-    history.replaceState(null, '', location.pathname + '?' + q.toString()); packLink();
+    q.set('s', st.s); q.set('ks', st.ks); if (st.y) q.set('y', st.y); if (st.part) q.set('p', st.part); if (st.tab !== 'overview') q.set('tab', st.tab);
+    history.replaceState(null, '', location.pathname + '?' + q.toString()); packLink(); keep();
   }
   /* the subject pack, for one key stage at a time */
   function packLink() {
@@ -138,36 +138,22 @@
   }
 
   /* ---------- sections: one scrolling page, with a menu that travels and shows where you are ---------- */
+/* one view at a time, chosen from the bar, as Explore's lenses are (Mark, 30 December 2026). The address keeps it as tab=. */
+  const navH = () => ($('cl-bar').parentNode.offsetHeight || 48);
+  const keep = () => { try { sessionStorage.setItem('cc-at', location.search); } catch (e) { /* private window */ } };          // so the bar on Threads, GCSE and the rest leads back to the subject just read; gone when the tab closes
+  const viewOf = (k) => TABS.some((t) => t[0] === k) ? k : 'overview';
+  function view(k, push) {
+    st.tab = viewOf(k); $('cc-main').dataset.view = st.tab; drill(null);
+    document.querySelectorAll('#cl-bar a[data-k]').forEach((a) => { if (a.dataset.k === st.tab) { a.setAttribute('aria-current', 'true'); const p = $('cl-bar'), x = a.getBoundingClientRect(), y = p.getBoundingClientRect(); if (x.left < y.left || x.right > y.right) p.scrollLeft += x.left - y.left - 16; } else a.removeAttribute('aria-current'); });
+    if (push) { const q = new URLSearchParams(location.search); if (st.tab === 'overview') q.delete('tab'); else q.set('tab', st.tab); history.pushState(null, '', location.pathname + (q.toString() ? '?' + q : '')); keep(); }
+    if (D) draw();
+  }
+  function jump(k) { view(k, true); const top = $('cc-main').getBoundingClientRect().top + scrollY - navH(); if (scrollY > top) scrollTo(0, top); }
   function sectionsNav() {
-    const host = $('cc-tabs');
-    TABS.forEach(([k, label]) => {
-      const first = document.querySelector(`#cc-main section[data-tab="${k}"]`); if (!first) return;
-      first.id = first.id || 'sec-' + k;
-      const a = document.createElement('a'); a.href = '#sec-' + k; a.textContent = label; a.dataset.k = k;
-      a.addEventListener('click', (e) => { e.preventDefault(); jump(k); });
-      host.appendChild(a);
-    });
-    const c = document.createElement('a'); c.href = CONSULT; c.className = 'cc-consult-link'; c.target = '_blank'; c.rel = 'noopener';
-    c.textContent = `Consultation closes ${CLOSES} \u2197`; host.appendChild(c);
-    let tick = null;
-    addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = null; spy(); }); }, {passive: true});
+    document.querySelectorAll('#cl-bar a[data-k]').forEach((a) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); jump(a.dataset.k); }));
+    addEventListener('popstate', () => { const q = new URLSearchParams(location.search), s0 = st.s; Object.assign(st, {s: q.get('s') || 'english', ks: q.get('ks') || 'KS3', y: q.get('y') || '', part: q.get('p') || ''}); $('cc-subj').value = st.s; view(q.get('tab')); if (st.s !== s0 || q.get('ks')) load(); });
+    const old = /^#sec-([a-z]+)$/.exec(location.hash); view(old ? old[1] : st.tab);          // older links to a section open the view that holds it
   }
-  const navH = () => ($('cc-tabs').closest('nav').offsetHeight || 48);
-  function jump(k) {
-    const sec = document.querySelector(`#cc-main section[data-tab="${k}"]`); if (!sec) return;
-    scrollTo({top: sec.getBoundingClientRect().top + scrollY - navH() - 8, behavior: 'smooth'});
-  }
-  function spy() {
-    const off = navH() + 40;
-    let cur = TABS[0][0];
-    document.querySelectorAll('#cc-main section[data-tab]').forEach((x) => { if (!x.hidden && x.getBoundingClientRect().top - off <= 0) cur = x.dataset.tab; });
-    document.querySelectorAll('#cc-tabs a[data-k]').forEach((a) => {
-      const on = a.dataset.k === cur; if (a.classList.contains('on') === on) return;
-      a.classList.toggle('on', on);
-      if (on) { const p = a.parentNode; if (a.offsetLeft < p.scrollLeft || a.offsetLeft + a.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollTo({left: a.offsetLeft - 16, behavior: 'smooth'}); }
-    });
-  }
-
   /* ---------- controls ---------- */
   function controls() {
     const sel = $('cc-subj');
@@ -308,7 +294,7 @@
     else if (!F.c.length) h = `${subjName()} has no ${ksLabel()} in today’s curriculum: the draft adds ${n0(F.d.length)} statements there`;
     else if (!F.d.length) h = `The draft has no ${subjIn()} ${atStage()}`;
     else h = `${Math.round(share)}% of the draft’s ${st.part ? (partName() === 'English' ? 'English' : partName().toLowerCase()) : subjIn()} ${atStage()} carries over or reworks today’s curriculum`;
-    $('cc-h1').textContent = h;
+    $('cc-h1').textContent = `${st.part ? cap(partName()) : subjName()}${st.ks === 'all' ? '' : ' ' + atStage()}`; $('cc-sub').textContent = h + '.'; $('cl-at').textContent = stageNum();
     // the draft's own page for this subject and stage: key stages 3 and 4 are ks3 and ks4; primary subjects set out
     // by year use year1, year3&4 and so on, the rest ks1 and ks2 (the pattern nationalcurriculum.uk uses)
     const slug = st.part || D.draft_subjects[0];
@@ -1055,19 +1041,6 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     btn.disabled = false; btn.textContent = old;
   }
 
-  /* ---------- the hero's texture: every statement of the draft, one mark each, by its match today ---------- */
-  function texture() {
-    const cv = $('cc-tex'); if (!cv || !IDX) return;
-    const marks = [];
-    IDX.families.forEach((f) => { ['kept', 'reworked', 'related', 'new'].forEach((k) => { for (let i = 0; i < (f.d[k] || 0); i++) marks.push(k); }); });
-    const cell = 7, cols = 96, rows = Math.ceil(marks.length / cols);
-    cv.width = cols * cell; cv.height = rows * cell;
-    const x = cv.getContext('2d'), col = {kept: '#F5F1E8', reworked: '#A8B5C8', related: '#55627A', new: '#C9A24B'};
-    marks.forEach((k, i) => { x.fillStyle = col[k]; x.fillRect((i % cols) * cell, Math.floor(i / cols) * cell, cell - 2, cell - 2); });
-    cv.setAttribute('aria-hidden', 'true');
-    cv.title = `${n0(marks.length)} statements of the draft, one mark each`;
-  }
-
   /* ---------- Draft or today? A statement is shown; say which curriculum it comes from ---------- */
   const game = {right: 0, n: 0, cur: null, seen: new Set(), key: ''};
   function drawPlay() {
@@ -1125,9 +1098,7 @@ ${C.sets ? `<p><b>Set matches</b> were added after this check, to catch broad st
     try { IDX = await getJSON('/curriculum/data/index.json'); }
     catch (e) { ready(); $('cc-loading').textContent = 'The comparison could not be loaded. Please reload the page.'; return; }
     controls(); bars();
-    texture();
     await load().finally(ready);
-    if (P.get('tab') && P.get('tab') !== 'overview') setTimeout(() => jump(P.get('tab')), 300);       // older links that named a tab
   }
   start();
 })();

@@ -88,3 +88,5 @@
     const out = row(h, {dark: h.dataset.mdActions === 'dark', own: b ? [b] : []}); h.replaceWith(out.row); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
+/* pop-ups on every chart's marks (/assets/say.js) */
+if (!window.MDsay) { const s = document.createElement('script'); s.src = '/assets/say.js'; document.head.append(s); }

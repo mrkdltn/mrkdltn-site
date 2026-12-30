@@ -1,7 +1,7 @@
 /* Uses the unified view (/one/) as a visitor would, at 1,300 and 375 px: node scripts/check_lens.cjs [address]. Needs playwright and @axe-core/playwright. */
 const req = m => { try { return require(m); } catch { return require(require('path').join(process.env.LENS_MODULES || '', m)); } };
 const { chromium } = req('playwright'), Axe = (m => m.default || m)(req('@axe-core/playwright')), B = process.argv[2] || 'http://127.0.0.1:8767';
-const LN = ['all', 'achievement', 'curriculum', 'attendance', 'inclusion', 'personal', 'leadership', 'early', 'post16', 'staffing', 'classes', 'places', 'money', 'neighbourhood', 'outside', 'changes', 'similar', 'about'];
+const LN = ['all', 'achievement', 'curriculum', 'attendance', 'inclusion', 'early', 'post16', 'staffing', 'classes', 'places', 'money', 'neighbourhood', 'outside', 'changes', 'similar', 'about'];
 const PL = ['E92000001', 'E12000005', 'E08000026', 'E06000053', 'E09000001', '137181', '100000', '117823', '148585'];
 (async () => {
   const b = await chromium.launch(); let ok = 0; const bad = [], t = (c, m) => c ? ok++ : bad.push(m);
@@ -19,7 +19,9 @@ const PL = ['E92000001', 'E12000005', 'E08000026', 'E06000053', 'E09000001', '13
   };
   const walk = async w => {
     const c = await b.newContext({ viewport: { width: w, height: 850 } }), p = await c.newPage(), at = () => p.getAttribute('#on-body', 'data-at'), to = (x, m) => p.waitForFunction(v => document.querySelector('#on-body').dataset.at === v, x, { timeout: 5000 }).then(() => t(1), async () => t(0, `${w} ${m}: at ${await at()}`));
-    await p.goto(B + '/one/'); await to('E92000001allS', 'opens on England');
+    await p.goto(B + '/one/'); t(await p.waitForFunction(() => /^\d{6}allS$/.test(document.querySelector('#on-body').dataset.at || '')).then(() => 1, () => 0), w + ' opens on a secondary school');
+    for (const [o, n] of [['personal', 'all'], ['leadership', 'staffing']]) { await p.goto(B + '/one/?p=E92000001&l=' + o); await to('E92000001' + n + 'S', 'the old ' + o + ' address'); }
+    await p.goto(B + '/one/?p=E92000001');
     await p.click('#on-lens a:has-text("Staffing")'); await to('E92000001staffingS', 'choose a lens');
     await p.fill('#on-q', 'coventry'); await p.waitForSelector('#on-r a'); await p.keyboard.press('Enter'); await to('E08000026staffingS', 'search keeps the lens');
     await p.click('[data-ph="P"]'); await to('E08000026staffingP', 'primary schools');
@@ -29,7 +31,7 @@ const PL = ['E92000001', 'E12000005', 'E08000026', 'E06000053', 'E09000001', '13
     await p.goto(B + '/one/?p=E08000026&ph=P'); await p.waitForSelector('.on-fil'); await p.fill('.on-fil', 'catholic'); t(await p.locator('#on-body tbody tr:visible').count() > 2, w + ' filter'); await c.close();
   };
   /* every Explorer section opened in a lens: it is drawn in the page, has no error and no sideways scroll, stays when the lens changes, and a school chosen inside it keeps the lens */
-  const FR = [['137181', ['all', 'achievement', 'curriculum', 'attendance', 'inclusion', 'similar', 'about']], ['117823', ['all', 'achievement', 'attendance', 'inclusion', 'early', 'leadership', 'similar']], ['148585', ['attendance']], ['E08000026', ['attendance']], ['E12000005', ['attendance', 'achievement']], ['E92000001', ['all', 'attendance', 'achievement']]];
+  const FR = [['137181', ['all', 'achievement', 'curriculum', 'attendance', 'inclusion', 'similar', 'about']], ['117823', ['all', 'achievement', 'attendance', 'inclusion', 'early', 'similar']], ['148585', ['attendance']], ['E08000026', ['attendance']], ['E12000005', ['attendance', 'achievement']], ['E92000001', ['all', 'attendance', 'achievement']]];
   const frames = async (w, pl, l) => {
     const c = await b.newContext({ viewport: { width: w, height: 850 }, reducedMotion: 'reduce' }), p = await c.newPage(), er = [], at = `${w} ${pl} ${l} section`; p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && er.push(m.text()));
     const open = async () => { for (const s of await p.$$('.on-fold:not([open]) > summary')) await s.click(); const n = await p.locator('.on-fr').count(); for (let i = 0; i < n; i++) await p.locator('.on-fr').nth(i).scrollIntoViewIfNeeded(); await p.waitForFunction(() => [...document.querySelectorAll('.on-fr')].every(q => q.classList.contains('in')), null, { timeout: 15000 }).catch(() => 0); await p.waitForTimeout(1800); return n; };

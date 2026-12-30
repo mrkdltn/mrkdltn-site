@@ -69,3 +69,21 @@ body.lk-home{background:#ECE9E1!important}
 /* On phones and tablets the buttons sit on top of the map they change and its key sits underneath (Mark, 29 December 2026); before, both came above it, out of its sight. */
 @media(max-width:1060px){.lk-home .front-in{display:contents}.lk-home .front-in>*{margin-left:clamp(16px,5vw,40px);margin-right:clamp(16px,5vw,40px);max-width:none;order:1}.lk-home .front .role{margin:22px clamp(16px,5vw,40px) 14px}.lk-home .front .find{max-width:570px;position:relative;z-index:6}.lk-home .front .t2{order:2;margin-top:14px;margin-bottom:0;position:relative;z-index:3}.lk-home .lk-map{order:3}.lk-home .front .field-key{order:4;margin-top:8px}.lk-home .front .field-src{order:5;margin-bottom:20px}}
 @media(max-width:600px){.lk-home .front .role{margin-top:16px;margin-bottom:8px}.lk-home .try .big,.lk-home .mine-ask span{display:none}.lk-home .try{margin-top:8px}.lk-home .mine-ask{margin-top:0}.lk-home .front .t2 .st{display:flex}.lk-home .front .t2 .st button{flex:1 1 auto;padding-left:8px;padding-right:8px}.lk-map{height:360px}}
+/* 30 December 2026, from Mark's walkthrough: a heavier headline, the map's buttons on the map, and a picture with every finding */
+.lk-home .front h1{font-weight:600;letter-spacing:-.035em}
+.lk-home .try .rnd{font-weight:600}
+@media(min-width:1061px){.lk-home .front-in{position:static}.lk-home .front .t2{position:absolute;z-index:4;right:max(40px,calc(50vw - 600px));top:20px;margin:0;max-width:none}.lk-map .hint{position:absolute}}
+.lk-home .front .t2 .st{gap:0}.lk-home .front .t2 .st button{margin-right:-2px}
+.lk-map .tip{max-width:290px;padding:11px 14px;box-shadow:0 8px 26px rgba(0,0,0,.35)}.lk-map .tip b{display:block;font-weight:650;margin-bottom:3px}.lk-map .tip .g{display:flex;gap:8px;align-items:baseline}.lk-map .tip .g i{flex:none;width:11px;height:11px}
+.lk-home .fd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.lk-home .fd-b{font-weight:600;font-size:clamp(84px,9.6vw,142px);letter-spacing:-.055em}.lk-home .fd-b.long{font-size:clamp(56px,6.6vw,98px)}
+.fd-3 svg{display:block;width:100%;height:auto;max-height:380px;margin:-6px 0 0;cursor:grab;touch-action:pan-y;user-select:none}.fd-3 svg:active{cursor:grabbing}.fd-3 svg:focus-visible{outline:3px solid #C9A24B}
+.fd-3 text{font:500 21px "Hanken Grotesk",Arial,sans-serif;fill:#33405A;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.fd-3 text.on{fill:#0B1A2E;font-weight:700}
+.lk-home .fd-tip{margin:0;font-size:15px;color:#55627A;min-height:22px}
+.lk-home .fd-v .fd-x{display:none}.lk-home .fd-v{max-width:480px}.lk-home .fd-v th{width:auto;max-width:none}.lk-home .fd-v tr{border-bottom:1px solid #E4E8EE}.lk-home .fd-v th,.lk-home .fd-v td{padding-top:5px;padding-bottom:5px}
+@media(max-width:1060px){.lk-home .fd{grid-template-columns:1fr}}
+@media(max-width:600px){.lk-home .fd-b{font-size:92px}.lk-home .fd-b.long{font-size:58px}.fd-3 text{font-size:27px}}
+
+/* front.css fades the old field's .tip with opacity; the map's pop-up is shown and hidden by [hidden] */
+.lk-map .tip{opacity:1;visibility:visible}
+@media(min-width:1061px){.lk-home .front .t2{right:max(40px,calc(50vw - 580px))}}

@@ -156,3 +156,5 @@
 .lk .ans-e{font-size:15px;color:#55627A;margin:10px 0 0}
 .lk .ans-d{font-size:17px;line-height:1.55;max-width:76ch;margin:18px 0 0;color:#33405A}
 .lk .ans .body{min-height:0}
+
+.lk-hov{position:fixed;z-index:95;max-width:min(320px,calc(100vw - 16px));box-sizing:border-box;background:#0B1A2E;color:#F5F1E8;padding:10px 14px;font:450 15.5px/1.4 "Hanken Grotesk",Arial,sans-serif;pointer-events:none;box-shadow:0 8px 26px rgba(11,26,46,.3)}.lk-hov[hidden]{display:none}.lk-hov b{display:block;font-weight:650}.lk-hov i{display:block;font-style:normal;color:#E1C987;margin-top:4px}

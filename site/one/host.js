@@ -17,7 +17,7 @@ window.ONEhost = (() => {
     for (const k of ['pathname', 'search', 'origin', 'host', 'hostname', 'protocol', 'port']) Object.defineProperty(me.location, k, { get: () => me.u[k] });
     me.history = { state: null, pushState: put, replaceState: put, back: () => history.back() }; return me;
   };
-  const any = { location: new Proxy({}, { get: (_, k) => cur.at.location[k], set: (_, k, v) => { cur.at.location[k] = v; return true; } }), history: new Proxy({}, { get: (_, k) => cur.at.history[k] }) };
+  const any = { location: new Proxy({}, { get: (_, k) => (cur ? cur.at.location : real)[k], set: (_, k, v) => { (cur ? cur.at.location : real)[k] = v; return true; } }), history: new Proxy({}, { get: (_, k) => cur ? cur.at.history[k] : typeof history[k] === 'function' ? history[k].bind(history) : history[k] }) };
   /* a script asks once, as it starts, and gets the address of the tool it was loaded for */
   Object.defineProperty(window, 'ONE_AT', { get: () => (document.currentScript && document.currentScript.at) || any });
   const css = h => new Promise(y => { if (document.querySelector(`link[href^="${h}"]`)) return y(); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.onload = l.onerror = () => y(); document.querySelector('link[href*="look/pages.css"]').before(l); });

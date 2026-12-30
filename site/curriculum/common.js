@@ -71,10 +71,11 @@
 
   /* sections menu that travels with the reader */
   function sectionsNav(list, consult, closes) {
-    const host = $('cc-tabs'), navH = () => host.closest('nav').offsetHeight || 48;
+    const host = $('cc-tabs'), navH = () => $('cl-bar').parentNode.offsetHeight || 48;
     const jump = (k) => { const s = document.querySelector(`main section[data-tab="${k}"]`); if (s) scrollTo({top: s.getBoundingClientRect().top + scrollY - navH() - 8, behavior: 'smooth'}); };
     list.forEach(([k, label]) => { const a = document.createElement('a'); a.href = '#' + k; a.dataset.k = k; a.textContent = label; a.addEventListener('click', (e) => { e.preventDefault(); jump(k); }); host.appendChild(a); });
-    const c = document.createElement('a'); c.href = consult; c.className = 'cc-consult-link'; c.target = '_blank'; c.rel = 'noopener'; c.textContent = `Consultation closes ${closes} ↗`; host.appendChild(c);
+    try { const at = new URLSearchParams(sessionStorage.getItem('cc-at') || ''); document.querySelectorAll('#cl-bar a[data-v]').forEach((a) => { const q = new URLSearchParams(at); if (a.dataset.v === 'overview') q.delete('tab'); else q.set('tab', a.dataset.v); a.href = '/curriculum/' + (q.toString() ? '?' + q : ''); }); } catch (e) { /* private window */ }
+    const on = document.querySelector('#cl-bar [aria-current]'), bar = $('cl-bar'); if (on) bar.scrollLeft += on.getBoundingClientRect().left - bar.getBoundingClientRect().left - 16;
     let tick = null;
     addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => {
       tick = null; let cur = list[0][0];

@@ -25,3 +25,5 @@
     window.MDchart.embed(b, { url: function () { return location.origin + b.getAttribute('data-path'); }, title: function () { return b.getAttribute('data-title'); }, after: b.parentNode });
   });
 })();
+/* pop-ups on every chart's marks (/assets/say.js) */
+if (!window.MDsay) { const s = document.createElement('script'); s.src = '/assets/say.js'; document.head.append(s); }

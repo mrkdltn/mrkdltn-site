@@ -93,6 +93,12 @@ def _wrap(w, h, body, label, cls):
             + body + '</svg>')
 
 
+def tell(c, i, z):
+    """What a mark's pop-up says (site/assets/say.js): the full name of the column or point where the chart has one, then its figure."""
+    n = (c.get('full') or c['x'])[i]
+    return (f'{n} | ' if n else '') + fmt(z, c.get('d', 1), c.get('u', ''))
+
+
 def svg_cols(c, W, cls, uid):
     x, v, hi = c['x'], c['v'], set(c.get('hi', ()))
     H, top, bot, l, r = 360, 46, 300, 8, W - 8
@@ -103,7 +109,7 @@ def svg_cols(c, W, cls, uid):
         if z:
             h = (bot - top) * z / peak
             col = INK if (i in hi or not hi) else PALE
-            out.append(f'<rect class="g gy" style="--i:{i}" x="{r1(x0 + step * .12):.1f}" y="{r1(bot - h):.1f}" width="{r1(step * .76):.1f}" height="{r1(h):.1f}" fill="{col}"/>')
+            out.append(f'<rect class="g gy" style="--i:{i}" x="{r1(x0 + step * .12):.1f}" y="{r1(bot - h):.1f}" width="{r1(step * .76):.1f}" height="{r1(h):.1f}" fill="{col}" data-tell="{e(tell(c, i, z))}"/>')
             if c.get('vals') or i in hi:
                 out.append(f'<text class="v" x="{r1(x0 + step / 2):.1f}" y="{r1(bot - h - 10):.1f}" text-anchor="middle">{fmt(z, c.get("d", 1), c.get("u", ""))}</text>')
         if x[i]:
@@ -152,6 +158,9 @@ def svg_line(c, W, cls, uid):
         xx = X(i) - 14 if side else X(i) + (8 if i == 0 else -8 if last else 0)
         yy = Y(z) + 8 if side else Y(z) + 38 if below else Y(z) - 16
         out.append(f'<text class="v" x="{r1(xx):.1f}" y="{r1(yy):.1f}" text-anchor="{"end" if side else anc}">{fmt(z, c.get("d", 1), c.get("u", ""))}</text>')
+    for i, z in enumerate(v):          # an unseen target on every point, for the pop-up
+        if z is not None:
+            out.append(f'<circle cx="{r1(X(i)):.1f}" cy="{r1(Y(z)):.1f}" r="16" fill="transparent" data-tell="{e(tell(c, i, z))}"/>')
     for i in sorted({0, len(v) - 1} | {j for j in c.get('ticks', ()) if min(X(j) - l, r - X(j)) > 120}):
         anc = 'start' if i == 0 else 'end' if i == len(v) - 1 else 'middle'
         out.append(f'<text class="t" x="{r1(X(i) - (10 if i == 0 else -10 if i == len(v) - 1 else 0)):.1f}" y="{bot + 32}" text-anchor="{anc}">{e(x[i])}</text>')
@@ -168,7 +177,7 @@ def svg_hbar(c, W, cls, uid):
         y = i * row
         w = r * z / peak
         out.append(f'<text class="t b" x="0" y="{y + 22}">{e(a)}</text>')
-        out.append(f'<rect class="g gx" style="--i:{i}" x="0" y="{y + 32}" width="{r1(w):.1f}" height="24" fill="{INK if (i in hi or not hi) else PALE}"/>')
+        out.append(f'<rect class="g gx" style="--i:{i}" x="0" y="{y + 32}" width="{r1(w):.1f}" height="24" fill="{INK if (i in hi or not hi) else PALE}" data-tell="{e(tell(c, i, z))}"/>')
         out.append(f'<text class="v" x="{r1(w + 10):.1f}" y="{y + 53}">{fmt(z, c.get("d", 1), c.get("u", ""))}</text>')
     return _wrap(W, H, ''.join(out), c['alt'], cls)
 
@@ -183,9 +192,9 @@ def svg_pair(c, W, cls, uid):
     for i, (n, p, q) in enumerate(zip(x, a, b)):
         y = 62 + i * row
         out.append(f'<text class="t b" x="0" y="{y}">{e(n)}</text>')
-        out.append(f'<rect class="g gx" style="--i:{i}" x="0" y="{y + 10}" width="{r1(r * p / peak):.1f}" height="22" fill="{INK}"/>')
+        out.append(f'<rect class="g gx" style="--i:{i}" x="0" y="{y + 10}" width="{r1(r * p / peak):.1f}" height="22" fill="{INK}" data-tell="{e(n)} | {e(c["la"])}: {p:,}"/>')
         out.append(f'<text class="v" x="{r1(r * p / peak + 10):.1f}" y="{y + 30}">{p:,}</text>')
-        out.append(f'<rect class="g gx" style="--i:{i}" x="1" y="{y + 40}" width="{r1(max(r * q / peak - 2, 1)):.1f}" height="16" fill="#fff" stroke="{SLATE}" stroke-width="2"/>')
+        out.append(f'<rect class="g gx" style="--i:{i}" x="1" y="{y + 40}" width="{r1(max(r * q / peak - 2, 1)):.1f}" height="16" fill="#fff" stroke="{SLATE}" stroke-width="2" data-tell="{e(n)} | {e(c["lb"])}: {q:,}"/>')
         out.append(f'<text class="t s" x="{r1(r * q / peak + 10):.1f}" y="{y + 55}">{q:,}</text>')
     return _wrap(W, H, ''.join(out), c['alt'], cls)
 
@@ -208,7 +217,7 @@ def svg_stack(c, W, cls, uid):
         for g, p, small in cells:
             w = W * p / tot
             fill = f'url(#{pid})' if small else GCOL[g]
-            out.append(f'<rect class="g gx" style="--i:{i}" x="{r1(x):.1f}" y="{y + 12}" width="{r1(w):.1f}" height="44" fill="{fill}"/>')
+            out.append(f'<rect class="g gx" style="--i:{i}" x="{r1(x):.1f}" y="{y + 12}" width="{r1(w):.1f}" height="44" fill="{fill}" data-tell="{e(lab)} | {GSHORT[g]}: {'fewer than 10 schools' if small else str(p) + '%'}"/>')
             if p >= (9 if W > 600 else 12) and not small:
                 out.append(f'<text class="v in{" dk" if g in DARK else ""}" x="{r1(x + w / 2):.1f}" y="{y + 42}" text-anchor="middle">{p}%</text>')
             x += w
@@ -403,7 +412,7 @@ def twelve(K, recs):
     need(v[big] >= 10 and tot > 1000, 'thousands of report cards')
     lab = [MONTHS[w.month - 1][:3] if (i == 0 or weeks[i - 1].month != w.month) else '' for i, w in enumerate(weeks)]
     add('every-week', f'{tot:,} report cards were published in {YEAR}',
-        dict(kind='cols', x=lab, v=v, hi=[big], d=0, alt=f'Report cards published each week of {YEAR}'),
+        dict(kind='cols', x=lab, full=[f'Week of {w.day} {MONTHS[w.month - 1]}' for w in weeks], v=v, hi=[big], d=0, alt=f'Report cards published each week of {YEAR}'),
         f'The busiest week was that of {day(weeks[big])}, with {v[big]:,}. The quiet weeks are the school holidays. The first report cards were published in {MONTHS[int(first[5:7]) - 1]} {first[:4]}.',
         f'Ofsted, management information and the reports published each day, read to {day(max(r["pub"] for r in recs))}; the Explorer’s own count',
         BW.BASE, 'See this week’s report cards', 'All year', 'A week runs from Monday by the date each report card was published.')

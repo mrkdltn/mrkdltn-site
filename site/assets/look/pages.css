@@ -188,3 +188,8 @@ main:has(.ar-hero .fr-tool),main:has(.rl-hero .fr-tool){position:relative;z-inde
 .oe-opts-in a{font-size:15px!important}
 @media(min-width:701px){.ax-hero .ax-hero-in:has(>.ax-nav){padding-top:0!important}.ax-hero .ax-nav{padding-top:14px!important}.ax-hero .ax-nav a{padding:8px 12px!important;min-height:36px;box-sizing:border-box}}
 @media(max-width:700px){.ax-hero .ax-hero-in:has(>.ax-nav){padding-top:0!important}.ax-hero .ax-nav{padding:11px 0 6px!important}.ax-hero .ax-nav a{padding:8px 9px!important;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}}
+
+/* One Use this everywhere (Mark, 30 December 2026): the same button, words and icon under every chart, whichever tool draws it */
+.btn.use,.md-bar .md-use{display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:0 17px;border:2px solid #0B1A2E;border-radius:0;background:#fff;color:#0B1A2E;font:600 15.5px/1.2 "Hanken Grotesk",Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.use::before,.md-bar .md-use::before{content:"";flex:none;box-sizing:content-box;width:16px;height:11px;border:2px solid #0B1A2E;box-shadow:4px 4px 0 -1px #C9A24B}
+.btn.use:hover,.md-bar .md-use:hover{background:#C9A24B;color:#0B1A2E}
