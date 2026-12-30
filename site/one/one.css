@@ -116,4 +116,4 @@ main.on{--ink:#0B1A2E;--ink2:#33405A;--mut:#55627A;--line:#D8DDE5;--ver:#2F6F66;
 .on-ten svg{width:18px;height:18px}
 @media(max-width:640px){.on-ten{grid-template-columns:1fr auto;grid-auto-flow:row;gap:2px 12px}.on-ten>b{grid-column:2}.on-ten>p,.on-ten>div{grid-column:1/-1}.on-ten>p i{grid-column:1/-1}.on-ten>div{margin-bottom:10px}}
 /* wide screens: every lens in view at once, the group's name beside its lenses */
-@media(min-width:1200px){#on-lens{flex-wrap:wrap;gap:0 20px;padding-top:4px;overflow:visible}.on-g{display:flex;align-items:baseline;gap:12px}.on-g>b{height:auto}.on-g:first-child>b{display:none}.on-g+.on-g{padding-left:20px}.on-g:nth-child(3){border-left:0;padding-left:0}.on-g a{padding:7px 0 7px}}
+@media(min-width:1200px){html{scroll-padding-top:30px}#on-lens{flex-wrap:wrap;gap:0 20px;padding-top:4px;overflow:visible}.on-g{display:flex;align-items:baseline;gap:12px}.on-g>b{height:auto}.on-g:first-child>b{display:none}.on-g+.on-g{padding-left:20px}.on-g:nth-child(3){border-left:0;padding-left:0}.on-g a{padding:7px 0 7px}}
