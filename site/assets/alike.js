@@ -167,7 +167,7 @@
     x.fillStyle = '#0B1A2E'; F(58, 600, 'Hanken Display'); let Y = wrap(IM ? $('#al-say').textContent : P < 0 ? 'Every school, placed by who its pupils are' : `${D.n[P]} and the 50 schools most like it`, 80, 130, 740, 64) + 60; x.fillStyle = '#33405A'; F(28, 500);
     if (IM) { Y = wrap($('#al-txt').textContent, 80, Y, 740, 38) + 60; F(24, 500); D.ord.forEach(k => { x.fillStyle = '#55627A'; x.fillText(FAC[D.keys[k]].n, 80, Y); x.fillStyle = '#0B1A2E'; x.textAlign = 'right'; x.fillText(show(k, V[k]), 820, Y); x.textAlign = 'left'; Y += 38; }); }
     else { const p = $('#al-card p'); Y = wrap(P < 0 ? $('#al-sub').textContent : p.textContent, 80, Y, 740, 38) + 60; F(24, 500); wrap(`Shaded by ${shade.t}: ${shade.f(shade.lo)} (pale) to ${shade.f(shade.hi)} (dark).`, 80, Y, 740, 34); }
-    x.fillStyle = '#55627A'; F(20, 500); wrap($('#al-src').textContent.replace(/; DfE, [^;]*autumn and spring terms, 2025\/26/, m => IM && mk === 'pa2' || !IM && shade.r === 'pa2' ? m : ''), 80, 985, 1420, 26); x.textAlign = 'right'; F(24, 500); x.fillText('mrkdltn.com' + location.pathname.replace(/\/$/, ''), 1840, 1030);
+    x.fillStyle = '#55627A'; F(20, 500); wrap($('#al-src').textContent.replace(/; DfE, [^;]*autumn and spring terms, 2025\/26/, m => IM && mk === 'pa2' || !IM && shade.r === 'pa2' ? m : ''), 80, 968, 880, 26); x.textAlign = 'right'; F(24, 500); x.fillText('mrkdltn.com' + location.pathname.replace(/\/$/, ''), 1840, 1030);
     const l = document.createElement('a'); l.download = `${IM ? 'imagine-a-school' : 'england-by-likeness'}${P >= 0 ? '-' + words(D.n[P]).replace(/ /g, '-') : ''}.png`; l.href = c.toDataURL('image/png'); l.click();
   }
   const fail = () => { $('#al-sub').textContent = 'The schools did not load. Please reload the page.'; };
