@@ -39,11 +39,11 @@ def explorers():
             if d[c][i] is not None:
                 o[str(u)][m] = d[c][i]; k[str(u)] = 50
     for f in glob.glob(os.path.join(OE, 'nn', '*.json')):
-        near.update((u, [int(q) for q in v]) for u, v in json.load(open(f, encoding='utf-8')).items() if u in k)
+        near.update((('S', u), [int(q) for q in v]) for u, v in json.load(open(f, encoding='utf-8')).items() if u in k)
     for f in glob.glob(os.path.join(OE, 'ks2', '[0-9]*.json')):
         for u, r in json.load(open(f, encoding='utf-8')).items():
             if r.get('ss'):
-                o[u]['rwm'] = r['ss'][0]; k[u] = len(r['nn']); near[u] = [q[0] for q in r['nn']]
+                o[u]['rwm'] = r['ss'][0]; k[u] = len(r['nn']); near['P', u] = [q[0] for q in r['nn']]          # by phase: an all-through school has a list of each kind
                 o[u].update({m: r[c] for m, c in (('read', 'srd'), ('writ', 'swr'), ('mat', 'sma')) if r.get(c) is not None})
     for f in glob.glob(os.path.join(ROOT, 'site', 'attendance', 'data', 'sch', '*.json')):
         for u, r in json.load(open(f, encoding='utf-8')).items():
@@ -142,8 +142,8 @@ def main():
         if u in W['nb']:
             r['nb'] = W['nb'][u][1:2] + W['nb'][u][3:]; r['v']['idaci'] = [W['nb'][u][0], None]          # the tenth overall, then for each of the seven domains
         r['k'] = SIZE.get(u, r.get('k', 0))
-        if u in NEAR:
-            r['nn'] = NEAR[u]
+        if (r['p'], u) in NEAR:
+            r['nn'] = NEAR[r['p'], u]
         c = C.get(u)
         if c:
             r['card'] = c
