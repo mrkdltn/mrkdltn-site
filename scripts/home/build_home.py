@@ -273,8 +273,7 @@ def card(st):
 
 
 TRY = [('/one/?p=random', 'A school at random'), ('/one/?p=E08000035', 'Leeds'), ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'),
-       ('/guess/', 'Today’s Educated Guess'), ('/year/2026/', '2026 in twelve charts'),
-       ('/policy/', 'What changes when')]          # the daily game had no way in from the first screen (docs/ux-tasks-2026-12.md, T8)
+       ('/guess/', 'Today’s Educated Guess')]          # the daily game had no way in from the first screen (docs/ux-tasks-2026-12.md, T8)
 KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', 'Expected standard'),
        ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement')]
 
@@ -318,12 +317,13 @@ def hero():
 
 
 def doors():
-    """The three Explorers, the Ofsted Explorer first and largest, each with one figure stamped at build."""
+    """The three Explorers, the first largest, each with what is current, then this week's report cards. Each figure is stamped at build and shown once on the page."""
     return """<section class="wrap doors" id="tools" aria-label="The Explorers">
   <a class="d1" href="/one/"><h2>Any place, through any lens</h2><p>From England to a single school: Ofsted’s areas, staffing, places and money.</p><span class="pic"><span class="stk" aria-hidden="true">%s</span><small>Achievement grades at %s secondary schools</small></span></a>
-  <a href="/one/?p=E92000001&amp;l=attendance"><h2>Attendance</h2><p>Absence for any school or area, day by day.</p><span class="pic"><b>%s</b><small>of secondary sessions missed this school year, to %s</small></span></a>
-  <a href="/curriculum/"><h2>Curriculum</h2><p>The draft curriculum beside today’s, every subject.</p><span class="pic"><b>%s</b><small>of the draft’s key stage 3 English carries over or reworks today’s</small></span></a>
-</section>""" % (HM('ach-bar'), HM('ach-n'), HM('abs-now'), HM('abs-to'), HM('cur-eng'))
+  <a href="/one/?p=E92000001&amp;l=attendance"><h2>Attendance</h2><p>Absence for any school or area, day by day.</p><span class="pic"><b>%s</b><small>of secondary sessions missed in England to %s, %s. DfE, %s</small></span></a>
+  <a href="/curriculum/"><h2>Curriculum</h2><p>The draft curriculum beside today’s, every subject.</p><span class="pic"><b id="cur-days" data-closes="2027-02-07">7 Feb</b><small id="cur-text">is the last day to respond. %s of the draft’s key stage 3 English carries over or reworks today’s</small></span></a>
+  <a class="wkr" href="/explorer/week/"><b>%s</b><span><h2>This week’s report cards</h2><p>%s</p></span><small>Ofsted, read each morning</small></a>
+</section>""" % (HM('ach-bar'), HM('ach-n'), HM('abs-now'), HM('abs-to'), HM('abs-change'), HM('abs-pub'), HM('cur-eng'), HM('week-n'), HM('week-when'))
 
 
 def finding():
@@ -361,15 +361,6 @@ def tiles():
   <a href="/policy/"><h2>What changes when</h2><p>Every policy date ahead, and a wall chart</p>%(p)s</a>
   <a href="/year/2026/"><h2>2026 in twelve charts</h2><p>The year in English education</p>%(y)s</a>
 </section>""" % TILE
-
-
-def week():
-    return """<section class="week" id="week"><div class="wrap">
-  <h2 class="vh">This week</h2>
-  <a class="wk" href="/explorer/week/"><span class="k">This week’s report cards</span><b>%s</b><span class="t">%s</span><span class="s">Ofsted, read each morning. See the week by phase and grade</span></a>
-  <a class="wk" href="/curriculum/"><span class="k">Draft national curriculum</span><b id="cur-days" data-closes="2027-02-07">7 Feb</b><span class="t" id="cur-text">is the last day to respond. The draft runs to %s words of statutory statements, against %s today.</span><span class="s">DfE, 30 November 2026. Read the draft beside today’s</span></a>
-  <a class="wk" href="/attendance/areas/"><span class="k">Absence this school year</span><b>%s</b><span class="t">of secondary sessions missed in England to %s, %s.</span><span class="s">DfE, %s. Find your area</span></a>
-</div></section>""" % (HM('week-n'), HM('week-when'), HM('cur-draft'), HM('cur-now'), HM('abs-now'), HM('abs-to'), HM('abs-change'), HM('abs-pub'))
 
 
 def stop(st, i):
@@ -475,7 +466,7 @@ def page():
 </div></header><script src="/assets/sitefind.js" defer></script>
 <main id="main" data-look="home">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
-    body = mine() + '\n' + hero() + '\n' + doors() + '\n' + finding() + '\n' + dots() + '\n' + week() + '\n' + '''<section class="wrap words" id="writing">
+    body = mine() + '\n' + hero() + '\n' + doors() + '\n' + finding() + '\n' + dots() + '\n' + '''<section class="wrap words" id="writing">
   <h2>Challenging assumptions.</h2>
 %s
 </section>
