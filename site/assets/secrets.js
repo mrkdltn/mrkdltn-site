@@ -29,6 +29,12 @@
     document.addEventListener('click', e => { const a = e.target.closest('#th-find-r a'); if (a) { e.preventDefault(); shut(); F.value = ''; pick(+a.dataset.i); } else if (!e.target.closest('.th-find')) shut(); });
   }
 
+  /* two schools side by side on the similar-schools measures */
+  function rowsHTML(D, i, op, ph) {
+    const rank = (k, v) => { let a = 0, b = 0; D.f[k].forEach(x => { if (x < v) a++; else if (x === v) b++; }); return (a + b / 2) / D.u.length * 100; }, show = (k, v) => { const q = D.keys[k]; return q === 'nor' || q === 'pupils' ? num(v) : q === 'idaci_q' ? `fifth ${v}` : q === 'pa_index' || q === 'ks1' ? '' : v.toFixed(1) + '%'; };
+    return `<div class="sx-r hd" aria-hidden="true"><span></span><span class="tr"><i>Lowest</i><i>Middle school</i><i>Highest</i></span></div>` + ORDER.map(k => D.keys.indexOf(k)).filter(k => k >= 0).map(k => { const a = D.f[k][i], b = D.f[k][op], x = rank(k, a), y = rank(k, b), ta = show(k, a), tb = show(k, b); return `<div class="sx-r"><span class="nm">${NAME[D.keys[k]]}</span><span class="tr" role="img" aria-label="${esc(D.n[i])}: ${ta ? ta + ', ' : ''}higher than about ${Math.round(x)}% of schools. ${esc(D.n[op])}: ${tb ? tb + ', ' : ''}higher than about ${Math.round(y)}%."><u style="left:${Math.min(x, y)}%;width:${Math.abs(x - y)}%"></u><b class="o" style="left:${y}%"></b><b class="d" style="left:${x}%"></b></span>${ta ? `<span class="vl"><em>${ta}</em><s>${tb}</s></span>` : `<span class="vl"><small>Key stage ${ph === 'S' ? 2 : 1} results</small></span>`}</div>`; }).join('');
+  }
+
   /* ==== the night sky: every secondary school a star, and twins joined (two schools, each the closest match to the other) */
   function night() {
     let D, near = [], pairs = [], me = -1, t0 = 0, raf = 0, seed, hot = [];
@@ -53,11 +59,10 @@
   /* ==== its opposite: turn each of a school's measures round the average, and find the real school nearest to that */
   function opposite() {
     let D, ph = 'S', me = -1, op = -1, n = 0;
-    const rank = (k, v) => { let a = 0, b = 0; D.f[k].forEach(x => { if (x < v) a++; else if (x === v) b++; }); return (a + b / 2) / D.u.length * 100; }, show = (k, v) => { const q = D.keys[k]; return q === 'nor' || q === 'pupils' ? num(v) : q === 'idaci_q' ? `fifth ${v}` : q === 'pa_index' || q === 'ks1' ? '' : v.toFixed(1) + '%'; };
     function pick(i) {
       me = i; const q = [...own(D, i)].map(v => -v), far = Math.hypot(...q); op = closest(D, q, i); const m = miles(D, i, op); $('#sx-a').textContent = $('#sx-b').dataset.t = D.n[i]; $('#sx-say').textContent = `The opposite of ${D.n[i]} is ${D.n[op]}`;
       $('#sx-txt').innerHTML = `${link(D, i)} is in ${esc(D.las[D.la[i]][0])}. ${link(D, op)} is in ${esc(D.las[D.la[op]][0])}${m == null ? '' : m < 1 ? ', less than a mile away' : `, ${num(m)} ${Math.round(m) === 1 ? 'mile' : 'miles'} away`}. ${far < .55 ? 'This school’s pupils are close to the average on most measures, so its opposite is not very different.' : 'Where one is above the average, the other tends to be below it.'}`;
-      $('#sx-rows').innerHTML = `<div class="sx-r hd" aria-hidden="true"><span></span><span class="tr"><i>Lowest</i><i>Middle school</i><i>Highest</i></span></div>` + ORDER.map(k => D.keys.indexOf(k)).filter(k => k >= 0).map(k => { const a = D.f[k][i], b = D.f[k][op], x = rank(k, a), y = rank(k, b), ta = show(k, a), tb = show(k, b); return `<div class="sx-r"><span class="nm">${NAME[D.keys[k]]}</span><span class="tr" role="img" aria-label="${esc(D.n[i])}: ${ta ? ta + ', ' : ''}higher than about ${Math.round(x)}% of schools. ${esc(D.n[op])}: ${tb ? tb + ', ' : ''}higher than about ${Math.round(y)}%."><u style="left:${Math.min(x, y)}%;width:${Math.abs(x - y)}%"></u><b class="o" style="left:${y}%"></b><b class="d" style="left:${x}%"></b></span>${ta ? `<span class="vl"><em>${ta}</em><s>${tb}</s></span>` : `<span class="vl"><small>Key stage ${ph === 'S' ? 2 : 1} results</small></span>`}</div>`; }).join('');
+      $('#sx-rows').innerHTML = rowsHTML(D, i, op, ph);
       on(); $('#sx-key').innerHTML = `<span><i class="d"></i>${esc(D.n[i])}</span><span><i class="o"></i>${esc(D.n[op])}</span>`; const h = `#u=${D.u[i]}`; if (location.hash !== h) history.replaceState(null, '', h); press('[data-ph]', b => b.dataset.ph === ph);
     }
     const load = (p, u) => { const s = ++n; return schools(p).then(d => { if (s !== n) return; if (u && !d.at.has(u)) { if (p === 'S') return load('P', u); $('#sx-note').textContent = 'That school is not in the similar-schools model, so here is one at random.'; u = 0; p = 'P'; } D = d; ph = p; pick(u ? D.at.get(u) : Math.floor(Math.random() * D.u.length)); }).catch(fail); }, wanted = () => +new URLSearchParams(location.hash.slice(1)).get('u') || 0;
@@ -137,5 +142,7 @@
     let k = 0, sure = false; $('#sx-clue').addEventListener('click', () => { const l = MDtrail.left(); if (l.length) $('#sx-hint').textContent = l[k++ % l.length].clue; $('#sx-clue').textContent = l.length > 1 ? 'Another clue' : 'That clue again'; });
     $('#sx-empty').addEventListener('click', e => { if (!sure) { sure = true; e.target.textContent = 'Press again to empty it'; return; } sure = false; MDtrail.empty(); e.target.textContent = 'Empty the pocket'; $('#sx-hint').textContent = ''; go(); }); window.MDtrail ? go() : document.addEventListener('md-trail', go, { once: true });
   }
-    ({ night, opposite, assembly, heatwave, scarf, pocket })[page]();
+    /* the other pages (secrets-more.js) use the same parts */
+  window.SX = { $, esc, still, num, pc, get, flat, fail, on, press, board, png, DAY, MON, words, when, nice, schools, miles, closest, own, link, finder, rowsHTML, dayOf, hot, yr, SRC, K8, INK, BRASS, FF, FD };
+  const go = { night, opposite, assembly, heatwave, scarf, pocket }[page]; if (go) go();
 })();

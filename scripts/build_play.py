@@ -78,6 +78,8 @@ def heat():
 
 def main():
     hear(); replay(); heat()
+    import build_trail
+    build_trail.main()
 
 
 if __name__ == '__main__':
