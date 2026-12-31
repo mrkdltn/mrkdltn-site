@@ -553,6 +553,7 @@ def main():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home'))
     import home_data
     home_data.main(ks4, rc)
+    build_trail.late()          # one of them turns the home page's findings round
 
     import build_embeds        # one chart of a tool, for a frame on another site: copies of the tools' own pages
     build_embeds.main()

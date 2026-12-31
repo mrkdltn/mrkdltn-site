@@ -143,6 +143,16 @@
     $('#sx-empty').addEventListener('click', e => { if (!sure) { sure = true; e.target.textContent = 'Press again to empty it'; return; } sure = false; MDtrail.empty(); e.target.textContent = 'Empty the pocket'; $('#sx-hint').textContent = ''; go(); }); window.MDtrail ? go() : document.addEventListener('md-trail', go, { once: true });
   }
     /* the other pages (secrets-more.js) use the same parts */
-  window.SX = { $, esc, still, num, pc, get, flat, fail, on, press, board, png, DAY, MON, words, when, nice, schools, miles, closest, own, link, finder, rowsHTML, dayOf, hot, yr, SRC, K8, INK, BRASS, FF, FD };
+/* small things every page shares */
+  const SL = '#55627A', GR = '#2F6F66', hash = k => new URLSearchParams(location.hash.slice(1)).get(k), put = h => history.replaceState(null, '', h || location.pathname), say = (h, t) => { $('#sx-say').textContent = h; if (t != null) $('#sx-txt').textContent = t; }, many = (n, a, b) => `${num(n)} ${n === 1 ? a : b}`;
+  const where = () => get('/assets/trail/where.json'), mix = (l, r = Math.random) => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, dl = (id, f) => $(id).addEventListener('click', f), state = f => { window.MDsecret = { state: f }; };
+  /* a frame for the map of England, from every school's place */
+  const frame = (E, N) => { const e = E.filter(v => v != null), n = N.filter(v => v != null), mn = l => l.reduce((a, b) => Math.min(a, b)), mx = l => l.reduce((a, b) => Math.max(a, b)), b = [mn(e), mx(e), mn(n), mx(n)]; return (w, h, p = 18) => { const s = Math.min((w - 2 * p) / (b[1] - b[0]), (h - 2 * p) / (b[3] - b[2])), ox = (w - (b[1] - b[0]) * s) / 2, oy = (h - (b[3] - b[2]) * s) / 2; return (x, y) => [ox + (x - b[0]) * s, h - oy - (y - b[2]) * s]; }; };
+  const dots = (g, F, E, N, r, fill, keep) => { g.fillStyle = fill; g.beginPath(); for (let i = 0; i < E.length; i++) { if (E[i] == null || keep && !keep(i)) continue; const [x, y] = F(E[i], N[i]); g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); } g.fill(); };
+  const name = (g, t, x, y, w, z = 16, bg = '#fff', fg = INK) => { g.font = `600 ${z}px ${FF}`; g.textAlign = 'center'; const m = g.measureText(t).width / 2 + 8; x = Math.max(m, Math.min(w - m, x)); g.lineWidth = z / 3; g.lineJoin = 'round'; g.strokeStyle = bg; g.strokeText(t, x, y); g.fillStyle = fg; g.fillText(t, x, y); };
+  const gem = (g, x, y, r, c = INK) => { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); };
+  const foot = (g, w, h, t) => { g.font = `400 21px ${FF}`; g.textAlign = 'left'; g.fillStyle = SL; g.fillText(t, 50, h - 40); g.textAlign = 'right'; g.fillStyle = INK; g.font = `600 26px ${FF}`; g.fillText('mrkdltn.com', w - 50, h - 40); };
+  const gias = d => { const s = String(d.gias); return `${+s.slice(6)} ${MON[+s.slice(4, 6) - 1]} ${s.slice(0, 4)}`; };
+  window.SX = { $, esc, still, num, pc, get, flat, fail, on, press, board, png, DAY, MON, words, when, nice, schools, miles, closest, own, link, finder, rowsHTML, dayOf, hot, yr, SRC, K8, INK, BRASS, FF, FD, SL, GR, hash, put, say, many, where, mix, dl, state, frame, dots, name, gem, foot, gias };
   const go = { night, opposite, assembly, heatwave, scarf, pocket }[page]; if (go) go();
 })();
