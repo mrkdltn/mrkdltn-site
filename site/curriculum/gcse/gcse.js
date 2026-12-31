@@ -56,7 +56,7 @@
   function draw() {
     document.documentElement.classList.add('cc-ready');
     const F = figures();
-    $('cc-h1').textContent = `${pct(F.cp.length, F.g.length)} of the draft GCSE content in ${G.name.toLowerCase().replace('english', 'English')} has a counterpart in the draft national curriculum`;
+    $('cc-h1').textContent = `GCSE ${G.name}`; $('cc-sub').textContent = `${pct(F.cp.length, F.g.length)} of the draft GCSE content in ${G.name.toLowerCase().replace('english', 'English')} has a counterpart in the draft national curriculum.`;
     document.title = `GCSE ${G.name} · Curriculum Explorer · mrkdltn.com`;
     $('cc-doc-link').href = G.source; $('cc-doc-link').textContent = `Read the GCSE ${G.name.toLowerCase().replace('english', 'English')} content (PDF) ↗`;
     overview(F); sections(F); ks4(F); side(); method();

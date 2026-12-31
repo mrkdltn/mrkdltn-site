@@ -1,7 +1,7 @@
 /* Attendance Explorer: what saved places are for. Each saved place is shown with its latest figure, and saved
    places of one kind can be opened side by side. Everything stays in this browser. */
 (function () {
-  const host = document.getElementById('ax-places'); if (!host || !window.AXtools) return;
+  const host = document.getElementById('ax-places');
   const pc = (v) => (v == null ? '' : (Math.round(v / 10) / 10).toFixed(1) + '%');
   let bench = null; const get = (u) => fetch(u).then((r) => r.json()), cache = new Map(window.AXcore ? [['/attendance/data/core.json', window.AXcore]] : []), once = (u) => { if (!cache.has(u)) cache.set(u, get(u)); return cache.get(u); };
   const SH = {t: 16, c: 0, w: 64, y: 0, a: 0}, PH = {P: 'primary', S: 'secondary', X: 'special'};
@@ -18,6 +18,8 @@
       if (!r) { all[href] = {p: f.per, v: f.v}; localStorage.setItem(MOVED, JSON.stringify(all)); return null; }
       if (r.p !== f.per) { all[href] = {p: f.per, v: f.v, pv: r.v, t: now}; localStorage.setItem(MOVED, JSON.stringify(all)); return r.v; }
       return r.pv && r.t && now - r.t < FORTNIGHT ? r.pv : null; } catch (e) { return null; } };
+  window.AXplaces = {figure, moved};          // /yours/ shows the same figures for the same places
+  if (!host || !window.AXtools) return;
   const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
   const when = () => once('/attendance/data/core.json').then((B) => { if (host.querySelector('.ax-places-when')) return; const r = B.release || {}, a = r.autumn_spring, y = r.in_year; if (!a) return;
     const p = document.createElement('p'); p.className = 'ax-places-when';

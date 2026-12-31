@@ -1,5 +1,6 @@
 /* Explorer v2 additions: written commentary, similar-schools profile, map, table tools, printable profile. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const OE = window.OE, {GC, GORDER, num, f1, fs, P, motion} = OE;
   const ok = (v) => !(v === null || v === undefined || v === '' || isNaN(+v));
   const S = () => { const s = dash.data('school'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0] : null; };
@@ -28,6 +29,8 @@
     const keep = box.dataset.pre && (!r || box.dataset.pre !== r.urn) ? null : box.firstElementChild; delete box.dataset.pre;  // on any redraw too: a new node is a new largest paint
     [...box.childNodes].forEach((n) => { if (n !== keep) n.remove(); });
     const put = (lead) => { if (keep && keep.outerHTML === lead.outerHTML) return; if (keep) keep.remove(); box.prepend(lead); };
+    if (r && r.ks2_only) { const lead = el('div', 'oe-verdict'); lead.append(el('h3', '', 'Key stage 2 results, with no report card yet.'));  /* as prerender.verdict() writes it */
+      lead.append(el('p', '', 'Ofsted has not yet inspected this school under the report card framework. Its key stage 2 results are read below, against England and its 50 most similar schools.')); put(lead); return; }
     if (r && r.rc_only) { const ph = (OE.PHL && OE.PHL[r.phase]) || 'schools'; const lead = el('div', 'oe-verdict');
       lead.append(el('h3', '', 'The report card, beside comparable schools.'));
       const why = r.phase === 'Secondary' ? 'No 2025/26 GCSE results are published for this school, so this profile shows its report card on its own.' : r.phase === 'Primary' ? 'Key stage 2 results, where the DfE publishes them, are read in their own section.' : 'The Explorer reads results for secondary and primary schools only so far, so this profile shows the report card on its own.';
@@ -217,6 +220,7 @@
   // ---------- actions ----------
   const pr = document.getElementById('oe-print'); if (pr) pr.addEventListener('click', () => { const s = S(); const d = document.getElementById('oe-printdate'); if (d) d.textContent = (s ? s.name + ' · ' : '') + 'generated ' + d3.timeFormat('%-d %B %Y')(new Date()) + ' · mrkdltn.com/explorer/#urn=' + (s ? s.urn : ''); const t = document.title; if (s) document.title = 'Ofsted Explorer - ' + s.name; window.print(); document.title = t; });
   // share this view: the school's own address (its share image) with the view settings and a data stamp (share.js)
+  addEventListener('DOMContentLoaded', () => { const b = document.getElementById('oe-save'); if (b && window.MDactions) { MDactions.save(b, () => { const sc = S(); return sc && sc.urn ? {kind: 'school', id: String(sc.urn), name: sc.name, href: '/explorer/school/' + sc.urn + '/'} : null; }); dash.onData(() => b.mdShow()); } });
   { const cmp = document.getElementById('oe-cmp'); if (cmp) dash.onData(() => { const sc = S(); cmp.hidden = !(sc && !sc.rc_only && sc.a8 !== ''); if (sc) cmp.href = '/explorer/compare/#u=' + sc.urn; }); }  // Compare opens with this school
   if (window.OEshare) { const schoolUrl = () => { const sc = S(); const h = new URLSearchParams(location.hash.slice(1)); h.delete('urn'); h.delete('v'); const t = h.toString();
       return (sc && sc.urn ? location.origin + '/explorer/school/' + sc.urn + '/' : location.origin + location.pathname) + (t ? '#' + t : ''); };
@@ -235,7 +239,7 @@ document.querySelectorAll('.oe-nav a').forEach((a) => a.addEventListener('click'
 // link into the fold opens it first.
 (function () {
   const more = document.getElementById('oe-more'); if (!more) return;
-  if (window.matchMedia('(min-width: 641px)').matches) more.open = true;
+  // closed at every width since the new look (29 December 2026); a link to anything inside opens it
   more.addEventListener('toggle', () => { if (more.open) ['scatter', 'idaci', 'valid', 'offnote'].forEach((n) => dash.draw(n)); });
   document.querySelectorAll('.oe-nav a').forEach((a) => a.addEventListener('click', () => {
     const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && more.contains(t) && !more.open) more.open = true; }, true));

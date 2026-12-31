@@ -793,3 +793,48 @@ How the 20 and the 50 are chosen (the matching itself); persistent absence chose
 - **Wording.** The method now says the four kinds are each rounded once, so the four shown can differ from the total shown by 0.1.
 
 Neither fix has itself been independently rechecked. The sections added on 29 November after this pass (the map of similar schools, schools near here, the slider, similar schools that moved, the local authority map) have had the builder's checks only.
+
+## Ninth pass, 20 December 2026: maps, nearby schools, the slider, the grade chart and primary schools
+
+Run on 20 December 2026 against commit `023ba3d` (branch `claude/happy-franklin-3x5ny9`), with `site/attendance/`, `site/assets/` and the Ofsted Explorer's `gb.json` copied aside first, because the working tree was being edited; every page and data file was read from that copy, served on its own port. Nothing was rebuilt. Every figure was recomputed in separate Python from `school_absence.csv`, `schools.csv`, `school_geo.csv`, `school_model.csv`, `ks4_model_v3.csv`, `ks2/ks2_model.csv`, `ks2/ks2_schools.csv`, `counties.csv`, `ofsted_rc.csv` and `reports_daily.csv`, without the build's functions (the build was read only to learn that the grade is `g_ab`, newest `insp_date` first, across the two report-card files). The list each school uses was checked for every school. The page was read with Playwright at 1,300 px for a sample of 43 schools, seed 20261220: 15 primaries on the Ofsted Explorer's 50, 5 primaries on the attendance 20, 15 secondaries on the 50, 5 secondaries on the 20, and URNs 137181, 100009 and 100000 (both primaries on the 50). Stored hundredths were allowed 0.02.
+
+**One fault, and it is in the new primary lists. 2,466 of the 14,234 primaries on the Ofsted Explorer's 50 have one or more similar schools that the attendance data classes as secondary (middle and all-through schools). Those schools count in the pooled comparison on the Overview tab, but every chart and sentence on the Similar schools tab draws from `dist_P.json`, which holds primaries only, so they drop out there. The two tabs then describe different groups: "its 50 similar schools" on one, "its 49" on the other.** Every other figure checked agreed. Nothing identifies a pupil.
+
+### Counts
+
+| | Checked | Agreed | Not |
+| --- | --- | --- | --- |
+| Which list a school uses (Ofsted 50 for a primary with `nn` in `ks2_model.csv` or a secondary with `nn` in `ks4_model_v3.csv`, else the 20), the `ofs` mark, and the members kept (2025/26 figures and 10 or more pupils) | 20,101 records | 20,101 | 0 |
+| Schools near here: the heading's higher and lower counts among the 10 nearest of the same phase | 43 | 43 | 0 |
+| Where its similar schools are: within 40 km and the count in the heading, local authorities, nearest and furthest distance | 172 | 166 | 6, all on the four affected primaries (item 1) |
+| What would it take?: sessions in every 100, schools it would then be lower than, schools it is lower than now, and the number of similar schools | 128 | 118 | 10, all item 1 |
+| Similar schools that moved: the five changes shown, schools with a fall and the number counted | 129 | 125 | 4, all item 1 (the count) |
+| Chance range: half-width, the gap shown and "larger" or "within" | 129 | 129 | 0 against the stored pooled figure (item 1 for what that group is) |
+| Attendance beside results: schools with both figures and the two counts (17 primaries on the 50 with reading, writing and maths; 16 secondaries with Attainment 8; hidden on the 10 on the 20, as it should be) | 99 | 92 | 7, all item 1 |
+| Absence by Ofsted grade: schools in each grade, both quartiles and the median, primary, secondary and special | 15 groups, 72 figures | 72 | 0 (largest difference 0.01) |
+| Absence by Ofsted grade: page medians, counts, totals (3,546, 975 and 177 schools), grades under 10 left out (special: 7 Exceptional, 4 Urgent improvement), latest inspection 1 December 2026 | 3 pages | 3 | 0 |
+| County maps: schools on the map, and none from outside (Bedfordshire 261, Kent 690, Greater Manchester 1,099, Rutland 20, North Yorkshire 515, Cornwall 273) | 6 counties | 6 | 0 |
+| Console errors | 46 page loads | none | 0 |
+
+With the four affected primaries' similar schools cut to primaries only, as the Similar schools tab has them, every figure on that tab agrees (696 of 700); the four left are the chance line's gap, which uses all 50 because it rests on the stored pooled figure.
+
+For URN 137181 the page reads: 4 of the 10 nearest secondary schools higher and 6 lower; 33 of 50 similar schools within 40 km, in 37 local authorities, nearest 0.5 km, furthest 392 km; 1.2 fewer sessions in every 100 at 7.8%, then lower than 23 of 50 against 12 now; overall absence lower than in 2018/19 at 2 of 49, the five changes −0.9, −0.4, +0.3, +0.3, +0.5; a chance range of 3.2 points and a gap of 4.0, "larger than that"; 23 with lower absence and higher Attainment 8, 10 with higher absence and lower. All as I make them.
+
+"Similar schools that moved" first disagreed on most schools. That was my arithmetic: once a full year is read through the predecessor chain in `schools.csv`, as the stated rule allows, every change and every count agrees, so none of these is left unexplained. Schools near here gives the same ten whether or not schools under 10 pupils are left out, in all 43.
+
+### What differs
+
+**1. A primary's similar schools are not the same group on the Overview and the Similar schools tabs. Build and page.** The Ofsted Explorer's 50 for a primary can include middle and all-through schools, which have key stage 2 results but are phase S in `schools.csv`. They are kept in the record's `nn`, so they count in `sim`, `simsev` and `simk` (the Overview's headline, severe absence, kinds of absence and the chance line), but `simRows()` in `school.js` looks members up in `dist_P.json` only, so the dots, the table, the map, the slider, Similar schools that moved and Attendance beside results leave them out without saying so. Affected: 2,466 primaries (1,780 with one such school, 401 with two, 143 with three, 142 with more; Claycots School, 132089, has 37). The members most often concerned are middle schools, such as St Peter's Church of England Middle School (141349) and Tweedmouth Community Middle School (122348), in 81 lists each. Smallest reproduction: URN 100009, West Hampstead Primary School. Its list includes 150351, Prendergast Vale School (phase S). The Overview reads "Overall absence is 1.6 points lower than across its 50 similar schools"; the Similar schools tab reads "45 of its 49 similar schools had higher overall absence" and "18 of its 49 similar schools are within 40 km" (with all 50, 19 of 50). Claycots: the Overview compares it with "its 50 similar schools" (severe absence 2.2% across them, against Slough's 1.2%), while the Similar schools tab shows 13. The pooled figure for a primary also takes in each middle or all-through school's whole roll, secondary pupils included. Which group is wanted is a decision; that the two tabs differ is the fault. The four sampled primaries this touches are 100009, 105171, 114978 and 140587, and all 27 figures that differ are theirs.
+
+**2. "Larger than that" can sit beside two equal figures. Page, wording.** The chance line decides "larger" or "within" on unrounded values, which is right, but in 247 of the 19,851 schools that have the line the gap and the half-width show the same tenth, and 119 of those say "larger than that" (for example 104634: 4.7 and 4.7). Not an error; a reader may stumble.
+
+### Not checked in this pass
+
+Phone width; the slider at any setting other than its default; the positions of points on the maps beyond their number and membership; the other 42 county maps and the local authority maps; the reading words for persistent absence and the area-page notes, which came after this snapshot (`f2addb3`); Safari (no WebKit here). The raw files were taken as given.
+
+### Fixed after the ninth pass (20 December 2026)
+
+- **One group on every tab.** A primary school's similar schools are now kept to primary schools before anything is worked out, so the Overview's pooled figures and the Similar schools tab use the same group. 2,466 primaries lose between 1 and 37 middle or all-through schools from the Ofsted Explorer's 50, and the page says how many and why. URN 100009 now reads 49 similar schools on both tabs; URN 132089 reads 13.
+- **Equal tenths.** Where the chance range and the gap show the same tenth, the line now says "about the same as that, just beyond it" or "just within it", in place of "larger than that" beside two equal figures (URN 104634: 4.7 and 4.7).
+
+Neither fix has itself been rechecked independently.

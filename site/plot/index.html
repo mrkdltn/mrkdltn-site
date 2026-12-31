@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plot anything · mrkdltn.com</title>
+<meta name="description" content="Choose any two published measures and see every school or local authority in England as a dot. Find your school, circle a crowd to see who they are, and take the chart away.">
+<link rel="canonical" href="https://mrkdltn.com/plot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mrkdltn.com">
+<meta property="og:title" content="Plot anything">
+<meta property="og:description" content="Choose any two published measures and see every school or local authority in England as a dot. Find your school, circle a crowd to see who they are, and take the chart away.">
+<meta property="og:url" content="https://mrkdltn.com/plot/">
+<meta property="og:image" content="https://mrkdltn.com/plot/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every secondary school in England as a dot on a chart of two measures">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
+<meta name="theme-color" content="#0B1A2E">
+<link rel="preload" href="/assets/fonts/hanken-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pageact.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
+<link rel="stylesheet" href="/assets/thirty.css">
+<link rel="stylesheet" href="/assets/alike.css">
+<link rel="stylesheet" href="/assets/plot.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="stone">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head band midnight"><div class="wrap">
+  <a class="brand" href="/">Mark Dalton</a>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
+<main id="main" class="th al pl" data-page="plot">
+<div class="band midnight th-top"><div class="wrap">
+<div><p class="k">Plot anything</p><h1>Any two measures. Every school.</h1><p class="k">Choose what goes up and what goes along, then find your school in the crowd.</p></div>
+<div class="th-find" role="search"><label for="al-i" id="pl-find">Find a school</label><input id="al-i" type="search" autocomplete="off" spellcheck="false" placeholder="School or town" role="combobox" aria-expanded="false" aria-controls="th-find-r"><div id="th-find-r" role="listbox" aria-label="Matches" hidden></div><button type="button" id="al-rand">Or one at random</button></div>
+<div id="al-act"></div>
+</div></div>
+<div class="wrap th-w">
+<div class="al-bar"><div class="th-ph" role="group" aria-label="What each dot is"><button type="button" data-l="S" aria-pressed="true">Secondary<span> schools</span></button><button type="button" data-l="P" aria-pressed="false">Primary<span> schools</span></button><button type="button" data-l="A" aria-pressed="false">Local authorities</button></div></div>
+<div id="th-q" role="group" aria-label="Pairs to start with"><span id="pl-st" style="display:contents"></span></div>
+<div class="pl-set"><label class="al-col">Up the side <select id="pl-y"></select></label><label class="al-col w">Along the bottom <select id="pl-x"></select></label><button type="button" id="pl-sw">Swap</button></div>
+<div class="pl-set b"><label class="al-col">Pick out <select id="pl-gs"></select></label><label class="al-col">Shade by <select id="pl-z"></select></label><label class="pl-tk"><input type="checkbox" id="pl-only" disabled>Only show the ones picked out</label></div>
+<div class="al-two">
+<section class="th-s" id="pl-top" aria-labelledby="pl-say"><h2 id="pl-say" tabindex="-1" aria-live="polite">Loading the figures</h2><p id="pl-txt"></p>
+<div class="pl-ch"><canvas id="pl-c" role="img" aria-label="Every school as a dot"></canvas></div>
+<div class="al-key" id="pl-key"></div>
+<div class="pl-tools"><button type="button" id="pl-ring" aria-pressed="false">Circle some dots</button><button type="button" id="pl-csv">Download (CSV)</button><label class="pl-tk"><input type="checkbox" id="pl-pat" checked>Show the pattern</label><span id="pl-hint" role="status"></span></div>
+<p class="pl-sm" id="pl-n"></p>
+<details class="al-fold pl-lf"><summary>Pick out by numbers instead</summary><div class="pl-lims"><label>Along, from<input id="pl-xa" inputmode="decimal"></label><label>Along, to<input id="pl-xb" inputmode="decimal"></label><label>Up, from<input id="pl-ya" inputmode="decimal"></label><label>Up, to<input id="pl-yb" inputmode="decimal"></label><button type="button" id="pl-lim">Pick these out</button></div></details>
+</section>
+<section class="th-s al-card" id="pl-side" aria-label="The place or group chosen"></section>
+</div>
+<noscript><p>This page needs JavaScript. <a href="/one/">Explore</a> has the same figures for each school and area.</p></noscript>
+<section class="th-s" id="pl-go" aria-label="What else goes with it"></section>
+<section class="th-s"><h2>The measures on screen</h2><ul id="pl-src"></ul></section>
+<section class="th-s al-how"><h2>How to read it</h2>
+<p>Each school or authority counts once, whatever its size. The rings show the middle one of each tenth along the bottom, and the line through each ring covers the middle half. Where there are fewer than 300 dots, fifths are used.</p>
+<p>The strength of a pattern is Spearman’s rank correlation: how far the order on one measure matches the order on the other. “Usually” means 0.5 or more, “often” 0.3 or more and “tends slightly” less than that. Anything too weak to tell from chance is said to hardly go together.</p>
+<p>A pattern does not show that one thing causes another. It says nothing about any one school either: schools with the same figure along the bottom can be far apart up the side.</p>
+<p>Figures are held back where a school has fewer than 10 pupils in a group, so some schools are missing from some charts. The figures are the ones <a href="/one/">Explore</a> uses.</p>
+<p>Your choices stay in this browser. They are in the page’s address after the # sign, which browsers do not send, so a copied link opens the same chart.</p></section>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 mrkdltn.com. Views are my own.</span>
+  <span><a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+</div></footer>
+<script src="/assets/pageact.js" defer></script>
+<script src="/assets/plot.js" defer></script>
+</body>
+</html>

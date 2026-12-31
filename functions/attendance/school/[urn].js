@@ -14,6 +14,10 @@ async function get({params, env, request}) {
     if (r.ok) s = (await r.json())[urn] || null;
   } catch (e) { /* fall through to the plain page */ }
   if (!s) return new Response(page.body, {status: 404, headers: page.headers});
+  // one page a school (29 December 2026): a school with a page in the Ofsted Explorer is read there, attendance included. A summary
+  // for governors (brief=) stays here. The part of an old link after the # travels with the redirect and opens the right section.
+  const q = new URL(request.url).searchParams;
+  if (s.oe && !q.has('brief')) { const to = new URL(`/explorer/school/${urn}/`, request.url); q.forEach((v, k) => { if (k !== 'tab') to.searchParams.set(k, v); }); to.searchParams.set('view', 'attendance'); return Response.redirect(to.toString(), 302); }
   const title = `${s.n}: attendance · Attendance Explorer`;
   const desc = `Absence at ${s.n}${s.town ? ', ' + s.town : ''}, a ${PHASE[s.ph] || ''} school, read against England and its local authority. From the DfE's published statistics.`;
   const url = `https://mrkdltn.com/attendance/school/${urn}/`;

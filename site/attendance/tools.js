@@ -2,10 +2,11 @@
    Exposed as window.AXtools. No dependencies; nothing leaves the device. */
 (function () {
   'use strict';
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', LINE = '#D8DDE5', BRASS_TEXT = '#7A5C14';
   const SANS = '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
-  const SERIF = '"Source Serif 4", Georgia, serif';
-  const DISPLAY = '"Libre Caslon Display", Georgia, serif';
+  const SERIF = '"Hanken Grotesk",Arial,sans-serif';
+  const DISPLAY = '"Hanken Display",Arial,sans-serif';
   const W = 800, PAD = 40, CW = W - PAD * 2, SCALE = 2, MAX_H = 8000;
   const PIN_KEY = 'ax-pins', SEEN_KEY = 'ax-seen', PIN_MAX = 12;
   const KIND = {school: 'School', group: 'Area', area: 'Area, week by week'};
@@ -53,7 +54,7 @@
     if (fontCss != null) return Promise.resolve(fontCss);
     let url = '/assets/fonts/hanken-grotesk.woff2', range = '100 900';
     try { Array.from(document.styleSheets).forEach((sh) => { let rules; try { rules = sh.cssRules; } catch (e) { return; }
-      Array.from(rules || []).forEach((r) => { if (r.type !== 5 || !/Hanken Grotesk/i.test(r.style.getPropertyValue('font-family'))) return;
+      Array.from(rules || []).forEach((r) => { if (r.type !== 5 || !/Hanken Grotesk/i.test(r.style.getPropertyValue('font-family')) || /italic/.test(r.style.getPropertyValue('font-style'))) return;          // the upright face, not the italic
         const m = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(r.style.getPropertyValue('src')); if (m) { url = new URL(m[1], sh.href || location.href).href; range = r.style.getPropertyValue('font-weight') || range; } }); }); } catch (e) { /* default path */ }
     return fetch(url).then((r) => { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); })
       .then((buf) => (fontCss = '@font-face{font-family:"Hanken Grotesk";src:url(data:font/woff2;base64,' + b64(buf) + ') format("woff2");font-weight:' + range + ';font-style:normal}'))
@@ -183,7 +184,7 @@
 
   /* ---------- compose a card ---------- */
   function fontsReady() {
-    const want = ['400 30px "Libre Caslon Display"', '600 20px "Hanken Grotesk"', '400 13px "Hanken Grotesk"', '400 17px "Source Serif 4"'];
+    const want = ['400 30px "Hanken Display"', '600 20px "Hanken Grotesk"', '400 13px "Hanken Grotesk"', '400 17px "Hanken Grotesk"'];
     let p = Promise.resolve();
     try { if (document.fonts) p = Promise.all(want.map((f) => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready); } catch (e) { /* draw with fallbacks */ }
     return Promise.resolve(p).catch(() => null).then(loadFontCss);
@@ -258,7 +259,7 @@
     if (!btn) { host.textContent = ''; btn = el('button', 'ax-pinbtn'); btn.type = 'button';
       btn.appendChild(el('i', 'ax-pinmark')).setAttribute('aria-hidden', 'true'); btn.appendChild(el('span'));
       btn.addEventListener('click', () => { if (place) toggle(place); }); host.appendChild(btn); }
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.lastChild.textContent = on ? 'Saved to your places' : 'Save to your places';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.lastChild.textContent = on ? 'Saved' : 'Save';
     btn.title = on ? 'Remove ' + place.name + ' from your places' : 'Keep ' + place.name + ' in your places on this device';
   }
   function setPlace(item) { place = item == null ? null : norm(item); renderPinButton(); }
@@ -294,12 +295,16 @@
      figures the chart has just drawn, so table, CSV and chart cannot drift apart; X.put(id, null) takes the bar away.
      Options: host (the element, where it has no id), title, hide and keep (see chartbar.js); scope and sub, for a card with
      several charts; from (a table's id or element), after (what its bar follows) and data, for a table with no chart. */
+  // Embed (26 December 2026): the chart as a frame for another site, at /embed/ + this page's own address (functions/embed/attendance/).
+  // Area pages only for now; the page's state goes with it, so the frame shows what is on screen when the code is made.
+  const embedAt = (id) => (id && (window.AXembed || /^\/attendance\/(areas|group|patterns|school|$)/.test(location.pathname)) ? () => { const u = new URL(location.href), sch = document.getElementById('sx-cmp-c');
+    if (sch) { const vs = window.AXembed ? u.searchParams.get('vs') : (u.hash.match(/vs=([\d,]+)/) || [])[1]; u.pathname = '/embed/attendance/school/'; u.search = '?urn=' + (place ? place.id : ''); const m = document.querySelector('.sx-meas [aria-pressed=true]'); if (m && m.dataset.m !== 'abs') u.searchParams.set('m', m.dataset.m); u.hash = vs ? 'vs=' + vs : ''; } else u.pathname = '/embed' + u.pathname; u.searchParams.set('card', id); return u.toString(); } : null);
   function bars(page) {
     const all = {}, get = (x) => (typeof x === 'string' ? document.getElementById(x) : x);
-    const about = window.AXtabs ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); window.AXtabs.show('method', true); }} : null;
+    const about = document.querySelector('main.ax section[data-nav="Method"]') ? {text: 'How this page works', href: '#sec-method', go: (e) => { e.preventDefault(); const m = document.querySelector('main.ax section[data-nav="Method"]'); if (m) m.scrollIntoView({block: 'start'}); }} : null;
     return {all,
       add: (id, name, o) => { if (!window.MDchart) return; const at = get(o.host || o.from || id), card = at.closest('.ax-card'), h2 = card.querySelector('h2');
-        const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep};
+        const cfg = {name, about, source: o.source, file: page.file, title: o.title || (() => h2.textContent), hide: o.hide, keep: o.keep, embed: embedAt(typeof id === 'string' ? id : null)};
         if (o.from) Object.assign(cfg, {host: get(o.after) || at.parentNode, from: at, data: o.data, before: o.before});
         else Object.assign(cfg, {host: at, redraw: o.still ? null : () => dispatchEvent(new Event('ax-redraw')), images: {PNG: () => { card.dataset.axSource = 'Source: ' + o.source() + ' ' + page.say; return savePng(card, {scope: get(o.scope), sub: o.sub && o.sub()}); }}});
         all[id] = window.MDchart.mount(cfg); },

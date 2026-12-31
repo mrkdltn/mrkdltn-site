@@ -71,10 +71,11 @@
 
   /* sections menu that travels with the reader */
   function sectionsNav(list, consult, closes) {
-    const host = $('cc-tabs'), navH = () => host.closest('nav').offsetHeight || 48;
+    const host = $('cc-tabs'), navH = () => $('cl-bar').parentNode.offsetHeight || 48;
     const jump = (k) => { const s = document.querySelector(`main section[data-tab="${k}"]`); if (s) scrollTo({top: s.getBoundingClientRect().top + scrollY - navH() - 8, behavior: 'smooth'}); };
     list.forEach(([k, label]) => { const a = document.createElement('a'); a.href = '#' + k; a.dataset.k = k; a.textContent = label; a.addEventListener('click', (e) => { e.preventDefault(); jump(k); }); host.appendChild(a); });
-    const c = document.createElement('a'); c.href = consult; c.className = 'cc-consult-link'; c.target = '_blank'; c.rel = 'noopener'; c.textContent = `Consultation closes ${closes} ↗`; host.appendChild(c);
+    try { const at = new URLSearchParams(sessionStorage.getItem('cc-at') || ''); document.querySelectorAll('#cl-bar a[data-v]').forEach((a) => { const q = new URLSearchParams(at); if (a.dataset.v === 'overview') q.delete('tab'); else q.set('tab', a.dataset.v); a.href = '/curriculum/' + (q.toString() ? '?' + q : ''); }); } catch (e) { /* private window */ }
+    const on = document.querySelector('#cl-bar [aria-current]'), bar = $('cl-bar'); if (on) bar.scrollLeft += on.getBoundingClientRect().left - bar.getBoundingClientRect().left - 16;
     let tick = null;
     addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => {
       tick = null; let cur = list[0][0];
@@ -85,16 +86,18 @@
   }
 
   /* Print one card, or save it as a slide */
-  const SERIF = '"Libre Caslon Display", Georgia, serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
+  const SERIF = '"Hanken Display",Arial,sans-serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
   function tools(label, sources, file) {
     document.querySelectorAll('main section.ax-card:not(#feedback)').forEach((sec) => {
       if (sec.querySelector(':scope > .cc-tools') || sec.classList.contains('cc-method')) return;
       const t = document.createElement('div'); t.className = 'cc-tools noprint';
-      t.innerHTML = '<button type="button" class="cc-tbtn" data-a="print">Print</button><button type="button" class="cc-tbtn" data-a="slide">Save as slide</button>';
-      t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; b.dataset.a === 'print' ? printOne(sec) : slide(sec, b, label(), sources, file(sec)); });
-      sec.prepend(t);
+      t.innerHTML = '<button type="button" class="btn use" aria-label="Use this card: PowerPoint, picture, link or print">Use this</button>';
+      t.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b || !window.Look || b.disabled) return; b.disabled = true; b.textContent = 'Opening'; const h = sec.querySelector('h2'), q = document.createElement('button'); try { await Look.use({title: (h && h.textContent || document.title).trim(), source: 'DfE draft national curriculum of 30 November 2026 and the current programmes of study. Matching by Curriculum Explorer', name: (h && h.textContent || 'card').trim().slice(0, 60), table: null, png: () => slide(sec, q, label(), sources, file(sec)), print: () => printOne(sec)}); } finally { b.disabled = false; b.textContent = 'Use this'; } });
+      if (sec.querySelector('.md-use')) return;          // its chart's own Use this holds the same choices, Print included
+      t.className = 'cc-tools lk noprint'; sec.prepend(t);
     });
   }
+  window.CCprint = printOne;
   function printOne(sec) {
     document.body.classList.add('cc-print-one'); sec.classList.add('cc-print-target');
     const done = () => { document.body.classList.remove('cc-print-one'); sec.classList.remove('cc-print-target'); };

@@ -7,6 +7,7 @@
    Data (16 November 2026 build): sources may be column-major JSON, and the similar-schools lists are loaded
    per school from nn/<urn % 32>.json before that school is drawn. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const sources = {}, calcs = {}, draws = {}, models = new Map(), onDataFns = [];
   let state = {}, cache = {}, loaded = false, defaults = {};
   let fresh = false, resizing = false, shown = null, rid = 0;
@@ -21,13 +22,14 @@
   // A chosen school lives at /explorer/school/URN/ (its own title and share image); other view settings stay in the hash.
   // The school picked at random on /explorer/ stays in the hash, so the landing address is unchanged until someone chooses.
   const schoolPath = /^\/explorer\/school\/\d+\/?$/;
-  const writeHash = () => {
+  // Choosing another school adds a step to the browser's history, so Back returns to the one before; everything else rewrites the step it is on.
+  const writeHash = (step) => {
     const keep = {}; KEEP.forEach((k) => { if (state[k] && state[k] !== defaults[k]) keep[k] = state[k]; });
     const usePath = state.urn && (schoolPath.test(location.pathname) || String(state.urn) !== String(window.OE_RANDOM || ''));
     if (usePath) delete keep.urn;
     const s = new URLSearchParams(keep).toString();
     const path = usePath ? '/explorer/school/' + state.urn + '/' : location.pathname;
-    history.replaceState(null, '', path + location.search + (s ? '#' + s : ''));
+    history[step ? 'pushState' : 'replaceState'](null, '', path + location.search + (s ? '#' + s : ''));
   };
 
   const data = (name) => {
@@ -90,14 +92,17 @@
       draws[name] = def;
     },
     data,
+    // rows of another file in the same format, fetched on demand (primary schools with no report card, more.json)
+    rows: (url) => loadSource(url),
+    refresh: () => { if (loaded) render(); },
     fresh: () => fresh,
     resizing: () => resizing,
     params: () => Object.assign({}, state),
     setParams: (p) => {
-      const changed = [];
+      const changed = [], from = state.urn;
       Object.entries(p).forEach(([k, v]) => { if (v === null || v === undefined || v === '') { if (k in state) { delete state[k]; changed.push(k); } } else if (state[k] !== String(v)) { state[k] = String(v); changed.push(k); } });
       if (!changed.length) return;
-      writeHash();
+      writeHash(loaded && !!from && changed.includes('urn'));
       if (changed.includes('urn') && loaded) { rid++; ensureNN(state.urn).then(() => render()); return; }
       render(changed.every((k) => k === 'q') ? ['results'] : null);
     },
@@ -112,9 +117,20 @@
       const pick = document.querySelector('meta[name="oe-pick"]');
       if (pick && !state.urn) { state.urn = pick.content; window.OE_RANDOM = pick.content; }
       else if (pick && state.urn !== pick.content) {
-        document.documentElement.classList.remove('oe-prd', 'oe-pre', 'oe-rconly', 'oe-nonsec');
+        document.documentElement.classList.remove('oe-prd', 'oe-pre', 'oe-rconly', 'oe-ks2only', 'oe-nonsec');
         document.querySelectorAll('[data-pre]').forEach((el) => { delete el.dataset.pre; el.textContent = el.dataset.draw === 'story' ? '' : '—'; });
       }
+      // Back and Forward: the address says which school. On /explorer/ it is the one in the hash, or the one picked for this visit.
+      const landing = /^\/explorer\/?$/, onLanding = landing.test(location.pathname), title = document.title;
+      window.addEventListener('popstate', () => {
+        const inPath = schoolPath.test(location.pathname); if (!inPath && !landing.test(location.pathname)) return;
+        const h = readHash(); if (inPath && h.urn) return; // typed into the address: hashchange, below, takes it
+        const urn = inPath ? location.pathname.match(/\d+/)[0] : h.urn || window.OE_RANDOM;
+        if (urn === state.urn || (!urn && !state.urn)) return; // a jump within the page
+        if (!inPath) { if (!onLanding || !urn) { location.reload(); return; } if (!window.ONE_AT) document.title = title; }
+        KEEP.forEach((k) => { const v = k in h ? h[k] : defaults[k]; if (v === undefined || v === null) delete state[k]; else state[k] = v; });
+        state.urn = String(urn); rid++; ensureNN(state.urn).then(() => render());
+      });
       window.addEventListener('hashchange', () => { if (!location.hash.includes('=')) return; /* a jump link such as #main is not a view */ const h = readHash(); if (h.urn && h.urn !== state.urn) { state = Object.assign(state, h); writeHash(); rid++; ensureNN(state.urn).then(() => render()); return; }
         // other view settings in the address (measure, chart options) also apply when only they change
         const ch = {}; KEEP.filter((k) => k !== 'urn').forEach((k) => { const v = k in h ? h[k] : (defaults[k] ?? null); if ((v ?? null) !== (state[k] ?? null)) ch[k] = v; /* a key taken out of the address clears it */ }); if (Object.keys(ch).length) window.dash.setParams(ch); });

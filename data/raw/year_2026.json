@@ -1,0 +1,284 @@
+{
+ "kept": "2026-12-28",
+ "questions": {
+  "cards-S-ach-low": {
+   "x": [
+    "Least",
+    "2nd",
+    "3rd",
+    "4th",
+    "Most"
+   ],
+   "v": [
+    8.3333,
+    23.741,
+    34.9398,
+    42.6573,
+    46.2766
+   ],
+   "d": 0,
+   "u": "%",
+   "e": "Deprivation where pupils live",
+   "q": "How does the share of secondary schools graded below Expected standard for achievement change with deprivation?",
+   "s": "Ofsted report cards, inspections to 6 October 2026; the Explorer’s own count; deprivation of the neighbourhoods pupils live in (IDACI)",
+   "l": "/explorer/areas/#context",
+   "n": "756 secondary schools with a report card and a deprivation figure. Newer cards are counted once Ofsted publishes that figure for them. Nothing else is held constant."
+  },
+  "fines-hol": {
+   "x": [
+    "2016/17",
+    "2017/18",
+    "2018/19",
+    "2019/20",
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25"
+   ],
+   "v": [
+    16.6647,
+    31.5949,
+    40.341,
+    null,
+    4.9319,
+    25.6192,
+    48.3626,
+    59.808,
+    62.242
+   ],
+   "d": 0,
+   "u": "",
+   "e": "",
+   "q": "What has happened to penalty notices for term-time holidays since 2018/19?",
+   "s": "DfE, Parental responsibility measures, 2024/25, published 29 January 2026",
+   "l": "/attendance/patterns/?tab=regions",
+   "n": "Penalty notices issued for holidays in term time. A family can receive more than one. No figures were published for 2019/20, so your line is not measured there. 2020/21 was a year of partial school closures."
+  },
+  "time-S-pa": {
+   "x": [
+    "2013/14",
+    "2014/15",
+    "2015/16",
+    "2016/17",
+    "2017/18",
+    "2018/19",
+    "2019/20",
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25"
+   ],
+   "v": [
+    13.6181,
+    13.8224,
+    13.058,
+    13.545,
+    13.9076,
+    13.6872,
+    null,
+    14.8331,
+    27.7106,
+    26.5247,
+    25.5635,
+    23.3687
+   ],
+   "d": 1,
+   "u": "%",
+   "e": "",
+   "q": "What has happened to persistent absence in secondary schools since 2018/19?",
+   "s": "DfE, Absence rates by school level, 2024/25, published 26 March 2026",
+   "l": "/attendance/patterns/?tab=time",
+   "n": "State-funded secondary schools in England. A session is half a school day. No figures were published for 2019/20, so your line is not measured there. 2020/21 was a year of partial school closures."
+  },
+  "meals": {
+   "x": [
+    "Fewest",
+    "2nd",
+    "3rd",
+    "4th",
+    "Most"
+   ],
+   "v": [
+    6.6407,
+    8.0156,
+    8.6256,
+    9.2069,
+    9.9308
+   ],
+   "d": 1,
+   "u": "%",
+   "e": "Pupils eligible for free school meals",
+   "q": "How does absence change as more of a secondary school’s pupils are eligible for free school meals?",
+   "s": "DfE, Absence rates by school level, 2024/25, published 26 March 2026; school census, January 2026",
+   "l": "/attendance/patterns/?tab=overview",
+   "n": "State-funded secondary schools in England, 2024/25, grouped by their share of eligible pupils today. The figure is for all pupils in each group of schools, not only those eligible. A session is half a school day. Nothing else is held constant."
+  },
+  "gap1-group-S-fsm": {
+   "x": [
+    "EHC plan",
+    "Free school meals",
+    "No free school meals",
+    "No identified SEN",
+    "SEN support"
+   ],
+   "v": [
+    38.7295,
+    36.5221,
+    14.6698,
+    17.8633,
+    33.7869
+   ],
+   "d": 1,
+   "u": "%",
+   "e": "",
+   "q": "What is persistent absence among pupils eligible for free school meals in secondary schools?",
+   "s": "DfE, Absence by pupil characteristics - autumn and spring terms combined, 2025/26, published 15 October 2026",
+   "l": "/attendance/group/?k=a&id=E08000025&tab=pupils&g=fsm&phase=S",
+   "n": "England, autumn and spring terms. A pupil can be in more than one group. A session is half a school day."
+  },
+  "results": {
+   "x": [
+    "Fewest",
+    "2nd",
+    "3rd",
+    "4th",
+    "Most"
+   ],
+   "v": [
+    54.6,
+    47.5,
+    45.1,
+    42.55,
+    41.15
+   ],
+   "d": 1,
+   "u": "",
+   "e": "Disadvantaged pupils in the GCSE year group",
+   "q": "How does Attainment 8 change as more of a secondary school’s GCSE year group is disadvantaged?",
+   "s": "DfE, Key stage 4 performance 2025/26 (provisional), published 28 October 2026",
+   "l": "/explorer/explore/",
+   "n": "3,298 secondary schools in England, 2025/26 provisional; selective schools are included. The typical school is the middle one of its group. Attainment 8 is a score out of 90 for a pupil’s grades across eight GCSE-level slots. Nothing else is held constant."
+  },
+  "ks2-fsm-rwm": {
+   "x": [
+    "Fewest",
+    "2nd",
+    "3rd",
+    "4th",
+    "Most"
+   ],
+   "v": [
+    73.0,
+    68.0,
+    64.0,
+    62.0,
+    60.0
+   ],
+   "d": 0,
+   "u": "%",
+   "e": "Pupils eligible for free school meals",
+   "q": "How does the share of pupils meeting the expected standard in reading, writing and maths change as more of a primary school’s pupils are eligible for free school meals?",
+   "s": "DfE, Key stage 2 attainment 2025/26 (revised), version of 10 December 2026; school census, January 2026",
+   "l": "/explorer/",
+   "n": "14,297 state-funded schools in England with 11 or more Year 6 pupils and census figures. Results are for 2025/26 and the groups are by the January 2026 census. The typical school is the middle one of its group. Nothing else is held constant."
+  },
+  "weekday-S-abs": {
+   "x": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "v": [
+    7.9481,
+    7.9032,
+    7.9796,
+    8.0326,
+    9.6828
+   ],
+   "d": 1,
+   "u": "%",
+   "e": "Day of the week, 2025/26",
+   "q": "How does absence in secondary schools change through the week?",
+   "s": "DfE, Pupil attendance in schools, 2025/26, published 17 December 2026; school days added up",
+   "l": "/attendance/areas/?tab=weeks#area=E92000001&phase=S",
+   "n": "State-funded secondary schools in England, 2025/26, from 8 September 2025. A session is half a school day. Days with fewer than four-fifths of the usual sessions are left out: for secondary schools that is most of late June and July, after Year 11 leave."
+  }
+ },
+ "destinations": [
+  38.3,
+  34.7,
+  12.7,
+  3.1,
+  2.1
+ ],
+ "curriculum": [
+  {
+   "name": "Mathematics",
+   "dw": 9149,
+   "cw": 7062
+  },
+  {
+   "name": "English",
+   "dw": 8548,
+   "cw": 4604
+  },
+  {
+   "name": "Science",
+   "dw": 8387,
+   "cw": 6384
+  },
+  {
+   "name": "Design and technology",
+   "dw": 2157,
+   "cw": 752
+  },
+  {
+   "name": "Languages",
+   "dw": 1867,
+   "cw": 449
+  },
+  {
+   "name": "Computing",
+   "dw": 1720,
+   "cw": 586
+  },
+  {
+   "name": "Citizenship",
+   "dw": 1693,
+   "cw": 328
+  },
+  {
+   "name": "Music",
+   "dw": 1643,
+   "cw": 257
+  },
+  {
+   "name": "Geography",
+   "dw": 1367,
+   "cw": 793
+  },
+  {
+   "name": "History",
+   "dw": 1122,
+   "cw": 392
+  },
+  {
+   "name": "Physical education",
+   "dw": 811,
+   "cw": 426
+  },
+  {
+   "name": "Art and design",
+   "dw": 724,
+   "cw": 214
+  }
+ ],
+ "draft": {
+  "release": "0.1.0",
+  "commit_date": "2026-11-30"
+ }
+}

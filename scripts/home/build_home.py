@@ -272,10 +272,11 @@ def card(st):
     return '<div class="pc %s %s">%s</div>' % (st.get('side', 'left'), st['tone'], ''.join(out))
 
 
-TRY = [('/attendance/group/?k=a&id=E08000035', 'Leeds'), ('/attendance/group/?k=y&id=cornwall', 'Cornwall'),
-       ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'), ('/explorer/', 'A school at random')]
+TRY = [('/one/?p=random', 'A school at random'), ('/one/?p=E08000035', 'Leeds'), ('/curriculum/?s=history&ks=KS3', 'History at key stage 3'),
+       ('/guess/', 'Today’s Educated Guess'), ('/year/2026/', '2026 in twelve charts'),
+       ('/policy/', 'What changes when')]          # the daily game had no way in from the first screen (docs/ux-tasks-2026-12.md, T8)
 KEY = [('#0176E0', 'Exceptional'), ('#33903C', 'Strong standard'), ('#5CD168', 'Expected standard'),
-       ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement'), ('#5E78A8', 'No report card yet')]
+       ('#FF8341', 'Needs attention'), ('#CE1E02', 'Urgent improvement')]
 
 
 def mine():
@@ -285,11 +286,12 @@ def mine():
 
 
 def hero():
+    """The opening: one search, then every inspected secondary school beside its 50 similar schools, as a hill that turns into
+    a map with height (site/assets/look/opening.js; its data and sentence are written by scripts/home/opening.py on every build)."""
     return """<section class="front midnight" id="front">
-  <div class="field" id="field"><canvas aria-hidden="true"></canvas><span class="field-name" id="field-name" hidden></span></div>
   <div class="wrap front-in">
-    <p class="role">Secondary principal in the West Midlands</p>
-    <h1><span>Leading schools.</span> <span>Challenging assumptions.</span> <span>Building what comes next.</span></h1>
+    <p class="role"><a href="/about/">Secondary principal in the West Midlands</a></p>
+    <h1>Schools, led and read by the evidence.</h1>
     <div class="find" role="search">
       <label for="find">Find any school, area or subject</label>
       <div class="find-box">%s<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="School, town or subject" aria-controls="find-list" aria-describedby="find-status"></div>
@@ -300,35 +302,55 @@ def hero():
       <p class="mine-stop"><button type="button" id="mine-stop-b">Back to the full search</button></p>
     </div>
   </div>
-  <div class="wrap field-note"><p>%s secondary schools. Higher means a higher Attainment 8 score; further right, a higher average among the 50 schools most like it.</p>
+  <div class="op" id="op">
+    <div class="wrap op-h">
+      <div class="op-fd" aria-live="polite"><p data-v="hill">%s</p><p data-v="map" hidden>Above the map, results higher than the 50 similar schools. Below it, lower. <span>Drag to turn it.</span></p></div>
+      <div class="lk night op-sw noprint"><div class="st" role="group" aria-label="Show the schools"><button type="button" data-v="hill" aria-pressed="true">As a hill</button><button type="button" data-v="map" aria-pressed="false">On the map</button></div></div>
+    </div>
+    <canvas role="img" aria-label="Every secondary school with a report card, as a dot"></canvas><div class="tip" hidden></div>
+  </div>
+  <div class="wrap op-f">
     <p class="field-key"><span>Ofsted achievement grade</span>%s</p>
-    <p class="field-src">DfE, Key stage 4 performance 2025/26 (provisional); Ofsted report cards to %s.</p></div>
-</section>""" % (icon('search'), ' '.join('<a href="%s">%s</a>' % (h.replace('&', '&amp;'), t) for h, t in TRY), HM('dots-n'),
-                 ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('cards-to'))
+    <p class="field-src">%s secondary schools with a report card and results. DfE, Attainment 8, 2025/26 (provisional); Ofsted report cards, inspections to %s. Similar schools: the 50 most like each school in the pupils it takes. Press a school to open it.</p>
+  </div>
+</section>""" % (icon('search'), ' '.join('<a%s href="%s">%s</a>' % (' class="rnd"' if t == 'A school at random' else '' if t == 'Leeds' else ' class="big"', h.replace('&', '&amp;'), t) for h, t in TRY),
+                 HM('open-fd'), ''.join('<span><i style="background:%s"></i>%s</span>' % k for k in KEY), HM('open-n'), HM('open-to'))
+
+
+def doors():
+    """The three Explorers, the Ofsted Explorer first and largest, each with one figure stamped at build."""
+    return """<section class="wrap doors" id="tools" aria-label="The Explorers">
+  <a class="d1" href="/one/"><h2>Any place, through any lens</h2><p>From England to a single school: Ofsted’s areas, staffing, places and money.</p><span class="pic"><span class="stk" aria-hidden="true">%s</span><small>Achievement grades at %s secondary schools</small></span></a>
+  <a href="/one/?p=E92000001&amp;l=attendance"><h2>Attendance</h2><p>Absence for any school or area, day by day.</p><span class="pic"><b>%s</b><small>of secondary sessions missed this school year, to %s</small></span></a>
+  <a href="/curriculum/"><h2>Curriculum</h2><p>The draft curriculum beside today’s, every subject.</p><span class="pic"><b>%s</b><small>of the draft’s key stage 3 English carries over or reworks today’s</small></span></a>
+</section>""" % (HM('ach-bar'), HM('ach-n'), HM('abs-now'), HM('abs-to'), HM('cur-eng'))
 
 
 def finding():
     """One of several hundred findings (scripts/home/findings.py), a different one each visit: site/assets/finding.js."""
     return """<section class="finding" id="finding" aria-label="A finding from the data"><div class="wrap">
-  <p class="fd-k"><b>A new finding every visit</b><span id="fd-n">One of %s, worked out from the Explorers’ data</span></p>
+  <p class="fd-k"><b>A new finding every visit</b><span id="fd-n">One of %s, worked out from the Explorers’ data</span><a href="/ask/">Ask your own question</a></p>
   <div class="fd" id="fd" aria-live="polite">%s</div>
 </div></section>""" % (HM('find-n'), HM('find'))
 
 
-def draw():
-    """Educated Guess: guess a national pattern, then see the real line (scripts/home/draw.py, site/assets/draw.js)."""
-    return """<section class="door" aria-labelledby="door-h"><div class="wrap">
-  <div><h2 id="door-h">Show Your Working</h2>
-    <p>Pick any school in England. Guess its figures, see the real ones, then see the sums behind them.</p>
-    <p class="door-a"><a href="/working/">Pick a school</a><span>Spring 2027. About two minutes.</span></p></div>
-  <img src="/assets/home/working/dots.svg" width="1040" height="360" alt="" loading="lazy">
-</div></section>
-<section class="draw" id="draw" aria-labelledby="dr-h"><div class="wrap">
-  <p class="fd-k"><b>Three a day</b><span id="dr-n">Three questions</span></p>
-  <h2 class="dr-t" id="dr-h">Educated Guess: what do you think happened?</h2>
-  <div class="dr" id="dr"></div>
-  <noscript><style>.draw{display:none}</style></noscript>
-</div></section>"""
+TILE = {
+    'c': '<svg viewBox="0 0 356 28" preserveAspectRatio="xMinYMax meet" fill="#0B1A2E" aria-hidden="true"><rect x="2" y="2" width="24" height="24"/><rect x="32" y="2" width="24" height="24"/><rect x="62" y="2" width="24" height="24"/><rect x="92" y="2" width="24" height="24"/><rect x="122" y="2" width="24" height="24" fill="#C9A24B"/><rect x="152" y="2" width="24" height="24"/><rect x="182" y="2" width="24" height="24"/><rect x="212" y="2" width="24" height="24"/><rect x="242" y="2" width="24" height="24"/><rect x="272" y="2" width="24" height="24"/><rect x="302" y="2" width="24" height="24"/><rect x="332" y="2" width="24" height="24"/></svg>',
+    'g': '<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMax meet" fill="none" stroke="#0B1A2E" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 60 48 50 92 54 132 26"/><path d="M132 26 236 8" stroke="#C9A24B" stroke-dasharray="1 13"/></svg>',
+    'p': '<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMax meet" stroke="#0B1A2E" stroke-width="5" aria-hidden="true">%s</svg>' % ''.join('<path d="M%d 72V%d"%s/>' % (6 + i * 20, y, ' stroke="#C9A24B"' if i in (3, 8) else '') for i, y in enumerate([50, 30, 56, 14, 40, 58, 26, 52, 8, 44, 56, 34])),
+    'y': '<svg viewBox="0 0 240 72" preserveAspectRatio="xMinYMax meet" fill="#0B1A2E" aria-hidden="true">%s</svg>' % ''.join('<rect x="%d" y="%d" width="13" height="%d"%s/>' % (4 + i * 20, 72 - h, h, ' fill="#C9A24B"' if i == 7 else '') for i, h in enumerate([20, 34, 28, 46, 40, 54, 48, 66, 58, 44, 36, 26])),
+}
+
+
+def tiles():
+    """One quiet row: the games, the dates ahead and the year in charts."""
+    return """<section class="wrap tiles4" id="more" aria-label="More to try">
+  <a class="wide" href="/parents/"><h2>My child&rsquo;s school</h2><p>For parents: one school, one year group, five plain answers</p>%(c)s</a>
+  <a class="v" href="/working/"><h2>Show Your Working</h2><p>Guess a school’s figures, then see the sums</p><img src="/assets/home/working/dots.svg" width="1040" height="360" alt="" loading="lazy"></a>
+  <a href="/guess/"><h2>Educated Guess</h2><p>Three questions a day</p>%(g)s</a>
+  <a href="/policy/"><h2>What changes when</h2><p>Every policy date ahead, and a wall chart</p>%(p)s</a>
+  <a href="/year/2026/"><h2>2026 in twelve charts</h2><p>The year in English education</p>%(y)s</a>
+</section>""" % TILE
 
 
 def week():
@@ -367,6 +389,14 @@ def national():
     return NATIONAL.format(cols=cols, src=OFSTED_SRC)
 
 
+def writing(entries):
+    """The latest article with its picture, and the rest as a list. front.js reads .wcard and .t for the search."""
+    (h, k, w, t, d, _, img), rest = entries[0], entries[1:]
+    return ('<a class="wcard" href="%s"><img src="%s" alt="" width="800" height="450" loading="lazy"><span class="b"><span class="when">%s · %s</span><span class="t">%s</span><span class="d">%s</span></span></a>\n<div class="wlist">' % (h, img, k, w, t, d)
+            + ''.join('<a class="wcard" href="%s"><span class="when">%s</span><span class="t">%s</span></a>' % (x[0], x[2], x[3]) for x in rest)
+            + '<p class="all"><a href="/writing/">All writing</a> <a href="/school-day/">The evidence in a school day</a></p></div>')
+
+
 def writing_cards(entries):
     out = []
     for href, kind, when, title, desc, note, img in entries:
@@ -377,7 +407,9 @@ def writing_cards(entries):
 ENTRIES = [
     ('/writing/crowded-homes/', 'Analysis', '27 November 2026', "Poorer pupils do best where homes are most crowded. Housing isn’t why.", 'Disadvantaged pupils do best where homes are most crowded. The reason has little to do with housing.', '', '/assets/writing/crowded-homes.webp'),
     ('/writing/belonging/', 'Analysis', '18 November 2026', "Behaviour has improved fast. Belonging hasn't kept pace.", 'Pupils rate behaviour far more highly than a year ago. The share who feel they belong has not risen with it.', '', '/assets/writing/belonging.webp'),
-    ('/writing/ofsted-report-cards/', 'Analysis', 'November 2026', "I checked every Ofsted report card. Results alone don't explain the gap.", 'A year of report cards read against deprivation and against statistically similar schools.', '', '/assets/writing/report-cards.webp'),
+    ('/writing/ofsted-report-cards/', 'Analysis', '16 November 2026', "I checked every Ofsted report card. Results alone don't explain the gap.", 'A year of report cards read against deprivation and against statistically similar schools.', '', '/assets/writing/report-cards.webp'),
+    ('/writing/progress-8/', 'Analysis', '20 September 2026', 'Progress 8: a lens refracted by context', '', '', ''),
+    ('/writing/curriculum-review/', 'Leadership', '5 November 2025', 'Curriculum &amp; Assessment Review: questions every school leader should be asking now', '', '', ''),
 ]
 
 # Each figure here has its source on the tool's own page and in its method section.
@@ -409,81 +441,88 @@ def page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mark Dalton · Leading schools. Challenging assumptions. Building what comes next.</title>
+<title>Mark Dalton · Schools, led and read by the evidence.</title>
 <meta name="description" content="Mark Dalton, secondary principal, FRSA, FCCT. Writing and open tools on school accountability, disadvantage and the teaching workforce in England, including the Ofsted Explorer, the Attendance Explorer, the Curriculum Explorer and Verbatim.">
 <link rel="canonical" href="https://mrkdltn.com/">
 <meta property="og:title" content="Mark Dalton">
-<meta property="og:description" content="Leading schools. Challenging assumptions. Building what comes next. Writing and open tools on school accountability in England.">
+<meta property="og:description" content="Schools, led and read by the evidence. Writing and open tools on school accountability in England.">
 <meta name="theme-color" content="#0B1A2E">
-<link rel="preload" href="/assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/mine.js" as="script">
 %s
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/front.css">
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/home.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
-<body class="home">
+<body class="home lk-home">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="site-head band midnight"><div class="wrap">
   <a class="brand" href="/">Mark Dalton</a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav>
-</div></header>
-<main id="main">
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="%s" aria-label="Mark Dalton on LinkedIn">%s</a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
+<main id="main" data-look="home">
 ''' % (ROTATION_HEAD, LINKEDIN, LI_SVG)
-    stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
-    body = mine() + '\n' + hero() + '\n' + finding() + '\n' + week() + '\n' + draw() + '\n' + '''<div class="paper">
-<section class="wrap block" id="tools">
-  <h2 class="sec-h">Ask a question of the data.</h2>
-  <div class="tool-rows">
+    body = mine() + '\n' + hero() + '\n' + doors() + '\n' + finding() + '\n' + week() + '\n' + '''<section class="wrap words" id="writing">
+  <h2>Challenging assumptions.</h2>
 %s
-  </div>
 </section>
-<section class="wrap block" id="writing">
-  <h2 class="sec-h">Challenging assumptions.</h2>
-  <div class="wcards lead-one">
-%s
-  </div>
-  <p class="all"><a href="/writing/">All writing</a></p>
-</section>
-<section class="wrap block day-head"><h2 class="sec-h">The evidence in a school day.</h2></section>
-</div>
-''' % (tool_rows(), writing_cards(ENTRIES)) + '<div class="day" id="day">\n' + '\n'.join(stop(s, i + 1) for i, s in enumerate(stops)) + '\n' + national() + '\n</div>\n'
-    about = '''<div class="paper" id="after">
-<section class="wrap block about" id="about">
-  <img src="/assets/img/mark-dalton.webp" srcset="/assets/img/mark-dalton-480.webp 480w, /assets/img/mark-dalton.webp 880w" sizes="(max-width:760px) 70vw, 340px" width="880" height="1100" alt="Mark Dalton" loading="lazy">
-  <div class="prose">
-    <p class="label">About</p>
-    <h2>Leading schools.</h2>
+''' % writing(ENTRIES) + tiles() + '\n'
+    about = '''<section class="wrap about" id="about">
+  <img src="/assets/img/mark-dalton-480.webp" width="480" height="600" alt="Mark Dalton" loading="lazy">
+  <div><h2>Leading schools.</h2>
     <p>I run a secondary school in the West Midlands, and I write about what national education policy looks like from inside one.</p>
-    <p>I have led my current school, which serves one of England's most deprived communities, since 2023, through a period of substantial improvement that is the work I am proudest of. Across my career I have led schools in both regional and national trusts, mostly in communities where disadvantage shapes the daily work, and that has taught me how much of a school's improvement depends on the system around it: how it is held to account, how it is supported, and how well it grows its own teachers.</p>
-    <p>Those are the problems I care most about. Accountability should be fair: measures ought to reward what matters, and context should sharpen judgement rather than lower expectations. Disadvantage should not decide a child's outcomes, and a real sense of belonging is part of how it stops doing so. And schools need more good teachers than the system currently trains and keeps.</p>
-    <p>I'm always glad to hear from school and trust leaders, researchers, policymakers and journalists working on the same questions.</p>
-    <p class="label">Secondary principal, West Midlands · Fellow of the Royal Society of Arts · Fellow of the Chartered College of Teaching · Teach First, 2003</p>
-    <p class="acts"><a class="btn quiet lin" href="%s">%s<span>Follow on LinkedIn</span></a></p>
+    <p class="acts"><a href="/about/">More about me</a> <a href="/about/#contact">Get in touch</a> <a href="%s">Follow on LinkedIn</a></p>
   </div>
 </section>
 <footer class="site-foot"><div class="wrap">
   <span>© 2026 mrkdltn.com. Views are my own.</span>
-  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/curriculum/">Curriculum Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="%s">LinkedIn</a></span>
+  <span><a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/curriculum/">Curriculum Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="%s">LinkedIn</a></span>
 </div></footer>
-</div>
 </main>
 <script src="/assets/front.js" defer></script>
 <script src="/assets/finding.js" defer></script>
-<script src="/assets/draw.js" defer></script>
-<script src="/assets/teams.js" defer></script>
+<script src="/assets/look/look.js" defer></script>
+<script src="/assets/look/opening.js" defer></script>
+</body>
+</html>
+''' % (LINKEDIN, LINKEDIN)
+    return head + body + about
+
+
+def school_day():
+    """The scenes of a school day with their figures, and the national chart: on the home page until December 2026."""
+    p = page(); head = p[:p.index('<main id="main"')]; foot = p[p.index('<footer class="site-foot">'):p.index('</footer>') + 9]
+    head = (head.replace('<title>Mark Dalton · Schools, led and read by the evidence.</title>', '<title>The evidence in a school day · Mark Dalton</title>')
+            .replace('href="https://mrkdltn.com/">', 'href="https://mrkdltn.com/school-day/">').replace(' lk-home"', ' lk-day"')
+            .replace('<meta property="og:title" content="Mark Dalton">', '<meta property="og:title" content="The evidence in a school day">')
+            .replace('<link rel="preload" href="/assets/mine.js" as="script">\n', ''))
+    head = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', lambda m: m.group(1) + 'Four moments in a school day, each with the public figures behind it, and report-card grades by neighbourhood deprivation.', head)
+    stops = [next(s for s in STOPS if s['key'] == k) for k in DAY]
+    return head + """<main id="main">
+<section class="front midnight day-top"><div class="wrap"><h1>The evidence in a school day</h1><p>Four moments, each with the public figures behind it.</p></div></section>
+<div class="day" id="day">
+%s
+%s
+</div>
+<div class="paper" id="after">
+%s
+</div>
+</main>
 <script src="/assets/day.js" defer></script>
 </body>
 </html>
-''' % (LINKEDIN, LI_SVG, LINKEDIN)
-    return head + body + about
+""" % ('\n'.join(stop(s, i + 1) for i, s in enumerate(stops)).replace('class="stop wide"', 'class="stop"'), national(), foot)
 
 
 if __name__ == '__main__':
     out = page()
     (SITE / 'index.html').write_text(out, encoding='utf-8', newline='\n')
     print('index.html', len(out))
+    (SITE / 'school-day').mkdir(exist_ok=True)
+    (SITE / 'school-day' / 'index.html').write_text(school_day(), encoding='utf-8', newline='\n')
     # the share-card and Open Graph tags come from one source: scripts/site_meta.py
     import sys
     sys.path.insert(0, str(ROOT / 'scripts'))

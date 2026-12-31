@@ -2,6 +2,7 @@
    Data: patterns.json (free school meal groups, yearly counts of schools by band of absence, regions, the match weights), dist_<phase>.json (every school),
    core.json (periods and sources). Pooled values are [overall, unauthorised, persistent]; rates in hundredths of a point. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB';
   // five groups in order, one navy ramp: these are categories, not readings, so they take no green or rust
   const SHADES = ['#B4BDCB', '#8C99AE', '#62728C', '#3D4C68', '#0B1A2E'];
@@ -78,6 +79,7 @@
     const sorted = idx.slice().sort((a, b) => xs[a] - xs[b]), bins = d3.range(20).map((k) => sorted.slice(Math.floor(k * sorted.length / 20), Math.floor((k + 1) * sorted.length / 20))).map((b) => ({x: d3.median(b, (i) => xs[i]), v: d3.median(b, (i) => ys[i])}));
     const line = d3.line().x((d) => x(d.x)).y((d) => y(d.v));
     s.append('path').attr('d', line(bins)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 5); s.append('path').attr('d', line(bins)).attr('fill', 'none').attr('stroke', INK).attr('stroke-width', 2.5);
+    s.append('g').selectAll('circle').data(bins).join('circle').attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.v)).attr('r', 14).attr('fill', 'transparent').attr('data-tell', (d, k) => `${k === 0 ? 'The twentieth of schools with the fewest' : k === 19 ? 'The twentieth of schools with the most' : 'Group ' + (k + 1) + ' of 20, fewest to most'} | Middle school: ${d.x.toFixed(1)}% of pupils ${XN[xf]}, ${MN[meas]} ${pc(d.v)}`);
     put('px-scat', () => ({cols: [{t: 'Twentieth of schools'}, PCT('Pupils ' + XN[xf] + ', middle school'), PCT(cap(MN[meas]) + ', middle school')], rows: bins.map((b, k) => ({cells: [k === 0 ? '1 (fewest)' : k === 19 ? '20 (most)' : String(k + 1), b.x, r1(b.v)]})), note: `The dark line as figures: ${idx.length.toLocaleString('en-GB')} ${PH[phase]} in twenty equal groups, in order of their share of pupils ${XN[xf]}. Single schools are not listed here; each has its own page.`}));
     const M = P.model && P.model.phases[phase], items = [`<i style="background:${SOFT};border-radius:50%;width:8px;height:8px"></i>${idx.length.toLocaleString('en-GB')} ${PH[phase]}`, `<i class="ln" style="border-color:${INK}"></i>Middle school of each twentieth`];
     key(el, items);

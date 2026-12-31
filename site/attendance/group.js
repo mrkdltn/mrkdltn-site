@@ -5,6 +5,7 @@
    Pooled values per period: [overall, unauthorised, persistent absence, schools]; rates in hundredths of a point.
    A school row: [urn, name, phase, town, enrolments, overall, persistent absence]. Nothing animates. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const INK = '#0B1A2E', MUTED = '#55627A', VERD = '#2F6F66', GRID = '#EEF1F5', SOFT = '#C9D0DB', UNLIT = '#E3E6EB', BRASS = '#C9A24B';
   const ramp = d3.interpolateRgb('#E9EDF3', INK);
   const PH = {P: 'primary schools', S: 'secondary schools', X: 'special schools'}, PH1 = {P: 'Primary', S: 'Secondary', X: 'Special'};
@@ -98,7 +99,7 @@
     const L = B.latest, prevP = B.periods.filter((p) => p.endsWith('AS') && p < L).pop();
     $('gx-kind').innerHTML = kind === 't' ? 'Trusts' : `<a href="/attendance/areas/">Areas</a> · <a href="/attendance/group/?k=${kind}">${KINDS[kind]}</a>`;      // a breadcrumb in place of the row of kinds
     if (window.AXtools) AXtools.setPlace({kind: 'group', id: kind + ':' + id, name: G.name, href: glink(kind, id)});
-    $('gx-name').textContent = G.name; document.title = G.name + ': attendance · Attendance Explorer · mrkdltn.com';
+    $('gx-name').textContent = G.name; if (!window.ONE_AT) document.title = G.name + ': attendance · Attendance Explorer · mrkdltn.com';
     const by = d3.rollup(G.schools, (v) => v.length, (s) => s[2]);
     $('gx-meta').textContent = (random ? 'Chosen at random to start you off. ' : '') + KIND[kind] + ' · ' + (kind === 'y' ? G.n.toLocaleString('en-GB') + ' schools in ' + count(G.las.length) + (G.las.length === 1 ? ' local authority' : ' local authorities') : '') + ['P', 'S', 'X'].filter((p) => by.get(p)).map((p) => by.get(p) + ' ' + (by.get(p) === 1 ? PH[p].replace(/s$/, '') : PH[p])).join(', ');
     $('gx-period').textContent = 'Absence in the ' + period(L); $('gx-table-p').textContent = period(L);
@@ -356,7 +357,8 @@
       s.append('g').selectAll('line').data(r.all).join('line').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', y - 7).attr('y2', y + 7).attr('stroke', SOFT).attr('stroke-opacity', 0.7);
       if (r.e != null) { s.append('line').attr('x1', x(r.e)).attr('x2', x(r.v)).attr('y1', y).attr('y2', y).attr('stroke', col).attr('stroke-width', 3); s.append('line').attr('x1', x(r.e)).attr('x2', x(r.e)).attr('y1', y - 11).attr('y2', y + 11).attr('stroke', MUTED).attr('stroke-width', 3); }
       s.append('path').attr('d', d3.symbol(d3.symbolDiamond, 110)()).attr('transform', `translate(${x(r.v)},${y})`).attr('fill', INK);
-      s.append('text').attr('x', narrow ? W - m.r : W - m.r + 10).attr('y', narrow ? y - 20 : y + 4).attr('text-anchor', narrow ? 'end' : 'start').style('fill', col).text(fv(r.v) + (r.e == null || narrow ? '' : ' · England ' + fv(r.e))); });
+      s.append('text').attr('x', narrow ? W - m.r : W - m.r + 10).attr('y', narrow ? y - 20 : y + 4).attr('text-anchor', narrow ? 'end' : 'start').style('fill', col).text(fv(r.v) + (r.e == null || narrow ? '' : ' · England ' + fv(r.e)));
+      const e0 = r.e == null ? r.v : r.e; s.append('rect').attr('x', Math.min(x(e0), x(r.v)) - 12).attr('width', Math.abs(x(e0) - x(r.v)) + 24).attr('y', y - 15).attr('height', 30).attr('fill', 'transparent').attr('data-tell', `${r.n} | ${G.name} ${fv(r.v)}${r.e == null ? '' : ', England ' + fv(r.e)}`); });
     key(el, [`<i style="background:${INK};transform:rotate(45deg);width:10px"></i>${esc(G.name)}`, `<i style="background:${MUTED};width:3px;height:14px"></i>England`, `<i style="background:${AXc.VERD}"></i>Lower than England`, `<i style="background:${AXc.RUST}"></i>Higher`].concat(view === 'now' ? [`<i style="background:${SOFT};width:2px;height:12px"></i>Other ${kind === 'a' ? 'local authorities' : 'counties'}`] : []));
     { const V = (t) => (view === 'now' ? PCT(t) : PTS(t)); put('gx-pg', () => ({cols: [{t: 'Pupils'}, V(G.name), V('England'), PTS('Difference from England')], rows: R.map((r) => ({me: r.g === pgsel, cells: [r.n, r1(r.v), r1(r.e), g1(r.v, r.e)]})), note: cap(view === 'base' ? `the change in ${MEAS[meas].n} between the autumn and spring terms of ${ay(B.base)} and ${ay(L)}` : vname0()) + `, in ${PH[phase]}.`})); }
     const f = R.find((r) => r.g === 'fsm'), nf = R.find((r) => r.g === 'nfsm'), eh = R.find((r) => r.g === 'ehcp'), ss = R.find((r) => r.g === 'sen'); let t = '';
@@ -458,7 +460,6 @@
     document.querySelectorAll('#gx-view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === view)));
     document.querySelectorAll('#gx-pgs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === pgsel)));
     const p = new URLSearchParams({k: kind, id}); if (phase) p.set('phase', phase); if (meas !== 'abs') p.set('m', meas); if (view !== 'now') p.set('v', view); if (pgOn()) p.set('g', pgsel); if (VS.length) p.set('vs', VS.map((o) => o.id).join(','));
-    if (window.AXtabs && AXtabs.wanted !== 'overview') p.set('tab', AXtabs.wanted);
     history.replaceState(null, '', location.pathname + '?' + p.toString());      // always: a copied link must open this place
     head(); compare(); groups(); strip(); laMap(); hist(); over(); table(); X.refresh();
   }
@@ -476,19 +477,22 @@
     const pick = (list) => { random = true; id = list[Math.floor(Math.random() * list.length)]; };
     const start = id ? Promise.resolve() : kind === 'w' ? d3.json('/attendance/data/groups.json').then((g) => pick(g.data.id.filter((x, i) => g.data.k[i] === 'w' && g.data.n[i] >= 6)))
       : once(`/attendance/data/grp/${kind}_all.json`).then((all) => pick(all.filter((r) => (r.P && r.P[0] >= 3) || (r.S && r.S[0] >= 3)).map((r) => r.id)));      // only places with a pooled figure
-    return start.then(() => rec(kind, id)).then((g) => { G = g; if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No area or trust matches that address. Search for it by name below.'; return; }
+    return start.then(() => rec(kind, id)).then((g) => { G = g; if (!G) { $('gx-name').textContent = 'Place not found'; $('gx-meta').textContent = 'No local authority, county, constituency or ward matches that address. Boundaries change, so an old link can stop working: search for the place by name below.'; return; }
       const phases = ['P', 'S', 'X'].filter((p) => G.bench[p] && G.bench[p][B.latest]);
       const pupils = (p) => d3.sum(G.schools.filter((s) => s[2] === p), (s) => s[4] || 0);
       phase = phases.includes(q.get('phase')) ? q.get('phase') : phases.slice().sort((a, b) => pupils(b) - pupils(a))[0] || null; if (MEAS[q.get('m')]) meas = q.get('m');
-      $('gx-phase').innerHTML = phases.map((p) => `<button type="button" data-p="${p}">${PH1[p]}</button>`).join(''); $('gx-phase-f').hidden = phases.length < 2; $('gx-meas-f').hidden = false;
+      $('gx-phase').innerHTML = phases.map((p) => `<button type="button" data-p="${p}">${PH1[p]}</button>`).join(''); $('gx-phase-f').hidden = phases.length < 2; $('gx-meas-f').hidden = !phases.length;
+      { const note = $('gx-note'), asked = q.get('phase'); note.hidden = true;          /* say so when the page cannot show what was asked, in place of silently showing something else */
+        if (!phases.length) { note.innerHTML = `There are fewer than three schools of any one kind here, so no figure is given for the place as a whole. ${G.schools.length === 1 ? `<a href="${AXsearch.href(G.schools[0][0])}">See ${esc(G.schools[0][1])}’s own page</a>.` : 'Each school’s own page has its figures.'}`; note.hidden = false; }
+        else if (asked && PH[asked] && !phases.includes(asked)) { note.textContent = `It has fewer than three ${PH[asked]} with figures, so this page shows its ${PH[phase]}.`; note.hidden = false; } }
       $('gx-phase').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { phase = b.dataset.p; draw(); } });
       $('gx-meas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { meas = b.dataset.m; draw(); } });
-      $('gx-view-f').hidden = false; if (VIEW[q.get('v')]) view = q.get('v');
+      $('gx-view-f').hidden = !phases.length; if (VIEW[q.get('v')]) view = q.get('v');
       $('gx-view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; draw(); } });
       AXsearch($('gx-q2'), $('gx-list2'), (r) => { if (r.id === id || VS.some((o) => o.id === r.id) || VS.length >= 4) return; rec(kind, r.id).then((g) => { if (g) { VS.push({id: r.id, g}); random = false; draw(); } }); }, true, kind);
       const want = (q.get('vs') || '').split(',').filter((x) => x && x !== id).slice(0, 4);
       Promise.all(want.map((x) => rec(kind, x).then((g) => (g ? {id: x, g} : null)))).then((o) => { VS = o.filter(Boolean); if (VS.length) draw(); });
-      if (G.pg) { $('gx-pg-f').hidden = false; if (PGL[q.get('g')]) pgsel = q.get('g');
+      if (G.pg && phases.length) { $('gx-pg-f').hidden = false; if (PGL[q.get('g')]) pgsel = q.get('g');
         $('gx-pgs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pgsel = b.dataset.g; draw(); } });
         d3.json('/attendance/data/pg.json').then((j) => { PGE = j; draw(); }); }
       mountBars(); $('gx-body').hidden = false; draw();

@@ -4,6 +4,7 @@
    their context, and this page offers no way to list schools by grade (CLAUDE.md: no "unfairly graded" lists).
    The table starts in alphabetical order; sorting by a measure is for finding schools, not ranking them. */
 (() => {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   const f1 = d3.format('.1f'), fs = d3.format('+.1f'), f2s = d3.format('+.2f'), int = d3.format(',');
   const ok = (v) => !(v === null || v === undefined || v === '' || isNaN(+v));
   const KS4 = 'DfE, Key stage 4 performance 2025/26 (provisional, 28 October 2026)';
@@ -61,6 +62,7 @@
     svg.append('g').attr('transform', `translate(0,${H - MB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat((v) => m.fmt(v))).call((g) => g.selectAll('text').style('fill', '#55627A').style('font-size', '11px')).call((g) => g.selectAll('line,path').style('stroke', '#C2C8D2'));
     svg.append('g').selectAll('rect').data(bA).join('rect').attr('x', (b) => x(b.x0) + 0.5).attr('width', (b) => Math.max(0, x(b.x1) - x(b.x0) - 1)).attr('y', (b) => y(b.length / nA)).attr('height', (b) => y(0) - y(b.length / nA)).style('fill', filtered ? '#D8DDE5' : '#C2C8D2');
     if (filtered) svg.append('g').selectAll('rect').data(bS).join('rect').attr('x', (b) => x(b.x0) + 2).attr('width', (b) => Math.max(0, x(b.x1) - x(b.x0) - 4)).attr('y', (b) => y(b.length / nS)).attr('height', (b) => y(0) - y(b.length / nS)).style('fill', '#2F6F66').style('opacity', 0.85);
+    svg.append('g').selectAll('rect').data(bA).join('rect').attr('x', (b) => x(b.x0)).attr('width', (b) => Math.max(0, x(b.x1) - x(b.x0))).attr('y', 0).attr('height', H - MB).style('fill', 'transparent').attr('data-tell', (b, i) => `${m.fmt(b.x0)} to ${m.fmt(b.x1)} | ${b.length} of ${nA.toLocaleString('en-GB')} schools in England${filtered ? `; ${bS[i].length} of the ${nS.toLocaleString('en-GB')} chosen` : ''}`);
     const med = d3.quantile(all.slice().sort(d3.ascending), 0.5); svg.append('line').attr('x1', x(med)).attr('x2', x(med)).attr('y1', 4).attr('y2', H - MB).style('stroke', '#0B1A2E').style('stroke-dasharray', '3 3');
     svg.append('text').attr('x', x(med) + 4).attr('y', 14).style('font-size', '11.5px').style('fill', '#0B1A2E').text('England median ' + m.fmt(med)); });
 
@@ -85,7 +87,7 @@
   // /explorer/explore/<measure>/<region>/. The address bar is kept on that path; the other settings stay after '#'.
   const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   const vpath = (p) => '/explorer/explore/' + (p.m === 'a8' && !p.reg ? '' : p.m + '/' + (p.reg ? slug(p.reg) + '/' : ''));
-  const fixPath = () => { const p0 = P(); document.title = M[p0.m].lab.replace(/ \(%\)$/, '') + ': ' + (p0.reg ? 'secondary schools in ' + (p0.reg === 'London' || /^Yorkshire/.test(p0.reg) ? '' : 'the ') + p0.reg + ', against England' : 'every secondary school in England') + ' · Ofsted Explorer';
+  const fixPath = () => { const p0 = P(); if (!window.ONE_AT) document.title = M[p0.m].lab.replace(/ \(%\)$/, '') + ': ' + (p0.reg ? 'secondary schools in ' + (p0.reg === 'London' || /^Yorkshire/.test(p0.reg) ? '' : 'the ') + p0.reg + ', against England' : 'every secondary school in England') + ' · Ofsted Explorer';
     const want = vpath(p0), h = new URLSearchParams(location.hash.slice(1)); ['m', 'reg', 'v'].forEach((k) => h.delete(k)); const t = h.toString();
     if (location.pathname !== want || location.hash.slice(1) !== t) history.replaceState(null, '', want + location.search + (t ? '#' + t : '')); };
   const set = (o) => { LIMIT = 100; dash.setParams(o); fixPath(); };
@@ -101,6 +103,7 @@
     const head = ['urn', 'school', 'local_authority', 'region', p.m, 'gcse_cohort', 'source', 'data_version'];
     const body = [head].concat(r.data.map((x) => [x.urn, x.name, x.la, x.region, x[p.m], x.pupils, M[p.m].src, VER])).map((row) => row.map(q).join(',')).join('\n') + '\n';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type: 'text/csv;charset=utf-8'})); a.download = 'ofsted-explorer-' + p.m + (p.reg ? '-' + p.reg.toLowerCase().replace(/[^a-z]+/g, '-') : '') + (VER ? '-' + VER : '') + '.csv'; document.body.append(a); a.click(); a.remove(); });
+  window.MDsaveName = () => M[P().m].lab + (P().reg ? ', ' + P().reg : '');
   if (window.OEshare) { OEshare.button($('xm-share'), {url: () => location.href, title: () => M[P().m].lab + (P().reg ? ', ' + P().reg : '') + ' · Ofsted Explorer'});
     OEshare.check({host: '.xm'}); }
   const xv = document.querySelector('meta[name="oe-xview"]'); let view = {}; try { view = xv ? JSON.parse(xv.content) : {}; } catch (e) { view = {}; }

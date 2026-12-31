@@ -138,7 +138,7 @@
     OE.xd.timing = {x, head: have.head, now};
     OE.xd.timingFig = drawLine(fig, x, now, sid);
     // no timeline (a school proposed to close): the table and CSV stay, the image downloads go
-    box.querySelectorAll('.oe-xdl button').forEach((b) => { if (b.textContent === 'PNG' || b.textContent === 'SVG') b.hidden = !OE.xd.timingFig; });
+    box.querySelectorAll('.md-dl button').forEach((b) => { if (b.textContent === 'PNG' || b.textContent === 'SVG') b.hidden = !OE.xd.timingFig; });
   };
   dash.draw('timing', (el) => { try { draw(el); } catch (e) { console.error('timing', e); } });
 

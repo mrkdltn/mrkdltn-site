@@ -755,6 +755,78 @@ def curriculum():
             bars([('Today', c), ('Draft', d)], n0, 'Draft'))
 
 
+# ---------- the lenses of Explore: staffing, class size, support, exclusions, places (added 30 December 2026) ----------
+EXP = 'Explore'
+# measure: (family, sentence subject, how a year is written, decimals, sign, the lens, its link's words, least change worth a sentence)
+def _nov(y): return f'November {y}'
+def _jan(y): return f'January {y + 1}'
+def _may(y): return f'May {y + 1}'
+OVER = {
+    'ptr': ('staffing', '{P} schools had {v} pupils for every teacher', _nov, 1, '', 'staffing', 'See staffing', .3),
+    'ta': ('staffing', '{P} schools had {v} teaching assistants for every 100 teachers', _nov, 0, '', 'staffing', 'See staffing', 1.5),
+    'stay': ('staffing', '{v} of teachers were still at the same {p} school a year later', yr, 1, '%', 'staffing', 'See who stays', 1),
+    'sick': ('staffing', '{v} working days were lost to sickness for each teacher in {p} schools', yr, 1, '', 'staffing', 'See staffing', .3),
+    'susp': ('exclusions', 'There were {v} suspensions for every 100 pupils in {p} schools', yr, 1, '', 'attendance', 'See suspensions', .3),
+    'once': ('exclusions', '{v} of pupils in {p} schools were suspended at least once', yr, 1, '%', 'attendance', 'See suspensions', .3),
+    'perm': ('exclusions', 'There were {v} permanent exclusions for every 10,000 pupils in {p} schools', yr, 1, '', 'attendance', 'See exclusions', .3),
+    'csz': ('classes', 'The average {p} class had {v} pupils', _jan, 1, '', 'classes', 'See class sizes', .3),
+    'c30': ('classes', '{v} of {p} pupils were in a class of more than 30', _jan, 1, '%', 'classes', 'See class sizes', .5),
+    'fill': ('spaces', '{v} of places in {p} schools were not filled', _may, 1, '%', 'places', 'See places', .5),
+}
+
+
+def explore():
+    """England's figures on Explore's lenses: now against the first year held, the nine regions in order, special educational
+    needs, and the pupils who have both SEN and free school meals. No cause and no direction is called good or bad."""
+    D = 'site/one/data/'
+    C, E, DD = J(D + 'core.json'), J(f'{D}a/{ENG}.json'), J('data/raw/lens/double.json')
+    code = {'ptr': 'work', 'ta': 'work', 'stay': 'work', 'sick': 'work', 'susp': 'exc', 'once': 'exc', 'perm': 'exc', 'csz': 'cls', 'c30': 'cls', 'fill': 'cap'}
+
+    def src(k):
+        n, d = C['src'][k][:2]
+        return f'DfE, {n}' + (f', published {day(d)}' if d and len(d) == 10 else '')
+
+    def link(lens, ph):
+        return f'/one/?p={ENG}&l={lens}&ph={ph}'
+    for ph, w in (('P', 'primary'), ('S', 'secondary')):
+        for m, (g, say, when, dp, z, lens, cta, least) in OVER.items():
+            v = {int(y): x for y, x in (E[ph].get(m) or {}).items() if y.isdigit()}
+            if len(v) < 4 or (m == 'stay' and max(v) != C['last'][m]):
+                continue
+            fmt = (lambda x: (d1(x) if dp else p0(x)[:-1]) + z)
+            ys = sorted(v)
+            a, b = ys[0], ys[-1]
+            if abs(v[a] - v[b]) >= least and fmt(v[a]) != fmt(v[b]):
+                show = [y for y in ys if (b - y) % (2 if len(ys) > 8 else 1) == 0 or y == a][-8:]
+                line = say.format(P=w.capitalize(), p=w, v=fmt(v[b]))
+                line = line[0].upper() + line[1:]
+                add(f'exp-{m}-then-{ph}', g, EXP, fmt(v[b]), f'{line} in {when(b)}, {"up" if v[b] > v[a] else "down"} from {fmt(v[a])} in {when(a)}.', f'State schools in England. The latest year is {"higher" if v[b] > v[ys[-2]] else "lower"} than the one before it, when it was {fmt(v[ys[-2]])}.' if fmt(v[b]) != fmt(v[ys[-2]]) else 'State schools in England. The latest figure is the same as the year before.', src(code[m]), link(lens, ph), cta, bars([(when(y), v[y]) for y in show], fmt, when(b)))
+            # the nine regions, in order, where the highest and the lowest both stand clear once rounded
+            if m in ('ptr', 'ta', 'csz', 'fill'):
+                r = sorted(((J(f'{D}a/{c}.json')[ph].get(m) or {}).get(str(b)), n[0]) for c, n in C['names'].items() if c.startswith('E12'))
+                if len(r) == 9 and r[0][0] is not None and fmt(r[0][0]) != fmt(r[1][0]) and fmt(r[-1][0]) != fmt(r[-2][0]):
+                    what = {'ptr': f'the fewest pupils for every teacher in {w} schools', 'ta': f'the fewest teaching assistants for every 100 teachers in {w} schools', 'csz': f'the smallest average {w} class', 'fill': f'the smallest share of {w} places not filled'}[m]
+                    add(f'exp-{m}-region-{ph}', 'lensregion', EXP, fmt(r[0][0]), f'{cap(rn(r[0][1]))} had {what} of any region in {when(b)}.', f'{fmt(r[0][0])}, against {fmt(r[-1][0])} in {rn(r[-1][1])} and {fmt(v[b])} in England.', src(code[m]), link(lens, ph), cta, bars([(n, x) for x, n in r], fmt, r[0][1]))
+        need = E[ph].get('need')
+        if need and d1(need[0][1]) != d1(need[1][1]):
+            N = {'slcn': 'Speech, language and communication', 'semh': 'Social, emotional and mental health', 'spld': 'Specific learning difficulty', 'mld': 'Moderate learning difficulty', 'asd': 'Autism'}
+            if all(k in N for k, _ in need[:5]):
+                add(f'exp-need-{ph}', 'support', EXP, p1(need[0][1]), f'{N[need[0][0]]} is the most common main need among {w} pupils with special educational needs.', f'It is the main need of {p1(need[0][1])} of all pupils in England’s state {w} schools, January 2026, on SEN support or with a plan.', src('sen'), link('inclusion', ph), 'See the needs behind support', bars([(N[k], x) for k, x in need[:5]], p1, N[need[0][0]]))
+        d = DD[ENG][ph]
+        both, sen, fsm, no = d['who']
+        add(f'exp-both-{ph}', 'double', EXP, p1(both), f'{p1(both)} of {w} pupils in England have special educational needs and are eligible for free school meals.', f'January 2026. {p1(d["fsm"][0])} of pupils with SEN are eligible, against {p1(d["fsm"][1])} of pupils without.', src('dd'), link('inclusion', ph), 'See double disadvantage', bars([('Both', both), ('SEN only', sen), ('Free school meals only', fsm), ('Neither', no)], p1, 'Both'))
+        r = [x[0] for x in d['res']]
+        f = p0 if ph == 'P' else d1
+        what = 'met the expected standard in reading, writing and maths at the end of primary school in 2025/26' if ph == 'P' else 'on average in Attainment 8 in 2025/26'
+        add(f'exp-both-res-{ph}', 'double', EXP, f(r[0]), (f'{f(r[0])} of disadvantaged pupils with special educational needs {what}, against {f(r[3])} of pupils with neither.' if ph == 'P' else f'Disadvantaged pupils with special educational needs scored {f(r[0])} {what}, against {f(r[3])} for pupils with neither.'), f'England. Pupils with SEN who are not disadvantaged: {f(r[1])}. Disadvantaged pupils without SEN: {f(r[2])}. Disadvantaged means eligible for free school meals in the past six years, or in care.', src('dd' + ph), link('inclusion', ph), 'See double disadvantage', bars([('Disadvantaged, with SEN', r[0]), ('With SEN only', r[1]), ('Disadvantaged only', r[2]), ('Neither', r[3])], f, 'Disadvantaged, with SEN'))
+        t = [(y, n) for y, n in E[ph]['fore']]
+        top = max(t, key=lambda q: q[1])
+        if t[-1][1] < t[0][1] * .98 and top[0] == t[0][0] or 1 < [y for y, _ in t].index(top[0]) < len(t) - 1:
+            m1 = lambda x: f'{x / 1e6:.2f}m'
+            lead = f'Pupils in state {w} schools are forecast to fall from {m1(t[0][1])} in {yr(t[0][0])} to {m1(t[-1][1])} in {yr(t[-1][0])}.' if top[0] == t[0][0] else f'Pupils in state {w} schools are forecast to peak in {yr(top[0])}, at {m1(top[1])}.'
+            add(f'exp-fore-{ph}', 'spaces', EXP, m1(t[-1][1] if top[0] == t[0][0] else top[1]), lead, f'Local authorities’ own forecasts for England, added together. By {yr(t[-1][0])} they expect {n0(t[-1][1])}.', src('cap'), link('places', ph), 'See places', bars([(yr(y), n) for y, n in t], m1, yr(t[-1][0] if top[0] == t[0][0] else top[0])))
+
+
 def first():
     """The finding written into the page itself, for a reader without JavaScript; finding.js replaces it."""
     f = next((x for x in F if x['k'] == 'long-S-sev'), F[0])
@@ -781,6 +853,7 @@ def main(ks4, rc):
     primary()
     words()
     curriculum()
+    explore()
     bad = [f['k'] for f in F if re.search(r'\bnan\b|None|[{}]', f['t'] + f['d'] + f['b'])]
     if bad:
         raise SystemExit(f'findings: unfinished text in {bad[:5]}')

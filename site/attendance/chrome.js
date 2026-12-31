@@ -1,20 +1,24 @@
-/* Attendance Explorer: the section menu that travels down the page, as in the Ofsted Explorer.
-   It lists the sections on screen (those marked data-nav and not hidden), keeps the current one underlined,
-   and rebuilds itself when a view shows or hides a section. */
+/* Attendance Explorer: the section menu that travels down the page, as in the Ofsted Explorer (one frame, 29 December 2026).
+   It lists the page's chapters (data-ch; a section without one stands for itself), each with a heading before its first
+   section on screen, keeps the current one underlined, and rebuilds itself when a view shows or hides a section. */
 (function () {
-  const host = document.getElementById('ax-secnav'); if (!host || window.AXtabs) return;          // a page organised into tabs (tabs.js) has its own bar
+  const host = document.getElementById('ax-secnav'); if (!host || !document.querySelector('main.ax')) return;          /* inside /one/ the lenses are the menu */
   let sig = '', io = null, links = [];
   const secs = () => [...document.querySelectorAll('main.ax section[data-nav]')].filter((s) => !s.hidden && s.offsetParent !== null);
+  const chOf = (s) => s.dataset.ch || s.dataset.label || s.dataset.nav, heads = {}, brief = document.documentElement.classList.contains('ax-brief');
+  const head = (name, first) => { let h = heads[name]; if (!h) { h = heads[name] = document.createElement('h2'); h.className = 'lk-ch ax-ch'; h.textContent = name; h.id = 'ch-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+    if (h.nextElementSibling !== first) first.before(h); return h; };
   const build = () => {
-    const list = secs(); list.forEach((s, i) => { if (!s.id) s.id = 'sec-' + s.dataset.nav.toLowerCase().replace(/[^a-z0-9]+/g, '-'); });
-    const now = list.map((s) => s.id).join('|'); if (now === sig) return; sig = now;
-    host.innerHTML = ''; links = list.map((s) => { const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.dataset.nav;
-      a.addEventListener('click', (e) => { e.preventDefault(); s.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }); host.appendChild(a); return a; });
+    const all = secs(), list = [], group = new Map(); all.forEach((s) => { const c = chOf(s); if (!group.has(c)) { group.set(c, []); list.push(s); } group.get(c).push(s); }); all.forEach((s) => { if (!s.id) s.id = 'sec-' + s.dataset.nav.toLowerCase().replace(/[^a-z0-9]+/g, '-'); });
+    const now = all.map((s) => s.id).join('|'); if (now === sig) return; sig = now;
+    const at = new Map(list.map((s, i) => [s, i && !brief && s.dataset.ch ? head(chOf(s), s) : s])); Object.keys(heads).forEach((n) => { if (!group.has(n)) heads[n].remove(); });
+    host.querySelectorAll(':scope > a').forEach((a) => a.remove()); links = list.map(          /* only the links: the travelling name (carry.js) lives in this bar too */(s) => { const a = document.createElement('a'); a.href = '#' + at.get(s).id; a.textContent = chOf(s);
+      a.addEventListener('click', (e) => { e.preventDefault(); at.get(s).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }); host.appendChild(a); return a; });
     if (links[0]) links[0].classList.add('on');
     if (io) io.disconnect();
     if ('IntersectionObserver' in window) { io = new IntersectionObserver((es) => { es.forEach((e) => { if (!e.isIntersecting) return;
-      links.forEach((a) => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && host.scrollWidth > host.clientWidth) host.scrollTo({left: a.offsetLeft - 40, behavior: 'auto'}); }); }); }, {rootMargin: '-20% 0px -70% 0px'});
-      list.forEach((s) => io.observe(s)); }
+      links.forEach((a) => { const on = a.textContent === chOf(e.target); a.classList.toggle('on', on); if (on && host.scrollWidth > host.clientWidth) { const c = host.parentNode.classList.contains('carrying') && host.querySelector('.carry'); host.scrollTo({left: a.offsetLeft - 24 - (c ? c.getBoundingClientRect().right - host.getBoundingClientRect().left : 16), behavior: 'auto'}); }          /* clear of the travelling name */ }); }); }, {rootMargin: '-20% 0px -70% 0px'});
+      all.forEach((s) => io.observe(s)); }
   };
   let t = null; const later = () => { clearTimeout(t); t = setTimeout(build, 200); };
   new MutationObserver(later).observe(document.querySelector('main.ax'), {subtree: true, attributes: true, attributeFilter: ['hidden']});
@@ -51,9 +55,12 @@
    Once the controls scroll out of sight, a one-line "Showing" strip under the section menu says what is chosen and
    leads back to them. A skip link takes keyboard users past the navigation. */
 (function () {
-  const main = document.querySelector('main.ax'); if (!main) return;
-  if (!main.id) main.id = 'ax-main';
-  const skip = document.createElement('a'); skip.className = 'ax-skip'; skip.href = '#' + main.id; skip.textContent = 'Skip to the figures'; document.body.insertBefore(skip, document.body.firstChild);
+  // in a lens of the merged page (/one/) there is no main.ax and no skip link: only the controls need their phone form
+  const main = document.querySelector('main.ax'); if (!main && !window.ONE_AT) return;
+  if (main) {
+    if (!main.id) main.id = 'ax-main';
+    const skip = document.createElement('a'); skip.className = 'ax-skip'; skip.href = '#' + main.id; skip.textContent = 'Skip to the figures'; document.body.insertBefore(skip, document.body.firstChild);
+  }
   const bar = document.querySelector('.ax-controls'); if (!bar) return;
   const segs = () => [...bar.querySelectorAll('.ax-seg')];
   const sync = () => { segs().forEach((seg) => { const btns = [...seg.querySelectorAll('button')]; let sel = seg.parentNode.querySelector('select.ax-msel');
@@ -76,14 +83,24 @@
   sync();
 })();
 
-/* One "Copy link" for the page, in the header, in place of one under every chart. */
+/* The page actions shared by the three tools (/assets/pageact.js): Share and Print or PDF, then this tool's own
+   (Save to your places, Show me another), in one row in the header. Printing shows every tab. */
 (function () {
-  const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief')) return;
-  let row = hero.querySelector('.ax-head-row'); if (!row) { row = document.createElement('div'); row.className = 'ax-head-row'; (hero.querySelector('.ax-top') || hero).appendChild(row); }
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn ax-copy'; b.textContent = 'Copy link';
-  b.addEventListener('click', () => { const done = (ok) => { b.textContent = ok ? 'Link copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy link'; }, 2000); };
-    try { navigator.clipboard.writeText(location.href).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
-  row.appendChild(b);
+  const hero = document.querySelector('.ax-hero-in'); if (!hero || document.documentElement.classList.contains('ax-brief') || !window.MDactions) return;
+  const top = hero.querySelector('.ax-top') || hero, row = top.querySelector('.ax-head-row');
+  const own = row ? [row.querySelector('#ax-pin'), row.querySelector('[id$="-another"]')].filter(Boolean) : [];
+  // a school: its meeting pack, and its whole page (report card, results and attendance together)
+  if (document.getElementById('sx-cmp-c')) { const a = (id, text, title) => { const e = document.createElement('a'); e.className = 'ax-btn'; e.id = id; e.textContent = text; e.title = title; e.href = '/explorer/'; return e; };
+    const w = a('sx-whole', 'Whole school page', 'This school’s report card, results and attendance on one page'); w.hidden = true; own.splice(1, 0, a('oe-pack', 'Meeting pack', 'Report card, results and attendance on A4 pages, ready to print'), w); }
+  // a school page's Compare is eight screens down on a phone: a button here goes straight to it (docs/ux-tasks-2026-12.md, T6)
+  const cmp = document.getElementById('sx-cmp-c');
+  if (cmp) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ax-btn'; b.id = 'sx-cmp-go'; b.textContent = 'Compare';
+    b.title = 'Set this school beside up to three others';
+    // a jump, not a smooth scroll: sections passed on the way draw themselves as they come near and would push Compare away
+    b.addEventListener('click', () => { const q = document.getElementById('sx-q2'), to = () => cmp.scrollIntoView({block: 'start'}); to(); if (q) q.focus({preventScroll: true}); setTimeout(to, 250); setTimeout(to, 800); });
+    own.splice(own.length ? 1 : 0, 0, b); }
+  const out = MDactions.row(top, {dark: true, own});
+  if (row) { row.before(out.row); if (!row.children.length) row.remove(); }
 })();
 
 /* On phones the answer comes first: where a page opens with a Summary, the controls sit directly beneath it. */
@@ -120,7 +137,7 @@
    the chart shows, that paragraph is folded under "How to read this" and opens on a tap. Nothing is removed, the same element
    is kept (so pages go on writing to it), and it is opened for printing. Summary and Method keep their text in the open. */
 (function () {
-  const main = document.querySelector('main.ax'); if (!main || document.documentElement.classList.contains('ax-brief')) return;
+  const main = document.querySelector('main.ax, .att-in'); if (!main || document.documentElement.classList.contains('ax-brief')) return;
   const chartAfter = (p) => { let n = p.nextElementSibling, i = 0; while (n && i++ < 3) { if (n.matches('.ax-chart, .ax-multi, .ax-tablewrap, .en-pair') || n.querySelector('.ax-chart')) return true; if (!n.matches('.ax-seg, .ax-field, .ax-controls, .en-ctl')) return false; n = n.nextElementSibling; } return false; };
   const fold = () => { main.querySelectorAll('section[data-nav] p.ax-sub').forEach((p) => { const sec = p.closest('section[data-nav]'), nav = sec.dataset.nav;
       if (nav === 'Summary' || nav === 'Method' || p.classList.length > 1 || p.parentNode.classList.contains('ax-how')) return;

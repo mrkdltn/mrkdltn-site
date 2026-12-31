@@ -29,6 +29,8 @@ import json
 import os
 import re
 
+import week_viz as V
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 RAW = os.path.join(ROOT, 'data', 'raw')
@@ -116,6 +118,9 @@ def load(raw=RAW, rc=None):
     def la(urn):
         return (by_rc.get(urn, {}).get('la') or gias.get(urn, {}).get('la') or '').strip()
 
+    def region(urn):
+        return (by_rc.get(urn, {}).get('region') or gias.get(urn, {}).get('region') or '').strip()
+
     def graded(r):
         return any(r.get(c) for c, _ in AREAS)
 
@@ -126,7 +131,7 @@ def load(raw=RAW, rc=None):
         key = (r['urn'], r.get('f_start', ''))
         seen.add(key)
         mi_start[r['urn']] = max(mi_start.get(r['urn'], ''), r.get('f_start', ''))
-        out.append(dict(urn=r['urn'], name=r['name'].strip(), phase=r['phase'], la=la(r['urn']), insp=r.get('f_start', ''),
+        out.append(dict(urn=r['urn'], name=r['name'].strip(), phase=r['phase'], la=la(r['urn']), region=region(r['urn']), insp=r.get('f_start', ''),
                         pub=r['f_pub'], src='mi', g={c: r.get(c, '') for c, _ in AREAS}, page=r['urn'] in pages))
     republished = 0
     for r in daily:
@@ -138,7 +143,7 @@ def load(raw=RAW, rc=None):
             republished += 1
             continue
         seen.add(key)
-        out.append(dict(urn=r['urn'], name=r['name'].strip(), phase=r['phase'], la=la(r['urn']), insp=r.get('insp_date', ''),
+        out.append(dict(urn=r['urn'], name=r['name'].strip(), phase=r['phase'], la=la(r['urn']), region=region(r['urn']), insp=r.get('insp_date', ''),
                         pub=r['published'], src='daily', g={c: r.get(c, '') for c, _ in AREAS}, page=r['urn'] in pages))
     return out, republished
 
@@ -188,7 +193,7 @@ def share(n, total):
 
 # ---------- page ----------
 
-def chrome(title, desc, canon, lastmod, feed=True):
+def chrome(title, desc, canon, lastmod, feed=True, image=None):
     """Head, header, options row and footer from the What's new page, so they stay in step with the site."""
     t = open(TEMPLATE, encoding='utf-8').read()
     head, rest = t.split('<main id="main">', 1)
@@ -200,8 +205,10 @@ def chrome(title, desc, canon, lastmod, feed=True):
         (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(title)}">'),
         (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{e(desc)}">'),
         (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{ORIGIN}{canon}">'),
-        (r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{ORIGIN}{EXPLORER_IMG[0]}">'),
-        (r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{e(EXPLORER_IMG[3])}">'),
+        (r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{ORIGIN}{(image or EXPLORER_IMG)[0]}">'),
+        (r'<meta property="og:image:width" content="[^"]*">', f'<meta property="og:image:width" content="{(image or EXPLORER_IMG)[1]}">'),
+        (r'<meta property="og:image:height" content="[^"]*">', f'<meta property="og:image:height" content="{(image or EXPLORER_IMG)[2]}">'),
+        (r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{e((image or EXPLORER_IMG)[3])}">'),
         (r'<style>.*?</style>\n', ''),
     ]
     for pat, rep in subs:
@@ -229,6 +236,10 @@ def headline(wk, a, b, partial, total, phases):
                 f'for state-funded schools: {words_list(parts)}.')
     return (f'Ofsted published {n_(total)} {noun} for state-funded schools in the week of {span(a, b)}: '
             f'{words_list(parts)}.')
+
+
+def V_count(v):
+    return '&lt;10' if 0 < v < SMALL else n_(v)
 
 
 def area_card(code, label, wk_cells, td_cells):
@@ -265,7 +276,9 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
     head_line = headline(wk, a, last if partial else b, partial, total, wp)
     desc = head_line + ' Counts by grade and phase, and the list of schools, from Ofsted\'s published reports.'
     lastmod = (last if partial else min(today, b + dt.timedelta(days=1))).isoformat()
-    top, foot = chrome(title, desc, canon, lastmod)
+    card = (f'{url}card.png', 1200, 630, f'{n_(total)} Ofsted report cards published {"so far " if partial else ""}in the week of {span(a, b)}, '
+            f'with a column for each of the last 20 weeks.')
+    top, foot = chrome(title, desc, canon, lastmod, image=card)
 
     i = weeks.index(wk)
     prev_wk = weeks[i - 1] if i > 0 else None
@@ -279,7 +292,9 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
     h.append(f'<div class="band midnight article-band"><div class="wrap"><header class="article-head">'
              f'<p class="label">{label}</p>'
              f'<h1>{n_(total)} report {"card" if total == 1 else "cards"} published{" so far" if partial else ""}, week of {e(span(a, b))}</h1>'
-             f'<p class="standfirst">{e(head_line)}</p></header></div></div>')
+             f'<p class="standfirst">{e(head_line)}</p></header>'
+             f'<figure class="wk-hero">{V.weeks_svg(weeks, by_week, wk, monday)}{V.weeks_svg(weeks, by_week, wk, monday, 20, "wk-cols wk-cols-s")}'
+             f'<figcaption>Report cards published each week<span class="wk-s-only">, last 20 weeks</span>. This week is in gold.</figcaption></figure></div></div>')
     h.append('<div class="wrap"><div class="prose prose-sheet wk">')
     status = (f'Published {span(a, last, weekday=True)}: the week is not over, and the page fills as report cards are read each morning.'
               if partial else f'The complete week, Monday to Sunday, by the date each report card was published.')
@@ -293,7 +308,8 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
     h.append('<p class="wk-nav">' + ' <span aria-hidden="true">&middot;</span> '.join(nav) + '</p>')
 
     # by phase
-    h.append('<h2 id="phase">By phase</h2>')
+    h.append('<h2 id="phase">A square for each report card</h2>')
+    h.append(f'<div class="wk-fig">{V.phase_svg(wp, PHASES)}</div>')
     rows = []
     for p in PHASES + sorted(k for k in tp if k not in PHASES):
         if not tp.get(p):
@@ -301,8 +317,8 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
         rows.append(f'<tr><th scope="row">{e(p)}</th><td>{n_(wp.get(p, 0))}</td><td>{n_(tp[p])}</td>'
                     f'<td>{share(tp[p], len(to_date))}</td></tr>')
     rows.append(f'<tr class="wk-tot"><th scope="row">All phases</th><td>{n_(total)}</td><td>{n_(len(to_date))}</td><td>100%</td></tr>')
-    h.append('<div class="wk-scroll"><table class="wk-t wk-phase"><thead><tr><th scope="col">Phase</th><th scope="col">This week</th>'
-             '<th scope="col">To date</th><th scope="col">Share to date</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+    h.append('<details class="wk-more"><summary>By phase, this week and to date</summary><div class="wk-scroll"><table class="wk-t wk-phase"><thead><tr><th scope="col">Phase</th><th scope="col">This week</th>'
+             '<th scope="col">To date</th><th scope="col">Share to date</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></details>')
 
     # by grade
     h.append('<h2 id="grades">Grades across England, area by area</h2>')
@@ -311,7 +327,24 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
              f'each school&rsquo;s own grades are on its page in the Explorer, read beside its context. '
              f'A count of 1 to 9 is shown as &ldquo;&lt;10&rdquo;, and where it is the only one in an area the next '
              f'smallest is withheld (&ldquo;&ndash;&rdquo;) so it cannot be worked out by subtraction.</p>')
-    h.append('<div class="wk-areas">' + ''.join(area_card(c, lab, wa[c], ta[c]) for c, lab in AREAS if ta[c]) + '</div>')
+    sg_w, sg_t = wa['g_sg'], ta['g_sg']
+    sg_line = (f'<p class="wk-sg"><b>Safeguarding</b> {"was met in all " + n_(sum(sg_w.values())) + " report cards this week" if not sg_w.get("Not met") else "was met in " + V_count(sg_w.get("Met", 0)) + " and not met in " + V_count(sg_w.get("Not met", 0)) + " report cards this week"}. '
+               f'To date: met in {share(sg_t.get("Met", 0), sum(sg_t.values()))}.</p>') if sum(sg_w.values()) else ''
+    h.append(V.legend() + '<div class="wk-gas">' + ''.join(V.area_bars(lab, wa[c], ta[c]) for c, lab in AREAS if c != 'g_sg' and ta[c]) + '</div>' + sg_line)
+    h.append('<details class="wk-more"><summary>The same figures as tables</summary><div class="wk-areas">'
+             + ''.join(area_card(c, lab, wa[c], ta[c]) for c, lab in AREAS if ta[c]) + '</div></details>')
+
+    # regions
+    reg_w, reg_t = {}, {}
+    for r in recs:
+        reg_w[r['region']] = reg_w.get(r['region'], 0) + 1
+    for r in to_date:
+        reg_t[r['region']] = reg_t.get(r['region'], 0) + 1
+    unknown = reg_w.get('', 0)
+    h.append('<h2 id="regions">Where they were</h2>')
+    h.append('<p class="wk-lead">This week&rsquo;s report cards by region, darker where there were more, with every report card to date '
+             'beneath.' + (f' The region of {n_(unknown)} {"school" if unknown == 1 else "schools"} is not yet known.' if unknown else '') + '</p>')
+    h.append(f'<div class="wk-fig">{V.region_svg(reg_w, reg_t, unknown)}</div>')
 
     # the schools
     h.append(f'<h2 id="schools">The week&rsquo;s schools</h2>')
@@ -339,7 +372,9 @@ def page(wk, weeks, by_week, allrecs, today, meta, republished, current):
     h.append('<h2 id="share">Copy for LinkedIn</h2>')
     h.append('<p class="wk-lead">Plain text with this week&rsquo;s figures and a link back. Figures only, no school named.</p>')
     h.append(f'<textarea class="wk-copy" id="wk-copy" readonly rows="7" aria-label="Text to copy">{e((chr(10) * 2).join(copy[:3]) + chr(10) + copy[3])}</textarea>')
-    h.append('<p class="wk-act"><button type="button" class="btn quiet" id="wk-copy-btn">Copy text</button> '
+    h.append(f'<figure class="wk-card"><img src="{url}card.png" width="1200" height="630" alt="{e(card[3])}" loading="lazy"></figure>')
+    h.append(f'<p class="wk-act"><a class="btn quiet" href="{url}card.png" download="report-cards-{wk.isoformat()}.png">Download the picture</a> '
+             '<button type="button" class="btn quiet" id="wk-copy-btn">Copy text</button> '
              '<span id="wk-copy-status" role="status" aria-live="polite"></span></p>')
 
     # every week
@@ -442,6 +477,7 @@ def main(rc=None, raw=RAW, today=None):
         d = os.path.join(OUT, w.isoformat()); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(h)
+        V.card_png(os.path.join(d, 'card.png'), info['total'], span(w, w + dt.timedelta(days=6)), weeks, by_week, w, info['partial'])
         if cur:
             h, cur_info = page(w, weeks, by_week, recs, today, meta, republished, True)
             with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); }, main = $('#main'), nav = $('.y-n'), back = $('#y-back'), next = $('#y-next'), anew = $('#y-new'), bar = $('.y-bar'), say = $('.y-say[role]'), wipe = $('.y-wipe'), cv = $('.y-dots');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)'), INK = '#0B1A2E', WHITE = '#FFFFFF', GOLD = '#FFC531', PINK = '#FF7FAE', VIOLET = '#5A35E8', MINT = '#B9F3DD', PAPER = '#F8F3E8', LILAC = '#CDBEFF';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), INK = '#0B1A2E', WHITE = '#FFFFFF', GOLD = '#EDBB3C', PINK = '#9CCBEA', VIOLET = '#1C4587', MINT = '#CFE4E0', PAPER = '#F8F3E8', LILAC = '#C9D6EC';
   var GN = ['Exceptional', 'Strong standard', 'Expected standard', 'Needs attention', 'Urgent improvement'], GC = ['#0176E0', '#33903C', '#5CD168', '#FF8341', '#CE1E02'], GT = [WHITE, WHITE, INK, INK, WHITE];
   var AREA = ['Achievement', 'Curriculum and teaching', 'Inclusion', 'Attendance and behaviour', 'Personal development and wellbeing', 'Leadership and governance'];
   var local = /^(localhost|127\.)/.test(location.hostname), M = null, S = null, ID = '', cards = [], at = 0, scores = [], moment = { tag: '', own: '' }, tap = null;
@@ -202,7 +202,7 @@
   function story() {
     var s = S, m = M, eng = ID === 'E', K = [], g = 0, ph = { Primary: 'primary', Secondary: 'secondary', Special: 'special' }[s.p], most = Math.max.apply(null, s.n.split(' ').map(function (w) { return w.length; }));
     var here = eng ? 'England' : 'This school', size = s.n.length > 34 || most > 14 ? 'long' : '', place = [s.p ? s.p + ' school' : '', town(s.t)].filter(Boolean).join(', ');
-    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: [place, M.ed].filter(Boolean).join(' · '), t: 'Show your working, ' + s.n + '.', cls: size, p: 'Guess first, then see the real figures and how each one was worked out. It takes about two minutes.', dots: text(yr(), [GOLD, GOLD, GOLD, PINK, WHITE]), cover: 1 });
+    K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: [place, M.ed].filter(Boolean).join(' · '), t: 'Show your working, ' + s.n + '.', cls: size, p: 'Guess first, then see the real figures and how each one was worked out. It takes about three minutes.', dots: text(yr(), [GOLD, GOLD, GOLD, PINK, WHITE]), cover: 1 });
 
     if (s.w) (function () {
       var E = m.who[s.p], say = function (v) { return v < 0 ? 'under 10 pupils' : Math.round(v) + '%'; }, R = [], f = s.w[0];
@@ -217,6 +217,16 @@
       c.extra = slider({ min: 0, max: top, step: .5, start: top / 4, unit: 'in every 100 missed', label: 'Sessions missed in every 100', fmt: String, move: function (q) { return sessions(q, INK, WHITE); }, lock: function (q) {
         var p = mark(100 - 100 * Math.abs(q - v) / z, i), miss = one(v); c.ask = 0; c.k = 'You said ' + q + ' in every 100'; c.t = miss + '% of school was missed. ' + (100 - miss).toFixed(1) + '% was not.'; c.p = ''; c.w = [['Add up every session missed and divide by every session there could have been.', 'missed ÷ possible = ' + pc(s.a[0])], near && ['Similar schools: the same sum, with all ' + s.a[3] + ' schools’ sessions added together.', 'missed ÷ possible = ' + pc(s.a[2])], s.a[1] != null && ['The change on a year earlier, taken before rounding.', two(s.a[0]) + ' − ' + two(s.a[1]) + ' → ' + moved((s.a[0] - s.a[1]) / 100)], ['Your score: 100, less your distance from the answer. ' + z + ' or more away scores nothing.', '100 − 100 × ' + Math.abs(q - v).toFixed(2) + ' ÷ ' + z + ends(100 - 100 * Math.abs(q - v) / z, p)]].filter(Boolean); c.s = 'DfE, Absence by school, autumn and spring terms of 2025/26, published 15 October 2026.' + (near ? ' Similar schools: the ' + s.a[3] + ' most like this one, from the Attendance Explorer.' : ''); c.dots = sessions(v, INK, WHITE); c.extra = pill(verdict(p)); c.img = 1;
         c.rows = [[here, s.a[0], pc(s.a[0]), 1], s.a[1] != null && ['A year earlier', s.a[1], pc(s.a[1])], near && ['Similar schools', s.a[2], pc(s.a[2])], !eng && ['England, ' + ph, s.a[4], pc(s.a[4])]].filter(Boolean); show({ same: 1 });
+      } }); K.push(c);
+    })(g++);
+
+    if (s.i && !eng) (function (i) {
+      var v = Math.min(100, 100 * s.i[0] / s.a[0]), near = s.i[1] != null && s.a[2] && s.a[3] >= 10, pct = function (q) { return Math.round(q) + '%'; }, ev = 100 * s.i[2] / s.a[4], sv = near ? 100 * s.i[1] / s.a[2] : 0;
+      var c = { bg: MINT, ink: INK, hot: VIOLET, k: 'Behind the figure', t: 'How much of that absence was illness?', p: 'Out of every 100 sessions missed here, how many were put down to illness?', ask: 1, dots: sessions(50, WHITE, VIOLET) };
+      c.extra = slider({ min: 0, max: 100, step: 1, start: 50, unit: 'in every 100 missed', label: 'Missed sessions put down to illness, in every 100', fmt: String, move: function (q) { return sessions(q, WHITE, VIOLET); }, lock: function (q) {
+        var p = mark(100 - 100 * Math.abs(q - v) / 50, i); c.ask = 0; c.k = 'You said ' + q + ' in every 100'; c.t = pct(v) + ' of the absence here was illness.'; c.p = 'The rest is everything else: appointments, holidays, exclusions and absence without permission.'; c.dots = sessions(v, WHITE, VIOLET); c.extra = pill(verdict(p)); c.img = 1;
+        c.rows = [[here, v, pct(v), 1], near && ['Similar schools', sv, pct(sv)], ['England, ' + ph, ev, pct(ev)]].filter(Boolean);
+        c.w = [['Divide the sessions missed through illness by all the sessions missed.', pc(s.i[0]) + ' ÷ ' + pc(s.a[0]) + ' = ' + pct(v)], near && ['Similar schools: the same sum, with all ' + s.a[3] + ' schools’ sessions added together.', pc(s.i[1]) + ' ÷ ' + pc(s.a[2]) + ' = ' + pct(sv)], ['Schools choose the code, so part of any difference can be in how absence is recorded.', ''], ['Your score: 100, less two for every one you were out by.', '→ ' + p]].filter(Boolean); c.s = 'DfE, Absence by school, autumn and spring terms of 2025/26, published 15 October 2026. Each dot is one in 400 of the sessions missed.'; show({ same: 1 });
       } }); K.push(c);
     })(g++);
 
@@ -277,6 +287,25 @@
       })(g++);
     })();
 
+    if (s.r && s.r.h) (function (i) {
+      var r = s.r, v = Math.round(r.h[0]), z = 30, c = { bg: LILAC, ink: INK, hot: VIOLET, k: 'Aiming higher', t: 'How many reached the higher standard?', p: 'In reading, writing and maths together, out of every 100 pupils, in ' + r.y[0] + '.', ask: 1, dots: sessions(20, WHITE, VIOLET) };
+      c.extra = slider({ min: 0, max: 60, step: 1, start: 20, unit: 'in every 100 pupils', label: 'Pupils reaching the higher standard, in every 100', fmt: String, move: function (q) { return sessions(q, WHITE, VIOLET); }, lock: function (q) {
+        var p = mark(100 - 100 * Math.abs(q - v) / z, i); c.ask = 0; c.k = 'You said ' + q + ' in every 100'; c.t = v + '% reached the higher standard.'; c.p = 'A high score in both tests, and greater depth in writing. It is a hard thing to do in all three.'; c.dots = sessions(v, WHITE, VIOLET); c.extra = pill(verdict(p)); c.img = 1;
+        c.rows = [[here, v, v + '%', 1], r.h[1] != null && ['Similar schools', r.h[1], Math.round(r.h[1]) + '%'], ['England', r.h[2], Math.round(r.h[2]) + '%']].filter(Boolean);
+        c.w = [['The DfE’s own figure: pupils who reached the higher standard in all three, divided by all pupils in the year group.', v + '%'], ['A small year group moves this a long way: in a class of 30, one pupil is worth more than 3 points.', ''], ['Your score: 100, less your distance from the answer. ' + z + ' or more away scores nothing.', '→ ' + p]]; c.s = 'DfE, Key stage 2 attainment, ' + r.y[0] + ' (revised). Similar schools from the Ofsted Explorer. Each dot is one in 400.'; show({ same: 1 });
+      } }); K.push(c);
+    })(g++);
+
+    if (s.k) (function (i) {
+      var D = s.k, best = D[0][1], opts = D.slice().sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }), c = { bg: GOLD, ink: INK, hot: VIOLET, k: 'What they choose', cls: 'long', t: 'Which of these had the most GCSE entries here?', p: 'English, maths and science are left out.', ask: 1, dots: text('?', [VIOLET, INK]) };
+      c.extra = function (x) { var a = el('div', 'y-a y-in'); opts.forEach(function (o) { a.append(btn('y-b go', o[0], function () {
+        var ok = o[1] === best, near = D[0][2] != null, lev = D.filter(function (q) { return q[1] === best; }); mark(ok ? 100 : 0, i); c.ask = 0; c.img = 1; c.burst = ok; c.k = 'GCSE entries, 2024/25'; c.t = lev.length > 1 ? 'Level at the top, with ' + best + ' entries for every 100 pupils.' : D[0][0] + ', with ' + best + ' entries for every 100 pupils.';
+        c.p = s.u ? 'The unusual one is ' + (s.u[0] === 'PE' || /^(French|German|Spanish|Latin|Classical G)/.test(s.u[0]) ? s.u[0] : s.u[0].toLowerCase()) + ', with ' + s.u[1] + ' for every 100. ' + (s.u[2] ? 'Only ' + s.u[2] + ' of its ' + s.u[3] + ' similar schools entered anyone.' : 'None of its ' + s.u[3] + ' similar schools entered anyone.') : near ? 'Similar schools are in brackets.' : '';
+        if (s.u && near) c.p += ' Similar schools’ entries are in brackets.'; c.rows = D.map(function (q) { return [q[0], q[1], q[1] + (q[2] == null ? '' : ' (' + q[2] + ')'), 1]; }); c.extra = pill(ok ? 'You called it: 100 out of 100' : 'Not this time: you said ' + o[0]); c.dots = text(String(best), [VIOLET, INK]);
+        c.w = [['Divide the GCSE entries in a subject by the pupils at the end of Year 11, then multiply by 100.', 'entries ÷ pupils × 100'], ['Entries, not pupils: someone entered twice in one subject counts twice. A subject with fewer than 10 entries is left out.', ''], near && ['Similar schools: the same sum, with all their entries and pupils added together.', '']].filter(Boolean); c.s = 'DfE, Key stage 4 performance, 2024/25 (final), subject entries by school, published 23 April 2026. Similar schools from the Ofsted Explorer.'; show({ same: 1 });
+      })); }); x.append(a); }; K.push(c);
+    })(g++);
+
     if (s.d) (function (i) {
       var N = ['Further education college', 'School sixth form', 'Sixth-form college', 'Apprenticeship', 'Work', 'Other education'], D = s.d, say = function (q) { return q[0].length === 1 && q[0][0] < 6 ? N[q[0][0]] : 'All other outcomes'; }, pct = function (v) { return Math.round(v) + '%'; }, one3 = D.filter(function (q) { return say(q) !== 'All other outcomes'; }), top = one3[0], level = one3.filter(function (q) { return Math.round(q[1]) === Math.round(top[1]); });
       var ART = ['a further education college', 'a school sixth form', 'a sixth-form college'], opts = [0, 1, 2], C = [VIOLET, PINK, WHITE, GOLD, '#5B7196', INK], c = { bg: MINT, ink: INK, hot: VIOLET, k: 'After Year 11', cls: 'long', t: 'Where did most go next?', p: 'These pupils finished Year 11 here in summer 2024. Which was the most common next step?', ask: 1, dots: text('?', [VIOLET, INK]) };
@@ -289,7 +318,7 @@
     })(g++);
 
     var cc = m.cc[s.p], got = s.c;
-    if (!got) K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: 'A new kind of inspection', t: num(m.cn) + ' report cards, and counting.', p: (cc ? 'Of the ' + num(cc[1]) + ' ' + ph + ' schools graded in all six areas, ' + Math.round(100 * cc[0] / cc[1]) + '% were at Expected standard or above in every one.' : 'Ofsted began using its new report cards in November 2025.') + (got || eng ? '' : ' None is listed for this school yet.'), w: [['Count every school with at least one grade on a new report card.', num(m.cn)], cc && ['Take the ' + ph + ' schools graded in all six areas, and count those at Expected standard or above in every one.', num(cc[0]) + ' ÷ ' + num(cc[1]) + ' = ' + Math.round(100 * cc[0] / cc[1]) + '%']].filter(Boolean), s: 'Ofsted report cards published to ' + day(m.ct, 1) + ', counted by the Ofsted Explorer.', dots: text(num(m.cn), [WHITE, WHITE, GOLD]), img: 1 });
+    if (!got && eng) K.push({ bg: VIOLET, ink: WHITE, hot: GOLD, k: 'A new kind of inspection', t: num(m.cn) + ' report cards, and counting.', p: (cc ? 'Of the ' + num(cc[1]) + ' ' + ph + ' schools graded in all six areas, ' + Math.round(100 * cc[0] / cc[1]) + '% were at Expected standard or above in every one.' : 'Ofsted began using its new report cards in November 2025.') + (got || eng ? '' : ' None is listed for this school yet.'), w: [['Count every school with at least one grade on a new report card.', num(m.cn)], cc && ['Take the ' + ph + ' schools graded in all six areas, and count those at Expected standard or above in every one.', num(cc[0]) + ' ÷ ' + num(cc[1]) + ' = ' + Math.round(100 * cc[0] / cc[1]) + '%']].filter(Boolean), s: 'Ofsted report cards published to ' + day(m.ct, 1) + ', counted by the Ofsted Explorer.', dots: text(num(m.cn), [WHITE, WHITE, GOLD]), img: 1 });
     if (got) K.push({ bg: INK, ink: WHITE, hot: GOLD, over: 1, k: 'Inspected ' + day(got[0], 1), t: 'This school’s report card.', p: 'One of ' + num(m.cn) + ' published to ' + day(m.ct) + '.', tiles: got[2], dots: field('#5B7196'), img: 1, w: [['No sum here. These are Ofsted’s grades, copied exactly as published, in Ofsted’s own colours.', '']], s: 'Ofsted report card' + (got[1] ? ', published ' + day(got[1], 1) : '') + '. Grades as published.', extra: function (x) {
       var u = el('ul', 'y-o y-in'), turn = function (li) { var i = li.n, q = got[2][i], n = el('div'); n.append(el('span', '', AREA[i]), el('b', '', GN[q])); n.style.background = GC[q]; n.style.color = GT[q]; li.replaceChildren(n); };
       AREA.forEach(function (a, i) { if (got[2][i] < 0) return; var li = el('li'); li.n = i; li.append(btn('', a, function () { turn(li); say.textContent = a + ': ' + GN[got[2][i]]; var b = u.querySelector('button'); (b || main).focus({ preventScroll: true }); if (!b) p.remove(); })); u.append(li); });
@@ -320,10 +349,10 @@
   function link() { return location.origin + '/working/' + (ID === 'E' ? '' : ID + '/'); }
   function end(x) {
     var v = score(), got = scores.filter(function (q) { return q != null; }), n = got.length; cards[at].w = v == null ? null : [['Add up your scores and divide by how many guesses you made.', (n > 1 ? '(' + got.join(' + ') + ') ÷ ' + n : got[0]) + ' → ' + v]]; cards[at].dots = v == null ? text(yr(), [GOLD, GOLD, PINK, WHITE]) : ring(v, GOLD, WHITE);
-    x.append(el('p', 'y-p y-in', v == null ? 'Share it, or try another school.' : 'You scored ' + v + ' out of 100 across ' + ['', 'one guess', 'two guesses', 'three guesses', 'four guesses'][n] + '. Can a colleague beat that?'));
+    x.append(el('p', 'y-p y-in', v == null ? 'Share it, or try another school.' : 'You scored ' + v + ' out of 100 across ' + ['', 'one guess', 'two guesses', 'three guesses', 'four guesses', 'five guesses', 'six guesses'][n] + '. Can a colleague beat that?'));
     var a = el('div', 'y-a y-in'), li = el('a', 'y-b go', 'Share on LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link()); li.target = '_blank'; li.rel = 'noopener';
     var busy = function (t, f) { var b = btn('y-b sm', t, function () { b.disabled = true; b.textContent = 'Making it…'; setTimeout(function () { Promise.resolve().then(f).then(function (w) { b.textContent = w || t; }, function () { b.textContent = 'That did not work'; }).then(function () { b.disabled = false; }); }, 30); }); return b; };
-    a.append(li, busy('Save the poster', function () { return blob(poster(), 'image/png').then(function (b) { return save(b, slug() + '-poster.png'); }); }), busy('Save as slides (PDF)', slides), btn('y-b sm', 'Copy the link', function (e) { var b = e.currentTarget; navigator.clipboard.writeText(link()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = link(); }); })); x.append(a);
+    a.append(li, busy('Make the poster', function () { var v = poster(); return blob(v, 'image/png').then(function (b) { keep(b, slug() + '-poster.png', v); }); }), busy('Make slides (PDF)', slides), btn('y-b sm', 'Copy the link', function (e) { var b = e.currentTarget; navigator.clipboard.writeText(link()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = link(); }); })); x.append(a);
     x.append(el('p', 'y-s y-in', 'On LinkedIn, post the PDF as a document and it becomes a carousel to swipe through.'));
     var p = el('p', 'y-p y-in'), e = el('a', '', 'Three new questions every day in Educated Guess'); e.href = '/guess/'; e.style.cssText = 'color:inherit;font-weight:800'; p.append('Enjoyed guessing? ', e, '.'); x.append(p);
   }
@@ -346,15 +375,41 @@
     var bh = fy - y - 80; if (c.dots && !c.tiles && bh > 130) { var L = (c.still || c.dots)(w - 2 * P, bh); L.d.forEach(function (d) { x.globalAlpha = d[4] == null ? 1 : d[4]; x.fillStyle = d[3]; x.beginPath(); x.arc(P + d[0], y + 46 + d[1], d[2], 0, 6.2832); x.fill(); }); x.globalAlpha = 1; if (L.l) writeLabels(x, L.l.map(function (l) { return [l[0] + P, l[1] + y + 46, l[2], l[3]]; }), c.ink, 26); }
     return v;
   }
+  function facts() {          // up to three figures with their comparison: strengths first, then plain facts that praise and blame nobody
+    var s = S, F = s.g.map(function (q) { return [q[0], q[1], q[2], q[3]]; }), P = function (v) { return Math.round(v) + '%'; }, D = s.d && s.d.filter(function (q) { return q[0].length === 1 && q[0][0] < 6; })[0];
+    var N = ['a further education college', 'a school sixth form', 'a sixth-form college', 'an apprenticeship', 'work', 'other education'];
+    if (F.length < 3 && s.k) F.push([String(s.k[0][1]), 'GCSE entries in ' + (/^(PE|French|German|Spanish)$/.test(s.k[0][0]) ? s.k[0][0] : s.k[0][0].toLowerCase()) + ' for every 100 pupils.', 'The most of any subject here in 2024/25, outside English, maths and science.', 'DfE, Key stage 4 performance, 2024/25']);
+    if (F.length < 3 && D) F.push([P(D[1]), 'went on to ' + N[D[0][0]] + '.', 'The most common next step for pupils who finished Year 11 in 2024. Across England it was ' + P(D[2]) + '.', 'DfE, Key stage 4 destination measures, 2024/25 (provisional)']);
+    if (F.length < 3 && s.w && s.w[1] >= 0 && s.p !== 'Special') F.push([P(s.w[1]), 'of pupils have a first language other than English.', 'Across England’s ' + s.p.toLowerCase() + ' schools it is ' + P(M.who[s.p][1]) + '.', 'DfE, school census, January 2026']);
+    if (F.length < 3 && s.a && s.a[0] <= s.a[4]) F.push([(100 - s.a[0] / 100).toFixed(1) + '%', 'of school was attended.', 'Autumn and spring terms of 2025/26, counted in half-day sessions.', 'DfE, Absence by school, 2025/26']);
+    return F.slice(0, 3);
+  }
   function poster() {
-    var m = moment.own || moment.tag, G = S.g.slice(0, m ? 2 : 3); return picture({ bg: VIOLET, ink: WHITE, t: 'Show your working.', list: G.map(function (q) { return q[1]; }).concat(m ? ['What the figures miss: ' + (moment.own || m.charAt(0).toLowerCase() + m.slice(1)) + (/[.!?]$/.test(m) ? '' : '.')] : []), s: G.map(function (q) { return q[3] + '.'; }).filter(function (q, i, a) { return a.indexOf(q) === i; }).join(' '), dots: text(yr(), [GOLD, GOLD, PINK, WHITE]) });
+    var w = 1080, h = 1350, P = 72, v = document.createElement('canvas'), x = v.getContext('2d'), y = 92, m = moment.own || moment.tag, sc = score(), Q = S.id === 'E' || ID === 'E' ? S.g.map(function (q) { return q.slice(0, 4); }) : facts(), F = function (k, s) { x.font = k + ' ' + s + 'px "Hanken Grotesk",sans-serif'; }, tight = function (n) { if ('letterSpacing' in x) x.letterSpacing = n + 'px'; }, said = [];
+    var put = function (t, k, s, lh, X, W, col) { F(k, s); x.fillStyle = col || WHITE; even(x, t, W).forEach(function (l) { y += s * lh; x.fillText(l, X, y); }); };
+    v.width = w; v.height = h; x.fillStyle = VIOLET; x.fillRect(0, 0, w, h); x.fillStyle = WHITE; F(750, 32); x.fillText('Show your working.', P, y); x.textAlign = 'right'; F(600, 28); x.fillText(M.ed, w - P, y); x.textAlign = 'left'; y += 12;
+    var size = 84, T; for (;; size -= 4) { F(800, size); tight(-.03 * size); T = wrap(x, S.n, w - 2 * P); if (size <= 44 || T.length <= 2 && T.every(function (l) { return x.measureText(l).width <= w - 2 * P; })) break; } put(S.n, 800, size, 1.04, P, w - 2 * P); tight(0); y += 34;
+    if (!S.g.length && ID !== 'E') { put('No single figure leaps out this time. That tells you about the figures, not the school.', 600, 32, 1.3, P, w - 2 * P); y += 30; }
+    var fs = 104, col = 0; for (;; fs -= 4) { F(800, fs); tight(-.045 * fs); col = Math.max.apply(null, Q.map(function (q) { return x.measureText(q[0]).width; })); if (col <= 300 || fs <= 56) break; } tight(0); var X = P + Math.max(col, 200) + 36, R = w - P - X;
+    Q.forEach(function (q) { x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(P, y, w - 2 * P, 2); y += 16; var top = y; F(800, fs); tight(-.045 * fs); x.fillStyle = GOLD; x.fillText(q[0], P, top + fs * .84); tight(0); put(q[1], 750, 33, 1.2, X, R); y += 5; put(q[2], 500, 25, 1.34, X, R); y = Math.max(y, top + fs * .9) + 26; said.push(q[1] + ' ' + q[2]); });
+    if (m) { var t = 'What the figures miss: ' + (moment.own || m.charAt(0).toLowerCase() + m.slice(1)) + (/[.!?]$/.test(m) ? '' : '.'); F(750, 36); var L = even(x, t, w - 2 * P - 64), bh = L.length * 45 + 40; x.fillStyle = PINK; x.beginPath(); x.roundRect(P, y, w - 2 * P, bh, 24); x.fill(); x.fillStyle = INK; L.forEach(function (l, i) { x.fillText(l, P + 32, y + 56 + i * 45); }); y += bh + 24; said.push(t); }
+    F(500, 21); var src = Q.map(function (q) { return q[3]; }).filter(function (q, i, a) { return a.indexOf(q) === i; }).join('. ') + '.', foot = wrap(x, src, w - 2 * P), fy = h - 106 - foot.length * 28; x.fillStyle = WHITE; foot.forEach(function (l, i) { x.fillText(l, P, fy + 28 * (i + .7)); });
+    F(750, 31); x.fillText('mrkdltn.com/working', P, h - 52); if (sc != null) { x.textAlign = 'right'; F(700, 28); x.fillText('I guessed ' + sc + ' out of 100. Your turn.', w - P, h - 52); x.textAlign = 'left'; }
+    var room = fy - y - 40; if (room > 90) text(yr(), [GOLD, GOLD, PINK, WHITE])(w - 2 * P, room).d.forEach(function (d) { x.fillStyle = d[3]; x.beginPath(); x.arc(P + d[0], y + 12 + d[1], d[2], 0, 6.2832); x.fill(); });
+    v.words = 'Poster for ' + S.n + '. ' + said.join(' '); return v;
   }
   function blob(c, type, q) { return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error('picture')); }, type, q); }); }
-  function save(b, name) {
-    var f = new File([b], name, { type: b.type }); if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(function () { return 'Shared'; }, function (e) { if (e.name === 'AbortError') return ''; return down(b, name); });
-    return down(b, name);
+  // The picture is made first and shown; saving or sharing is a second tap. A phone allows its share sheet only straight after a tap, and
+  // the browser inside the LinkedIn app may ignore a download, but a picture on the page can always be pressed and held.
+  function keep(b, name, v, n) {
+    var f = null, pic = el('img', 'y-pic'), a = el('div', 'y-a'), h = el('h2', '', n ? 'Your slides are ready.' : 'Your poster is ready.'), note = el('p', '', n ? n + ' pages. On LinkedIn, post the PDF as a document and it becomes a carousel to swipe through.' : 'On a phone you can also press and hold the picture to save it.');
+    try { f = new File([b], name, { type: b.type }); } catch (e) { f = null; }
+    h.id = 'y-sh-h'; sheet.setAttribute('aria-labelledby', 'y-sh-h'); pic.src = v.toDataURL('image/jpeg', .92); pic.alt = n ? 'The last of the slides' : v.words;
+    if (f && navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer: coarse)').matches) a.append(btn('y-b go sm', 'Share or save', function () { navigator.share({ files: [f] }).catch(function (e) { if (e.name !== 'AbortError') down(b, name); }); }));
+    a.append(btn('y-b sm' + (a.children.length ? '' : ' go'), 'Download', function () { down(b, name); }), btn('y-b sm', 'Close', function () { sheet.close(); }));
+    sheet.replaceChildren(h, pic, note, a); sheet.showModal(); sheet.scrollTop = 0;
   }
-  function down(b, name) { var a = el('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); return 'Saved'; }
+  function down(b, name) { var a = el('a'); a.href = URL.createObjectURL(b); a.download = name; a.hidden = true; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); }
   function slides() {          // a small PDF, one picture to a page; guesses not yet made and the list of next steps are left out
     var pages = [cards[0]].concat(cards.filter(function (c) { return c.img && !c.ask; })).map(picture).concat(poster());
     return Promise.all(pages.map(function (p) { return blob(p, 'image/jpeg', .9).then(function (b) { return b.arrayBuffer(); }); })).then(function (J) {
@@ -364,7 +419,7 @@
         obj(n, function () { add('<</Type/Page/Parent 2 0 R/MediaBox[0 0 810 1012.5]/Resources<</XObject<</I ' + (n + 1) + ' 0 R>>>>/Contents ' + (n + 2) + ' 0 R>>'); });
         obj(n + 1, function () { add('<</Type/XObject/Subtype/Image/Width 1080/Height 1350/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + b.length + '>>stream\n'); add(b); add('\nendstream'); });
         obj(n + 2, function () { add('<</Length ' + draw.length + '>>stream\n' + draw + '\nendstream'); }); });
-      var x = size; add('xref\n0 ' + at.length + '\n0000000000 65535 f \n' + at.slice(1).map(function (o) { return String(o).padStart(10, '0') + ' 00000 n \n'; }).join('') + 'trailer<</Size ' + at.length + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF'); return save(new Blob(out, { type: 'application/pdf' }), slug() + '.pdf');
+      var x = size; add('xref\n0 ' + at.length + '\n0000000000 65535 f \n' + at.slice(1).map(function (o) { return String(o).padStart(10, '0') + ' 00000 n \n'; }).join('') + 'trailer<</Size ' + at.length + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF'); keep(new Blob(out, { type: 'application/pdf' }), slug() + '.pdf', pages[pages.length - 1], pages.length);
     });
   }
 

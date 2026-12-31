@@ -23,24 +23,34 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/curriculum/curriculum.css">
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 </head>
 <body class="explorer cc-page">
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/" aria-current="page">Curriculum<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
-</div></header>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/" aria-current="page">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
 
-<div class="ax-hero cc-hero"><canvas id="cc-tex" class="cc-tex"></canvas><div class="ax-hero-in">
-  <nav class="ax-nav cc-pages" aria-label="Curriculum Explorer"><a href="/curriculum/" aria-current="page">Subjects</a><a href="/curriculum/gcse/">GCSE</a><a href="/curriculum/threads/">Threads</a><a href="/curriculum/languages/">Languages lists</a></nav>
+<div class="ax-hero cc-hero"><div class="ax-hero-in">
   <header class="ax-top">
-    <p class="ax-label">Curriculum Explorer · Subjects</p>
+    <p class="ax-label cl-crumb"><a href="/curriculum/">Curriculum</a><i>›</i><span id="cl-at">Subjects</span></p>
     <h1 id="cc-h1">The draft national curriculum beside the current one</h1>
-    <p class="cc-notice"><b>Draft for consultation</b><span class="cc-nl">. The DfE published this draft on 30 November 2026; the consultation closes at 11:59pm on 7 February 2027.</span><span class="cc-ns">, closes 7 February 2027.</span> <a href="https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/" target="_blank" rel="noopener">Respond to the consultation ↗</a> <a id="cc-draft-link" href="https://nationalcurriculum.uk/" target="_blank" rel="noopener">Read this subject in the draft ↗</a> <a href="https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child" target="_blank" rel="noopener">Consultation documents ↗</a></p>
+    <p class="cl-sub" id="cc-sub"></p>
+    <p class="cc-notice"><b>Draft for consultation</b>, closes 7 February 2027. <a href="https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/" target="_blank" rel="noopener">Respond to the consultation ↗</a> <a id="cc-draft-link" href="https://nationalcurriculum.uk/" target="_blank" rel="noopener">Read this subject in the draft ↗</a></p>
+    <div data-md-actions="dark" data-md-save="Curriculum Explorer"></div>
   </header>
-  <div class="cc-controls" aria-label="Choose what to compare">
-    <label class="ax-field"><span>Subject</span>
+  <div class="cc-controls" aria-label="Choose a subject">
+    <label class="ax-field"><span>Change subject</span>
       <select id="cc-subj" class="ax-select"></select></label>
+  </div>
+</div></div>
+
+<nav class="cl-bar noprint" aria-label="Curriculum Explorer"><div class="in" id="cl-bar"><div class="cl-g"><b>&nbsp;</b><div><a href="/curriculum/" data-k="overview">Overview</a></div></div><div class="cl-g"><b>This subject</b><div><a href="/curriculum/?tab=side" data-k="side">Side by side</a><a href="/curriculum/?tab=progression" data-k="progression">Progression</a><a href="/curriculum/?tab=strands" data-k="strands">Strands</a><a href="/curriculum/?tab=play" data-k="play">Draft or today?</a></div></div><div class="cl-g"><b>Across the curriculum</b><div><a href="/curriculum/?tab=all" data-k="all">All subjects</a><a href="/curriculum/threads/">Threads</a><a href="/curriculum/gcse/">GCSE</a><a href="/curriculum/languages/">Languages lists</a></div></div><div class="cl-g"><b>Going further</b><div><a href="/curriculum/respond/" id="cc-plan">Your response</a><a href="/curriculum/?tab=method" data-k="method">Method</a><a class="fr-saved" href="/yours/">Saved</a></div></div></div></nav>
+<main class="ax cc" id="cc-main" data-view="overview" data-look="curriculum">
+  <div class="cc-controls cl-stage" aria-label="Choose a key stage, year or part">
     <div class="ax-field"><span id="cc-ks-l">Key stage</span>
       <div class="ax-seg cc-seg" id="cc-ks" role="group" aria-labelledby="cc-ks-l"></div>
       <p id="cc-ks-note" class="cc-gapnote" hidden></p></div>
@@ -50,11 +60,6 @@
     <div class="ax-field" hidden><span id="cc-part-l">Part</span>
       <div class="ax-seg cc-seg" id="cc-part" role="group" aria-labelledby="cc-part-l"></div></div>
   </div>
-</div></div>
-
-<nav class="ax-secnav noprint cc-secnav" aria-label="Sections of this page"><div class="in" id="cc-tabs"></div></nav>
-
-<main class="ax cc" id="cc-main">
   <p class="cc-loading" id="cc-loading">Loading the two curricula…</p>
 
   <!-- Overview -->
@@ -64,6 +69,7 @@
     <div class="ax-kpis" id="cc-kpis"></div>
     <p class="ax-reading" id="cc-ov-read"></p>
   </section>
+  <section class="lk" data-tab="overview" data-slot="cur" aria-label="The two curricula in 3D"></section>
   <section class="ax-card" data-tab="overview">
     <p class="cc-kick">What to take away</p>
     <h2 id="cc-take-h">The main differences, read from the data</h2>
@@ -98,9 +104,9 @@
     <div id="cc-sbs"></div>
   </section>
   <section class="ax-card" data-tab="side">
-    <p class="cc-kick">In the current curriculum, not in the draft</p>
+    <p class="cc-kick">In the current curriculum, with no close match found</p>
     <h2 id="cc-gone-h"></h2>
-    <p class="ax-sub">Statements of the current curriculum with no counterpart in the draft, each beside the draft statement that comes closest. A broad statement can be spread across several narrower ones in the draft, so read each against the draft as a whole.</p>
+    <p class="ax-sub">Statements of the current curriculum for which the tool found no close match in the draft, each beside the draft statement that comes closest. A broad statement can be spread across several narrower ones in the draft, so read each against the draft as a whole.</p>
     <div id="cc-gone"></div>
   </section>
   <section class="ax-card" data-tab="side">
@@ -171,7 +177,7 @@
   <section class="ax-card" data-tab="all" data-title="All subjects">
     <p class="cc-kick">Size of change</p>
     <h2 id="cc-change-h"></h2>
-    <p class="ax-sub">For each subject: how long each curriculum is, and what happens to its statements. <b>Carried over</b>: a draft statement near-identical to one today. <b>Reworked</b>: a draft statement that says the same thing as one today in different words (reworded). <b>Related only</b>: the same topic as a statement today, but not a counterpart. <b>New</b>: nothing close today (added). <b>Not in the draft</b>: a statement of today’s curriculum with nothing close in the draft (removed). The first four add up to the draft’s statements. <b>Listed items</b>: the draft’s word list items and sounds in languages, counted but not matched.</p>
+    <p class="ax-sub">For each subject: how long each curriculum is, and what happens to its statements. <b>Carried over</b>: a draft statement near-identical to one today. <b>Reworked</b>: a draft statement that says the same thing as one today in different words (reworded). <b>Related only</b>: the same topic as a statement today, but not a counterpart. <b>New</b>: nothing close today (added). <b>No close match found</b>: a statement of today’s curriculum for which the tool found nothing close in the draft. That does not mean it was removed. The first four add up to the draft’s statements. <b>Listed items</b>: the draft’s word list items and sounds in languages, counted but not matched.</p>
     <div class="ax-field cc-change-ctl"><span id="cc-change-l">Key stage</span><div class="ax-seg cc-seg cc-seg-light" id="cc-change-ks" role="group" aria-labelledby="cc-change-l"></div></div>
     <div id="cc-change" class="cc-tablewrap" tabindex="0" role="region" aria-labelledby="cc-change-h"></div>
     <p class="cc-src" id="cc-change-src"></p>
@@ -194,19 +200,22 @@
     <p class="cc-kick">Method and sources</p>
     <h2>How the comparison is made</h2>
     <div id="cc-method"></div>
+    <p>The proposals themselves: <a href="https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child" target="_blank" rel="noopener">the DfE’s consultation documents ↗</a>.</p>
   </section>
   <section id="feedback" class="ax-card" data-tool="Curriculum Explorer" data-ask="which subject, which key stage, which statement, what you expected to see"></section>
 </main>
 
 <footer class="site-foot noprint"><div class="wrap">
   <span>© 2026 mrkdltn.com. Contains public sector information licensed under the Open Government Licence v3.0. Views are my own.</span>
-  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
 </div></footer>
 <div class="cc-tip" id="cc-tip" role="status" hidden></div>
 <script src="/assets/feedback.js"></script>
 <script src="/attendance/tools.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/assets/chartbar.js"></script>
 <script src="/curriculum/bars.js"></script>
 <script src="/curriculum/curriculum.js"></script>
+<script src="/assets/look/look.js" defer></script>
 </body>
 </html>

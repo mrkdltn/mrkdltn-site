@@ -35,7 +35,7 @@
   function draw() {
     document.documentElement.classList.add('cc-ready');
     const th = thread();
-    $('cc-h1').textContent = th.sd > th.sc ? `${th.name} appears in ${words(th.sd)} subjects in the draft, against ${words(th.sc)} today` : `${th.name}: ${n0(th.td)} statements in the draft, ${n0(th.tc)} today`;
+    $('cc-h1').textContent = th.name; $('cc-sub').textContent = th.sd > th.sc ? `${th.name} appears in ${words(th.sd)} subjects in the draft, against ${words(th.sc)} today.` : `${th.name}: ${n0(th.td)} statements in the draft, ${n0(th.tc)} today.`;
     document.title = `${th.name} · Threads · Curriculum Explorer · mrkdltn.com`;
     document.querySelectorAll('#cc-threads button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === st.t));
     const ts = document.querySelector('.cc-tsel'); if (ts) ts.value = st.t;

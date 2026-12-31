@@ -1721,7 +1721,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 104519,Liverpool,North West,,Liverpool,L25 2QF,Open,,,Not applicable,,
 104521,Liverpool,North West,,Liverpool,L12 9HB,Open,,,Not applicable,,
 104522,Liverpool,North West,,Liverpool,L18 9SB,Open,,,Not applicable,,
-104530,Liverpool,North West,,Liverpool,L13 6SH,"Open, but proposed to close",1900-01-01,2027-01-31,Not applicable,,152744
+104530,Liverpool,North West,,Liverpool,L13 6SH,"Open, but proposed to close",1900-01-01,2027-02-28,Not applicable,,152744
 104545,Liverpool,North West,,Liverpool,L19 4TL,Open,,,Not applicable,,
 104549,Liverpool,North West,,Liverpool,L25 0PJ,Open,,,Not applicable,,
 104557,Liverpool,North West,,Liverpool,L8 9UB,Open,,,Not applicable,104740,
@@ -3859,7 +3859,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 111262,Cheshire West and Chester,North West,,Winsford,CW7 4AT,Open,,,Not applicable,,
 111263,Cheshire West and Chester,North West,,Winsford,CW7 2LU,Open,,,Not applicable,,
 111268,Cheshire East,North West,,Malpas,SY14 8AP,Open,,,Not applicable,,
-111270,Cheshire West and Chester,North West,,Chester,CH3 7HW,"Open, but proposed to close",,2027-02-28,Not applicable,,152717
+111270,Cheshire West and Chester,North West,,Chester,CH3 7HW,"Open, but proposed to close",,2027-08-31,Not applicable,,152717
 111273,Cheshire West and Chester,North West,,Chester,CH3 7ES,Open,,,Not applicable,,
 111277,Cheshire East,North West,,Knutsford,WA16 7RA,Open,,,Not applicable,,
 111281,Cheshire West and Chester,North West,,Tarporley,CW6 0EL,Open,,,Not applicable,,152786
@@ -3895,7 +3895,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 111342,Cheshire East,North West,,Crewe,CW2 8AD,Closed,,2026-11-30,Not applicable,,152749
 111343,Cheshire East,North West,,Nantwich,CW5 7PX,Open,1900-01-01,,Not applicable,,
 111347,Cheshire East,North West,,Nantwich,CW5 7DA,Open,,,Not applicable,,
-111349,Cheshire West and Chester,North West,,Chester,CH4 9HD,"Open, but proposed to close",1900-01-01,2027-02-28,Not applicable,,152902
+111349,Cheshire West and Chester,North West,,Chester,CH4 9HD,"Open, but proposed to close",1900-01-01,2027-08-31,Not applicable,,152902
 111350,Cheshire West and Chester,North West,,Chester,CH3 6EG,Open,,,Not applicable,,
 111351,Cheshire West and Chester,North West,,Ellesmere Port,CH65 6TQ,Open,,,Not applicable,,
 111360,Cheshire East,North West,,Macclesfield,SK10 3AT,Open,,,Not applicable,,
@@ -6730,7 +6730,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 119237,Lancashire,North West,,Preston,PR2 2BN,Open,,,Not applicable,,
 119238,Lancashire,North West,,Preston,PR2 1TU,Open,,,Not applicable,,
 119239,Lancashire,North West,,PRESTON,PR2 3YP,Open,,,Not applicable,,
-119246,Blackpool,North West,,Blackpool,FY3 7DX,Open,1900-01-01,,Not applicable,,
+119246,Blackpool,North West,,Blackpool,FY3 7DX,Open,1900-01-01,,Not applicable,,152702
 119250,Lancashire,North West,,Barnoldswick,BB18 6UD,Open,,,Not applicable,,
 119251,Lancashire,North West,,Barnoldswick,BB18 6SJ,Open,,,Not applicable,,
 119257,Lancashire,North West,,Burnley,BB12 0BN,Open,,,Not applicable,,
@@ -9443,7 +9443,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 133691,Liverpool,North West,,Liverpool,L14 2DY,Open,2002-09-01,,Result of Amalgamation,104540 130294,
 133697,Walsall,West Midlands,THOMAS TELFORD MULTI ACADEMY TRUST,Walsall,WS3 3LX,Open,2003-09-01,,New Provision,104244,
 133700,North Lincolnshire,Yorkshire and the Humber,,Scunthorpe,DN16 2ED,Open,2003-09-01,,Result of Amalgamation,117750 117751,
-133701,County Durham,North East,,Peterlee,SR8 5NJ,"Open, but proposed to close",2002-09-01,2027-01-31,Result of Amalgamation,114142 114141,152776
+133701,County Durham,North East,,Peterlee,SR8 5NJ,"Open, but proposed to close",2002-09-01,2027-02-28,Result of Amalgamation,114142 114141,152776
 133702,Liverpool,North West,,Liverpool,L7 9LY,Open,2002-09-01,,Result of Amalgamation,104520,
 133704,Southampton,South East,,Southampton,SO16 9QX,Open,2003-01-01,,Result of Amalgamation,116118 116119,
 133707,Haringey,London,,London,N17 9RB,Open,2002-09-01,,Result of Amalgamation,102090 102103,
@@ -11108,7 +11108,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 137609,Kent,South East,ALETHEIA ACADEMIES TRUST,Gravesend,DA11 7LS,Open,2011-11-01,,Academy Converter,118876,
 137611,North East Lincolnshire,Yorkshire and the Humber,,Grimsby,DN32 0DF,Open,2011-11-01,,Academy Converter,131964,
 137612,Sefton,North West,SOUTHPORT LEARNING TRUST,Liverpool,L37 2YN,Open,2011-11-01,,Academy Converter,104953,
-137613,North Northamptonshire,East Midlands,NENE EDUCATION TRUST,Wellingborough,NN9 6PA,"Open, but proposed to close",2011-11-01,2026-12-31,Academy Converter,122119 152927,
+137613,North Northamptonshire,East Midlands,NENE EDUCATION TRUST,Wellingborough,NN9 6PA,"Open, but proposed to close",2011-11-01,2027-01-31,Academy Converter,,152927
 137614,West Northamptonshire,East Midlands,,Northampton,NN3 7SD,Open,2011-11-01,,Academy Converter,122055,
 137615,Kent,South East,,Maidstone,ME14 5TZ,Open,2011-11-01,,Academy Converter,118753,
 137616,Cornwall,South West,ASPIRE ACADEMY TRUST,Helston,TR13 8JF,Open,2011-11-01,,Academy Converter,111832,
@@ -14406,7 +14406,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 141856,Staffordshire,West Midlands,ST BARTHOLOMEW'S CE MULTI ACADEMY TRUST,Stafford,ST20 0LB,Open,2015-04-01,,Academy Converter,124300,
 141858,Wolverhampton,West Midlands,MANOR MULTI ACADEMY TRUST,Bilston,WV14 9UQ,Open,2016-02-01,,Academy Converter,104328,
 141862,Kingston upon Thames,London,KINGSTON EDUCATIONAL TRUST,Kingston upon Thames,KT2 5PE,Open,2015-09-01,,New Provision,,
-141865,Newcastle upon Tyne,North East,TRINITY ACADEMY NEWCASTLE,Newcastle-upon-Tyne,NE4 8XJ,"Open, but proposed to close",2015-03-01,2026-12-31,Academy Converter,131766 152911,142673
+141865,Newcastle upon Tyne,North East,TRINITY ACADEMY NEWCASTLE,Newcastle-upon-Tyne,NE4 8XJ,"Open, but proposed to close",2015-03-01,2026-12-31,Academy Converter,131766,142673 152911
 141866,Bexley,London,THE PRIMARY FIRST TRUST,Belvedere,DA17 6HB,Open,2015-04-01,,New Provision,101424,
 141867,Blackpool,North West,BRIGHT FUTURES EDUCATIONAL TRUST,Blackpool,FY4 5LY,Open,2015-07-01,,New Provision,119348,
 141868,East Sussex,South East,DIOCESE OF CHICHESTER ACADEMY TRUST,St Leonards-on-Sea,TN38 0NX,Open,2015-04-01,,New Provision,114535,
@@ -14848,7 +14848,7 @@ urn,la,region,mat,town,postcode,status,open_date,close_date,opened_as,pred,succ
 142410,Leicestershire,East Midlands,DISCOVERY SCHOOLS ACADEMIES TRUST LTD,Leicester,LE3 3FF,Open,2016-09-01,,New Provision,,
 142412,Oldham,North West,THE HARMONY TRUST LTD,Oldham,OL9 6AQ,Open,2016-09-01,,New Provision,,
 142415,Surrey,South East,THE KITE ACADEMY TRUST,Camberley,GU16 6LG,Open,2015-10-01,,Academy Converter,125132,
-142418,Kirklees,Yorkshire and the Humber,,Huddersfield,HD4 5HX,"Open, but proposed to close",2016-05-01,2026-12-31,Result of Amalgamation,107729 107619 107593,152801
+142418,Kirklees,Yorkshire and the Humber,,Huddersfield,HD4 5HX,"Open, but proposed to close",2016-05-01,2027-01-31,Result of Amalgamation,,152801
 142420,Kirklees,Yorkshire and the Humber,TOGETHER LEARNING TRUST,Huddersfield,HD4 6JL,Open,2016-09-01,,Academy Converter,134689,
 142421,Staffordshire,West Midlands,THE KEY EDUCATIONAL TRUST,Stone,ST15 8EP,Open,2016-04-01,,Academy Converter,124293,
 142422,Staffordshire,West Midlands,MID-TRENT MULTI ACADEMY TRUST,Stafford,ST17 0XD,Open,2016-02-01,,Academy Converter,124244,

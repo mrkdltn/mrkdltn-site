@@ -5,8 +5,9 @@
 //   #settling   the controlled gap re-estimated on report cards published by the end of each month
 // Every sentence is computed from the json. View state in the address: #sec=held&phase=secondary.
 (() => {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   // exhibit.js (tables and downloads) expects the Explorer's page objects; this page has no school
-  window.OE = window.OE || {};
+  window.OE = window.OE || {}; OE.xd = OE.xd || {};
   if (!window.dash) window.dash = {onData() {}, data() { return {}; }};
 
   const INK = '#0B1A2E', VERD = '#2F6F66', MUTED = '#55627A', SOFT = '#8A96A8', GRID = '#EEF1F5', AXIS = '#C5CCD8', BRASS = '#C9A24B';
@@ -304,6 +305,7 @@
     go();
   }
 
-  fetch('/explorer/data/grades_context.json', {cache: 'no-cache'}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init)
+  fetch('/explorer/data/grades_context.json', {cache: 'no-cache'}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async (j) => { for (let i = 0; !OE.exhibit && i < 60; i++) await new Promise((y) => setTimeout(y, 50)); init(j); })          // the figures can arrive before exhibit.js, which gives each chart its table and downloads
+     
     .catch((e) => { document.querySelectorAll('.gc-lead').forEach((p) => { p.textContent = 'The model results could not be loaded. Please refresh the page.'; }); console.error(e); });
 })();

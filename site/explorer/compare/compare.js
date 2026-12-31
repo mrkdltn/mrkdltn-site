@@ -118,6 +118,7 @@
     rows.push(['source', 'DfE KS4 2025/26 provisional (28 October 2026), 2024/25 final, 2023/24; Ofsted report cards; DfE/Ofsted similar-schools model, open replica; mrkdltn.com/explorer']);
     if (VER) rows.push(['data_version', VER]);
     const a = el('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(qc).join(',')).join('\n') + '\n'], {type: 'text/csv;charset=utf-8'})); a.download = 'ofsted-explorer-compare-' + list.map((r) => r.urn).join('-') + (VER ? '-' + VER : '') + '.csv'; document.body.append(a); a.click(); a.remove(); });
+  window.MDsaveName = () => { const n = urns().map((u) => (BY && BY.get(u) ? BY.get(u).name : '')).filter(Boolean); return n.length ? n.join(' beside ') : ''; };
   if (window.OEshare) { OEshare.button($('cm-share'), {url: () => location.href, title: () => 'Compare: ' + urns().map((u) => (BY && BY.get(u) ? BY.get(u).name : u)).join(', ') + ' · Ofsted Explorer'}); OEshare.check({host: '.cm'}); }
   window.addEventListener('hashchange', render);
   PHONE.addEventListener('change', render);

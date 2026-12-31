@@ -19,19 +19,22 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/attendance/tools.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
 <link rel="stylesheet" href="/attendance/brief.css">
 <link rel="preload" href="/attendance/data/pulse.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 </head>
 <body class="explorer" data-ax-source="Source: Department for Education, Pupil attendance in schools. A reading of the data, not a judgement.">
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/" aria-current="page">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
-</div></header>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
 
 <div class="ax-hero"><div class="ax-hero-in">
-  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/" data-v="schools">Schools</a><a href="/attendance/areas/" data-v="areas" aria-current="page">Areas</a><a href="/attendance/patterns/" data-v="patterns">Patterns</a></nav>
+  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/" data-v="schools">Schools</a><a href="/attendance/areas/" data-v="areas" aria-current="page">Areas</a><a href="/attendance/patterns/" data-v="patterns">Patterns</a><a class="fr-saved" href="/yours/">Saved</a></nav>
   <header class="ax-top">
     <p class="ax-label">Attendance Explorer · Areas</p>
     <h1>Attendance by area</h1>
@@ -46,7 +49,7 @@
     </div>
 </div></div>
 <nav class="ax-secnav noprint" aria-label="Sections" data-carry="#ax-name"><div class="in" id="ax-secnav"></div></nav>
-<main class="ax">
+<main class="ax" data-look="areas">
 
   <section class="ax-controls" aria-label="Choose what to show">
     <label class="ax-field"><span>Area</span>
@@ -60,13 +63,15 @@
   <p class="ax-notice" id="ax-new" hidden></p>
   <div id="ax-places"></div>
 
-  <section data-nav="Summary" class="ax-card" id="ax-head">
+  <section data-nav="Summary" data-ch="Summary" class="ax-card" id="ax-head">
     <div class="ax-head-row" style="margin-top:0"><h2 id="ax-name"></h2><div id="ax-pin"></div></div>
     <p class="ax-reading" id="ax-reading"></p>
     <div class="ax-kpis" id="ax-kpis"></div>
   </section>
 
-  <section data-nav="Day by day" class="ax-card">
+  <section class="lk" data-nav="In 3D" data-ch="Summary" data-slot="year" aria-label="The school year in 3D"></section>
+
+  <section data-nav="Day by day" data-ch="Day and week" class="ax-card">
     <h2>The year so far, one square a day</h2>
     <p class="ax-sub">Each square is one school day, coloured by the share of sessions that pupils missed. A session is a morning or an afternoon. Green days had lower absence than England’s average for the year so far, rust days higher. Rows run Monday to Friday, with last year beneath. Blank squares are holidays, or days when fewer than 80% of the usual pupils were due in.</p>
     <div id="ax-ribbon" class="ax-chart"></div>
@@ -74,12 +79,12 @@
   </section>
 
   <div class="ax-two">
-    <section data-nav="Week by week" class="ax-card">
+    <section data-nav="Week by week" data-ch="Day and week" class="ax-card">
       <h2>Week by week</h2>
       <p class="ax-sub">Overall absence in each week of this school year, with last year for comparison.</p>
       <div id="ax-weeks" class="ax-chart"></div>
     </section>
-    <section data-nav="Weekdays" class="ax-card">
+    <section data-nav="Weekdays" data-ch="Day and week" class="ax-card">
       <h2>By day of the week</h2>
       <p class="ax-sub">Average absence on each weekday so far this year, split into authorised and unauthorised.</p>
       <div id="ax-dow" class="ax-chart"></div>
@@ -87,19 +92,19 @@
     </section>
   </div>
 
-  <section data-nav="Reasons" class="ax-card">
+  <section data-nav="Reasons" data-ch="Reasons" class="ax-card">
     <h2>The reasons recorded for absence</h2>
     <p class="ax-sub">Sessions missed since September, by the reason the school recorded in the register, as a share of all possible sessions.</p>
     <div id="ax-reasons" class="ax-chart"></div>
   </section>
 
   <div class="ax-two">
-    <section data-nav="Map" class="ax-card">
+    <section data-nav="Map" data-ch="Other areas" class="ax-card">
       <h2>Every local authority</h2>
       <p class="ax-sub">One hexagon for each of the 153 local authorities, placed roughly where it sits and coloured by overall absence since September against England. Green is lower than England, rust higher. Tap a hexagon to show that local authority on this page.</p>
       <div id="ax-hex" class="ax-chart"></div>
     </section>
-    <section data-nav="Against last year" class="ax-card">
+    <section data-nav="Against last year" data-ch="Other areas" class="ax-card">
       <h2>Against the same point last year</h2>
       <p class="ax-sub">Each dot is a local authority. Below the dashed line, absence is lower than at the same point last year. Above it, absence is higher.</p>
       <div id="ax-change" class="ax-chart"></div>
@@ -107,7 +112,7 @@
     </section>
   </div>
 
-  <section data-nav="Method" class="ax-card ax-method">
+  <section data-nav="Method" data-ch="About these figures" class="ax-card ax-method">
     <h2>How this page works</h2>
     <p><b>What is counted.</b> Overall absence is the share of possible sessions that pupils missed. A session is a morning or an afternoon. The figures cover pupils of compulsory school age in state-funded schools. “All” schools means primary, secondary and special schools together.</p>
     <p><b>Authorised and unauthorised.</b> Schools record each absence in the register as authorised or unauthorised, with a reason. Unauthorised absence here includes holidays the school did not agree, arriving after the register closed and absences with no reason given yet.</p>
@@ -125,7 +130,7 @@
 
 <footer class="site-foot noprint"><div class="wrap">
   <span>© 2026 mrkdltn.com. Built from public DfE data. Views are my own.</span>
-  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
 </div></footer>
 <div class="ax-tip" id="ax-tip" role="status" hidden></div>
 <script src="/assets/d3.min.js"></script>
@@ -134,10 +139,12 @@
 <script src="/assets/chartbar.js"></script>
 <script src="/attendance/brief.js"></script>
 <script src="/attendance/tabs.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/search.js"></script>
 <script src="/attendance/pulse.js"></script>
 <script src="/attendance/places.js"></script>
 <script src="/assets/carry.js"></script>
+<script src="/assets/look/look.js" defer></script>
 </body>
 </html>

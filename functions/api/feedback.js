@@ -1,6 +1,6 @@
 // POST /api/feedback: store one message in the private D1 database bound as FEEDBACK.
 //   kind "feedback" (the default): feedback about the Explorer. Email is optional and kept only when the sender ticks the consent box.
-//   kind "contact": the contact form on /contact/. Name, email and message are required; email is kept only to reply.
+//   kind "contact": the contact form at the foot of /about/ (stored with the page /contact/, its address until 28 December 2026). Name, email and message are required; email is kept only to reply.
 // No IP addresses are stored. Accepts JSON (the scripted forms) or an ordinary form post (the contact form with JavaScript off).
 const TYPES = new Set(['error', 'suggestion', 'data', 'other']);
 const REASONS = new Set(['speaking', 'press', 'research', 'other']);
@@ -11,7 +11,7 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 // With JavaScript off the contact form posts normally, so answer with a plain page rather than JSON.
 const page = (title, text, status = 200) => new Response(
   `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · mrkdltn.com</title><link rel="stylesheet" href="/assets/site.css"></head>` +
-  `<body class="stone"><main id="main" class="wrap"><div class="prose prose-sheet"><h1>${title}</h1><p>${text}</p><p><a href="/contact/">Back to the contact page</a> · <a href="/">Home</a></p></div></main></body></html>`,
+  `<body class="stone"><main id="main" class="wrap"><div class="prose prose-sheet"><h1>${title}</h1><p>${text}</p><p><a href="/about/#contact">Back to the contact form</a> · <a href="/">Home</a></p></div></main></body></html>`,
   {status, headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
 
 const TABLE = 'CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, type TEXT NOT NULL, message TEXT NOT NULL, email TEXT, page TEXT, urn TEXT, status TEXT NOT NULL DEFAULT \'new\', note TEXT)';

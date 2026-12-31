@@ -228,11 +228,14 @@ def school_problems():
         blob = open(bin_path, 'rb').read() if os.path.exists(bin_path) else b''
         for urn, r in recs.items():
             where = f'explorer/school/{urn}/'
-            urls.append('https://mrkdltn.com/' + where)
+            if not r.get('o'):   # 'o': served but left out of the sitemap (primary schools with no report card yet)
+                urls.append('https://mrkdltn.com/' + where)
             if int(urn) % build_pages.SHARDS != k:
                 probs.append(f'{where}: in shard {k}, not {int(urn) % build_pages.SHARDS}')
             if not r.get('n'):
                 probs.append(f'{where}: no name')
+            if r.get('g') and not os.path.exists(os.path.join(pages_dir, 'primary.png')):
+                probs.append(f'{where}: shares pages/primary.png, which was not drawn')
             if len(r.get('d', '').split()) < 8:
                 probs.append(f'{where}: description too short')
             if 'i' in r:
@@ -261,6 +264,10 @@ def main():
                 n += 1
                 p = os.path.join(root, name)
                 rel = os.path.relpath(p, SITE).replace(os.sep, '/')
+                if rel.startswith('embed/'):          # a chart for a frame on another site (Embed): no share tags or feed, but never indexed
+                    if not re.search(r'<meta name="robots" content="[^"]*noindex', head(p)):
+                        failures.append(f'{rel}: an embed page must be noindex')
+                    continue
                 for prob in check(p, sizes):
                     failures.append(f'{rel}: {prob}')
                 if name == 'index.html':

@@ -59,6 +59,7 @@ html{scroll-behavior:smooth}
 .cc-row .cc-meta{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .cc-mid{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .cc-badge{display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.cc-mid .cc-badge{white-space:normal;text-align:left}
 .cc-mid .cc-sc{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-radius:1px}
 .cc-more{margin-top:14px}
@@ -134,8 +135,6 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 /* 1 December: one scrolling page, a slimmer hero drawn from the data, the consultation notice, statement lists, tools, game */
 .cc-hero{position:relative;overflow:hidden}
 .cc-hero .ax-hero-in{position:relative;z-index:1}
-.cc-tex{position:absolute;right:0;top:0;height:100%;width:auto;opacity:.24;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 75%)}
-@media (max-width:700px){.cc-tex{opacity:.14}}
 .cc-notice{font:400 14px/1.55 var(--sans);color:#D9DEE8;margin:0;max-width:80ch}
 .cc-notice b{color:#C9A24B;font-weight:600}
 .cc-notice a{color:#F5F1E8;margin-right:14px;white-space:nowrap}
@@ -177,7 +176,7 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 .cc-q-out p{margin:0 0 10px}
 @media (max-width:560px){.cc-q-st{font-size:21px;padding:14px 16px}.cc-q-btns .cc-btn{flex:1 1 140px;min-width:0}}
 @media print{
-  .cc-hero .cc-controls,.cc-tex,.cc-tools,.cc-drill .cc-close,.cc-dmore,.cc-playcard{display:none!important}
+  .cc-hero .cc-controls,.cl-stage,.cc-tools,.cc-drill .cc-close,.cc-dmore,.cc-playcard{display:none!important}
   body.cc-print-one #cc-main section.ax-card:not(.cc-print-target){display:none!important}
   body.cc-print-one .ax-hero{background:none!important;color:#0B1A2E}
   body.cc-print-one .ax-hero h1,body.cc-print-one .cc-notice{color:#0B1A2E}
@@ -263,7 +262,7 @@ mark.cc-mk,.cc-row mark{background:#F3E7C4;color:inherit;padding:0 1px;border-ra
 
 /* Layout shift (11 December 2026): on every Curriculum page the texture, the consultation notice, the choices, the section menu and the page body appear together once the
    page is first drawn (ready() in curriculum.js, CC.ready in common.js). Never longer than 3 s, so a failed load still shows the page. */
-html:not(.cc-ready):has(main.cc) :is(#cc-tex, .ax-hero .cc-notice, .ax-hero .cc-controls, .ax-hero .ax-field, .cc-secnav, main.cc){visibility:hidden;animation:cc-reveal 0s 3s forwards}
+html:not(.cc-ready):has(main.cc) :is(.ax-hero .cc-notice, .ax-hero .cc-controls, .ax-hero .ax-field, .cl-sub, main.cc){visibility:hidden;animation:cc-reveal 0s 3s forwards}
 @keyframes cc-reveal{to{visibility:visible}}
 @media print{html :is(.cc-secnav, main.cc){visibility:visible!important}}
 
@@ -272,3 +271,32 @@ html:not(.cc-ready):has(main.cc) :is(#cc-tex, .ax-hero .cc-notice, .ax-hero .cc-
 .cc-offstage{position:absolute!important;left:-10000px;top:0;width:760px!important}
 .cc .md-src{overflow-wrap:anywhere}
 .cc-wl .cc-wbtn{min-height:24px}
+
+/* ===== The same frame as Explore (Mark, 30 December 2026): a plain midnight head with the subject's name, one bar of views,
+   the key stage above what it changes, and one view at a time. ===== */
+body.explorer .cc-hero .ax-hero-in{padding:22px 40px 30px!important;align-items:end}
+body.explorer .cc-hero .ax-top{margin:0!important}
+body.explorer .cc-hero .ax-top .cl-crumb{display:flex!important;gap:2px 10px;align-items:center;min-height:32px;font:400 16px/1.4 "Hanken Grotesk",Arial,sans-serif!important;letter-spacing:0!important;color:#fff!important;margin:0 0 14px!important}
+body.explorer .cc-hero .cl-crumb::before{display:none!important}.cl-crumb a{color:#D9DFEA!important;text-decoration:none;padding:4px 0;border-bottom:1px solid #51607A}.cl-crumb a:hover{color:#fff!important;border-color:#C9A24B}.cl-crumb i{font-style:normal;color:#8B98AE}
+body.explorer .cc-hero .ax-top h1{font-size:clamp(32px,4.4vw,58px)!important;margin:0!important}
+.cl-sub{margin:10px 0 0;font:400 18px/1.5 var(--sans);color:#DCE2EB;max-width:62ch}
+.cc-notice{font-size:16px!important;margin:6px 0 0!important}
+body.explorer .cc-hero .cc-controls{margin-top:0!important;display:block}.cc-hero .cc-controls .ax-field>span{font-size:15px;color:#C9D1DE}.cc-hero .cc-controls .ax-select{width:100%;height:50px;font-size:17px}
+@media(min-width:1000px){body.explorer .cc-hero .ax-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:20px 48px}body.explorer .cc-hero .ax-hero-in>.ax-top{grid-column:1;grid-row:1!important}body.explorer .cc-hero .ax-hero-in>.cc-controls{grid-column:2;grid-row:1}}
+.cl-bar{position:sticky;top:0;z-index:25;background:#ECE9E1;border-bottom:1px solid #D0CABB}
+.cl-bar .in{max-width:1240px;margin:0 auto;padding:10px 40px 0;box-sizing:border-box;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}.cl-bar .in::-webkit-scrollbar{display:none}
+.cl-g{flex:none}.cl-g>b{display:block;font:500 14px/20px var(--sans);color:#55627A;white-space:nowrap}.cl-g>div{display:flex;gap:16px}.cl-g+.cl-g{border-left:1px solid #CFC8B8;padding-left:18px}
+.cl-g a{display:block;white-space:nowrap;text-decoration:none;font:500 15.5px/1.5 var(--sans);padding:7px 0 9px;border-bottom:4px solid transparent;color:#33405A;min-height:26px}.cl-g a:hover{border-color:#C9BFA6}.cl-g a[aria-current]{color:#0B1A2E;font-weight:650;border-color:#C9A24B}.cl-g a:focus-visible{outline:3px solid #C9A24B;outline-offset:-3px}
+.cl-stage{margin:22px 0 18px!important}body.explorer .cl-stage.cc-controls .ax-field>span{color:#55627A;font-size:15px}.cl-stage .cc-seg{border:1px solid #7C8AA2;border-radius:2px}.cl-stage .cc-seg button{min-height:44px}.cl-stage .cc-seg button[aria-pressed=true]{background:#0B1A2E;color:#fff}.cl-stage .cc-gapnote{color:#55627A!important;font-size:15px}
+.cl-here{position:static!important;background:none!important;border:0!important;margin:16px 0 10px}.cl-here .in{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:0!important;max-width:none!important}.cl-here .in::before{content:"On this page";font:500 15px/1.4 var(--sans);color:#55627A}.cl-here a{font:500 15.5px/1.4 var(--sans);color:#0B1A2E;padding:10px 0;text-decoration:underline;text-decoration-color:#C9A24B;text-underline-offset:4px}
+#cc-main[data-view=overview]>section[data-tab]:not([data-tab=overview]),#cc-main[data-view=side]>section[data-tab]:not([data-tab=side]),#cc-main[data-view=progression]>section[data-tab]:not([data-tab=progression]),#cc-main[data-view=strands]>section[data-tab]:not([data-tab=strands]),#cc-main[data-view=play]>section[data-tab]:not([data-tab=play]),#cc-main[data-view=all]>section[data-tab]:not([data-tab=all]),#cc-main[data-view=method]>section[data-tab]:not([data-tab=method]){display:none!important}
+#cc-main[data-view=all]>.cl-stage,#cc-main[data-view=method]>.cl-stage{display:none!important}
+@media(max-width:760px){body.explorer .cc-hero .ax-hero-in{padding:14px 16px 22px!important}.cl-bar .in{padding-left:16px;padding-right:16px;gap:22px}.cl-sub{font-size:17px}.cl-stage{margin:16px 0 14px!important}body.explorer .cc-hero .cc-controls{margin-top:16px!important}}
+@media(max-width:480px){.cl-stage .ax-field{max-width:100%}.cl-stage .cc-seg{max-width:100%;overflow-x:auto}}
+.cl-crumb a{text-decoration:none!important}.cl-stage.cc-controls{align-items:flex-start!important}.cl-stage .cc-seg{width:fit-content}
+.cc .ax-card>.cc-tools.lk{position:absolute;top:34px;right:clamp(24px,3.4vw,44px);margin:0}.cc .ax-card:has(>.cc-tools.lk){position:relative}.cc .ax-card:has(>.cc-tools.lk)>:is(.ax-kick,.cc-kick,h2){padding-right:150px}
+body.explorer .cc-hero .cc-controls .ax-select{min-width:0!important}
+@media(min-width:1000px){body.explorer .cc-hero .ax-hero-in:has(>.cc-controls){grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:20px 48px;align-items:end}body.explorer .cc-hero .ax-hero-in:has(>.cc-controls)>.cc-controls{grid-row:1;align-self:end}}
+@media(max-width:640px){.cl-stage,.cl-here{padding-left:16px;padding-right:16px}.cc .ax-card>.cc-tools.lk{position:static;margin:0 0 14px}.cc .ax-card:has(>.cc-tools.lk)>:is(.ax-kick,.cc-kick,h2){padding-right:0}}
+@media(max-width:480px){.cc-hero .md-acts{flex-wrap:wrap!important;overflow:visible!important}}
+@media print{.cl-bar,.cl-here,.cl-stage,.cl-crumb{display:none!important}.cl-sub{color:#0B1A2E}}

@@ -41,7 +41,7 @@ The build is not part of the Cloudflare build: it needs a sentence model. Rerun 
    - carried over: wording ≥ 0.70, or meaning ≥ 0.80 and wording ≥ 0.45
    - reworked: meaning ≥ 0.72, or meaning ≥ 0.58 and wording ≥ 0.20, or wording ≥ 0.50 (retuned on the hand check; was 0.75 / 0.62 and 0.30 / 0.50)
    - related only: meaning ≥ 0.55 or wording ≥ 0.30
-   - new (draft) / not in the draft (current): below that
+   - new (draft) / no close match found (current; labelled "Not in the draft" until 27 December 2026): below that
    Why both measures: bge-small separated true from false pairs poorly; MiniLM separates them well but, within one subject, almost everything scores 0.5 to 0.6 on meaning, so meaning alone overstates matches; wording alone misses rewording and can pair "joining conversations" with "joining clauses".
 5. **Shared content index**: harmonic mean of the two directions' share with a counterpart (carried over or reworked), 0 to 100.
 6. **Progression**: "builds on" = mean, over a key stage's statements, of the best meaning similarity to the key stage before (within one curriculum); "fresh" = share with nothing at meaning 0.62 or more in any earlier key stage. "Where content sits" = key stage of a draft statement against its counterpart's key stage today; worded as placement, not movement, because the draft often returns to earlier content (reading fluency at key stage 3).
@@ -117,3 +117,7 @@ Brief: a subject lead should see what the draft changes for any subject and key 
 - **English statement view**: the existing Side by side tab already lists every English statement with its match and a CSV; the band names are now defined beside added, reworded and removed.
 - **Method**: change log and a "Tell me what you see" link to `/contact/` on both pages.
 - Draft spellings noticed in the Spanish list ("opportunidad", "en algún logar") are shown as published; for Mark to decide whether to raise them.
+
+## Plan your response (28 December 2026)
+
+`/curriculum/respond/` sets the DfE's consultation questions beside what changes in each subject. Statements, bands and counts are those of the Subjects page; the page suggests no answers and keeps notes in the browser only. `scripts/fetch_curriculum_consultation.py` reads the questions; `scripts/check_respond.cjs` uses the page as a visitor would. Ten questions are worded differently in the printed document, and the page follows the form. The consultation closes on 7 February 2027.

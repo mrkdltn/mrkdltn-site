@@ -12,15 +12,15 @@ node - <<'JS' || { echo "A PAGE FAILED TO LOAD CLEANLY"; exit 1; }
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); let bad = 0;
   const pages = ['/attendance/', '/attendance/areas/', '/attendance/areas/#area=E08000025&phase=S', '/attendance/school/?urn=141741', '/attendance/school/?urn=107702', '/attendance/group/?k=a&id=E08000025&phase=S', '/attendance/group/?k=y&id=kent',
-    '/attendance/group/?k=c&id=E14001063', '/attendance/group/?k=w&id=E05000954', '/attendance/patterns/', '/explorer/', '/curriculum/', '/curriculum/gcse/', '/curriculum/threads/', '/curriculum/languages/'];
-  for (const w of [375, 1300]) { const p = await b.newPage({ viewport: { width: w, height: 850 } }); const errs = [];
+    '/attendance/group/?k=c&id=E14001063', '/attendance/group/?k=w&id=E05000954', '/attendance/patterns/', '/explorer/', '/curriculum/', '/curriculum/gcse/', '/curriculum/threads/', '/curriculum/languages/', '/curriculum/respond/', '/curriculum/respond/?p=history&ks=KS3', '/curriculum/respond/?p=science-gcse'];
+  await Promise.all([[375, 0], [375, 1], [1300, 0], [1300, 1]].map(async ([w, half]) => { const p = await b.newPage({ viewport: { width: w, height: 850 } }); const errs = [];
     p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(String(e)));
-    for (const u of pages) { errs.length = 0; await p.goto('http://localhost:8765' + u); await p.waitForTimeout(2000);
+    for (const u of pages.filter((x, i) => i % 2 === half)) { errs.length = 0; await p.goto('http://localhost:8765' + u); await p.waitForTimeout(2000);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth), svgs = await p.locator('svg').count(),
         bare = /attendance|curriculum/.test(u) ? await p.evaluate(() => [...document.querySelectorAll('.ax-chart svg, .cc-chart svg')].filter((s) => s.getClientRects().length && !s.closest('[data-chartbar]')).length) : 0;          // every chart has the shared bar
      
       if (errs.length || sw > w || (svgs < 2 && !u.includes('languages')) || bare) { bad++; console.log('FAIL', w, u, 'scrollWidth', sw, 'charts', svgs, 'without a bar', bare, errs.slice(0, 2)); } }
-    await p.close(); }
+    await p.close(); }));
   await b.close(); console.log(bad ? bad + ' page loads failed' : 'pages load cleanly at 375 and 1300'); process.exit(bad ? 1 : 0); })();
 JS
 # similar schools: nearly every primary and secondary school must have a group (a build slip on 28 Nov dropped all but the linked secondaries, and the pages still loaded)

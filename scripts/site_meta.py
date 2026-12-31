@@ -8,7 +8,7 @@ PAGES is the one record of each page's share card, type and dates. Titles and de
 read from the page itself (<title>, og:title, meta description), so the head stays the source for
 those unless an entry below overrides them.
 
-Cards are 1200 x 630 JPG: the page's illustration, with its title set in Libre Caslon Display on a
+Cards are 1200 x 630 JPG: the page's illustration, with its title set in Hanken Grotesk on a
 midnight band. Never WebP: LinkedIn will not show it. The Explorer keeps its own data image
 (no generated imagery on data pages, CLAUDE.md rule 7), but gets the same full set of tags.
 
@@ -51,25 +51,42 @@ PAGES = [
          type='article', published='2026-11-18', modified='2026-11-18'),
     dict(file='writing/ofsted-report-cards/index.html', slug='ofsted-report-cards', art='assets/writing/report-cards.webp',
          focus=0.6, shows='an empty hall of wooden desks under tall arched windows, a folder on the nearest desk',
-         type='article', published='2026-11-16', modified='2026-11-16'),
+         type='article', published='2026-11-16', modified='2026-12-27'),
     dict(file='writing/progress-8/index.html', slug='progress-8', art='assets/writing/progress-8.webp', focus=0.5,
          shows='a glass lens on a sunlit desk, bending light into a spectrum across a grid of blank cells',
-         type='article', published='2026-09-20', modified='2026-11-15'),
+         type='article', published='2026-09-20', modified='2026-12-27'),
     dict(file='writing/curriculum-review/index.html', slug='curriculum-review', art='assets/writing/curriculum-review.webp',
          focus=0.5, shows='a classroom wall in morning sun, new textbooks on a shelf beside a planning wall of blank cards',
-         type='article', published='2025-11-05', modified='2026-11-15'),
+         type='article', published='2025-11-05', modified='2026-12-27'),
+    dict(file='school-day/index.html', slug='school-day', art='assets/plates/02-classroom.webp', focus=0.5,
+         shows='a classroom in morning light',
+         card_title='The evidence in a school day', card_sub='Four moments, each with the public figures behind it'),
     dict(file='colophon/index.html', slug='colophon', art='assets/plates/04-office.webp', focus=0.5,
          shows='a desk seen from above in afternoon light, a blank sheet of paper in the middle',
          card_title='How this site is made',
          description='How mrkdltn.com is made: a static site with no cookies, set in open typefaces, with charts in '
                      "Ofsted's own colours and every figure linked to its primary source."),
-    dict(file='contact/index.html', slug='contact', art='assets/plates/01-corridor.webp', focus=0.5,
+    dict(file='about/index.html', slug='about', art='assets/plates/01-corridor.webp', focus=0.5,
          shows='a long school corridor in morning sun, a few pupils far down it seen from behind',
-         card_title='Contact', card_sub='Speaking, press, research and anything else'),
+         card_title='About', card_sub='Who writes this site, and how to get in touch'),
     dict(file='guess/index.html', image=('/assets/home/draw/daily.png', 1200, 630,
          'Educated Guess: three patterns a day. An empty chart waits for a line to be drawn.')),
     dict(file='guess/school/index.html', image=('/assets/home/draw/school.png', 1200, 630,
          'Educated Guess: How well do you know your school? A hundred dots, one of them gold.')),
+    # every place through every lens: its picture is drawn from the build's own figures (build_lens.py, card())
+    dict(file='one/index.html', image=('/one/data/card.png', 1200, 630,
+         'Every local authority in England placed on four measures, achievement, attendance, staffing and money, with England marked')),
+    dict(file='class/index.html', image=('/class/card.png', 1200, 630, 'Thirty figures standing in a row, some of them stepped forward')),
+    dict(file='imagine/index.html', image=('/imagine/card.png', 1200, 630, 'England drawn as dots, one for each secondary school, with 50 of them picked out')),
+    dict(file='plot/index.html', image=('/plot/card.png', 1200, 630, 'Every secondary school in England as a dot on a chart of two measures')),
+    dict(file='likeness/index.html', image=('/likeness/card.png', 1200, 630, 'Every secondary school in England as a dot, placed so that schools with similar pupils sit together')),
+    dict(file='progress-8/index.html', image=('/progress-8/card.png', 1200, 630,
+         'Which subjects would count? The eight slots of Progress 8 today and as proposed, joined by lines')),
+    dict(file='ask/index.html', image=('/assets/home/ask.png', 1200, 630,
+         'Ask the evidence: type a question and get a published finding, its chart and its source.')),
+    dict(file='parents/index.html', image=('/assets/home/parents.png', 1200, 630,
+         'My child\u2019s school. Which year are they in? Boxes from Reception to Year 11, with Year 4 chosen. '
+         'Five plain answers, and what to ask next.')),
     dict(file='working/index.html', image=('/assets/home/working/card.png', 1200, 630,
          'Show your working. 2027 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
     dict(file='404.html', slug=None,
@@ -223,7 +240,7 @@ def fonts():
     from PIL import ImageFont
 
     def disp(size):
-        return ImageFont.truetype(os.path.join(FONTS, 'libre-caslon-display.ttf'), size)
+        return ImageFont.truetype(os.path.join(FONTS, 'hanken-display.ttf'), size)
 
     def sans(size, weight=450):
         f = ImageFont.truetype(os.path.join(FONTS, 'hanken-grotesk.ttf'), size)
@@ -491,7 +508,7 @@ def write_sitemap():
         # or by their template if that changed later
         built = re.match(r'explorer/explore/[^/]+/', rel) is not None
         d = max(filter(None, [school, dates.get('site/explorer/explore/index.html')]), default=None) if built else dates.get('site/' + rel)
-        if rel.startswith('explorer/week/'):           # built from the report cards (build_week.py), each dated in its head
+        if rel.startswith(('explorer/week/', 'year/')):          # built from the data (build_week.py, home/year.py), each dated in its head
             with open(os.path.join(SITE, rel), encoding='utf-8') as f:
                 m = re.search(r'<meta name="dcterms.modified" content="([\d-]+)">', f.read(8000))
             d = m.group(1) if m else school

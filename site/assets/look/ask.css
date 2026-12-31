@@ -1,0 +1,32 @@
+/* Ask the evidence (/ask/): the question box, the answer and the others that fit. The answer's card is look.css's own sheet. */
+.ask-top{padding:44px 0 40px}
+.ask-top h1{font:600 clamp(38px,5.4vw,68px)/1.04 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.03em;margin:0;color:#fff}
+.ask-lede{font:400 18px/1.5 "Hanken Grotesk",Arial,sans-serif;color:#D5DBE6;max-width:64ch;margin:14px 0 24px}
+.ask-f{display:flex;gap:10px;max-width:860px}
+.ask-f input{flex:1;min-width:0;font:500 21px/1.3 "Hanken Grotesk",Arial,sans-serif;color:#0B1A2E;background:#fff;border:0;border-radius:0;padding:14px 18px;min-height:60px;-webkit-appearance:none;appearance:none}
+.ask-f input::placeholder{color:#6B778C}
+.ask-f input:focus-visible,.ask-f button:focus-visible{outline:3px solid #C9A24B;outline-offset:3px}
+.ask-f button{font:600 19px/1 "Hanken Grotesk",Arial,sans-serif;background:#C9A24B;color:#0B1A2E;border:0;border-radius:0;padding:0 30px;min-height:60px;cursor:pointer}
+.ask-f button:hover{background:#DDBB6C}
+.ask-w{padding-top:28px;padding-bottom:64px;font-family:"Hanken Grotesk",Arial,sans-serif}
+.ask-say:empty,#ask-note:empty{display:none}
+.ask-say{font-size:18px;line-height:1.45;margin:0 0 14px;color:#0B1A2E;max-width:74ch}
+.ask-n{font-size:17px;line-height:1.5;margin:0 0 14px;padding:14px 18px;background:#fff;border-left:4px solid #C9A24B;max-width:none}
+.ask-a{display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:0 clamp(24px,3.4vw,44px) 30px;margin-top:-6px}
+.ask-w h2:not(.tt){font:600 26px/1.15 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.018em;margin:44px 0 14px;color:#0B1A2E}
+.ask-more ul,.ask-try ul{list-style:none;margin:0;padding:0}
+.ask-more li{margin:0 0 2px}
+.ask-more li a{display:block;background:#fff;padding:14px 18px;color:#0B1A2E;text-decoration:none;font-size:17px;line-height:1.4;min-height:44px}
+.ask-more li a small{display:block;font-size:15px;color:#55627A}
+.ask-more li a:hover,.ask-try li a:hover{box-shadow:inset 5px 0 #C9A24B}
+.ask-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ask-g h3{font:600 17px/1.3 "Hanken Grotesk",Arial,sans-serif;margin:0 0 8px;color:#55627A}
+.ask-try li a{display:flex;align-items:center;background:#fff;color:#0B1A2E;text-decoration:none;font-size:16.5px;line-height:1.35;padding:10px 14px;min-height:48px;margin:0 0 6px}
+.ask-w a:focus-visible{outline:3px solid #0B1A2E;outline-offset:2px}
+.ask-how p{font-size:17px;line-height:1.55;max-width:76ch;margin:0;color:#33405A}
+@media(max-width:1000px){.ask-g{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ask-top{padding:28px 0 26px}.ask-lede{font-size:17px;margin:10px 0 18px}.ask-f{flex-direction:column}.ask-f input{font-size:19px;min-height:56px;flex:none;width:100%}.ask-f button{min-height:52px}.ask-g{grid-template-columns:1fr;gap:18px}.ask-a{padding:0 16px 24px}.ask-a .btn{flex:1 1 auto}.ask-w{padding-top:20px}}
+@media print{.ask-f,.ask-more,.ask-try,.ask-a,.lk .ans .use{display:none}}
+.ask-f label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ask-f button{justify-content:center;text-align:center}.ask-a .btn{justify-content:center;text-align:center}
+.lk .ask-say{margin:0 0 14px}

@@ -1,5 +1,5 @@
 /* Show Your Working: a story to tap through (site/working/). It sets its own look on purpose: full-screen colour, one big thing at a time. */
-.yr{--bg:#5A35E8;--ink:#FFF;--hot:#FFC531;margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.yr{--bg:#1C4587;--ink:#FFF;--hot:#EDBB3C;margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 .yr *{box-sizing:border-box}.yr [hidden]{display:none!important}
 .y-wipe,.y-dots{position:fixed;inset:0;width:100%;height:100%}.y-wipe{z-index:0}.y-dots{z-index:1;pointer-events:none}
 .y-ui{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;max-width:1320px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 22px max(14px,env(safe-area-inset-bottom))}
@@ -56,3 +56,4 @@
 .y-n .y-b.sm{padding:8px 15px}@media (max-width:420px){.y-sh li b{font-size:19px}.y-n{gap:4px}.y-n .y-b{padding-left:18px;padding-right:18px}.y-n .y-b.sm{font-size:14.5px;padding:8px 13px}.y-n .y-b:first-child{padding-right:8px}}
 /* drawing a line through the years */
 .y-draw{touch-action:none;cursor:crosshair;min-height:200px;margin-top:12px;user-select:none;-webkit-user-select:none}.y-h{position:absolute;top:0;bottom:26px;width:24px;margin-left:-12px;border-radius:12px;background:linear-gradient(currentColor,currentColor) 50% 0/1px 100% no-repeat;opacity:.22}.y-h:focus-visible{opacity:.7}.y-b:disabled{opacity:.45;cursor:default}
+.y-pic{display:block;width:100%;max-width:360px;height:auto;border-radius:12px;margin:0 0 14px;box-shadow:0 6px 24px rgba(11,26,46,.28);-webkit-touch-callout:default}

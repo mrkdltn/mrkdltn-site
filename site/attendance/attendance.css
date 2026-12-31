@@ -215,7 +215,7 @@ body.explorer{background:#ECE9E1}
   .ax-controls .ax-field:has(> select.ax-select){grid-column:auto}
   .ax-hero .ax-date{margin-top:6px;font-size:13px}
 }
-@media (max-width:480px){.ax-hero .ax-copy{display:none}.ax-hero .ax-head-row{flex-wrap:nowrap}}      /* phones share from the browser; keep the header to one row */
+@media (max-width:480px){.ax-hero .ax-head-row{flex-wrap:nowrap}}
 @media (max-width:480px){.ax-controls-below{margin:2px 0}.ax-hero-search .ax-field > span{position:absolute;left:-9999px}}
 /* Print: every method panel, whichever tab was open (must follow the [hidden] rule above to win) */
 @media print{.ax .ax-method .ax-panel[hidden],.ax .px-panel[hidden]{display:block!important}}
@@ -234,7 +234,7 @@ body.explorer{background:#ECE9E1}
 @media (max-width:480px){.en-ctl .ax-seg button{flex:1 1 auto}}
 .en-strands{gap:22px 36px;align-items:start}
 .en-strand{min-width:0;border-top:3px solid var(--ink);padding-top:12px}
-.en-st{font:400 20px/1.25 var(--display, "Libre Caslon Display", serif);color:var(--ink);margin:0}
+.en-st{font:400 20px/1.25 var(--display, "Hanken Display", Arial, sans-serif);color:var(--ink);margin:0}
 .en-k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .en-k3 .ax-kpi{padding:10px}.en-k3 .ax-kpi .v{font-size:22px}
 .en-strand .en-mini{margin-top:16px}.en-lines{display:block}
@@ -282,7 +282,7 @@ body.explorer{background:#ECE9E1}
 /* ---- Aligned with the Ofsted Explorer (27 November 2026) -------------------------------------------------------------
    The two tools share three typefaces and one palette; this makes them use them the same way. Values are the Ofsted
    Explorer's own (explorer.css), measured on the live page. The colour rules and the tabs stay as Mark set them for
-   this tool. Libre Caslon Display has no bold, so a heading in it is always weight 400: a heavier weight is a fake. */
+   this tool. Hanken Display (the 600 cut of Hanken Grotesk) is one weight, declared as 400: never set a heavier one on it. */
 .ax{max-width:1240px;padding:20px 40px 64px;gap:14px}
 .ax-hero-in,.ax-secnav .in{max-width:1240px;padding-left:40px;padding-right:40px}
 #sx-body:not([hidden]),#gx-body:not([hidden]){gap:14px}
@@ -292,7 +292,7 @@ body.explorer{background:#ECE9E1}
 .ax .ax-card h3.en-st{font-weight:400;font-size:24px;line-height:1.15}
 .ax .ax-kick{margin-bottom:8px}
 .ax .ax-sub{font-size:15px;line-height:1.5;max-width:672px;margin:0 0 14px}
-/* headline figures: paper tiles, Caslon figures */
+/* headline figures: paper tiles, display figures */
 .ax .ax-kpis{gap:10px}
 .ax .ax-kpi{background:#F6F3EC;border:0;border-radius:0;padding:16px 18px}
 .ax .ax-kpi .k{font-size:12px;line-height:1.35}
@@ -323,12 +323,6 @@ body.explorer{background:#ECE9E1}
 .ax .ax-ofsted{margin:14px 0 0}
 
 /* The switch between a school's two pages: attendance here, report card and results on the Ofsted Explorer */
-.ax-switch{display:inline-flex;margin:14px 0 0;border:1px solid #5A6B85;border-radius:3px;overflow:hidden;font:600 14px/1 "Hanken Grotesk",system-ui,sans-serif}
-.ax-switch span,.ax-switch a{display:flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none}
-.ax-switch span{background:#F5F1E8;color:#0B1A2E}
-.ax-switch a{color:#F5F1E8}
-.ax-switch a:hover{background:#1B2C45}
-.ax-switch a::after{content:"\2192";margin-left:8px;color:#C9A24B}
 
 /* School page: the similar schools one by one */
 .ax-simt tr.me td{background:#F6F3EC}
@@ -369,7 +363,7 @@ th[aria-sort=ascending] .ax-sortbtn{text-decoration-thickness:2px}
 .ax-guess p{flex:1 1 100%;margin:0}
 .ax-guess input{width:84px;min-height:44px;font:inherit;padding:0 10px;border:1px solid #55627A;border-radius:2px;margin-left:8px}
 .ax-slide{display:block;font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:#0B1A2E;margin:10px 0 4px}
-.ax-slide b{font:400 30px/1 "Libre Caslon Display",Georgia,serif;margin-left:6px}
+.ax-slide b{font:400 30px/1 "Hanken Display",Arial,sans-serif;margin-left:6px}
 .ax-slide input{display:block;width:100%;max-width:560px;min-height:44px;accent-color:#0B1A2E;margin-top:6px}
 .ax-near td:first-child{width:auto}
 #sx-near th:first-child,#sx-near td:first-child{width:auto;padding-right:8px;color:inherit}
@@ -413,3 +407,6 @@ html:not(.ax-ready):has(main.ax:not(.cc)) :is(main.ax, .ax-secnav, .ax-hero-sear
 @media print{html :is(main.ax, .ax-secnav, .ax-hero-search, .ax-kinds, .ax-head-row, .ax-switch){visibility:visible!important}}
 /* the Areas page's day-by-day calendar arrives after the rest (its own file): hold its place, about its drawn height at every width */
 .ax #ax-ribbon:empty{min-height:330px}
+@media (max-width:480px){#ax-name{font-size:23px}}          /* the place name matches every other section heading on phones (23 px) */
+.ax-sortbtn{display:inline-block;padding:12px 0;margin:-12px 0}          /* a 44 px tap target for the column headings without moving the row */
+.ax-secnav .carry{box-shadow:-48px 0 0 #ECE9E1}          /* covers the bar's left padding, so no menu text shows beside the travelling name */

@@ -19,19 +19,22 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/attendance/attendance.css">
+<link rel="stylesheet" href="/assets/pageact.css">
 <link rel="stylesheet" href="/attendance/tools.css">
 <link rel="stylesheet" href="/assets/chartbar.css">
 <link rel="stylesheet" href="/attendance/patterns.css">
 <link rel="preload" href="/attendance/data/core.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/look/look.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
 </head>
 <body class="explorer" data-ax-source="Source: Department for Education, Pupil absence in schools in England; Schools, pupils and their characteristics. Association, not cause.">
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/"><b>MD</b><span>Mark Dalton</span></a>
-  <nav class="nav" aria-label="Main"><a href="/writing/">Writing</a><a href="/explorer/">Ofsted<span class="nav-long"> Explorer</span></a><a href="/attendance/" aria-current="page">Attendance<span class="nav-long"> Explorer</span></a><a href="/curriculum/">Curriculum<span class="nav-long"> Explorer</span></a><a href="/#about">About</a><a href="/contact/">Contact</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav>
-</div></header>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
 
 <div class="ax-hero"><div class="ax-hero-in">
-  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/" data-v="schools">Schools</a><a href="/attendance/areas/" data-v="areas">Areas</a><a href="/attendance/patterns/" data-v="patterns" aria-current="page">Patterns</a></nav>
+  <nav class="ax-nav" aria-label="Attendance Explorer"><a href="/attendance/" data-v="schools">Schools</a><a href="/attendance/areas/" data-v="areas">Areas</a><a href="/attendance/patterns/" data-v="patterns" aria-current="page">Patterns</a><a class="fr-saved" href="/yours/">Saved</a></nav>
   <header class="ax-top">
     <p class="ax-label"><a href="/attendance/">Attendance Explorer</a> · Patterns</p>
     <h1 id="px-title" data-carry-name="Patterns across England">What goes with absence, and how it has changed</h1>
@@ -40,7 +43,7 @@
   </header>
 </div></div>
 <nav class="ax-secnav noprint" aria-label="Sections" data-carry="#px-title"><div class="in" id="ax-secnav"></div></nav>
-<main class="ax">
+<main class="ax" data-look="patterns">
 
   <section class="ax-controls" aria-label="Choose what to show">
     <div class="ax-field"><span id="px-phase-l">Schools</span>
@@ -50,21 +53,21 @@
   </section>
 
   <div id="px-body">
-  <section data-nav="Free school meals" class="ax-card" id="px-grad-c">
+  <section data-nav="Free school meals" data-ch="Kinds of school" class="ax-card" id="px-grad-c">
     <h2 id="px-grad-h">The gap by free school meals</h2>
     <p class="ax-sub">Schools are put in five equal groups by the share of their pupils eligible for free school meals in the January 2026 census. Each line is one group of schools taken together, for every full school year. No figures were published for 2019/20.</p>
     <div id="px-grad" class="ax-chart"></div>
     <p class="ax-reading" id="px-grad-r"></p>
   </section>
 
-  <section data-nav="Ofsted grade" class="ax-card" id="px-gr-c" hidden>
+  <section data-nav="Ofsted grade" data-ch="Kinds of school" class="ax-card" id="px-gr-c" hidden>
     <h2 id="px-gr-h">Absence by Ofsted grade</h2>
     <p class="ax-sub">Schools grouped by the grade Ofsted gave them for attendance and behaviour on a report card. Each bar runs across the middle half of the schools with that grade, and the tick is the middle school. A grade with fewer than ten schools is not drawn. The grade covers behaviour as well as attendance, and inspectors see a school’s absence figures, so the chart describes how the two sit together and nothing more.</p>
     <div id="px-gr" class="ax-chart"></div>
     <p class="ax-reading" id="px-gr-r"></p>
   </section>
 
-  <section data-nav="Circumstances" class="ax-card" id="px-scat-c">
+  <section data-nav="Circumstances" data-ch="Kinds of school" class="ax-card" id="px-scat-c">
     <h2>School by school, against its circumstances</h2>
     <p class="ax-sub">Each dot is a school, placed by its absence and by one of its circumstances. The dark line joins the middle school of each twentieth of schools along the axis.</p>
     <label class="ax-field" style="max-width:340px"><span>Circumstance</span>
@@ -73,14 +76,16 @@
     <p class="ax-reading" id="px-scat-r"></p>
   </section>
 
-  <section data-nav="Distribution" class="ax-card">
+  <section class="lk" data-nav="In 3D" data-ch="Kinds of school" data-slot="ridge" aria-label="The years in 3D"></section>
+
+  <section data-nav="Distribution" data-ch="Kinds of school" class="ax-card">
     <h2 id="px-ridge-h">How schools are spread, year by year</h2>
     <p class="ax-sub ax-keep">Schools in order of overall absence in each full school year. The line follows the middle school. The darker band holds the middle half of schools and the lighter band the middle eight in ten. This chart uses overall absence only, whichever measure is chosen above.</p>
     <div id="px-ridge" class="ax-chart"></div>
     <p class="ax-reading" id="px-ridge-r"></p>
   </section>
 
-  <section data-nav="Regions" class="ax-card">
+  <section data-nav="Regions" data-ch="Regions" class="ax-card">
     <h2>Region by region, against England</h2>
     <p class="ax-sub" id="px-reg-s">Today’s schools in each region taken together for the newest full school year, each set against England.</p>
     <div class="ax-seg px-rview" id="px-rview" role="group" aria-label="Show" hidden><button type="button" data-v="now">Newest year</button><button type="button" data-v="chg">Change since 2018/19</button></div>
@@ -89,26 +94,26 @@
   </section>
   </div>
 
-  <section data-nav="Day by day" class="ax-card" id="px-cal-c">
-    <h2>The school year, one square a day</h2>
-    <p class="ax-sub ax-keep">Each square is one school day in England, from the registers schools share with the DfE each day. Green days had lower absence than the average day of the last full school year, rust days higher. Rows run Monday to Friday. This chart follows the schools chosen above, not the measure.</p>
-    <div id="px-cal" class="ax-chart"></div>
-    <p class="ax-reading" id="px-cal-r"></p>
-  </section>
-
-  <section data-nav="Severe absence" class="ax-card" id="px-sev-c">
+  <section data-nav="Severe absence" data-ch="Regions" class="ax-card" id="px-sev-c">
     <h2 id="px-sev-h">Severe absence, year by year</h2>
     <p class="ax-sub ax-keep">The share of pupils who missed half or more of their sessions in each full school year, across England’s schools taken together. No figures were published for 2019/20. This chart follows the schools chosen above, not the measure.</p>
     <div id="px-sev" class="ax-chart"></div>
     <p class="ax-reading" id="px-sev-r"></p>
   </section>
 
-  <section data-nav="Enforcement" class="ax-card" id="px-enf-c">
+  <section data-nav="Day by day" data-ch="Day by day" class="ax-card" id="px-cal-c">
+    <h2>The school year, one square a day</h2>
+    <p class="ax-sub ax-keep">Each square is one school day in England, from the registers schools share with the DfE each day. Green days had lower absence than the average day of the last full school year, rust days higher. Rows run Monday to Friday. This chart follows the schools chosen above, not the measure.</p>
+    <div id="px-cal" class="ax-chart"></div>
+    <p class="ax-reading" id="px-cal-r"></p>
+  </section>
+
+  <section data-nav="Enforcement" data-ch="Enforcement" class="ax-card" id="px-enf-c">
     <h2>Enforcement, region by region</h2>
     <div id="px-enf"></div>
   </section>
 
-  <section data-nav="Method" class="ax-card ax-method px-method" id="px-method">
+  <section data-nav="Method" data-ch="About these figures" class="ax-card ax-method px-method" id="px-method">
     <h2>How this page works</h2>
     <p class="ax-sub">Every chart on this page, how it is made and where the figures come from.</p>
     <div class="px-tabs" role="tablist" aria-label="Method">
@@ -160,7 +165,7 @@
     </div>
 
     <div class="px-panel" role="tabpanel" id="pp-sim" aria-labelledby="pt-sim" data-title="Similar schools" hidden>
-      <p class="lead">Secondary schools are set beside the 50 similar schools they have on the <a href="/explorer/">Ofsted Explorer</a>, so both tools use the same comparison. Primary schools, and the few secondary schools without a list there, are set beside the 20 schools most like them, matched on the factors in this table and nothing else.</p>
+      <p class="lead">Primary and secondary schools are set beside the 50 similar schools the <a href="/explorer/">Ofsted Explorer</a> gives them, so both tools use the same comparison. Schools without a list there are set beside the 20 schools most like them, matched on the factors in this table and nothing else.</p>
       <p id="px-model-s"></p>
       <p id="px-model-x" hidden>Special schools are not matched, so there is no table for them. Choose primary or secondary above to see the factors.</p>
       <div class="ax-tablewrap" id="px-model-w"><table class="ax-table ax-coef" id="px-model"></table></div>
@@ -206,7 +211,7 @@
 
 <footer class="site-foot noprint"><div class="wrap">
   <span>© 2026 mrkdltn.com. Built from public DfE and Ofsted data. Views are my own.</span>
-  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+  <span><a href="/">Home</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
 </div></footer>
 <div class="ax-tip" id="ax-tip" role="status" hidden></div>
 <script src="/assets/d3.min.js"></script>
@@ -214,9 +219,11 @@
 <script src="/attendance/tools.js"></script>
 <script src="/assets/chartbar.js"></script>
 <script src="/attendance/tabs.js"></script>
+<script src="/assets/pageact.js"></script>
 <script src="/attendance/chrome.js"></script>
 <script src="/attendance/patterns.js"></script>
 <script src="/attendance/enforce.js"></script>
 <script src="/assets/carry.js"></script>
+<script src="/assets/look/look.js" defer></script>
 </body>
 </html>

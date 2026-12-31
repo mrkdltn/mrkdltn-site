@@ -10,6 +10,10 @@ A record: n name, p phase, t town, l local authority,
   h overall absence in each full school year of m.json's `fy`, hundredths of a point, None where there is none (six years or more, or not written)
   r {k measure, v, w last year, s similar schools, e England, y [years], d [each similar school's figure],
      b key stage 2 only: [this school, its similar schools, England] for reading, writing and maths}
+  i absence through illness [this school, its similar schools or None, England], hundredths of a point, the same terms as `a`
+  k GCSE subjects, secondaries: [[name, entries per 100 pupils, the same across its similar schools], ...] the most popular first, outside
+    English, maths and science; then `u`, the one few similar schools offer: [name, entries per 100, schools offering it, schools counted]
+  r.h key stage 2 only: the higher standard [this school, its similar schools or None, England]
   d where its Year 11 went: [[destinations merged, %, England %], ...], largest first, 0-5 as named in working.js
   c [inspection date, publication date or '', [six grades as numbers]]
   g up to three strengths [figure, title, sentence, source]
@@ -89,6 +93,8 @@ def absence(s, rec, now, was, E, where, B):
     sim, good, ask = s.get('sim'), [], []
     low, high, n = sum(v < h[1] for v in nn), sum(v > h[1] for v in nn), len(nn)
     rec['a'] = [h[1], w[1] if w else None, sim[0] if sim else None, n, E[s['ph']][now][0], low]
+    if h[1] > 0 and h[4] is not None:
+        rec['i'] = [h[4], s['simk'][0] if s.get('simk') else None, B['kinds']['E'][s['ph']][0]]
     T = f"the autumn and spring terms of {now[:4]}/{int(now[2:4]) + 1}"
     BOTH = f"the autumn and spring terms of {was[:4]}/{int(was[2:4]) + 1} and {now[:4]}/{int(now[2:4]) + 1}"
     src = f"DfE, Absence by school, {T[4:]}"
@@ -142,6 +148,33 @@ def leavers():
     return {r['urn']: json.loads(r['groups']) for r in M.raw('ks4_destinations.csv')} if os.path.exists(p) else {}
 
 
+NAMES = {'Art & Design': 'Art and design', 'D & T': 'Design and technology', 'Dance: General': 'Dance', 'French Language': 'French', 'Food Technology': 'Food',
+         'Music Studies (General)': 'Music', 'Psychology (General)': 'Psychology', 'Speech & Drama': 'Drama', 'Sports Studies': 'PE', 'Media Studies': 'Media studies',
+         'Religious Studies': 'Religious studies', 'Computer Science': 'Computer science', 'Business Studies': 'Business', 'Electronics (Physics)': 'Electronics',
+         'Engineering Studies': 'Engineering', 'Classical Civilisation': 'Classical civilisation', 'Ancient History': 'Ancient history', 'Greek (Classic)': 'Classical Greek'}
+CORE = {'English Language', 'English Literature', 'Maths (General)', 'Statistics', 'Biology', 'Chemistry (General)', 'Physics (General)', 'Science Double Award', 'Community Development'}
+HOME = {'Arabic', 'Bengali', 'Chinese', 'Greek', 'Gujarati', 'Hebrew Language', 'Italian', 'Japanese Language', 'Persian Language', 'Polish', 'Portuguese', 'Punjabi', 'Russian', 'Turkish', 'Urdu',
+        'Other Classical Languages'}          # often sat by pupils who speak them at home, so never singled out as unusual
+
+
+def subjects():
+    """{urn: {k, u}} from data/raw/ks4_subjects.json, where a subject with fewer than 10 entries has already been left out"""
+    D = json.load(open(os.path.join(M.ROOT, 'data', 'raw', 'ks4_subjects.json'), encoding='utf-8'))
+    out = {}
+    for u, v in D['s'].items():
+        n, rows = v[0], [(D['subj'][r[0]], min(100, 100 * r[1] / v[0]), *(r[2:] or (None, None, 0))) for r in v[2]]
+        rows = sorted((r for r in rows if r[0] not in CORE), key=lambda r: -r[1])
+        if n < 30 or len(rows) < 3:
+            continue
+        o = {'k': [[NAMES.get(r[0], r[0]), round(r[1]), round(r[2]) if r[4] >= 30 else None] for r in rows[:3]]}
+        rare = [r for r in rows if r[0] not in HOME and r[4] >= 30 and r[3] <= .4 * r[4] and r[1] >= 5]
+        if rare:
+            r = min(rare, key=lambda r: (r[3], -r[1]))
+            o['u'] = [NAMES.get(r[0], r[0]), round(r[1]), r[3], r[4]]
+        out[u] = o
+    return out
+
+
 def pick(good):
     """the strongest three, at most two about the same thing, in order"""
     out, n = [], collections.Counter()
@@ -189,6 +222,9 @@ def main(ks4, rc):
         d = went.get(u) or went.get(before.get(u))
         if d and s['p'] == 'Secondary':
             s['d'] = d
+    for u, o in subjects().items():
+        if u in S and S[u]['p'] == 'Secondary':
+            S[u].update(o)
     # key stage 2
     meta = M.J('explorer', 'data', 'ks2', 'meta.json')
     years = [meta['year'].split()[0], meta['last_year']]
@@ -203,6 +239,8 @@ def main(ks4, rc):
         S[u]['r'] = {'k': 'rwm', 'v': k['r'], 'w': k.get('r24'), 's': ss[0] if ss else None, 'e': meta['national']['r'], 'y': years, 'd': vals}
         if None not in [k.get(x) for x in ('rd', 'wr', 'ma', 'srd', 'swr', 'sma')]:
             S[u]['r']['b'] = [[k[x], k['s' + x], meta['national'][x]] for x in ('rd', 'wr', 'ma')]
+        if k.get('hi') is not None:
+            S[u]['r']['h'] = [k['hi'], k.get('shi'), meta['national']['hi']]
         row = [x for x in k.get('R') or [] if x[0] == '50 similar schools']
         if not ss or not row or len(vals) < 30:
             continue
@@ -265,25 +303,32 @@ def main(ks4, rc):
     print(f'show your working: {len(S):,} schools, {size // 1024:,} KB; strengths found: ' + ', '.join(f'{k} for {n[k]:,}' for k in sorted(n)))
 
 
+def fitted(sans, text, size, width):
+    """The heaviest weight at the largest size that keeps the text inside the width."""
+    while size > 40 and sans(size, 900).getlength(text) > width:
+        size -= 5
+    return sans(size, 900)
+
+
 def card():
     """1200 x 630: the edition's year written in dots, the way the story opens"""
     from PIL import Image, ImageDraw
     import cards as C
     _, sans = C.site_meta.fonts()
     k = 2
-    im = Image.new('RGB', (C.W * k, C.H * k), '#5A35E8')
+    im = Image.new('RGB', (C.W * k, C.H * k), '#1C4587')
     d = ImageDraw.Draw(im)
     mask = Image.new('L', (C.W, C.H), 0)
-    ImageDraw.Draw(mask).text((600, 316), EDITION[-4:], font=sans(470, 900), fill=255, anchor='mm')
+    ImageDraw.Draw(mask).text((600, 316), EDITION[-4:], font=fitted(sans, EDITION[-4:], 470, 1130), fill=255, anchor='mm')
     step = 17
     for j, y in enumerate(range(20, C.H, step)):
         for i, x in enumerate(range(20, C.W, step)):
             if mask.getpixel((x, y)) > 120:
-                c = ('#FFC531', '#FFC531', '#FFC531', '#FF7FAE', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]
+                c = ('#EDBB3C', '#EDBB3C', '#EDBB3C', '#9CCBEA', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]
                 d.ellipse([(x - 7) * k, (y - 7) * k, (x + 7) * k, (y + 7) * k], fill=c)
     d.text((64 * k, 92 * k), 'Show your working.', font=sans(64 * k, 800), fill='#FFFFFF', anchor='ls')
     d.text((64 * k, 584 * k), 'Pick any school in England. Guess, then see the sums.', font=sans(28 * k, 600), fill='#FFFFFF', anchor='ls')
-    d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/working', font=sans(26 * k, 600), fill='#FFC531', anchor='rs')
+    d.text(((C.W - 64) * k, 584 * k), 'mrkdltn.com/working', font=sans(26 * k, 600), fill='#EDBB3C', anchor='rs')
     im.resize((C.W, C.H), Image.LANCZOS).quantize(128).save(os.path.join(OUT, 'card.png'), optimize=True)
 
     door()
@@ -295,12 +340,12 @@ def door():
     import cards as C
     _, sans = C.site_meta.fonts()
     mask = Image.new('L', (1040, 360), 0)
-    ImageDraw.Draw(mask).text((520, 180), EDITION[-4:], font=sans(455, 900), fill=255, anchor='mm')
+    ImageDraw.Draw(mask).text((520, 180), EDITION[-4:], font=fitted(sans, EDITION[-4:], 455, 1010), fill=255, anchor='mm')
     col = collections.defaultdict(str)
     for j, y in enumerate(range(9, 360, 17)):
         for i, x in enumerate(range(9, 1040, 17)):
             if mask.getpixel((x, y)) > 120:
-                col[('#FFC531', '#FFC531', '#FFC531', '#FF7FAE', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]] += f'M{x} {y}h0'
+                col[('#EDBB3C', '#EDBB3C', '#EDBB3C', '#9CCBEA', '#FFFFFF')[(i * 7 + j * 11 + i * j) % 5]] += f'M{x} {y}h0'
     with open(os.path.join(OUT, 'dots.svg'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" fill="none" stroke-width="14" stroke-linecap="round">' + ''.join(f'<path stroke="{c}" d="{d}"/>' for c, d in col.items()) + '</svg>')
 

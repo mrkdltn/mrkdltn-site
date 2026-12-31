@@ -1,6 +1,7 @@
 /* Attendance Explorer: school search, shared by the pulse and school pages.
    AXsearch(input, list, onPick) attaches a typeahead; the index (schools.json) loads on first focus. */
 (function () {
+  const location = (window.ONE_AT || window).location, history = (window.ONE_AT || window).history;   // inside /one/ a tool has an address of its own (site/one/host.js)
   let idx = null, grp = [], loading = null;
   const load = () => loading || (loading = Promise.all([fetch('/attendance/data/schools.json').then((r) => r.json()), fetch('/attendance/data/groups.json').then((r) => r.json()).catch(() => null)]).then(([j, g]) => {
     if (g) grp = g.data.id.map((id, i) => ({kind: g.data.k[i], id, name: g.data.name[i], n: g.data.n[i], key: ' ' + g.data.name[i].toLowerCase().replace(/[^a-z0-9 ]+/g, ' ')}));
@@ -45,7 +46,7 @@
   // School pages live at /attendance/school/<urn>/ where the site runs on Cloudflare Pages; a plain file server needs ?urn=.
   const local = /^(localhost|127\.)/.test(location.hostname);
   AXsearch.href = (urn, extra) => (local ? '/attendance/school/?urn=' + urn : '/attendance/school/' + urn + '/') + (extra || '');
-  AXsearch.urn = () => { const m = location.pathname.match(/\/attendance\/school\/(\d{5,7})\/?$/); return m ? m[1] : new URLSearchParams(location.search).get('urn'); };
+  AXsearch.urn = () => { if (window.AXembed) return AXembed();          /* drawn inside the school's own page (look/att.js) */ const m = location.pathname.match(/\/attendance\/school\/(\d{5,7})\/?$/); return m ? m[1] : new URLSearchParams(location.search).get('urn'); };
   AXsearch.ghref = (kind, id) => '/attendance/group/?k=' + kind + '&id=' + encodeURIComponent(id);
   // one handler for pages that search everything: go to the school or the group
   AXsearch.go = (r) => { location.href = r.kind ? AXsearch.ghref(r.kind, r.id) : AXsearch.href(r.urn); };

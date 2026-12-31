@@ -39,3 +39,51 @@
   .wk-phase th,.wk-phase td{padding:7px 4px}
 }
 @media print{.wk-copy,.wk-act,#share{display:none}}
+/* Pictures (scripts/week_viz.py): columns in the hero, a square for each report card, grade bars, region tiles */
+.wk-hero{margin:26px 0 0;max-width:1000px}
+.wk-cols{display:block;width:100%;height:auto}
+.wk-cols rect{fill:#34465F}.wk-cols rect.on{fill:#C9A24B}.wk-cols rect.after{fill:#22334B}
+.wk-cols line{stroke:#4A5B74;stroke-width:1}
+.wk-cols text{font:500 13px var(--sans);fill:#A8B5C8}.wk-cols text.v{font:600 17px var(--sans);fill:#F5F1E8}
+.wk-hero figcaption{font:400 14px/1.4 var(--sans);color:#A8B5C8;margin-top:6px}
+.wk-fig{margin:.8em 0 .4em}
+.wk-waffle{display:block;width:100%;height:auto}
+.wk-key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:12px 0 0;font:400 15px/1.35 var(--sans)}
+.wk-key li{margin:0;display:flex;align-items:center;gap:8px}
+.wk-key i{display:inline-block;width:14px;height:14px;flex:none}
+.wk-key b{font-weight:600;font-variant-numeric:tabular-nums}
+.wk-hatch,.wk-bar .hz{background:repeating-linear-gradient(135deg,#9AA4B4 0 2px,#E8EBF0 2px 6px)}
+.wk-gkey{margin:0 0 18px}
+.wk-gas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
+.wk-ga h3{margin:0 0 8px}
+.wk-row{display:grid;grid-template-columns:6.4em 1fr;align-items:center;gap:10px;margin:0 0 6px}
+.wk-rl{font:500 14px/1.15 var(--sans);color:var(--ink)}
+.wk-rl small{display:block;font-size:12.5px;font-weight:400;color:var(--ink-muted)}
+.wk-bar{display:flex;height:30px;background:#F1EEE7;overflow:hidden}
+.wk-bar .s{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;color:#fff;font:600 13px var(--sans);font-variant-numeric:tabular-nums}
+.wk-bar .s.dk{color:#0B1A2E}
+.wk-bar .s b{font-weight:600;white-space:nowrap}
+.wk-bar.wk-none{background:repeating-linear-gradient(90deg,#F1EEE7 0 6px,#fff 6px 8px)}
+.wk-sg{font:400 15.5px/1.5 var(--sans);margin:18px 0 0}
+.wk-more{margin:16px 0 0;font-family:var(--sans)}
+.wk-more summary{cursor:pointer;font:500 15.5px/1.4 var(--sans);color:var(--ink);padding:10px 0}
+.wk-more[open] summary{margin-bottom:8px}
+.wk-tiles{display:block;width:100%;max-width:412px;height:auto}
+.wk-tiles .rn{font:600 14px var(--sans)}.wk-tiles .rv{font:400 38px var(--display)}.wk-tiles .rt{font:400 12.5px var(--sans)}
+.wk-card{margin:0 0 12px}.wk-card img{display:block;width:100%;max-width:600px;height:auto;border:1px solid var(--line)}
+@media (max-width:700px){
+  .wk-gas{grid-template-columns:1fr}
+  .wk-row{grid-template-columns:5.6em 1fr}
+  .wk-cols text.m{font-size:22px}.wk-cols text.v{font-size:28px}
+}
+.wk-bar{height:34px}.wk-bar .s{font-size:19px}   /* large text: white on Ofsted's blue and green needs it for contrast */
+.wk-cols-s,.wk-s-only{display:none}
+.wk-sg{margin-top:26px}
+@media (max-width:700px){
+  .wk-cols:not(.wk-cols-s){display:none}.wk-cols-s{display:block}.wk-s-only{display:inline}
+  .wk-cols-s text.m{font-size:13px}.wk-cols-s text.v{font-size:17px}
+  .wk-tiles .rn{font-size:17px}.wk-tiles .rv{font-size:46px}.wk-tiles .rt{font-size:16px}
+}
+.wk-bar .s,.wk-bar .s b{font-weight:700}
+.wk p.wk-sg{margin-top:28px}
+.wk-bar .s{width:0}

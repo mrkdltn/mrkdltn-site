@@ -8,7 +8,7 @@
   const G = ['Urgent improvement', 'Needs attention', 'Expected standard', 'Strong standard', 'Exceptional'];
   const GC = {'Urgent improvement': '#CE1E02', 'Needs attention': '#FF8341', 'Expected standard': '#5CD168', 'Strong standard': '#33903C', 'Exceptional': '#0176E0'};
   const DARK = new Set(['Expected standard', 'Needs attention']);
-  const SERIF = '"Libre Caslon Display", Georgia, serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
+  const SERIF = '"Hanken Display",Arial,sans-serif', SANS = '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif';
   const AREAS = [['g_ach', 'Achievement'], ['g_ct', 'Curriculum and teaching'], ['g_inc', 'Inclusion'], ['g_ab', 'Attendance and behaviour'], ['g_pd', 'Personal development and wellbeing'], ['g_lg', 'Leadership and governance'], ['g_ey', 'Early years'], ['g_p16', 'Post-16 provision']];
   const PHL = {'Primary': 'primary schools', 'Secondary': 'secondary schools', 'Special': 'special schools', 'Alternative provision': 'alternative provision schools', 'Nursery': 'nursery schools'};
   const today = () => new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
