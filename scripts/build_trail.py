@@ -1,4 +1,4 @@
-"""Data for the pages that are listed nowhere (site/assets/trail.js). Called by build_play.py; writes site/assets/trail/ (gitignored).
+"""Data for the pages that are listed nowhere (site/assets/trail.js). Called by build_data.py, after Verbatim's files are made; writes site/assets/trail/ (gitignored).
 
 where.json  every open state school: name, phase, local authority, place (from GIAS). For namesakes, the edge, first light, the postcard.
 edge.json   for each phase, the schools furthest from the next school of that phase, in a straight line.
