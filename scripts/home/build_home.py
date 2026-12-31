@@ -343,11 +343,10 @@ TILE = {
 
 
 def dots():
-    """Every school is a dot: three pages that show all of them at once. The pictures are drawn by dot_pictures.py."""
-    return '''<section class="wrap dots3" id="dots" aria-labelledby="dots-h">
-  <h2 id="dots-h">Every school is a dot</h2>
+    """Three pages that show every school at once. No heading (Mark, 31 Dec). The pictures are drawn by dot_pictures.py."""
+    return '''<section class="wrap dots3" id="dots" aria-label="Every school at once">
 %s
-</section>''' % '\n'.join('  <a href="/%s/"><img src="/assets/look/dots-%s.webp" width="840" height="440" alt="" loading="lazy"><span class="b"><b>%s</b><span>%s</span></span></a>' % (k, k, t, d) for k, t, d in [
+</section>''' % '\n'.join('  <a href="/%s/"><img src="/assets/look/dots-%s.webp" width="840" height="440" alt="" loading="lazy"><div class="b"><h2>%s</h2><p>%s</p></div></a>' % (k, k, t, d) for k, t, d in [
         ('plot', 'Plot anything', 'Set any two measures against each other, for every school'),
         ('likeness', 'England by likeness', 'Schools placed by the pupils they take, not by where they are'),
         ('imagine', 'Imagine a school', 'Set its pupils and see the 50 real schools most like it')])
