@@ -106,7 +106,7 @@ def in_year():
     P = J('site/attendance/data/pulse.json')
     y0 = P['years'][-2]
     src = f'DfE, Pupil attendance in schools, {yr(y0)}, published {day(P['release']['published'])}; school days added up'
-    kept = {p: {d for d, v in zip(P['days'][str(y0)], P['england'][str(y0)][p]['abs']) if v is not None} for p in 'PSX'}
+    kept = {p: s for p, s in F.kept_days(y0).items()}          # not every day the Explorer shows: see build_attendance.full_days
     raw = [r for r in rows(f'data/raw/attendance/pulse_{y0}.csv') if r['code'] == ENG]
     begin = min(r['date'] for r in raw)          # the data starts a few days into term
     few = 'Days with fewer than four-fifths of the usual sessions are left out'

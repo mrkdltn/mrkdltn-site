@@ -15,6 +15,8 @@
   const weekOf = (Y, m, d) => Math.floor((Date.UTC(+Y.y + (m < 8 ? 1 : 0), m, d) - Date.parse(Y.m + 'T00:00:00Z')) / 6048e5), quant = (l, p) => { const s = [...l].sort((a, b) => a - b), x = (s.length - 1) * p, i = Math.floor(x); return s[i] + ((s[i + 1] ?? s[i]) - s[i]) * (x - i); };
   const who = () => `${A === ENG ? 'England' : name(A)}, ${PH[P]}`;
 
+  const hot = (Y, i) => IX.closed.days.includes(date(Y, i).toISOString().slice(0, 10));
+
   /* ---- what is on the page: N is a list of beats { a, b, w (words), x (place along) }, T the scale */
   function work() {
     const [L, Y] = IX.years, a = F[P] || {}, e = E && E[P] || {}; N = []; const last = a[L.y] || [], now = a[Y.y] || []; T = { ya: M === 'both' ? Y : L };
@@ -25,7 +27,7 @@
       T.x0 = 0; T.x1 = 4; T.end = 18;
     } else {
       const [w0, w1] = M === 'xmas' ? [weekOf(L, 10, 10), weekOf(L, 0, 16)] : M === 'summer' ? [weekOf(L, 5, 1), L.w - 1] : [0, T.ya.w - 1];
-      for (let i = w0 * 5; i < (w1 + 1) * 5; i++) N.push({ a: main[i] ?? null, b: side ? side[i] ?? null : null, i, w: words(T.ya, i, true), wb: side ? B === 'last' ? words(L, i, true) : '' : '', x: (Math.floor(i / 5) - w0) * 6 + i % 5, s: (Math.floor(i / 5) - w0) * 6 + i % 5, d: i % 5 });
+      for (let i = w0 * 5; i < (w1 + 1) * 5; i++) N.push({ a: main[i] ?? null, b: side ? side[i] ?? null : null, i, w: words(T.ya, i, true) + (hot(T.ya, i) ? ', in the heatwave' : ''), hot: hot(T.ya, i), wb: side ? B === 'last' ? words(L, i, true) : '' : '', x: (Math.floor(i / 5) - w0) * 6 + i % 5, s: (Math.floor(i / 5) - w0) * 6 + i % 5, d: i % 5 });
       T.x0 = 0; T.x1 = (w1 - w0) * 6 + 4; T.end = T.x1 + 1; T.w0 = w0; T.w1 = w1;
     }
     T.side = side ? B === 'last' ? yr(L.y) : 'England' : ''; T.main = B === 'last' && M === 'both' ? yr(Y.y) : A === ENG ? 'England' : name(A);
@@ -42,7 +44,7 @@
     if (M === 'both' && B === 'last') { const q = v.filter(n => n.b != null), lw = q.filter(n => n.a < n.b).length, hg = q.filter(n => n.a > n.b).length; h.textContent = !q.length ? `Absence in ${where}, day by day` : lw === hg ? `As many days with lower absence than last year as with higher` : `Absence was ${lw > hg ? 'lower' : 'higher'} than a year earlier on ${Math.max(lw, hg)} of ${q.length} school days`; t.textContent = `${cap(who())}, from ${words(T.ya, v[0].i)} to ${words(T.ya, v[v.length - 1].i, true)}. Each day is set beside the same weekday of the same week last year.`; }
     else if (M === 'week') { const s = N.slice(0, 5).filter(n => n.a != null).sort((a, b) => a.a - b.a), lo = s[0], hi = s[s.length - 1]; const tie = N.slice(0, 5).filter(n => n.a != null && pc(n.a) === pc(lo.a)).map(n => DAY[n.d]); h.textContent = `On an ordinary ${DAY[hi.d]} absence is ${pc(hi.a)}, against ${pc(lo.a)} on a ${tie.length > 1 ? tie.slice(0, -1).join(', ') + ' or ' + tie[tie.length - 1] : tie[0]}`; t.textContent = `${cap(who())}, ${yr(L.y)}. The middle Monday of the year, the middle Tuesday and so on, played three times over.`; }
     else { const wk = {}; v.forEach(n => (wk[Math.floor(n.i / 5)] = wk[Math.floor(n.i / 5)] || []).push(n)); const f = Object.values(wk).filter(w => w.length === 5), fr = f.filter(w => w[4].a > Math.max(...w.slice(0, 4).map(n => n.a))).length; h.textContent = M === 'xmas' || M === 'summer' ? `The highest day was ${words(T.ya, top.i)}, at ${pc(top.a)}` : f.length ? `Friday had the most absence in ${fr} of ${f.length} full weeks` : `The highest day was ${words(T.ya, top.i)}`;
-      t.textContent = `${cap(who())}, ${M === 'year' || M === 'both' ? yr(T.ya.y) + (M === 'both' ? ' so far' : '') : words(T.ya, v[0].i) + ' to ' + words(T.ya, v[v.length - 1].i, true)}. ` + (M === 'xmas' || M === 'summer' ? `The lowest was ${(q => `${words(T.ya, q.i)}, at ${pc(q.a)}`)(v.reduce((p, n) => n.a < p.a ? n : p, v[0]))}.` : `The highest day was ${words(T.ya, top.i, true)}, at ${pc(top.a)}.`) + ' The figures do not say why. Days with too few returns are left out.'; }
+      t.textContent = `${cap(who())}, ${M === 'year' || M === 'both' ? yr(T.ya.y) + (M === 'both' ? ' so far' : '') : words(T.ya, v[0].i) + ' to ' + words(T.ya, v[v.length - 1].i, true)}. ` + (M === 'xmas' || M === 'summer' ? `The lowest was ${(q => `${words(T.ya, q.i)}, at ${pc(q.a)}`)(v.reduce((p, n) => n.a < p.a ? n : p, v[0]))}.` : `The highest day was ${words(T.ya, top.i, true)}, at ${pc(top.a)}.`) + (v.some(n => n.hot) ? ` 24 to 26 June fell in the heatwave. Some schools closed, so those days cover fewer pupils than usual.` : ' The figures do not say why.') + ' Days with too few returns are left out.'; }
   }
 
   /* ---- the chart: a stave, one note a day */

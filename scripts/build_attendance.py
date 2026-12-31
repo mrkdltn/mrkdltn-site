@@ -24,6 +24,11 @@ PH = ['A', 'P', 'S', 'X']
 MIN_SESSIONS = 100
 USUAL_DAY = 0.8
 USUAL_WEEK = 0.7
+NEARBY = 21          # days each side: a day is set against the three weeks before and after it, as well as against the year
+# Days when many schools closed for a reason the DfE itself published figures through. They are shown on half the usual
+# sessions, and every page that draws them says so. DfE, Pupil attendance in schools, week 26 of 2026.
+CLOSED = {'days': ['2026-06-24', '2026-06-25', '2026-06-26'], 'share': 0.5, 'name': 'the heatwave of June 2026',
+          'url': 'https://explore-education-statistics.service.gov.uk/find-statistics/pupil-attendance-in-schools/2026-week-26'}
 
 
 def hund(x):
@@ -73,6 +78,20 @@ def usual(series):
     return statistics.median(p[len(p) // 2:]) if p else 0
 
 
+def usual_near(series, d, year):
+    """The usual number for one day (or week): the year's own, or the weeks around it where that is lower. By June Years 11
+    and 13 have left, so an ordinary day in a secondary school has about four-fifths of the year's usual sessions."""
+    o = datetime.date.fromisoformat(d).toordinal()
+    return min(year, usual({q: v for q, v in series.items() if abs(datetime.date.fromisoformat(q).toordinal() - o) <= NEARBY}))
+
+
+def full_days(series):
+    """The days with four-fifths of the year's own usual sessions: the set the averages by weekday and month on the home page
+    and in Educated Guess are worked out from, so that Year 11 and 13 leaving, and the heatwave, do not change them."""
+    base = usual(series)
+    return {d for d, v in series.items() if keep(v, base, MIN_SESSIONS, USUAL_DAY)}
+
+
 def keep(v, base, floor, share):
     return v is not None and v[0] >= floor and v[0] >= share * base
 
@@ -82,7 +101,7 @@ def daily(series, dates):
     out = {k: [] for k in RATES}
     for d in dates:
         v = series.get(d)
-        ok = keep(v, base, MIN_SESSIONS, USUAL_DAY)
+        ok = v is not None and keep(v, usual_near(series, d, base), MIN_SESSIONS, CLOSED['share'] if d in CLOSED['days'] else USUAL_DAY)
         for i, k in enumerate(RATES):
             out[k].append(rate(v[i + 1], v[0]) if ok else None)
     return out
@@ -98,7 +117,7 @@ def weekly(series, weeks):
     out = {'abs': []}          # the pages draw overall absence only
     for m in weeks:
         v = w.get(m)
-        ok = keep(v, base, MIN_SESSIONS * 5, USUAL_WEEK)
+        ok = v is not None and keep(v, usual_near(w, m, base), MIN_SESSIONS * 5, CLOSED['share'] if m in {monday(d) for d in CLOSED['days']} else USUAL_WEEK)
         out['abs'].append(rate(v[1], v[0]) if ok else None)
     return out
 
@@ -194,7 +213,7 @@ def main():
              'areas': [{'c': a['code'], 'n': a['name'], 'l': a['level'], 'r': a['region']} for a in areas],
              'hex': json.load(open(os.path.join(RAW, 'la_hex.json'))),
              'days': {str(y): days[y] for y in years}, 'weeks': {str(y): weeks[y] for y in years},
-             'england': {}, 'weekly': {}, 'latest': {}, 'ytd': {}}
+             'england': {}, 'weekly': {}, 'latest': {}, 'ytd': {}, 'closed': {k: CLOSED[k] for k in ('days', 'name', 'url')}}
     for y in years:
         pulse['england'][str(y)] = {p: daily(data[y][eng].get(p, {}), days[y]) for p in PH}
     n = 0

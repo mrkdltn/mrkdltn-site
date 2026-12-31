@@ -7,7 +7,7 @@
   site/assets/replay/<P|S>.json   every primary or secondary school with a figure: place, and overall absence in each full year
   site/assets/replay/<P|S>_p.json the same for persistent absence;  <P|S>_n.json  names and towns, for the search
 
-Days follow the Attendance Explorer's own rule (build_attendance.daily): a day with far fewer sessions than usual has no figure.
+Days follow the Attendance Explorer's own rule (build_attendance.daily): a day with far fewer sessions than usual for the time of year has no figure.
 Schools are those open now, with the years before a change of number taken from the school replaced, as on their own pages. No figure for a
 school with fewer than 10 pupils. Severe absence is never written here. The DfE published no school figures for 2019/20.
 """
@@ -44,7 +44,7 @@ def hear():
     order = sorted((c for c in out if c in area and years[1]['y'] in out[c].get('A', {})), key=lambda c: (('national', 'region', 'la').index(area[c]['level']), area[c]['name']))
     for c in order:
         dump(HEAR, c + '.json', out[c])
-    dump(HEAR, 'index.json', {'years': years, 'published': r['published'], 'to': r['to'], 'areas': [[c, area[c]['name'], area[c]['level'][0]] for c in order]})
+    dump(HEAR, 'index.json', {'years': years, 'published': r['published'], 'to': r['to'], 'closed': A.CLOSED, 'areas': [[c, area[c]['name'], area[c]['level'][0]] for c in order]})
     print(f'hear: {len(order)} areas, {years[0]["w"]} and {years[1]["w"]} weeks')
 
 

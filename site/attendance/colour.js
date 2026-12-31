@@ -18,4 +18,6 @@
       return `<span class="ax-pill" style="background:${plain ? AXc.SLATE : AXc.gap(tenths)}">${t}</span>`; },
   };
   window.AXc = AXc;
+  /* what a calendar says of the days in June 2026 when many schools closed (CLOSED in build_attendance.py) */
+  window.AXheat = (c) => ` 24 to 26 June 2026 fell in the heatwave. The DfE says <a href="${c.url}">exceptionally hot weather affected parts of England</a> that week. Some schools closed, so these days cover fewer pupils than usual.`;
 })();
