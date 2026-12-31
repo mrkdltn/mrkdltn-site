@@ -81,6 +81,13 @@ PAGES = [
     dict(file='plot/index.html', image=('/plot/card.png', 1200, 630, 'Every secondary school in England as a dot on a chart of two measures')),
     dict(file='hear/index.html', image=('/hear/card.png', 1200, 630, 'A row of notes on a stave, one for each school day, rising towards Christmas')),
     dict(file='replay/index.html', image=('/replay/card.png', 1200, 630, 'Every secondary school in England as a dot on a map, shaded by its absence')),
+    # pages listed nowhere (site/assets/trail.js): one picture for them all, which gives nothing away
+    dict(file='night/index.html', image=('/pocket/card.png', 1200, 630, 'A small gold diamond on a dark ground, and the words: you found something.')),
+    dict(file='opposite/index.html', image=('/pocket/card.png', 1200, 630, 'A small gold diamond on a dark ground, and the words: you found something.')),
+    dict(file='assembly/index.html', image=('/pocket/card.png', 1200, 630, 'A small gold diamond on a dark ground, and the words: you found something.')),
+    dict(file='heatwave/index.html', image=('/pocket/card.png', 1200, 630, 'A small gold diamond on a dark ground, and the words: you found something.')),
+    dict(file='scarf/index.html', image=('/pocket/card.png', 1200, 630, 'A small gold diamond on a dark ground, and the words: you found something.')),
+    dict(file='pocket/index.html', image=('/pocket/card.png', 1200, 630, 'A small gold diamond on a dark ground, and the words: you found something.')),
     dict(file='likeness/index.html', image=('/likeness/card.png', 1200, 630, 'Every secondary school in England as a dot, placed so that schools with similar pupils sit together')),
     dict(file='progress-8/index.html', image=('/progress-8/card.png', 1200, 630,
          'Which subjects would count? The eight slots of Progress 8 today and as proposed, joined by lines')),

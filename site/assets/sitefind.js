@@ -5,6 +5,7 @@
    The last places opened from here are kept in this browser only (md-recent) and shown before anything is typed; nothing is sent. */
 (function () {
   'use strict';
+  var tr = document.createElement('script'); tr.src = '/assets/trail.js'; tr.async = true; document.head.append(tr);          // things to find, listed nowhere
   var local = /^(localhost|127\.)/.test(location.hostname);          // school pages are served by Cloudflare functions
   var oePage = function (u) { return local ? '/explorer/#urn=' + u : '/explorer/school/' + u + '/'; };
   var axPage = function (u) { return local ? '/attendance/school/?urn=' + u : '/attendance/school/' + u + '/'; };
@@ -14,7 +15,7 @@
   var PH = { P: 'Primary', S: 'Secondary', X: 'Special' }, KIND = { a: 'Local authority', y: 'County', c: 'Constituency', w: 'Ward' }, RANK = { a: 3, y: 2, c: 1, w: 0 };
   var SUBJ = [['english', 'English', 'reading writing oracy drama'], ['mathematics', 'Mathematics', 'maths'], ['science', 'Science', 'biology chemistry physics'], ['art-and-design', 'Art and design', ''], ['citizenship', 'Citizenship', ''], ['computing', 'Computing', 'computer science'], ['design-and-technology', 'Design and technology', 'dt cooking'], ['geography', 'Geography', ''], ['history', 'History', ''], ['languages', 'Languages', 'french german spanish mfl'], ['music', 'Music', ''], ['physical-education', 'Physical education', 'pe sport']]
     .map(function (s) { return { href: '/curriculum/?s=' + s[0], name: s[1], key: norm(s[1] + ' ' + s[2]) }; });
-  var PAGES = [['/parents/', 'My child’s school, for parents', 'parent child year group reception questions parents evening learn'], ['/progress-8/', 'Progress 8 slots, today and proposed', 'attainment 8 gcse options subjects breadth buckets model'], ['/class/', 'A class of thirty', 'one class pupils out of thirty school guess people'], ['/imagine/', 'Imagine a school', 'what if intake similar schools pupils sliders model'], ['/plot/', 'Plot anything', 'scatter chart graph compare two measures correlation data analysis'], ['/hear/', 'Hear the school year', 'sound music absence days listen audio'], ['/replay/', 'Replay England', 'map animation years absence history time 3d every school'], ['/likeness/', 'England by likeness', 'map similar schools twin alike closest match'], ['/ask/', 'Ask the evidence', 'question answer findings evidence charts'], ['/yours/', 'Saved', 'my saved places schools slides list'], ['/guess/', 'Educated Guess', 'game quiz daily three questions streak'], ['/working/', 'Show Your Working', 'my school story poster'], ['/explorer/week/', 'This week’s report cards', 'week report cards published ofsted'],
+  var PAGES = [['/parents/', 'My child’s school, for parents', 'parent child year group reception questions parents evening learn'], ['/progress-8/', 'Progress 8 slots, today and proposed', 'attainment 8 gcse options subjects breadth buckets model'], ['/class/', 'A class of thirty', 'one class pupils out of thirty school guess people'], ['/imagine/', 'Imagine a school', 'what if intake similar schools pupils sliders model'], ['/plot/', 'Plot anything', 'scatter chart graph compare two measures correlation data analysis'], ['/likeness/', 'England by likeness', 'map similar schools twin alike closest match'], ['/ask/', 'Ask the evidence', 'question answer findings evidence charts'], ['/yours/', 'Saved', 'my saved places schools slides list'], ['/guess/', 'Educated Guess', 'game quiz daily three questions streak'], ['/working/', 'Show Your Working', 'my school story poster'], ['/explorer/week/', 'This week’s report cards', 'week report cards published ofsted'],
     ['/explorer/', 'Ofsted Explorer', 'ofsted report card results'], ['/attendance/', 'Attendance Explorer', 'attendance absence'], ['/attendance/areas/', 'Attendance by area, week by week', 'areas week in year'], ['/attendance/patterns/', 'Attendance patterns', 'disadvantage regions'],
     ['/curriculum/', 'Curriculum Explorer', 'draft national curriculum review'], ['/curriculum/respond/', 'Plan your consultation response', 'draft national curriculum respond dfe questions'], ['/year/2026/', '2026 in twelve charts', 'year in review charts data'], ['/policy/', 'What changes when', 'policy timeline dates calendar reform gcse curriculum ofsted send'], ['/guess/school/', 'How well do you know your school?', 'quiz school'], ['/writing/', 'Writing', 'articles analysis'], ['/about/', 'About', 'mark dalton who biography'], ['/about/#contact', 'Contact', 'email get in touch speaking press']]
     .map(function (p) { return { href: p[0], name: p[1], key: norm(p[1] + ' ' + p[2]) }; });
@@ -83,6 +84,8 @@
       var A = group(r.near ? 'The areas these schools are in' : 'Areas', r.ar.slice(0, r.near ? 6 : 4).map(function (x) { return link(x.href, x.name, KIND[x.k] + ' · ' + x.n + (x.n === 1 ? ' school' : ' schools')); }));
       var parts = [group('Pages', r.pg.map(function (x) { return link(x.href, x.name); })), group('Draft curriculum', r.su.map(function (x) { return link(x.href, x.name, 'Beside today’s'); }))]
         .concat(r.lead || r.near ? [A, S] : [S, A], [group('Writing', r.wr.slice(0, 4).map(function (x) { return link(x.href, x.name); }))]).filter(Boolean);
+      var hid = window.MDtrail && window.MDtrail.search(input.value, schools);
+      if (hid) { var ha = el('a', 'sf-r', hid.text); ha.href = hid.href; parts.unshift(group('Not on any list', [ha])); }
       if (!parts.length) { var no = el('p', 'sf-none', 'Nothing matches “' + input.value.trim() + '”. Try a town, a full postcode or a shorter name. '), qa = el('a', '', 'Ask it as a question'); qa.href = '/ask/#q=' + encodeURIComponent(input.value.trim()); no.append(qa); list.append(no); }
       parts.forEach(function (p) { list.append(p); });
       status.textContent = r.sc.length + ' schools, ' + r.ar.length + ' areas and ' + (r.su.length + r.pg.length + r.wr.length) + ' pages found.';
@@ -123,7 +126,7 @@
       dlg._p = panel(inner, { close: close }); }
     back = document.activeElement; dlg.hidden = false; document.documentElement.classList.add('sf-open'); dlg._p.input.focus(); dlg._p.input.select();
   }
-  function close() { if (!dlg || dlg.hidden) return; dlg.hidden = true; document.documentElement.classList.remove('sf-open'); if (back && back.focus) back.focus(); }
+  function close() { if (!dlg || dlg.hidden) return; dlg._p.input.blur(); dlg.hidden = true; document.documentElement.classList.remove('sf-open'); if (back && back.focus) back.focus(); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.site-find'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault(); open();

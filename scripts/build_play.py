@@ -66,8 +66,18 @@ def replay():
         print(f'replay {p}: {len(us)} schools, {fy[0]} to {fy[-1]}')
 
 
+def heat():
+    """The heatwave (/heatwave/): seven school days in June 2026 for each local authority, by the calendars' own rule for a day."""
+    import build_attendance as A
+    out = os.path.join('site', 'assets', 'trail'); os.makedirs(out, exist_ok=True); T = A.load(os.path.join(RAW, 'pulse_2025.csv'))
+    days = ['2026-06-22', '2026-06-23', '2026-06-24', '2026-06-25', '2026-06-26', '2026-06-29', '2026-06-30']; H = read(RAW, 'la_hex.json')['hexes']
+    name = {r['code']: r['name'] for r in csv.DictReader(open(os.path.join(RAW, 'areas.csv'), encoding='utf-8'))}; day = lambda c: A.daily(T[c]['A'], days)['abs'] if c in T and 'A' in T[c] else [None] * len(days)
+    dump(out, 'heat.json', {'days': days, 'published': read(RAW, 'pulse_release.json')['published'], 'en': day('E92000001'), 'hex': {c: [h['q'], h['r']] for c, h in H.items()}, 'name': {c: name[c] for c in H}, 'la': {c: day(c) for c in H}})
+    print(f'heatwave: {len(H)} local authorities')
+
+
 def main():
-    hear(); replay()
+    hear(); replay(); heat()
 
 
 if __name__ == '__main__':
