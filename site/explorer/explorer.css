@@ -91,10 +91,11 @@ body.explorer .site-foot .wrap{border-top-color:#D9D4C8}
   /* the report card straight after the verdict (26 Dec 2026): it was almost four screens down (docs/ux-tasks-2026-12.md, T1) */
   #school>.oe-rch{order:2;margin-top:18px}
   #school>.oe-grades{order:3;margin-bottom:6px}
-  #school>.oe-kpis{order:4;margin-top:12px}
-  #school>.oe-story>.oe-points{order:5;margin-top:0}
-  #school>.oe-story>.oe-caveat{order:6;margin-bottom:22px}
-  #school>*:not(.oe-schoolhead):not(.oe-story):not(.oe-kpis):not(.oe-rch):not(.oe-grades){order:7}
+  #school>.oe-it{order:4;margin:14px 0 6px}
+  #school>.oe-kpis{order:5;margin-top:12px}
+  #school>.oe-story>.oe-points{order:6;margin-top:0}
+  #school>.oe-story>.oe-caveat{order:7;margin-bottom:22px}
+  #school>*:not(.oe-schoolhead):not(.oe-story):not(.oe-kpis):not(.oe-rch):not(.oe-grades):not(.oe-it){order:8}
   body.explorer .oe-meta{font-size:12.5px}
 }
 
@@ -369,9 +370,11 @@ html.oe-prd:not(.loaded) body.explorer #school .oe-actions{display:flex}
 body.explorer .oe-g{display:flex;flex-direction:column}
 body.explorer .oe-g b{margin-top:auto;padding-top:4px}
 /* Inspection timing (24 November 2026): a reading of published rules, drawn still, on the reading scale (never grade colours) */
-.oe-it{margin-top:var(--cds-gap-lg,28px)}
+.oe-it{margin:26px 0 30px;padding:20px 0 0;border-top:1px solid #D8DDE5;scroll-margin-top:140px}
+body.explorer .oe .oe-it h3{font:600 22px/1.2 "Hanken Display","Hanken Grotesk",Arial,sans-serif;margin:0 0 6px!important;font-size:22px!important}
 .oe-it[hidden]{display:none}
-.oe-it.loading{min-height:190px}
+.oe-it.loading{min-height:392px}
+@media(max-width:640px){.oe-it.loading{min-height:548px}}
 .oe .oe-it-s{font-size:16px;line-height:1.6;color:#33405A;max-width:86ch;margin:4px 0 12px}
 .oe-it-fig{width:100%}
 .oe-it-fig svg{display:block;width:100%;height:auto;overflow:visible}
