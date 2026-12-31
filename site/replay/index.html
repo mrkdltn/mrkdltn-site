@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay England · mrkdltn.com</title>
+<meta name="description" content="Every secondary or primary school in England, year by year since 2013/14, shaded by its absence. Press play, stand the schools up in 3D or line them up, and follow one school all the way through.">
+<link rel="canonical" href="https://mrkdltn.com/replay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mrkdltn.com">
+<meta property="og:title" content="Replay England">
+<meta property="og:description" content="Every secondary or primary school in England, year by year since 2013/14, shaded by its absence. Press play, stand the schools up in 3D or line them up, and follow one school all the way through.">
+<meta property="og:url" content="https://mrkdltn.com/replay/">
+<meta property="og:image" content="https://mrkdltn.com/replay/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every secondary school in England as a dot on a map, shaded by its absence">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
+<meta name="theme-color" content="#0B1A2E">
+<link rel="preload" href="/assets/fonts/hanken-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pageact.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
+<link rel="stylesheet" href="/assets/thirty.css">
+<link rel="stylesheet" href="/assets/alike.css">
+<link rel="stylesheet" href="/assets/hear.css">
+<link rel="stylesheet" href="/assets/replay.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="stone">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head band midnight"><div class="wrap">
+  <a class="brand" href="/">Mark Dalton</a>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
+<main id="main" class="th al hr rp" data-page="replay">
+<div class="band midnight th-top"><div class="wrap">
+<div><p class="k">Replay England</p><h1>Every school, year by year.</h1><p class="k">Each dot is a school. The darker the dot, the more absence. Press play to go from 2013/14 to 2024/25.</p></div>
+<div class="th-find" role="search"><label for="al-i">Find a school</label><input id="al-i" type="search" autocomplete="off" spellcheck="false" placeholder="School or town" role="combobox" aria-expanded="false" aria-controls="th-find-r"><div id="th-find-r" role="listbox" aria-label="Matches" hidden></div><button type="button" id="al-rand">Or one at random</button></div>
+<div id="al-act"></div>
+</div></div>
+<div class="wrap th-w">
+<div class="hr-set"><div class="th-ph" role="group" aria-label="How the schools are set out"><button type="button" data-v="map" aria-pressed="true">Map</button><button type="button" data-v="up" aria-pressed="false">3D</button><button type="button" data-v="line" aria-pressed="false">Line-up</button></div><div class="th-ph" role="group" aria-label="Which schools"><button type="button" data-ph="S" aria-pressed="true">Secondary</button><button type="button" data-ph="P" aria-pressed="false">Primary</button></div><div class="th-ph" role="group" aria-label="Measure"><button type="button" data-ms="a" aria-pressed="true">All absence</button><button type="button" data-ms="p" aria-pressed="false">Persistent absence</button></div><label class="al-col">Show <select id="rp-reg"><option>England</option></select></label></div>
+<div class="al-two">
+<section class="th-s" aria-labelledby="rp-say"><div class="rp-top"><div class="rp-yr" id="rp-y">2024/25<small>England</small></div><div><h2 id="rp-say">Loading the figures</h2></div></div>
+<div class="rp-years"><button type="button" class="th-b" id="rp-play">Play</button><div><label class="th-vh" for="rp-r">School year</label><input type="range" id="rp-r" min="0" max="10" value="10"><div class="rp-tk" id="rp-tk" aria-hidden="true"></div></div></div>
+<div class="rp-map"><canvas id="rp-c" role="img" aria-label="Every school as a dot"></canvas><div class="rp-turn" id="rp-turn" hidden><button type="button" data-t="-1" aria-label="Turn left">←</button><button type="button" data-t="1" aria-label="Turn right">→</button></div></div>
+<div class="rp-key" id="rp-key"></div>
+<p id="rp-txt"></p>
+<div class="hr-tools"><button type="button" id="rp-vid">Save a video clip</button><button type="button" id="rp-png">Save a picture (PNG)</button><span id="rp-hint" role="status"></span></div>
+</section>
+<section class="th-s al-card" id="rp-side" aria-label="The school chosen" tabindex="-1"></section>
+</div>
+<noscript><p>This page needs JavaScript. <a href="/attendance/">The Attendance Explorer</a> has the same figures for each school.</p></noscript>
+<section class="th-s al-how"><h2>How to read it</h2>
+<p>The shades stand for the same amounts of absence in every year, so a map that darkens means absence rose. England’s figure pools the sessions of every school of the kind.</p>
+<p>The schools are those open today. Where a school changed its number, for example when it became an academy, the years before come from the school it replaced. Schools that have closed are not shown, and a school that opened later joins when its figures start.</p>
+<p>No school figures were published for 2019/20, because of the pandemic, so the years step over it.</p>
+<p>Absence says as much about illness, age and circumstance as about a school. This page shows what was recorded, not why. A school with fewer than 10 pupils has no figure. Special schools are not shown.</p>
+<p>Source: Department for Education, <a href="https://explore-education-statistics.service.gov.uk/find-statistics/pupil-absence-in-schools-in-england">Pupil absence in schools in England</a>, school level, 2024/25 published 26 March 2026. School locations from Get Information about Schools; outline from the Office for National Statistics.</p>
+<p class="al-links"><a href="/hear/">Hear the school year</a><a href="/attendance/patterns/">Attendance patterns</a><a href="/plot/">Plot anything</a></p></section>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 mrkdltn.com. Views are my own.</span>
+  <span><a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+</div></footer>
+<script src="/assets/pageact.js" defer></script>
+<script src="/assets/clip.js" defer></script>
+<script src="/assets/replay.js" defer></script>
+</body>
+</html>
