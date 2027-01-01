@@ -370,7 +370,7 @@ html.oe-prd:not(.loaded) body.explorer #school .oe-actions{display:flex}
 body.explorer .oe-g{display:flex;flex-direction:column}
 body.explorer .oe-g b{margin-top:auto;padding-top:4px}
 /* Inspection timing (24 November 2026): a reading of published rules, drawn still, on the reading scale (never grade colours) */
-.oe-it{margin:26px 0 30px;padding:20px 0 0;border-top:1px solid #D8DDE5;scroll-margin-top:140px}
+.oe-it{margin:26px 0 30px;padding:20px 0 0;border-top:1px solid #D8DDE5;scroll-margin-top:60px}#f-timing{display:block;scroll-margin-top:80px}
 body.explorer .oe .oe-it h3{font:600 22px/1.2 "Hanken Display","Hanken Grotesk",Arial,sans-serif;margin:0 0 6px!important;font-size:22px!important}
 .oe-it[hidden]{display:none}
 .oe-it.loading{min-height:392px}
