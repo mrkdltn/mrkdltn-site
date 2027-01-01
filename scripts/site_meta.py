@@ -132,7 +132,7 @@ PAGES = [
          'My child\u2019s school. Which year are they in? Boxes from Reception to Year 11, with Year 4 chosen. '
          'Five plain answers, and what to ask next.')),
     dict(file='working/index.html', image=('/assets/home/working/card.png', 1200, 630,
-         'Show your working. 2026 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
+         'Show your working. 2027 written in coloured dots. Pick any school in England, guess its figures, then see the sums.')),
     dict(file='404.html', slug=None,
          description='There is no page at this address on mrkdltn.com. Go to the home page, read the writing '
                      'or open the Ofsted Explorer.'),
