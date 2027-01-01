@@ -103,6 +103,19 @@ def main():
         for p, t in d.items():
             if 'who' in t and z in names:
                 area.setdefault(z, {}).setdefault(p, {}).update(both={'2025': t['who'][0]}, fsen={'2025': t['fsm'][0]})
+    # suspensions and exclusions: the DfE's own figure for an area (fetch_behaviour.py). Adding up the school-level file lost every school that closed or
+    # changed hands before the census, because it has suspensions there and no pupils: Sheffield came out at 33.4 and not 35.9
+    B = json.load(gzip.open(os.path.join(RAW, '..', 'behaviour.json.gz')))
+    for z, d in B['P'].items():
+        for p in 'PS':
+            if z not in names or 'y' not in d.get(p, {}):
+                continue
+            m = area.setdefault(z, {}).setdefault(p, {})
+            for i, k in enumerate(('susp', 'once', 'perm')):
+                v = {str(y): t[i] for y, t in zip(B['years'], d[p]['y']) if y >= 2014 and t and t[i] and t[i] > 0}
+                m.pop(k, None)
+                if v:
+                    m[k] = v
     R = json.load(open(os.path.join(RAW, 'results.json'), encoding='utf-8'))          # primary results: the DfE's own figure for an area
     for z, ys in R['P'].items():
         if z in names:

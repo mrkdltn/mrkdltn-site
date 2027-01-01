@@ -538,6 +538,8 @@ def main():
     build_alike.main()
     import build_plot          # Plot anything
     build_plot.main()
+    import build_behaviour     # Suspensions and exclusions
+    build_behaviour.main()
     import build_play          # Hear the school year and Replay England
     build_play.main()
     # Verbatim: how Ofsted writes report cards (/explorer/verbatim/): figures and search shards from committed tables

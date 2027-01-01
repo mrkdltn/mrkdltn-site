@@ -79,6 +79,8 @@ PAGES = [
     dict(file='class/index.html', image=('/class/card.png', 1200, 630, 'Thirty figures standing in a row, some of them stepped forward')),
     dict(file='imagine/index.html', image=('/imagine/card.png', 1200, 630, 'England drawn as dots, one for each secondary school, with 50 of them picked out')),
     dict(file='plot/index.html', image=('/plot/card.png', 1200, 630, 'Every secondary school in England as a dot on a chart of two measures')),
+    dict(file='behaviour/index.html', image=('/behaviour/card.png', 1200, 630, 'Columns showing suspensions for every 100 pupils in England in each school year since 2006/07')),
+    dict(file='table/index.html', image=('/table/card.png', 1200, 630, 'A table drawn as plain lines, one row picked out in gold, with a mark in each cell')),
     dict(file='hear/index.html', image=('/hear/card.png', 1200, 630, 'A row of notes on a stave, one for each school day, rising towards Christmas')),
     dict(file='replay/index.html', image=('/replay/card.png', 1200, 630, 'Every secondary school in England as a dot on a map, shaded by its absence')),
     # pages listed nowhere (site/assets/trail.js): one picture for them all, which gives nothing away
