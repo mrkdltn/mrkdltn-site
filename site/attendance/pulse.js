@@ -110,6 +110,7 @@
     const blockH = chh * 5, top = 36, pitch = blockH + 48, H = top + years.length * pitch - 12;
     const s = svg(el, W, H, 'Calendar of overall absence, one square per school day');
     const months = ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
+    let hot = false;
     years.forEach((y, yi) => {
       const g = s.append('g').attr('transform', `translate(0,${top + yi * pitch})`).attr('class', 'ax-cells');
       g.append('text').attr('x', 0).attr('y', -22).attr('class', 'strong').text(ay(y));
@@ -117,11 +118,11 @@
       months.forEach((m, mi) => { const d = new Date(Date.UTC(+y + (mi > 3 ? 1 : 0), (8 + mi) % 12, 1)); const ix = Math.floor((d - base(y)) / 6048e5 + 0.99);
         if (ix < nW && (!narrow || mi % 2 === 0)) g.append('text').attr('x', left + ix * cw).attr('y', -6).text(m); });
       for (let wk = 0; wk < nW; wk++) for (let d = 0; d < 5; d++) g.append('rect').attr('x', left + wk * cw).attr('y', d * chh).attr('width', cw - gap).attr('height', chh - gap).attr('fill', 'none').attr('stroke', GRID).attr('pointer-events', 'none');
-      const cells = P.days[y].map((iso, i) => ({iso, v: D[y][ph].abs[i], au: D[y][ph].auth[i], un: D[y][ph].unauth[i]})).filter((c) => c.v != null);
+      const cells = P.days[y].map((iso, i) => ({iso, v: D[y][ph].abs[i], au: D[y][ph].auth[i], un: D[y][ph].unauth[i]})).filter((c) => c.v != null); hot = hot || cells.some((c) => P.closed.days.includes(c.iso));
       const r = g.selectAll('rect.c').data(cells).join('rect').attr('class', 'c')
         .attr('x', (c) => left + Math.floor((Date.parse(c.iso + 'T00:00:00Z') - base(y)) / 6048e5) * cw).attr('y', (c) => dowIx(c.iso) * chh)
         .attr('width', cw - gap).attr('height', chh - gap).attr('fill', (c) => col(c.v));
-      tipOn(r, (c) => `<b>${fmtD(c.iso)}</b><br>Overall absence ${pc(c.v)}<br>Authorised ${pc(c.au)} · unauthorised ${pc(c.un)}`);
+      tipOn(r, (c) => `<b>${fmtD(c.iso)}</b><br>Overall absence ${pc(c.v)}<br>Authorised ${pc(c.au)} · unauthorised ${pc(c.un)}${P.closed.days.includes(c.iso) ? '<br>In ' + P.closed.name : ''}`);
     });
     key(el, [AXc.legend(mid, span, 'England so far this year'), 'Green is lower absence than England’s average for the year so far, rust higher']);
     put('ax-ribbon', () => ({cols: [{t: 'School day'}, PCT('Overall absence'), PCT('Authorised'), PCT('Unauthorised')], rows: years.flatMap((y) => P.days[y].map((iso, i) => ({iso, i})).filter((c) => D[y][ph].abs[c.i] != null).map((c) => ({cells: [fmtD(c.iso, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'})].concat([D[y][ph].abs[c.i], D[y][ph].auth[c.i], D[y][ph].unauth[c.i]].map(r1))}))),
@@ -129,6 +130,7 @@
     const v = D[cur][ph].abs.filter((x) => x != null);
     const i = D[cur][ph].abs.indexOf(d3.max(v));
     $('ax-ribbon-r').innerHTML = v.length ? `Absence so far this year was highest on <b>${fmtD(P.days[cur][i], {weekday: 'long', day: 'numeric', month: 'long'})}</b>, at <b>${pc(D[cur][ph].abs[i])}</b>.` : '';
+    if (hot) $('ax-ribbon-r').innerHTML += AXheat(P.closed);
   }
 
   // ---- week by week

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear the school year · mrkdltn.com</title>
+<meta name="description" content="Absence from school on every day of the year, played as notes. Choose England, a region or any local authority, press play and hear the Fridays, the run-up to Christmas and the return in January.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mrkdltn.com/hear/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mrkdltn.com">
+<meta property="og:title" content="Hear the school year">
+<meta property="og:description" content="Absence from school on every day of the year, played as notes. Choose England, a region or any local authority, press play and hear the Fridays, the run-up to Christmas and the return in January.">
+<meta property="og:url" content="https://mrkdltn.com/hear/">
+<meta property="og:image" content="https://mrkdltn.com/hear/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of notes on a stave, one for each school day, rising towards Christmas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Mark Dalton: writing" href="/feed.xml">
+<meta name="theme-color" content="#0B1A2E">
+<link rel="preload" href="/assets/fonts/hanken-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pageact.css">
+<link rel="stylesheet" href="/assets/look/pages.css">
+<link rel="stylesheet" href="/assets/thirty.css">
+<link rel="stylesheet" href="/assets/alike.css">
+<link rel="stylesheet" href="/assets/hear.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="stone">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head band midnight"><div class="wrap">
+  <a class="brand" href="/">Mark Dalton</a>
+  <nav class="nav" aria-label="Main"><a href="/one/">Explore</a><a href="/curriculum/">Curriculum</a><a href="/writing/">Writing</a><a href="/about/">About</a><a class="nav-li" href="https://www.linkedin.com/in/mrkdltn" aria-label="Mark Dalton on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></nav><a class="site-find" href="/find/" aria-label="Search the site" title="Search the site (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+</div></header><script src="/assets/sitefind.js" defer></script>
+<main id="main" class="th al hr" data-page="hear">
+<div class="band midnight th-top"><div class="wrap">
+<div><p class="k">Hear the school year</p><h1>What absence sounds like.</h1><p class="k">One note for every school day. The higher the note, the more pupils were away.</p></div>
+<div id="al-act"></div>
+</div></div>
+<div class="wrap th-w">
+<div class="hr-set"><label class="al-col">Place <select id="hr-a"><option>England</option></select></label><label class="al-col" id="hr-bw">Play it beside <select id="hr-b"><option>Last year</option></select></label><div class="th-ph" role="group" aria-label="Which schools"><button type="button" data-p="A" aria-pressed="true">All</button><button type="button" data-p="P" aria-pressed="false">Primary</button><button type="button" data-p="S" aria-pressed="false">Secondary</button></div></div>
+<div id="th-q" role="group" aria-label="What to play"><button type="button" data-m="both" aria-pressed="true">This year beside last</button><button type="button" data-m="year" aria-pressed="false">All of last year</button><button type="button" data-m="xmas" aria-pressed="false">The run-up to Christmas</button><button type="button" data-m="summer" aria-pressed="false">The last weeks of summer</button><button type="button" data-m="week" aria-pressed="false">An ordinary week</button></div>
+<section class="th-s" aria-labelledby="hr-say"><h2 id="hr-say" aria-live="polite">Loading the figures</h2><p id="hr-txt"></p>
+<div class="hr-play"><button type="button" class="th-b" id="hr-play" aria-pressed="false">Play</button><button type="button" id="hr-top" hidden>Back to the start</button><div class="th-ph" role="group" aria-label="Speed" style="margin:0"><button type="button" data-s="slow" aria-pressed="false">Slow</button><button type="button" data-s="mid" aria-pressed="true">Steady</button><button type="button" data-s="fast" aria-pressed="false">Fast</button></div><div id="hr-now" aria-hidden="true"></div></div>
+<canvas id="hr-c" role="img" aria-label="Absence each school day"></canvas>
+<div class="hr-rng" id="hr-rw"><label for="hr-r">Start from</label><input type="range" id="hr-r" min="0" max="12" value="0"><output id="hr-ro" for="hr-r"></output></div>
+<div class="al-key" id="hr-key"></div>
+<div class="hr-tools"><button type="button" id="hr-vid">Save a video clip</button><button type="button" id="hr-wav">Save the sound (WAV)</button><button type="button" id="hr-csv">Download (CSV)</button><span id="hr-hint" role="status"></span></div>
+<details class="al-fold"><summary>The same figures as a table</summary><div id="hr-tab"></div></details>
+</section>
+<noscript><p>This page needs JavaScript. <a href="/attendance/areas/">The Attendance Explorer</a> has the same figures.</p></noscript>
+<section class="th-s al-how"><h2>How to listen</h2>
+<p>Each note is the share of sessions missed that day, for any reason. A session is a morning or an afternoon. Both lines use the same scale, so when the two notes match, absence was the same. Holidays are silent, and each weekend is a short rest.</p>
+<p>Days with far fewer returns than usual for the time of year have no figure and make no sound, such as training days and local holidays. An area’s own holidays may fall in different weeks from England’s.</p>
+<p>The heatwave days of 24 to 26 June 2026 are played. The Department for Education <a href="https://explore-education-statistics.service.gov.uk/find-statistics/pupil-attendance-in-schools/2026-week-26">published figures for them</a>, and says exceptionally hot weather that week should be kept in mind when reading them.</p>
+<p>An ordinary week takes the middle Monday of last year, the middle Tuesday and so on, so a few very high or very low days do not move it.</p>
+<p>All schools takes in special schools as well as primary and secondary. The daily figures come from schools’ own registers and may be revised.</p>
+<p>No sound on a phone? Turn the volume up and check that it is not set to silent.</p>
+<p id="hr-src"></p><p class="al-links" id="hr-more"></p></section>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 mrkdltn.com. Views are my own.</span>
+  <span><a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="/explorer/">Ofsted Explorer</a> · <a href="/attendance/">Attendance Explorer</a> · <a href="/explorer/verbatim/">Verbatim</a> · <a href="/colophon/">Colophon</a> · <a href="/about/#contact">Contact</a> · <a href="https://www.linkedin.com/in/mrkdltn">LinkedIn</a></span>
+</div></footer>
+<script src="/assets/pageact.js" defer></script>
+<script src="/assets/clip.js" defer></script>
+<script src="/assets/hear.js" defer></script>
+</body>
+</html>

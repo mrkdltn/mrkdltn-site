@@ -236,7 +236,7 @@
   function calendar() {
     const el = $('px-cal'); if (!PULSE) { d3.json('/attendance/data/pulse.json').then((j) => { PULSE = j; calendar(); }).catch(() => { $('px-cal-c').hidden = true; }); return; }
     el.innerHTML = ''; const Pz = PULSE, D = Pz.england, ph = phase, yrsC = Pz.years.map(String).reverse(), full = yrsC[yrsC.length - 1], W = width(el), narrow = W < 520;
-    const fullVals = D[full][ph].abs.filter((v) => v != null), mid = d3.mean(fullVals), sorted = fullVals.slice().sort(d3.ascending), span = Math.max(d3.quantile(sorted, 0.97) - mid, mid - d3.quantile(sorted, 0.03));
+    const usualDay = (iso) => !Pz.closed.days.includes(iso), fullVals = D[full][ph].abs.filter((v, i) => v != null && usualDay(Pz.days[full][i])), mid = d3.mean(fullVals), sorted = fullVals.slice().sort(d3.ascending), span = Math.max(d3.quantile(sorted, 0.97) - mid, mid - d3.quantile(sorted, 0.03));
     const base = (y) => { const d = new Date(Date.UTC(+y, 8, 1)); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d; }, dow = (iso) => (new Date(iso + 'T00:00:00Z').getUTCDay() + 6) % 7;
     const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
     const nW = 47, left = narrow ? 30 : 64, cw = (W - left) / nW, chh = narrow ? 13 : Math.min(18, cw), gp = Math.min(2, cw * 0.18), blockH = chh * 5, top = 36, pitch = blockH + 48, H = top + yrsC.length * pitch - 12;
@@ -249,14 +249,14 @@
       for (let wk = 0; wk < nW; wk++) for (let d = 0; d < 5; d++) g.append('rect').attr('x', left + wk * cw).attr('y', d * chh).attr('width', cw - gp).attr('height', chh - gp).attr('fill', 'none').attr('stroke', GRID).attr('pointer-events', 'none');
       const cells = Pz.days[yy].map((iso, i) => ({iso, v: D[yy][ph].abs[i]})).filter((c) => c.v != null);
       tipOn(g.selectAll('rect.c').data(cells).join('rect').attr('class', 'c').attr('x', (c) => left + Math.floor((Date.parse(c.iso + 'T00:00:00Z') - base(yy)) / 6048e5) * cw).attr('y', (c) => dow(c.iso) * chh).attr('width', cw - gp).attr('height', chh - gp).attr('fill', (c) => AXc.div(c.v, mid, span)),
-        (c) => `<b>${fmt(c.iso)}</b><br>Overall absence ${pc(c.v)}`); });
-    key(el, [AXc.legend(mid, span, 'the average day of ' + ay(full)), 'Blank squares are holidays, or days when fewer than 80% of the usual sessions were due' + (phase === 'S' ? '. In secondary schools that includes most days from June, once Year 11 has left' : '')]);
+        (c) => `<b>${fmt(c.iso)}</b><br>Overall absence ${pc(c.v)}${usualDay(c.iso) ? '' : '<br>In ' + Pz.closed.name}`); });
+    key(el, [AXc.legend(mid, span, 'the average day of ' + ay(full)), 'Blank squares are holidays, or days with under 80% of the sessions usual for that time of year']);
     put('px-cal', () => ({cols: [{t: 'School day'}, PCT('Overall absence')], rows: yrsC.flatMap((yy) => Pz.days[yy].map((iso, i) => [iso, D[yy][ph].abs[i]]).filter((c) => c[1] != null).map((c) => ({cells: [new Date(c[0] + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'}), r1(c[1])]}))), note: `England’s ${PH[ph]}. This school year first, then last year. Days with no figure are left out.`}));
-    const by = [0, 1, 2, 3, 4].map((d) => d3.mean(Pz.days[full].map((iso, i) => (dow(iso) === d ? D[full][ph].abs[i] : null)).filter((v) => v != null))), midwk = d3.mean([by[1], by[2], by[3]]);
-    // a month is quoted only if it has at least ten school days with figures (secondary schools have almost none after Year 11 leaves)
-    const mAvg = (m) => { const v = Pz.days[full].map((iso, i) => (+iso.slice(5, 7) === m ? D[full][ph].abs[i] : null)).filter((x) => x != null); return v.length >= 10 ? d3.mean(v) : null; };
+    const by = [0, 1, 2, 3, 4].map((d) => d3.mean(Pz.days[full].map((iso, i) => (dow(iso) === d && usualDay(iso) ? D[full][ph].abs[i] : null)).filter((v) => v != null))), midwk = d3.mean([by[1], by[2], by[3]]);
+    // a month is quoted only if it has at least ten school days with figures
+    const mAvg = (m) => { const v = Pz.days[full].map((iso, i) => (+iso.slice(5, 7) === m && usualDay(iso) ? D[full][ph].abs[i] : null)).filter((x) => x != null); return v.length >= 10 ? d3.mean(v) : null; };
     const MONTHS = [[9, 'September'], [12, 'December'], [3, 'March'], [7, 'July']].map(([m, n]) => [n, mAvg(m)]).filter((x) => x[1] != null);
-    $('px-cal-r').innerHTML = `Across ${ay(full)} in England’s ${PH[phase]}, Fridays averaged <b>${pc(by[4])}</b> and Mondays <b>${pc(by[0])}</b>, against <b>${pc(midwk)}</b> from Tuesday to Thursday.` + (MONTHS.length > 1 ? ' ' + MONTHS.map((x, i) => (i === 0 ? x[0] + ' averaged ' : i === MONTHS.length - 1 ? ' and ' + x[0] + ' ' : ', ' + x[0] + ' ') + pc(x[1])).join('') + '.' : '');
+    $('px-cal-r').innerHTML = `Across ${ay(full)} in England’s ${PH[phase]}, Fridays averaged <b>${pc(by[4])}</b> and Mondays <b>${pc(by[0])}</b>, against <b>${pc(midwk)}</b> from Tuesday to Thursday.` + (MONTHS.length > 1 ? ' ' + MONTHS.map((x, i) => (i === 0 ? x[0] + ' averaged ' : i === MONTHS.length - 1 ? ' and ' + x[0] + ' ' : ', ' + x[0] + ' ') + pc(x[1])).join('') + '.' : '') + (yrsC.some((yy) => Pz.days[yy].some((iso, i) => !usualDay(iso) && D[yy][ph].abs[i] != null)) ? AXheat(Pz.closed) + ' They are left out of these averages.' : '');
   }
 
   let token = 0;

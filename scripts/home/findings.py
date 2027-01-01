@@ -30,6 +30,7 @@ import json
 import os
 import re
 import statistics
+import sys
 from html import escape
 from urllib.parse import quote
 
@@ -142,6 +143,14 @@ def la_sizes():
     return _size
 
 
+def kept_days(y0):
+    """England's days with four-fifths of the year's usual sessions, by phase (build_attendance.full_days)."""
+    sys.path.insert(0, 'scripts')
+    import build_attendance as A
+    e = A.load(f'data/raw/attendance/pulse_{y0}.csv')[ENG]
+    return {p: A.full_days(e[p]) for p in 'PSX'}
+
+
 def in_year():
     P = J('site/attendance/data/pulse.json')
     y0, y1 = P['years'][-2:]
@@ -150,8 +159,7 @@ def in_year():
     for r in rows(f'data/raw/attendance/pulse_{y0}.csv'):
         if r['code'] == ENG or r['code'].startswith('E12'):
             raw[(r['code'], r['phase'])][r['date']] = r
-    # the days the Explorer itself shows (a day with few schools open is left out)
-    kept = {p: {d for d, v in zip(P['days'][str(y0)], P['england'][str(y0)][p]['abs']) if v is not None} for p in 'PSX'}
+    kept = kept_days(y0)
 
     def by_day(code, p, col):
         t = [[0, 0] for _ in WD]

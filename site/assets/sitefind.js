@@ -5,6 +5,7 @@
    The last places opened from here are kept in this browser only (md-recent) and shown before anything is typed; nothing is sent. */
 (function () {
   'use strict';
+  var tr = document.createElement('script'); tr.src = '/assets/trail.js'; tr.async = true; document.head.append(tr);          // things to find, listed nowhere
   var local = /^(localhost|127\.)/.test(location.hostname);          // school pages are served by Cloudflare functions
   var oePage = function (u) { return local ? '/explorer/#urn=' + u : '/explorer/school/' + u + '/'; };
   var axPage = function (u) { return local ? '/attendance/school/?urn=' + u : '/attendance/school/' + u + '/'; };
@@ -83,6 +84,8 @@
       var A = group(r.near ? 'The areas these schools are in' : 'Areas', r.ar.slice(0, r.near ? 6 : 4).map(function (x) { return link(x.href, x.name, KIND[x.k] + ' · ' + x.n + (x.n === 1 ? ' school' : ' schools')); }));
       var parts = [group('Pages', r.pg.map(function (x) { return link(x.href, x.name); })), group('Draft curriculum', r.su.map(function (x) { return link(x.href, x.name, 'Beside today’s'); }))]
         .concat(r.lead || r.near ? [A, S] : [S, A], [group('Writing', r.wr.slice(0, 4).map(function (x) { return link(x.href, x.name); }))]).filter(Boolean);
+      var hid = window.MDtrail && window.MDtrail.search(input.value, schools);
+      if (hid) { var ha = el('a', 'sf-r', hid.text); ha.href = hid.href; parts.unshift(group('Not on any list', [ha])); }
       if (!parts.length) { var no = el('p', 'sf-none', 'Nothing matches “' + input.value.trim() + '”. Try a town, a full postcode or a shorter name. '), qa = el('a', '', 'Ask it as a question'); qa.href = '/ask/#q=' + encodeURIComponent(input.value.trim()); no.append(qa); list.append(no); }
       parts.forEach(function (p) { list.append(p); });
       status.textContent = r.sc.length + ' schools, ' + r.ar.length + ' areas and ' + (r.su.length + r.pg.length + r.wr.length) + ' pages found.';
@@ -123,7 +126,7 @@
       dlg._p = panel(inner, { close: close }); }
     back = document.activeElement; dlg.hidden = false; document.documentElement.classList.add('sf-open'); dlg._p.input.focus(); dlg._p.input.select();
   }
-  function close() { if (!dlg || dlg.hidden) return; dlg.hidden = true; document.documentElement.classList.remove('sf-open'); if (back && back.focus) back.focus(); }
+  function close() { if (!dlg || dlg.hidden) return; dlg._p.input.blur(); dlg.hidden = true; document.documentElement.classList.remove('sf-open'); if (back && back.focus) back.focus(); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.site-find'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault(); open();

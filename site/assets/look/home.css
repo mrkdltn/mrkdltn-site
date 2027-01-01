@@ -88,3 +88,13 @@ body.lk-home{background:#ECE9E1!important}
 .lk-home .op-f{padding-top:10px;padding-bottom:22px}.lk-home .op-f .field-src{max-width:none}
 @media(max-width:1060px){.op-h{position:static;padding-top:22px;padding-bottom:6px;flex-wrap:wrap}.lk-home .op-fd p[data-v=map]{max-width:31em}.op canvas{height:420px}.op-fd{display:grid}.op-fd p{grid-area:1/1}.op-fd p[hidden]{display:block;visibility:hidden}}
 @media(max-width:600px){.op-h{padding-top:14px;gap:12px}.op-sw,.op-sw .st{width:100%}.op-sw .st button{flex:1 1 0;justify-content:center;padding:0 8px}.op canvas{height:340px}}
+/* 31 December 2026: three pages that show every school at once */
+.dots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:16px}
+.dots3 a{display:flex;flex-direction:column;background:#fff;color:#0B1A2E;text-decoration:none}.dots3 a:hover{box-shadow:inset 0 -5px #C9A24B;color:#0B1A2E}
+.dots3 img{display:block;width:100%;height:auto;aspect-ratio:21/11;object-fit:cover;background:#0B1A2E}
+.dots3 .b{display:block;padding:20px 28px 26px}.lk-home .dots3 h2{font-size:clamp(23px,1.95vw,27px);line-height:1.15;margin-bottom:6px}.dots3 .b p{margin:0;font-size:17px;line-height:1.45;color:#33405A}
+@media(max-width:900px){.dots3{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}.dots3 a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.dots3 img{height:100%;min-height:138px;aspect-ratio:auto}.dots3 .b{padding:16px 16px 18px;align-self:center}.lk-home .dots3 h2{font-size:20px}.dots3 .b p{font-size:16px}}
+/* 31 December 2026: this week's report cards in one line under the Explorers */
+.lk-home .doors .wkr{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 28px;align-items:center;padding:18px 28px}.doors .wkr b{font-weight:300;font-size:56px;line-height:1;letter-spacing:-.04em}.lk-home .doors .wkr h2{font-size:clamp(23px,1.95vw,27px);margin-bottom:2px}.doors .wkr>span{display:block}
+@media(max-width:600px){.lk-home .doors .wkr{grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:18px 20px}.doors .wkr small{display:none}.lk-home .doors .wkr h2{font-size:22px}.doors .wkr p{font-size:16px}}
+.doors .wkr p::first-letter{text-transform:uppercase}@media(min-width:601px){.doors a:not(.d1):not(.wkr) small{min-height:5.8em}}
