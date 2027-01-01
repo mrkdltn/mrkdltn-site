@@ -156,7 +156,7 @@ body.explorer .ax-hero .ax-top{margin-top:14px}
 .cc-tools.lk{display:flex}
 .cc-tools .btn.use{font:600 15px/1.2 "Hanken Grotesk",Arial,sans-serif}
 /* the head on paper: the name and its details, in ink */
-@media print{body.explorer .oe-hero{background:none!important;border:0;color:#0B1A2E}body.explorer .oe-hero-in{padding:0!important;display:block!important}.oe-hero #pick,.oe-hero .oe-alt,.oe-hero .oe-hint{display:none!important}body.explorer .oe-hero .oe-school,body.explorer .oe-hero .oe-meta,.fr-tool{color:#0B1A2E!important}body.explorer .oe-hero .oe-school{font-size:26px}.fr-tool{font-size:12px!important;margin-bottom:4px!important}}
+@media print{body.explorer .oe-hero{background:none!important;border:0;color:#0B1A2E}body.explorer .oe-hero-in{padding:0!important;display:block!important}.oe-hero #pick,.oe-hero .oe-alt,.oe-hero .oe-hint{display:none!important}body.explorer .oe-hero .oe-school,body.explorer .oe-hero .oe-meta,body.explorer .oe-hero .oe-meta a,.fr-tool{color:#0B1A2E!important}.oe-hero .fr-tool span{color:#55627A!important}body.explorer .oe-hero .oe-school{font-size:26px}.fr-tool{font-size:12px!important;margin-bottom:4px!important}}
 
 /* the attendance folds on a school's page (att.js) */
 body.explorer .att-in{display:block!important;max-width:none;margin:0;padding:0}
